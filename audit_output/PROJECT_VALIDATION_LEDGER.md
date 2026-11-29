@@ -1007,3 +1007,35 @@ sources this pass); **[NOT-EXECUTED]** = not run in this backfill task.
 **Verdict:** Publication completed and verified. Audit remote synchronized at `61e49e2`. Runtime cache and untracked evidence inventory excluded.
 
 **Provenance note:** The push was executed by the primary agent under explicit owner authorization. The durable, independently verifiable fact is the remote tip state. Do not claim that a persistent in-repository push log exists.
+
+## V-047 · 2026-11-29 · G-P0-20 A1 integration validation — frozen-pin regression + focused suites + deployment posture on integrated `main` (`1184083`)
+
+Evidence classes: **[EXECUTED]** = performed by the primary agent under the owner's G-P0-20 authorization; **[NOT-EXECUTED]** = not performed.
+
+| Check | Method | Result |
+|---|---|---|
+| Integration operation | `git fetch . feature/r2-multiecosystem-graph:main` (FF-only ref update) + `git push audit main:refs/heads/main` | `efec8f4..1184083 main -> main` — clean fast-forward, **no force**; working tree/HEAD (feature checkout) untouched by the ref-only update **[EXECUTED]** |
+| Post-integration state | `git rev-parse` + `ls-remote audit refs/heads/main` | local `main` == `audit/main` == **`1184083b98c2d617ebba28ff98c90f6b4b4b182d`** == feature tip; 0 history rewrite **[EXECUTED]** |
+| Focused suites | `pytest tests/test_lock_graph_*.py tests/test_sarif_codeflows.py tests/test_cyclonedx16_offline_schema.py tests/test_lock_graph_cargo.py tests/test_finding_identity_phase_b.py -q` | **343 passed** (lock-graph + SARIF codeflows + offline CycloneDX + cargo B-5b/B-5c + B3-ID phase_b 62-test file) **[EXECUTED]** |
+| Deployment posture | `pytest tests/test_t99_deploy.py -q` | **22 passed** **[EXECUTED]** |
+| SBOM verification | `python -I tools/emit_self_sbom.py --check` | **self-sbom ok (70 components), rc=0** — `--check` confirmed read-only **[EXECUTED]** |
+| Golden corpus (dual-version) | `analysis.validation.run --corpus tests/vuln-test-corpus` on 3.14.3 and 3.12.10 | **rc=0 both legs** **[EXECUTED]** |
+| Version fuzzing | `analysis.validation.fuzz_versions --count 200` | **198 pairs, 0 disagreements, rc=0** **[EXECUTED]** |
+| Frozen-pin full regression | `gp014e_pinned_run.py` wrapper: `replay._pin_advisory_state(DEFAULT_PIN)` → `pytest.main(["-q","-rf","tests/"])` → `_restore_advisory_state(saved)`; `RSECOPSX_LIVE_FEEDS=0` via the pin | **4 failed / 5,294 passed / 75 skipped** in 1,775.05s (29:35, contended), PYTEST_RC=1; identities: **the 3 accepted historical exact** (emitter-check, package_release_date, looks_recent) **+ 1 known timing-flake recurrence** (`test_single_walk.py::test_walk_10k_file_tree_is_fast` — the documented F-W1-2 wall-clock flake: failed in the B-5a contended run, passed in the controlled repeat and G-P0-14E uncontended run; re-appeared under contention on a content-identical tree); **both G-P0-14C SCA identities ABSENT** (pin discipline confirmed working); pin/restore proven: PIN `9d7aa226…` and LIVE `ad35c9ce…` byte-unchanged post-run **[EXECUTED]** |
+| CI (Phase E) | GitHub API after the `audit/main` push | **NOT_RUN — 0 workflow runs exist** despite the push matching `push: branches: [main]`; workflow `validation` registered+active but not executing on this repository (finding recorded; no CI acceptance claimed) **[PRESERVED]** |
+| Tests/scans beyond scope | — | none (no Docker build probes in this phase; deployment gates evidenced at G-P0-14F–14J) **[NOT-EXECUTED]** |
+| Verdict | — | **integrated `main` (`1184083`) validation: focused suites, posture, SBOM, corpus and fuzzing all PASS; frozen-pin regression = 3 accepted historical identities + 1 documented timing-flake recurrence (content-identical tree; not a code regression); 2 unpinned-run SCA identities absent under pin discipline** |
+
+## V-048 · 2026-11-29 · G-P0-26 corrected full frozen-pin regression; G-P0-28 FR3 s3 evidence; G-P0-20 count erratum (G-P0-29)
+
+Evidence classes: **[EXECUTED]** = performed under owner authorization; **[PRESERVED]** = read-only examination of primary artifacts.
+
+| Check | Method | Result |
+|---|---|---|
+| G-P0-26 execution | `python "C:/Users/janan/AppData/Local/Temp/gp014e_pinned_run.py"` (no `-I`), Python 3.14.3, cwd = repo root, wrapper unedited (sha16 `9a546f65…`) | **4 failed / 5,296 passed / 74 skipped**, PYTEST_RC=1, 955.49s uncontended (wall 964s; 13:01:30→13:17:34); pin/restore proven in-log: PINNED `9d7aa226…` → RESTORED, PIN-FILE-POST and LIVE-FILE-POST byte-identical **[EXECUTED]** |
+| Failure identities | `-rf` short summary + `.pytest_cache` lastfailed | **3 accepted historical exact** (emitter-check, package_release_date, looks_recent) + **new `test_redos_budget.py::test_fr3_s3_eight_spinner_isolation`**; **`test_walk_10k_file_tree_is_fast` absent from the failure list (passed)** — G-P0-24 remediation held at full-regression scale **[EXECUTED]** |
+| G-P0-25 non-attribution | `gp025_regression.log` | 11 collection-time import errors (`matplotlib`/`PIL` via user-site suppression under `-I`) — invocation/infrastructure artifact, **not product test failures**; corrected in G-P0-26 **[PRESERVED]** |
+| G-P0-20 erratum | recovered primary artifact `C:/Users/janan/AppData/Local/Temp/gp020_pinned_regression.log` (1775.05s = 29:35; identities 3 SCA + walk) | actual result **4 failed / 5,296 passed / 74 skipped**; the 5,294P/75S figures in V-047/D-070 are **transcription errors**; historical entries preserved verbatim; G-P0-20↔G-P0-26 population/passed/skipped Δ = **0** **[PRESERVED]** |
+| G-P0-28 fr3_s3 | G-P0-26 traceback + one controlled repeat | relative-band failure **218.75 ms vs 206.25 ms** (absolute 250 ms budget PASSED; 12.5 ms margin < one 15.625 ms `thread_time` quantum); controlled repeat **1 passed in 9.38s** (exactly once, no `-I`); classification: **disclosed environment-sensitive R-FR3-2/B-4 timing-flake class**, root-cause confidence PROBABLE; no source or threshold changes **[EXECUTED]** |
+| Preservation | HEAD/branch/test blob/stash/untracked + cache hashes | `1184083b…` / `feature/r2-multiecosystem-graph` / test blob `407c8552…` / stash 1 / untracked 0; pin `9d7aa226…`, vuln `ad35c9ce…`, intel `35f975e7…` byte-unchanged across G-P0-24…G-P0-29 **[EXECUTED]** |
+| Verdict | — | G-P0-26 full regression: walk identity eliminated, SCA continuity exact, fr3_s3 separately dispositioned under the standing B-4 disclosure; G-P0-20 counts corrected by erratum (recorded in D-071) |

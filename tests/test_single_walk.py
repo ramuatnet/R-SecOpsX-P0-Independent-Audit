@@ -142,7 +142,7 @@ def test_walk_is_exactly_one_and_counted(tree):
     file_index.begin_scan()
     assert file_index.walk_count() == 0
     file_index.walk(tree)
-    file_index.walk_count() == 1  # sanity for the counter itself
+    assert file_index.walk_count() == 1  # sanity for the counter itself
     assert file_index.walk_count() == 1
     idx = file_index.current()
     assert idx is not None and idx.root == tree.resolve()
@@ -421,21 +421,35 @@ def _make_10k_tree(root: pathlib.Path, nfiles: int = 10_000,
 
 
 def test_walk_10k_file_tree_is_fast(tmp_path):
-    """One walk of 10k files must be a single linear pass with one stat per
-    file. The full-scan <=60% wall gate is measured end-to-end in the
-    commit evidence; this in-suite assertion is the regression guard that
-    catches a reintroduced per-engine re-walk storm (which multiplies this
-    number by the engine count)."""
+    """One walk of 10k files must be a single linear pass: the walk-count
+    delta across the operation is exactly 1 (the deterministic
+    architectural guard -- a reintroduced per-engine re-walk storm
+    multiplies walks by the engine count and is caught here regardless of
+    machine speed), entries are exactly 10k, and no content is hashed in
+    the walk (lazy-hashing contract: hash on first read, never up front).
+    The wall clock is a SECONDARY tripwire only (G-P0-22: Windows walk
+    measured 1.87s median 2.31s worst 3.03s with ~34% spread, so a tight
+    absolute gate flakes inside noise; 10s is >3x the worst observed while
+    the projected ~20-engine storm (~46s, not experimentally reproduced)
+    stays far above it)."""
     from core import file_index
     _make_10k_tree(tmp_path)
     file_index.begin_scan()
+    walks_before = file_index.walk_count()
     t0 = time.perf_counter()
     idx = file_index.walk(tmp_path)
     elapsed = time.perf_counter() - t0
+    walks_delta = file_index.walk_count() - walks_before
     assert len(idx.entries) == 10_000
-    assert elapsed < 3.0, (
-        "one walk of a 10k-file tree took %.2fs -- the single-pass walk "
-        "regressed toward per-engine re-walking" % elapsed)
+    assert walks_delta == 1, (
+        "the 10k walk ran %d times, not once -- a per-engine re-walk "
+        "storm was reintroduced" % walks_delta)
+    assert all(e.content_hash is None for e in idx.entries), (
+        "walk filled content hashes -- the lazy-hashing contract "
+        "(hash on first read, never in the walk) was violated")
+    assert elapsed < 10.0, (
+        "one walk of a 10k-file tree took %.2fs -- a severe single-pass "
+        "regression (G-P0-22 worst observed: 3.03s)" % elapsed)
 
 
 def test_no_engine_rewalks_when_index_is_current(tmp_path, monkeypatch):
