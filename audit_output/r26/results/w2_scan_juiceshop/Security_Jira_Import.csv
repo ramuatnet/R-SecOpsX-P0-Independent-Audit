@@ -1,0 +1,442 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,NODE_DOM_XSS in frontend/src/assets/private/dat.gui.min.js:48,"Enterprise static control matched: JavaScript DOM XSS via innerHTML/outerHTML/insertAdjacentHTML/document.write.
+
+Remediation: ['Use output encoding for all user-controlled data in HTML context.', 'Implement a strict Content Security Policy (CSP) header.', 'Use templating engines with auto-escaping enabled.', 'Validate and reject input containing script tags server-side.']
+
+Location: frontend/src/assets/private/dat.gui.min.js:48
+
+CWE: CWE-79",Low,rsecopsx NODE_DOM_XSS CWE-79,,
+Bug,GRAPHQL_INTROSPECTION_ENABLED in frontend/src/assets/private/three.js:21705,"Enterprise static control matched: GraphQL Introspection Exposure.
+
+Remediation: ['Disable GraphQL introspection in production unless explicitly required.', 'Require authentication and authorization on GraphQL endpoints.', 'Add query depth, complexity and rate limits.']
+
+Location: frontend/src/assets/private/three.js:21705
+
+CWE: CWE-200",Low,rsecopsx GRAPHQL_INTROSPECTION_ENABLED CWE-200,,
+Bug,PRIVATE_KEY_HEADER in infrastructure/terraform/networking.tf:171,"Private key material in source code.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: infrastructure/terraform/networking.tf:171
+
+CWE: CWE-798",High,rsecopsx PRIVATE_KEY_HEADER CWE-798,,
+Bug,MD5_USAGE in lib/insecurity.ts:41,"MD5 is cryptographically broken.
+
+Remediation: ['Replace MD5/SHA-1 with SHA-256 or SHA-3 for non-password hashing and integrity use cases.', 'For password storage, use a password-hashing function such as Argon2id, bcrypt, or scrypt; never use MD5/SHA-1.', 'For encryption, use an authenticated mode such as AES-256-GCM with keys managed outside source code.', 'Add regression tests that reject deprecated algorithms in security-sensitive code paths.']
+
+Location: lib/insecurity.ts:41
+
+CWE: CWE-327",Medium,rsecopsx MD5_USAGE CWE-327,,
+Bug,EXPRESS_COOKIE_MISSING_SECURE in lib/insecurity.ts:192,"Enterprise static control matched: Express Cookie Missing secure Flag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: lib/insecurity.ts:192
+
+CWE: CWE-614",Medium,rsecopsx EXPRESS_COOKIE_MISSING_SECURE CWE-614,,
+Bug,NPM_SUPPLY_CHAIN_SCRIPT in package.json:56,"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.
+
+Remediation: ['Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.', 'Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.', 'Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.', 'Review package provenance and regenerate the SBOM after dependency changes.']
+
+Location: package.json:56
+
+CWE: CWE-829",Medium,rsecopsx NPM_SUPPLY_CHAIN_SCRIPT CWE-829,,
+Bug,NODE_JWT_DECODE_NO_VERIFY in routes/authenticatedUsers.ts:20,"Enterprise static control matched: JWT Decoded Without Signature Verification.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: routes/authenticatedUsers.ts:20
+
+CWE: CWE-347",Low,rsecopsx NODE_JWT_DECODE_NO_VERIFY CWE-347,,
+Bug,EVAL_CALL in routes/captcha.ts:22,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: routes/captcha.ts:22
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,GENERIC_NOSQL_INJECTION in routes/chat.ts:149,"Enterprise static control matched: NoSQL Injection Indicator.
+
+Remediation: ['If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.', 'Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.', 'Do not pass request objects directly into database filters; construct the filter explicitly after validation.', 'Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.']
+
+Location: routes/chat.ts:149
+
+CWE: CWE-943",Medium,rsecopsx GENERIC_NOSQL_INJECTION CWE-943,,
+Bug,NODE_SQL_TEMPLATE_INTERPOLATION in routes/login.ts:34,"Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: routes/login.ts:34
+
+CWE: CWE-89",Medium,rsecopsx NODE_SQL_TEMPLATE_INTERPOLATION CWE-89,,
+Bug,TAINT_SSRF_EXPANDED in routes/profileImageUrlUpload.ts:24,"Source-to-sink indicator: req. reaches fetch( near the same function/block.
+
+Remediation: ['Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.', 'Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.', 'Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.', 'Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.', 'Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses.']
+
+Location: routes/profileImageUrlUpload.ts:24
+
+CWE: CWE-918",Medium,rsecopsx TAINT_SSRF_EXPANDED CWE-918,,
+Bug,NODE_SQL_TEMPLATE_INTERPOLATION in routes/search.ts:23,"Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: routes/search.ts:23
+
+CWE: CWE-89",Medium,rsecopsx NODE_SQL_TEMPLATE_INTERPOLATION CWE-89,,
+Bug,TAINT_NOSQL_INJECTION in routes/trackOrder.ts:18,"Source-to-sink indicator: req. reaches find( near the same function/block.
+
+Remediation: ['If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.', 'Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.', 'Do not pass request objects directly into database filters; construct the filter explicitly after validation.', 'Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.']
+
+Location: routes/trackOrder.ts:18
+
+CWE: CWE-943",Medium,rsecopsx TAINT_NOSQL_INJECTION CWE-943,,
+Bug,TAINT_NOSQL_INJECTION in routes/showProductReviews.ts:36,"Source-to-sink indicator: req. reaches find( near the same function/block.
+
+Remediation: ['If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.', 'Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.', 'Do not pass request objects directly into database filters; construct the filter explicitly after validation.', 'Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.']
+
+Location: routes/showProductReviews.ts:36
+
+CWE: CWE-943",Medium,rsecopsx TAINT_NOSQL_INJECTION CWE-943,,
+Bug,EXPRESS_COOKIE_MISSING_SECURE in routes/updateUserProfile.ts:42,"Enterprise static control matched: Express Cookie Missing secure Flag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: routes/updateUserProfile.ts:42
+
+CWE: CWE-614",Medium,rsecopsx EXPRESS_COOKIE_MISSING_SECURE CWE-614,,
+Bug,EVAL_CALL in routes/userProfile.ts:65,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: routes/userProfile.ts:65
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,NODE_JSYAML_UNSAFE_LOAD in rsn/rsnUtil.ts:135,"Enterprise static control matched: js-yaml Unsafe load.
+
+Remediation: ['Upgrade js-yaml to a supported, non-vulnerable version and verify the lockfile resolves that version.', 'Use the safe YAML schema/options supported by the installed js-yaml version; do not enable unsafe tags or JavaScript object construction for untrusted uploads.', 'Validate the parsed YAML object against an expected schema before further processing.', 'Add regression tests for malicious YAML tags, unexpected object types, oversized documents, and untrusted upload payloads.']
+
+Location: rsn/rsnUtil.ts:135
+
+CWE: CWE-502",Low,rsecopsx NODE_JSYAML_UNSAFE_LOAD CWE-502,,
+Bug,EXPRESS_CSRF_MISSING in server.ts:130,"Enterprise static control matched: Express App Missing CSRF Protection.
+
+Remediation: ['Do not globally disable CSRF for browser-based sessions.', 'Enable CSRF for state-changing endpoints or implement stateless token controls.', 'Avoid broad anyRequest().permitAll().', 'Add tests for unauthenticated state-changing requests.']
+
+Location: server.ts:130
+
+CWE: CWE-352",Medium,rsecopsx EXPRESS_CSRF_MISSING CWE-352,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in server.ts:615,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: server.ts:615
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in server.ts:617,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: server.ts:617
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in server.ts:623,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: server.ts:623
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in server.ts:624,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: server.ts:624
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in server.ts:638,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: server.ts:638
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,PRIVATE_KEY_HEADER in terraform/networking.tf:171,"Private key material in source code.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: terraform/networking.tf:171
+
+CWE: CWE-798",High,rsecopsx PRIVATE_KEY_HEADER CWE-798,,
+Bug,EVAL_CALL in test/cypress/e2e/contact.spec.ts:267,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: test/cypress/e2e/contact.spec.ts:267
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,TF_OPEN_SECURITY_GROUP_INGRESS in infrastructure/terraform/networking.tf:63,"Security group ingress allows traffic from the public internet.
+
+Remediation: ['Restrict security-group ingress to approved source CIDRs instead of 0.0.0.0/0 for administrative or sensitive ports.', 'If public access is required, allow only the required application port and approved source ranges; do not expose management ports to the Internet.', 'Validate the Terraform plan and confirm no unintended 0.0.0.0/0 ingress rule remains after the change.', 'Add IaC regression checks that fail when sensitive ports are exposed to 0.0.0.0/0 or ::/0.']
+
+Location: infrastructure/terraform/networking.tf:63
+
+CWE: CWE-284",Highest,rsecopsx TF_OPEN_SECURITY_GROUP_INGRESS CWE-284,,
+Bug,DOCKER_UNPINNED_BASE_IMAGE in Dockerfile:22,"Base image does not specify a version tag or digest.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:22
+
+CWE: CWE-1104",Low,rsecopsx DOCKER_UNPINNED_BASE_IMAGE CWE-1104,,
+Bug,DOCKER_MISSING_HEALTHCHECK in Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_HEALTHCHECK in infrastructure/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in test/smoke/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/smoke/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_UNPINNED_BASE_IMAGE in test/smoke/Dockerfile:1,"Base image does not specify a version tag or digest.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/smoke/Dockerfile:1
+
+CWE: CWE-1104",Low,rsecopsx DOCKER_UNPINNED_BASE_IMAGE CWE-1104,,
+Bug,DOCKER_MISSING_HEALTHCHECK in test/smoke/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/smoke/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,COMPOSE_MISSING_USER in docker-compose.test.yml:2,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.test.yml:2
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_UNPINNED_IMAGE in docker-compose.test.yml:7,"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.test.yml:7
+
+CWE: CWE-1104",Low,rsecopsx COMPOSE_UNPINNED_IMAGE CWE-1104,,
+Bug,COMPOSE_MISSING_USER in docker-compose.test.yml:6,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.test.yml:6
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in infrastructure/docker-compose.yml:3,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/docker-compose.yml:3
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_UNPINNED_IMAGE in infrastructure/docker-compose.yml:21,"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/docker-compose.yml:21
+
+CWE: CWE-1104",Low,rsecopsx COMPOSE_UNPINNED_IMAGE CWE-1104,,
+Bug,COMPOSE_MISSING_USER in infrastructure/docker-compose.yml:17,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/docker-compose.yml:17
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in infrastructure/docker-compose.yml:30,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/docker-compose.yml:30
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in infrastructure/docker-compose.yml:32,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/docker-compose.yml:32
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in routes/login.ts:34,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: routes/login.ts:34
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,API_LOGIN_BRUTE_FORCE in server.ts:615,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: server.ts:615
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,
+Bug,API_PAYMENT_DUPLICATE_ACTION in server.ts:623,"Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: server.ts:623
+
+CWE: CWE-770",Medium,rsecopsx API_PAYMENT_DUPLICATE_ACTION CWE-770,,
+Bug,API_COUPON_REPLAY in server.ts:624,"Abuse-prone coupon endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: server.ts:624
+
+CWE: CWE-770",Medium,rsecopsx API_COUPON_REPLAY CWE-770,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in data/static/users.yml:88,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: data/static/users.yml:88
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in frontend/src/app/app.guard.spec.ts:46,"Potential jwt/token credential material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/app/app.guard.spec.ts:46
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:72,"Potential jwt/token credential material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:72
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in infrastructure/terraform/networking.tf:171,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/terraform/networking.tf:171
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in infrastructure/terraform/networking.tf:171,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: infrastructure/terraform/networking.tf:171
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,PEM_PRIVATE_KEY in lib/insecurity.ts:21,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: lib/insecurity.ts:21
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in terraform/networking.tf:171,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: terraform/networking.tf:171
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in terraform/networking.tf:171,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: terraform/networking.tf:171
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/2fa.test.ts:142,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/2fa.test.ts:142
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/basket.test.ts:114,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/basket.test.ts:114
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/feedback.test.ts:117,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/feedback.test.ts:117
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/login.test.ts:147,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/login.test.ts:147
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/product-review.test.ts:101,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/product-review.test.ts:101
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in test/api/user.test.ts:280,"Potential jwt/token credential material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/user.test.ts:280
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/api/user.test.ts:240,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/api/user.test.ts:240
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,GENERIC_HIGH_ENTROPY_SECRET in test/cypress/e2e/totpSetup.spec.ts:7,"Potential high-entropy credential candidate detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/cypress/e2e/totpSetup.spec.ts:7
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_HIGH_ENTROPY_SECRET CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in test/server/currentUser.unit.test.ts:31,"Potential jwt/token credential material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/server/currentUser.unit.test.ts:31
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in test/server/verify.unit.test.ts:308,"Potential jwt/token credential material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/server/verify.unit.test.ts:308
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,
+Bug,JWT_TOKEN_SIGNATURE in test/server/verifySpec.ts:297,"Secret committed in git history and no longer present in the working tree; rotate the credential and purge it from history.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: test/server/verifySpec.ts:297
+
+CWE: CWE-798",Low,rsecopsx JWT_TOKEN_SIGNATURE CWE-798,,

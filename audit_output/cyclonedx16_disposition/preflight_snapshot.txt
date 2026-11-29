@@ -1,0 +1,48 @@
+== F-CDX16-R1..R9 DISPOSITION REVIEW — PREFLIGHT SNAPSHOT (2026-11-17) ==
+== target paths free: CYCLONEDX16_FINDINGS_DISPOSITION_REVIEW.md absent; cyclonedx16_disposition/ absent (created new)
+
+== git state ==
+branch: fix/cyclonedx16-offline-schema
+HEAD: 34b07ed8dd15f4b66296636fc8943f773b96735d
+parent of 34b07ed: f100e3e493719a79d0901117cf089732475badf8 (exact)
+feature/r2-multiecosystem-graph: f100e3e493719a79d0901117cf089732475badf8 (untouched)
+V11 worktree: 889170ad9dcd89253664699e68453f071fa68646 (fix/report-integrity, untouched)
+
+== ledger heads ==
+D-040 count: 1 ; V-033 count: 1 (exactly once each)
+
+== working state ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+status_hash (sha256[:16] of git status --porcelain): 98fadb83a053b2d8
+cache_hash (sha256[:16] of data/.vuln_cache.json): dab348e44c8484c1
+stash entries (presence only, contents NOT inspected): 1  (pre-existing, Task-3 era)
+
+== finding-related record hashes (sha256) ==
+c514d9c75691e2131edb84ce56c33dcdbbcbfb7a0bd490e9ad2677ae0f943569  audit_output/CYCLONEDX16_OFFLINE_SCHEMA_IMPLEMENTATION_REPORT.md   (R4)
+a288595c70eed8e76b977a9a571b35f57dacdf3e61342991122e17dd44b3b74c  audit_output/CYCLONEDX16_OFFLINE_SCHEMA_INDEPENDENT_REVIEW.md     (all)
+5fafa8fd6d1fbb189234bcdb0fae63c52d5a08deb284248c048c818230e6648b  audit_output/PROJECT_SESSION_HANDOVER.md                          (R9)
+c866e41b3ceb6829ed958cc3d82283dc753b674ae1789001d5d3a8d70b6c411b  audit_output/cyclonedx16/REVIEW_PACKAGE.md                        (R1)
+d73fc166260e2f65c5d5aaf1f5f7b2dc9411ae172aee16d2f0235ab8e401428c  tests/test_cyclonedx16_offline_schema.py                          (R2/R3)
+53dfe242c594c134f30f98546a8b853b573ebdb65a6e4eb8ab554d0825df6db3  analysis/validation/sbom_conformance.py                           (R3/R5)
+7a91675bc176a1f2e4a4d1d90ee75684cd6af15cf1e78ae5f24840fe97f94085  schemas/cyclonedx/1.6/MANIFEST.json                               (R7)
+8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae  schemas/cyclonedx/1.6/jsf-0.82.schema.json                        (R6)
+
+== pinned finding locations ==
+R2: tests/test_cyclonedx16_offline_schema.py:171-185 (assertions 182-185)
+R3: analysis/validation/sbom_conformance.py:88-91 ($id check; probe evidence cyclonedx16_review/logs + scripts/identity_failure_probe.py)
+R4: audit_output/CYCLONEDX16_OFFLINE_SCHEMA_IMPLEMENTATION_REPORT.md:158-161 ("content hash unchanged during this task")
+R5: analysis/validation/sbom_conformance.py:310-321 (docstring line 315); tests/test_phase4_cbom_conformance.py:350; tests/test_phase4_cbom_purpose.py:325
+R6: schemas/cyclonedx/1.6/jsf-0.82.schema.json definitions/signer/properties/algorithm oneOf (probes semantic_pre.json / semantic_post.json)
+R7: schemas/cyclonedx/1.6/MANIFEST.json (self-unpinned trust root)
+R8: git stash list -> 1 entry (WIP on fix/dependency-quarantine-edge-join: d39b2aa)
+R9: audit_output/PROJECT_SESSION_HANDOVER.md:9 ("feature/r2-multiecosystem-graph @ 1bcd061")
+
+== supplied-facts cross-check ==
+commit/parent/verdict(ACCEPTED_WITH_DISCLOSED_LIMITATIONS)/findings(R1..R4 LOW, R5..R9
+INFORMATIONAL)/D-040/V-033 all match repository records — NO DISCREPANCIES, no stop condition.

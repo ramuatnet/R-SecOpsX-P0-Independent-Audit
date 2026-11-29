@@ -1,0 +1,1568 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "R-SecOpsX",
+          "informationUri": "https://r-secopsx.local",
+          "semanticVersion": "2.0.0",
+          "rules": [
+            {
+              "id": "TAINT_MULTIPART_TRAVERSAL",
+              "name": "Multipart Upload Path Traversal",
+              "shortDescription": {
+                "text": "Multipart Upload Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block."
+              },
+              "help": {
+                "text": "CWE: CWE-22\n\nOWASP: A01:2021 - Broken Access Control\n\nMITRE: T1083\n\nPCI DSS: Req 6.2.1 - Protect all system components\n\nNIST: AC-3 Access Enforcement\n\nISO 27001: A.9.4.1 Information Access Restriction\n\nSOC2: CC6.1 Logical and Physical Access Controls\n\nTaint path: FileName -> Path.Combine\n\nRemediation:\n- Canonicalize file paths using os.path.realpath() before use.\n- Validate that resolved paths reside within an allowed base directory.\n- Avoid user-controlled input in file system paths entirely.\n- Implement strict access controls on sensitive directories.",
+                "markdown": "CWE: CWE-22\n\nOWASP: A01:2021 - Broken Access Control\n\nMITRE: T1083\n\nPCI DSS: Req 6.2.1 - Protect all system components\n\nNIST: AC-3 Access Enforcement\n\nISO 27001: A.9.4.1 Information Access Restriction\n\nSOC2: CC6.1 Logical and Physical Access Controls\n\nTaint path: FileName -> Path.Combine\n\nRemediation:\n- Canonicalize file paths using os.path.realpath() before use.\n- Validate that resolved paths reside within an allowed base directory.\n- Avoid user-controlled input in file system paths entirely.\n- Implement strict access controls on sensitive directories."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "path_traversal",
+                "cwe": "CWE-22",
+                "owasp": "A01:2021 - Broken Access Control",
+                "mitre": "T1083",
+                "tags": [
+                  "CWE-22",
+                  "A01:2021 - Broken Access Control",
+                  "T1083",
+                  "path_traversal"
+                ]
+              }
+            },
+            {
+              "id": "TAINT_SSRF_EXPANDED",
+              "name": "SSRF Dynamic Outbound Request",
+              "shortDescription": {
+                "text": "SSRF Dynamic Outbound Request"
+              },
+              "fullDescription": {
+                "text": "Source-to-sink indicator: request. reaches httpClient near the same function/block."
+              },
+              "help": {
+                "text": "CWE: CWE-918\n\nOWASP: A10:2021 - Server-Side Request Forgery\n\nMITRE: T1190\n\nPCI DSS: Req 6.2.4 - Prevent SSRF attacks\n\nNIST: SC-7 Boundary Protection\n\nISO 27001: A.13.1.3 Segregation in Networks\n\nSOC2: CC6.6 Logical Access Security Measures\n\nTaint path: request. -> httpClient\n\nRemediation:\n- Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.\n- Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.\n- Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.\n- Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.\n- Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses.",
+                "markdown": "CWE: CWE-918\n\nOWASP: A10:2021 - Server-Side Request Forgery\n\nMITRE: T1190\n\nPCI DSS: Req 6.2.4 - Prevent SSRF attacks\n\nNIST: SC-7 Boundary Protection\n\nISO 27001: A.13.1.3 Segregation in Networks\n\nSOC2: CC6.6 Logical Access Security Measures\n\nTaint path: request. -> httpClient\n\nRemediation:\n- Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.\n- Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.\n- Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.\n- Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.\n- Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "ssrf",
+                "cwe": "CWE-918",
+                "owasp": "A10:2021 - Server-Side Request Forgery",
+                "mitre": "T1190",
+                "tags": [
+                  "CWE-918",
+                  "A10:2021 - Server-Side Request Forgery",
+                  "T1190",
+                  "ssrf"
+                ]
+              }
+            },
+            {
+              "id": "DOTNET_LOG_INJECTION",
+              "name": "ILogger Raw User Input Log Injection",
+              "shortDescription": {
+                "text": "ILogger Raw User Input Log Injection"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: ILogger Raw User Input Log Injection."
+              },
+              "help": {
+                "text": "CWE: CWE-117\n\nOWASP: A09:2021 - Security Logging and Monitoring Failures\n\nPCI DSS: Req 10 / Req 6.2.4 - Secure logging\n\nNIST: AU-9 / SI-10\n\nISO 27001: A.8.15 / A.8.16\n\nSOC2: CC7.2 / CC7.4\n\nRemediation:\n- Normalize CR/LF and control characters before logging.\n- Use structured logging and encode untrusted fields.\n- Avoid logging secrets or raw request payloads.",
+                "markdown": "CWE: CWE-117\n\nOWASP: A09:2021 - Security Logging and Monitoring Failures\n\nPCI DSS: Req 10 / Req 6.2.4 - Secure logging\n\nNIST: AU-9 / SI-10\n\nISO 27001: A.8.15 / A.8.16\n\nSOC2: CC7.2 / CC7.4\n\nRemediation:\n- Normalize CR/LF and control characters before logging.\n- Use structured logging and encode untrusted fields.\n- Avoid logging secrets or raw request payloads."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "log_injection",
+                "cwe": "CWE-117",
+                "owasp": "A09:2021 - Security Logging and Monitoring Failures",
+                "mitre": "",
+                "tags": [
+                  "CWE-117",
+                  "A09:2021 - Security Logging and Monitoring Failures",
+                  "log_injection"
+                ]
+              }
+            },
+            {
+              "id": "DOCKER_MISSING_USER",
+              "name": "Dockerfile Missing Non-Root USER",
+              "shortDescription": {
+                "text": "Dockerfile Missing Non-Root USER"
+              },
+              "fullDescription": {
+                "text": "Dockerfile does not appear to define a non-root USER instruction."
+              },
+              "help": {
+                "text": "CWE: CWE-250\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-250\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "docker_missing_user",
+                "cwe": "CWE-250",
+                "owasp": "A05:2021 - Security Misconfiguration",
+                "mitre": null,
+                "tags": [
+                  "CWE-250",
+                  "A05:2021 - Security Misconfiguration",
+                  "docker_missing_user"
+                ]
+              }
+            },
+            {
+              "id": "DOCKER_MISSING_HEALTHCHECK",
+              "name": "Dockerfile Missing HEALTHCHECK",
+              "shortDescription": {
+                "text": "Dockerfile Missing HEALTHCHECK"
+              },
+              "fullDescription": {
+                "text": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container."
+              },
+              "help": {
+                "text": "CWE: CWE-1059\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-1059\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "docker_missing_healthcheck",
+                "cwe": "CWE-1059",
+                "owasp": "A05:2021 - Security Misconfiguration",
+                "mitre": null,
+                "tags": [
+                  "CWE-1059",
+                  "A05:2021 - Security Misconfiguration",
+                  "docker_missing_healthcheck"
+                ]
+              }
+            },
+            {
+              "id": "LLM05_SUPPLY_CHAIN_VULNERABILITY",
+              "name": "LLM Supply Chain Risk",
+              "shortDescription": {
+                "text": "LLM Supply Chain Risk"
+              },
+              "fullDescription": {
+                "text": "AI dependency, model, plugin, or framework supply chain controls are insufficient."
+              },
+              "help": {
+                "text": "CWE: CWE-1104\n\nOWASP: LLM03:2025 - Supply Chain\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-1104\n\nOWASP: LLM03:2025 - Supply Chain\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "llm_supply_chain",
+                "cwe": "CWE-1104",
+                "owasp": "LLM03:2025 - Supply Chain",
+                "mitre": "",
+                "tags": [
+                  "CWE-1104",
+                  "LLM03:2025 - Supply Chain",
+                  "llm_supply_chain"
+                ]
+              }
+            },
+            {
+              "id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+              "name": "LLM Sensitive Information Disclosure",
+              "shortDescription": {
+                "text": "LLM Sensitive Information Disclosure"
+              },
+              "fullDescription": {
+                "text": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context."
+              },
+              "help": {
+                "text": "CWE: CWE-200\n\nOWASP: LLM02:2025 - Sensitive Information Disclosure\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-200\n\nOWASP: LLM02:2025 - Sensitive Information Disclosure\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "llm_sensitive_disclosure",
+                "cwe": "CWE-200",
+                "owasp": "LLM02:2025 - Sensitive Information Disclosure",
+                "mitre": "",
+                "tags": [
+                  "CWE-200",
+                  "LLM02:2025 - Sensitive Information Disclosure",
+                  "llm_sensitive_disclosure"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "rsecopsx-sast-scan"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "total_findings": 12,
+            "risk_score": 48.8,
+            "executive_decision": "SECURITY_REVIEW_REQUIRED",
+            "release_decision": "SECURITY_REVIEW_REQUIRED",
+            "framework_mapping_status": "RULE_BASED_FRAMEWORK_ENRICHMENT_V1"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "TAINT_MULTIPART_TRAVERSAL",
+          "level": "warning",
+          "message": {
+            "text": "Multipart Upload Path Traversal: var filePath = Path.Combine(currentDirectory, filename);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Program.cs"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "samples/dev-team/seed-memory/Program.cs:42:TAINT_MULTIPART_TRAVERSAL"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 59.0,
+            "confidence": "HIGH",
+            "vuln_type": "path_traversal",
+            "issue_group": "Application Security",
+            "taint_path": "FileName -> Path.Combine",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete source-to-sink evidence validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Program.cs"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "TAINT_SSRF_EXPANDED",
+          "level": "warning",
+          "message": {
+            "text": "SSRF Dynamic Outbound Request: var response = await httpClient.PostAsync(url, httpContent, cancellationToken);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/AutoGen.Gemini/GoogleGeminiClient.cs"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "src/AutoGen.Gemini/GoogleGeminiClient.cs:39:TAINT_SSRF_EXPANDED"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 51.0,
+            "confidence": "HIGH",
+            "vuln_type": "ssrf",
+            "issue_group": "SSRF",
+            "taint_path": "request. -> httpClient",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "REVIEW_REQUIRED",
+            "reportable_finding": "true",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete source-to-sink evidence validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/AutoGen.Gemini/GoogleGeminiClient.cs"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "TAINT_MULTIPART_TRAVERSAL",
+          "level": "warning",
+          "message": {
+            "text": "Multipart Upload Path Traversal: File.WriteAllText(Path.Combine(Path.GetTempPath(), fileName), functionSource);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/AutoGen.SourceGenerator/FunctionCallGenerator.cs"
+                },
+                "region": {
+                  "startLine": 110
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "src/AutoGen.SourceGenerator/FunctionCallGenerator.cs:110:TAINT_MULTIPART_TRAVERSAL"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 59.0,
+            "confidence": "HIGH",
+            "vuln_type": "path_traversal",
+            "issue_group": "Application Security",
+            "taint_path": "filename -> Path.Combine",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete source-to-sink evidence validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/AutoGen.SourceGenerator/FunctionCallGenerator.cs"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DOTNET_LOG_INJECTION",
+          "level": "note",
+          "message": {
+            "text": "ILogger Raw User Input Log Injection: _logger.LogWarning(\"Received response for unknown request id: {RequestId}.\", response.RequestId);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs"
+                },
+                "region": {
+                  "startLine": 365
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs:365:DOTNET_LOG_INJECTION"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 27.5,
+            "confidence": "HIGH",
+            "vuln_type": "log_injection",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DOCKER_MISSING_USER",
+          "level": "warning",
+          "message": {
+            "text": "Dockerfile Missing Non-Root USER: FROM mcr.microsoft.com/dotnet/runtime:7.0 AS base"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "samples/dev-team/seed-memory/Dockerfile:1:DOCKER_MISSING_USER"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "docker_missing_user",
+            "issue_group": "Infrastructure / IaC",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Dockerfile"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DOCKER_MISSING_HEALTHCHECK",
+          "level": "note",
+          "message": {
+            "text": "Dockerfile Missing HEALTHCHECK: FROM mcr.microsoft.com/dotnet/runtime:7.0 AS base"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "samples/dev-team/seed-memory/Dockerfile:1:DOCKER_MISSING_HEALTHCHECK"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 27.5,
+            "confidence": "HIGH",
+            "vuln_type": "docker_missing_healthcheck",
+            "issue_group": "Infrastructure / IaC",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/dev-team/seed-memory/Dockerfile"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DOCKER_MISSING_HEALTHCHECK",
+          "level": "note",
+          "message": {
+            "text": "Dockerfile Missing HEALTHCHECK: FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/AgentHost/Dockerfile"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "src/Microsoft.AutoGen/AgentHost/Dockerfile:4:DOCKER_MISSING_HEALTHCHECK"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 27.5,
+            "confidence": "HIGH",
+            "vuln_type": "docker_missing_healthcheck",
+            "issue_group": "Infrastructure / IaC",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/AgentHost/Dockerfile"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LLM05_SUPPLY_CHAIN_VULNERABILITY",
+          "level": "note",
+          "message": {
+            "text": "LLM Supply Chain Risk: %pip install <package_name>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs"
+                },
+                "region": {
+                  "startLine": 94
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs:94:LLM05_SUPPLY_CHAIN_VULNERABILITY"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 45.0,
+            "confidence": "HIGH",
+            "vuln_type": "llm_supply_chain",
+            "issue_group": "AI",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+          "level": "note",
+          "message": {
+            "text": "LLM Sensitive Information Disclosure: return hostBuilder.Services.AddOpenAIChatClient(apiKey, modelOrDeploymentName, endpointUri, builder);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs"
+                },
+                "region": {
+                  "startLine": 76
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs:76:LLM06_SENSITIVE_INFORMATION_DISCLOSURE"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 45.0,
+            "confidence": "HIGH",
+            "vuln_type": "llm_sensitive_disclosure",
+            "issue_group": "AI",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "REVIEW_REQUIRED",
+            "reportable_finding": "true",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "tool": "R-SecOpsX",
+        "report_type": "SARIF",
+        "schema_maturity": "SARIF_HARDENED_PHASE6",
+        "release_decision": "SECURITY_REVIEW_REQUIRED",
+        "executive_decision": "SECURITY_REVIEW_REQUIRED",
+        "reachability_summary": {
+          "total_packages": 112,
+          "reachable_packages": 32,
+          "manifest_referenced_packages": 0,
+          "not_observed_packages": 80,
+          "unknown_packages": 0,
+          "direct_reachable": 18,
+          "transitive_reachable": 14
+        },
+        "kev_intelligence_summary": {
+          "total_vulnerable_packages": 3,
+          "normalized_cve_packages": 3,
+          "kev_packages": 0,
+          "reachable_kev_packages": 0,
+          "known_ransomware_use_packages": 0,
+          "kev_priority_counts": {
+            "NO_KEV_SIGNAL": 3
+          },
+          "ransomware_use_counts": {
+            "Unknown": 3
+          },
+          "summary_status": "LIVE_CISA_KEV_V1",
+          "provenance": "LIVE_FEED",
+          "provenance_counts": {
+            "LIVE_FEED": 3
+          },
+          "sources": {
+            "CISA_KEV_LIVE": 3
+          },
+          "catalog_version": "2026.11.13",
+          "as_of": "2026-11-13T20:24:18.3008Z",
+          "live_feeds_used": true
+        },
+        "epss_intelligence_summary": {
+          "total_vulnerable_packages": 3,
+          "known_epss_packages": 3,
+          "very_high_exploit_probability": 0,
+          "p0_immediate_packages": 0,
+          "epss_buckets": {
+            "VERY_LOW_EXPLOIT_PROBABILITY": 3
+          },
+          "epss_priority_counts": {
+            "P3_STANDARD": 3
+          },
+          "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+          "provenance": "LIVE_FEED",
+          "provenance_counts": {
+            "LIVE_FEED": 3
+          },
+          "sources": {
+            "FIRST_ORG_EPSS": 3
+          },
+          "as_of": "2026-11-14",
+          "live_feeds_used": true
+        },
+        "license_policy_summary": {
+          "total_components": 112,
+          "risk_counts": {
+            "MEDIUM": 111,
+            "LOW": 1
+          },
+          "decision_counts": {
+            "REVIEW_REQUIRED": 111,
+            "ALLOW": 1
+          },
+          "license_counts": {
+            "UNKNOWN": 111,
+            "Apache-2.0": 1
+          },
+          "issue_counts": {
+            "UNKNOWN_LICENSE": 111,
+            "PERMISSIVE_LICENSE": 1
+          },
+          "notice_required_components": 1,
+          "legal_review_required_components": 0,
+          "unknown_license_components": 111,
+          "summary_status": "RULE_BASED_LICENSE_POLICY_V3"
+        },
+        "copyright_ip_compliance_summary": {
+          "copyright_ip_findings": 533,
+          "critical": 0,
+          "high": 493,
+          "medium": 40,
+          "low": 0,
+          "decision": "PROPRIETARY_OR_RESTRICTED_NOTICE_DETECTED",
+          "risk_score": 100,
+          "review_required": true
+        },
+        "supply_chain_trust_summary": {
+          "total_supply_chain_trust_indicators": 41,
+          "critical_affected_components": 0,
+          "high_affected_components": 41,
+          "unique_affected_component_risks": 41,
+          "unique_high_component_risks": 41,
+          "unique_critical_component_risks": 0,
+          "unpinned_dependencies": 41,
+          "git_dependencies": 0,
+          "mutable_tags": 0,
+          "recent_packages": 0,
+          "private_namespace_hints": 0,
+          "package_risk_summary": {
+            "affected_components": 41,
+            "unique_affected_component_risks": 41,
+            "unique_critical_component_risks": 0,
+            "unique_high_component_risks": 41,
+            "critical_affected_components": 0,
+            "high_affected_components": 41,
+            "unpinned_dependencies": 41,
+            "git_dependencies": 0,
+            "mutable_tags": 0,
+            "recent_packages": 0,
+            "private_namespace_hints": 0
+          },
+          "global_risk_summary": {
+            "total_global_indicators": 41,
+            "manifest_trust_indicators": 41,
+            "namespace_trust_indicators": 0,
+            "freshness_trust_indicators": 0
+          },
+          "engine_mode": "OFFLINE_RULE_BASED",
+          "summary_status": "SUPPLY_CHAIN_TRUST_RISK_IDENTIFIED"
+        },
+        "runtime_artifact_integrity_summary": {
+          "total_artifact_integrity_indicators": 0,
+          "total_artifact_presence_indicators": 0,
+          "critical_affected_components": 0,
+          "high_affected_components": 0,
+          "unsigned_artifacts": 0,
+          "tampered_artifacts": 0,
+          "packed_binaries": 0,
+          "embedded_secret_artifacts": 0,
+          "provenance_gaps": 0,
+          "digest_pinning_gaps": 0,
+          "checksum_gaps": 0,
+          "sbom_gaps": 0,
+          "global_artifact_integrity_indicators": 0,
+          "global_artifact_presence_indicators": 0,
+          "global_critical_indicators": 0,
+          "global_high_indicators": 0,
+          "executive_relevant_global_indicators": 0,
+          "engine_mode": "OFFLINE_RULE_BASED",
+          "summary_status": "NO_ARTIFACT_INTEGRITY_RISK_IDENTIFIED"
+        },
+        "data_flow_sensitivity_summary": {
+          "total_data_flow_sensitivity_indicators": 3,
+          "critical_indicators": 1,
+          "high_indicators": 1,
+          "medium_indicators": 1,
+          "executive_relevant_indicators": 2,
+          "highest_risk_indicator": "CRITICAL",
+          "global_indicators": [
+            {
+              "indicator": "POTENTIAL_CREDIT_CARD_FLOW",
+              "risk_level": "CRITICAL",
+              "evidence_match": "POTENTIAL_CREDIT_CARD_FLOW",
+              "executive_relevant": true,
+              "flow_confirmed": false,
+              "indicator_only": true
+            },
+            {
+              "indicator": "PROMPT_DATA_LEAK_INDICATOR",
+              "risk_level": "MEDIUM",
+              "evidence_match": "PROMPT_DATA_LEAK_INDICATOR",
+              "executive_relevant": false,
+              "flow_confirmed": false,
+              "indicator_only": true
+            },
+            {
+              "indicator": "SWIFT_FINANCIAL_FLOW",
+              "risk_level": "HIGH",
+              "evidence_match": "SWIFT_FINANCIAL_FLOW",
+              "executive_relevant": true,
+              "flow_confirmed": false,
+              "indicator_only": true
+            }
+          ],
+          "flow_confirmed": false,
+          "indicator_only": true,
+          "enterprise_impact": "Sensitive regulated data indicator may create breach, compliance, or fraud exposure if confirmed in a real flow.",
+          "recommended_action": "Validate source-to-sink flow, masking, encryption, access control, and downstream transfer controls.",
+          "engine_mode": "OFFLINE_RULE_BASED_INDICATOR_ONLY",
+          "summary_status": "DATA_FLOW_SENSITIVITY_INDICATORS_IDENTIFIED"
+        },
+        "data_flow_correlation_summary": {
+          "total_correlated_flows": 0,
+          "critical_correlated_flows": 0,
+          "high_correlated_flows": 0,
+          "confirmed_flows": 0,
+          "fallback_candidate_flows": 0,
+          "by_context": {
+            "file_context": 0,
+            "function_context": 0
+          },
+          "correlated_flows": [],
+          "correlation_confidence": "MIXED_OR_CONTEXTUAL",
+          "correlation_mode": "STATIC_CONTEXT_SOURCE_SINK_CORRELATION_V2_WITH_FILE_FALLBACK",
+          "correlation_status": "NO_DATA_FLOW_CORRELATION_IDENTIFIED"
+        },
+        "identity_access_risk_summary": {
+          "total_identity_access_indicators": 0,
+          "critical_identity_access_indicators": 0,
+          "high_identity_access_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "enterprise_impact": "No material identity or access risk indicator identified.",
+          "recommended_action": "No action required.",
+          "engine_mode": "OFFLINE_RULE_BASED_IDENTITY_ACCESS_RISK_V1",
+          "summary_status": "NO_IDENTITY_ACCESS_RISK_IDENTIFIED"
+        },
+        "identity_access_correlation_summary": {
+          "total_identity_access_correlations": 0,
+          "critical_identity_access_correlations": 0,
+          "high_identity_access_correlations": 0,
+          "medium_identity_access_correlations": 0,
+          "executive_relevant_correlations": 0,
+          "by_type": {},
+          "privileged_routes_observed": 0,
+          "unauthenticated_privileged_routes": 0,
+          "correlation_mode": "STATIC_IDENTITY_ACCESS_CORRELATION_V2_HARDENED",
+          "summary_status": "NO_IDENTITY_ACCESS_CORRELATION_RISK_IDENTIFIED",
+          "correlations": []
+        },
+        "auth_hardening_risk_summary": {
+          "total_auth_hardening_indicators": 0,
+          "critical_auth_hardening_indicators": 0,
+          "high_auth_hardening_indicators": 0,
+          "medium_auth_hardening_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "summary_status": "NO_AUTH_HARDENING_RISK_IDENTIFIED",
+          "engine_mode": "STATIC_AUTH_HARDENING_RISK_V2_TARGET_SCAN"
+        },
+        "auth_hardening_correlation_summary": {
+          "total_auth_hardening_correlations": 0,
+          "critical_auth_hardening_correlations": 0,
+          "high_auth_hardening_correlations": 0,
+          "medium_auth_hardening_correlations": 0,
+          "executive_relevant_correlations": 0,
+          "by_type": {},
+          "correlation_mode": "STATIC_AUTH_HARDENING_CORRELATION_V1",
+          "summary_status": "NO_AUTH_HARDENING_CORRELATION_RISK_IDENTIFIED",
+          "correlations": []
+        },
+        "ai_model_risk_summary": {
+          "total_ai_model_risk_indicators": 7,
+          "confirmed_executive_risk_indicators": 0,
+          "critical_ai_model_risk_indicators": 0,
+          "high_ai_model_risk_indicators": 6,
+          "medium_ai_model_risk_indicators": 1,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "HIGH",
+          "global_indicators": [
+            {
+              "indicator": "DATASET_WITH_SECRETS",
+              "risk_level": "HIGH",
+              "evidence_match": "DATASET_WITH_SECRETS",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "src/AutoGen.Gemini/GoogleGeminiClient.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "DATASET_WITH_SECRETS",
+              "risk_level": "HIGH",
+              "evidence_match": "DATASET_WITH_SECRETS",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "RAG_CONTEXT_LEAKAGE",
+              "risk_level": "MEDIUM",
+              "evidence_match": "RAG_CONTEXT_LEAKAGE",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "DATASET_WITH_SECRETS",
+              "risk_level": "HIGH",
+              "evidence_match": "DATASET_WITH_SECRETS",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "AUTONOMOUS_AGENT_LOOP",
+              "risk_level": "HIGH",
+              "evidence_match": "AUTONOMOUS_AGENT_LOOP",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\autogen-main\\autogen-main\\dotnet\\samples\\Hello\\HelloAgentState\\Program.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "AUTONOMOUS_AGENT_LOOP",
+              "risk_level": "HIGH",
+              "evidence_match": "AUTONOMOUS_AGENT_LOOP",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\autogen-main\\autogen-main\\dotnet\\samples\\dev-team\\DevTeam.Backend\\Agents\\AzureGenie.cs",
+              "confirmed_executive_risk": false
+            },
+            {
+              "indicator": "AUTONOMOUS_AGENT_LOOP",
+              "risk_level": "HIGH",
+              "evidence_match": "AUTONOMOUS_AGENT_LOOP",
+              "executive_relevant": false,
+              "ai_model_risk": true,
+              "scope": "EVIDENCE_ITEM",
+              "evidence_context": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\autogen-main\\autogen-main\\dotnet\\samples\\dev-team\\DevTeam.Backend\\Agents\\Hubber.cs",
+              "confirmed_executive_risk": false
+            }
+          ],
+          "enterprise_impact": "AI/LLM indicators suggest elevated model supply-chain, prompt, retrieval, or agent execution risk.",
+          "recommended_action": "Review prompt controls, model source trust, tool permissions, vector store writes, and AI memory retention.",
+          "engine_mode": "OFFLINE_RULE_BASED_AI_MODEL_RISK_V2_CONTEXT_GATED",
+          "summary_status": "AI_MODEL_RISK_IDENTIFIED",
+          "executive_risk_status": "NO_CONFIRMED_EXECUTIVE_AI_RISK"
+        },
+        "business_logic_risk_summary": {
+          "total_business_logic_indicators": 0,
+          "critical_business_logic_indicators": 0,
+          "high_business_logic_indicators": 0,
+          "medium_business_logic_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "unique_indicator_types": [],
+          "unique_indicator_type_count": 0,
+          "by_context": {
+            "finding": 0,
+            "file": 0,
+            "function": 0,
+            "api_route": 0,
+            "ai_agent": 0
+          },
+          "workflow_confirmed": false,
+          "enterprise_impact": "No material business logic risk indicator identified.",
+          "recommended_action": "No action required.",
+          "engine_mode": "OFFLINE_RULE_BASED_BUSINESS_LOGIC_CONTEXT_V2",
+          "summary_status": "NO_BUSINESS_LOGIC_RISK_IDENTIFIED"
+        },
+        "business_logic_correlation_summary": {
+          "workflow_confirmed": false,
+          "total_business_logic_correlations": 0,
+          "critical_business_logic_correlations": 0,
+          "high_business_logic_correlations": 0,
+          "medium_business_logic_correlations": 0,
+          "executive_relevant_correlations": 0,
+          "by_type": {},
+          "correlation_mode": "STATIC_BUSINESS_LOGIC_CORRELATION_V1",
+          "summary_status": "NO_BUSINESS_LOGIC_CORRELATION_RISK_IDENTIFIED",
+          "correlations": []
+        },
+        "api_abuse_risk_summary": {
+          "total_api_abuse_indicators": 0,
+          "total_unique_api_abuse_indicators": 0,
+          "critical_api_abuse_indicators": 0,
+          "high_api_abuse_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "by_context": {
+            "api_route_context": 0
+          },
+          "by_type": {},
+          "summary_status": "NO_API_ABUSE_RISK_IDENTIFIED"
+        },
+        "security_control_coverage_summary": {
+          "total_controls_evaluated": 32,
+          "controls_observed": 0,
+          "controls_not_observed": 32,
+          "control_coverage_ratio": 0.0,
+          "static_evidence_control_coverage_ratio": 0.0,
+          "domains_evaluated": 10,
+          "domains_observed_count": 0,
+          "domains_not_observed_count": 10,
+          "coverage_ratio": 0.0,
+          "domain_coverage_ratio": 0.0,
+          "coverage_ratio_semantics": "STATIC_EVIDENCE_ONLY_NOT_CONTROL_EFFECTIVENESS",
+          "control_coverage_semantics": "UNIQUE_OBSERVED_CONTROL_RULES_DIVIDED_BY_DEFINED_CONTROL_RULES",
+          "domain_coverage_semantics": "OBSERVED_DOMAINS_DIVIDED_BY_REQUIRED_DOMAINS",
+          "coverage_grade": "NOT_OBSERVED",
+          "defense_in_depth_status": "CONTROL_COVERAGE_GAPS_IDENTIFIED",
+          "executive_relevant_gaps": 8,
+          "domains_observed": [],
+          "domains_not_observed": [
+            "AUTHENTICATION",
+            "AUTHORIZATION",
+            "INPUT_VALIDATION",
+            "OUTPUT_PROTECTION",
+            "ABUSE_PREVENTION",
+            "WEB_SECURITY",
+            "CRYPTO",
+            "SECRETS",
+            "MONITORING",
+            "RESILIENCE"
+          ],
+          "by_domain": {
+            "AUTHENTICATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "AUTHORIZATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "INPUT_VALIDATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "OUTPUT_PROTECTION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "ABUSE_PREVENTION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "WEB_SECURITY": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "CRYPTO": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "SECRETS": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "MONITORING": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "LOW"
+            },
+            "RESILIENCE": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "LOW"
+            }
+          },
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "api_route_context": 0,
+            "cbom_component_context": 0,
+            "ai_agent_context": 0,
+            "domain_coverage_context": 10
+          },
+          "control_findings": [
+            {
+              "context_id": "AUTHENTICATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "AUTHENTICATION_CONTROL_NOT_OBSERVED",
+              "domain": "AUTHENTICATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review whether authentication enforcement is consistently applied to protected routes and services."
+            },
+            {
+              "context_id": "AUTHORIZATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "AUTHORIZATION_CONTROL_NOT_OBSERVED",
+              "domain": "AUTHORIZATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review object-level, role-level, and permission-level authorization controls."
+            },
+            {
+              "context_id": "INPUT_VALIDATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "INPUT_VALIDATION_CONTROL_NOT_OBSERVED",
+              "domain": "INPUT_VALIDATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review schema validation, input normalization, and sanitization coverage."
+            },
+            {
+              "context_id": "OUTPUT_PROTECTION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "OUTPUT_PROTECTION_CONTROL_NOT_OBSERVED",
+              "domain": "OUTPUT_PROTECTION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review response filtering and output encoding for sensitive or user-controlled data."
+            },
+            {
+              "context_id": "ABUSE_PREVENTION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "ABUSE_PREVENTION_CONTROL_NOT_OBSERVED",
+              "domain": "ABUSE_PREVENTION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review rate limits, replay protection, and idempotency controls for abuse-prone flows."
+            },
+            {
+              "context_id": "WEB_SECURITY",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "WEB_SECURITY_CONTROL_NOT_OBSERVED",
+              "domain": "WEB_SECURITY",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review CSRF protection, CORS restrictions, and browser security headers."
+            },
+            {
+              "context_id": "CRYPTO",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "CRYPTO_CONTROL_NOT_OBSERVED",
+              "domain": "CRYPTO",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review encryption, password hashing, TLS, and certificate-validation controls."
+            },
+            {
+              "context_id": "SECRETS",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "SECRETS_CONTROL_NOT_OBSERVED",
+              "domain": "SECRETS",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review use of secrets managers, environment isolation, and runtime secret handling."
+            },
+            {
+              "context_id": "MONITORING",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "MONITORING_CONTROL_NOT_OBSERVED",
+              "domain": "MONITORING",
+              "status": "NOT_OBSERVED",
+              "risk_level": "LOW",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review audit logging, security event logging, and SIEM integration."
+            },
+            {
+              "context_id": "RESILIENCE",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "RESILIENCE_CONTROL_NOT_OBSERVED",
+              "domain": "RESILIENCE",
+              "status": "NOT_OBSERVED",
+              "risk_level": "LOW",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review structured error handling and safe exception disclosure."
+            }
+          ],
+          "engine_mode": "STATIC_SECURITY_CONTROL_COVERAGE_V2_SEMANTICALLY_ALIGNED"
+        },
+        "crypto_misuse_summary": {
+          "total_crypto_misuse_indicators": 0,
+          "critical_crypto_misuse_indicators": 0,
+          "high_crypto_misuse_indicators": 0,
+          "medium_crypto_misuse_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "cbom_component_context": 0
+          },
+          "crypto_confirmed": false,
+          "engine_mode": "STATIC_CONTEXT_CRYPTO_MISUSE_INTELLIGENCE_V2",
+          "summary_status": "NO_CRYPTO_MISUSE_IDENTIFIED",
+          "executive_risk_status": "NO_CONFIRMED_EXECUTIVE_CRYPTO_RISK",
+          "enterprise_impact": "No material cryptographic misuse identified.",
+          "recommended_action": "No action required."
+        },
+        "secret_intelligence_summary": {
+          "total_secrets": 2,
+          "critical_blast_radius": 0,
+          "high_blast_radius": 0,
+          "validation_status": "OFFLINE_ONLY_NOT_VALIDATED",
+          "summary_status": "SECRET_INTELLIGENCE_SUMMARY_AVAILABLE",
+          "by_secret_type": {
+            "generic_secret": 2
+          },
+          "by_severity": {
+            "Medium": 1,
+            "Low": 1
+          },
+          "total_detected": 2,
+          "review_required": 2,
+          "confirmed_active": 0,
+          "confirmed_inactive": 0,
+          "validity_model": {
+            "UNKNOWN": "Review required; validity not established",
+            "VALID": "Confirmed active credential",
+            "INVALID": "Confirmed inactive credential",
+            "CANNOT_CHECK": "Validation not possible",
+            "FAILED_TO_CHECK": "Validation attempted but failed"
+          },
+          "live_validation_mode": "OFFLINE_ONLY_NOT_VALIDATED",
+          "live_validated_secrets": 0,
+          "live_validation_status": "SECRET_LIVE_VALIDATION_DISABLED"
+        },
+        "secret_blast_radius_correlation_summary": {
+          "total_secret_blast_radius_correlations": 0,
+          "critical_secret_blast_radius": 0,
+          "high_secret_blast_radius": 0,
+          "executive_relevant_correlations": 0,
+          "total_unique_secret_blast_radius": 0,
+          "critical_unique_secret_blast_radius": 0,
+          "high_unique_secret_blast_radius": 0,
+          "total_unique_secret_types": 0,
+          "critical_unique_secret_types": 0,
+          "high_unique_secret_types": 0,
+          "providers_affected": [],
+          "providers_affected_count": 0,
+          "likely_assets_affected": [],
+          "likely_assets_affected_count": 0,
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "api_route_context": 0,
+            "ai_agent_context": 0,
+            "ai_bom_context": 0
+          },
+          "correlation_mode": "STATIC_SECRET_PROVIDER_BLAST_RADIUS_CORRELATION_V2",
+          "correlation_status": "NO_SECRET_BLAST_RADIUS_CORRELATION_IDENTIFIED",
+          "correlations": [],
+          "unique_secret_blast_radius_correlations": []
+        },
+        "governance_signal_summary": {
+          "total_signals": 8,
+          "high_signals": 4,
+          "medium_signals": 4,
+          "low_signals": 0
+        }
+      }
+    }
+  ]
+}

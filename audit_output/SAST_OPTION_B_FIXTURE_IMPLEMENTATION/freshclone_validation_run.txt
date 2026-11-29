@@ -1,0 +1,18 @@
+.....................................FFFF............................... [ 56%]
+.....FFFFF...............F.................F......F....F                 [100%]
+freshclone_probe: intercepted 139 operations on the three local V11-derived fixture paths (evidence: C:\Users\janan\AppData\Local\Temp\sast_optb_probe\intercepted_ops.json)
+=========================== short test summary info ===========================
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_is_recorded_as_measured_closed_with_before_and_after
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_closure_ledger_entry_names_every_root_cause_involved
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_scoping_decision_is_recorded_not_silently_dropped
+FAILED tests/test_v11_g035_framework_taint.py::test_new_rows_added_alongside_this_phase_keep_the_register_schema
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_37_register_rows_share_one_schema_and_a_closed_vocabulary
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_38_renderer_emits_every_register_row
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_39_closure_ledger_only_cites_defined_root_causes
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_40_every_new_closure_is_backed_by_a_detector
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure
+FAILED tests/test_v11_root_cause_priority.py::test_the_real_register_ranking_is_sane
+FAILED tests/test_v11_report_validation_fixes.py::test_ship_gap_register_default_source_is_the_repo_register
+FAILED tests/test_v11_dead_code_guard.py::test_quarantine_manifest_records_every_move
+FAILED tests/test_privacy_single_engine.py::test_backup_copies_are_excluded
+13 failed, 115 passed in 8.49s

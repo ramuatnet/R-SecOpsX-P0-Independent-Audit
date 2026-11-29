@@ -1,0 +1,703 @@
+{
+  "schema_version": "1.0",
+  "tool": "R-SecOpsX SAST v2.1",
+  "scan_start": "2026-11-16 18:58:57.326",
+  "scan_end": "2026-11-16 19:00:08.856",
+  "total_seconds": 71.5292,
+  "total_duration": "01:11.53",
+  "phases": [
+    {
+      "phase": "Scanning codebase",
+      "start": "2026-11-16 18:58:57.329",
+      "end": "2026-11-16 18:58:57.359",
+      "elapsed_seconds": 0.0301,
+      "elapsed": "00:00.03",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating SBOM & dependency analysis",
+      "start": "2026-11-16 18:58:57.359",
+      "end": "2026-11-16 18:58:57.680",
+      "elapsed_seconds": 0.3181,
+      "elapsed": "00:00.32",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating CBOM crypto inventory",
+      "start": "2026-11-16 18:58:57.681",
+      "end": "2026-11-16 18:58:57.682",
+      "elapsed_seconds": 0.0011,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating AI-BOM model/provider inventory",
+      "start": "2026-11-16 18:58:57.682",
+      "end": "2026-11-16 18:58:57.684",
+      "elapsed_seconds": 0.0014,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating ML-BOM framework/model inventory",
+      "start": "2026-11-16 18:58:57.684",
+      "end": "2026-11-16 18:58:57.732",
+      "elapsed_seconds": 0.0486,
+      "elapsed": "00:00.05",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating API-BOM route inventory",
+      "start": "2026-11-16 18:58:57.733",
+      "end": "2026-11-16 18:58:57.734",
+      "elapsed_seconds": 0.0014,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning API abuse controls",
+      "start": "2026-11-16 18:58:57.735",
+      "end": "2026-11-16 18:58:57.735",
+      "elapsed_seconds": 0.0009,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating ABOM agent inventory",
+      "start": "2026-11-16 18:58:57.736",
+      "end": "2026-11-16 18:58:57.737",
+      "elapsed_seconds": 0.0015,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning OWASP LLM security rules",
+      "start": "2026-11-16 18:58:57.738",
+      "end": "2026-11-16 18:58:58.145",
+      "elapsed_seconds": 0.4073,
+      "elapsed": "00:00.41",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Advanced AI security rules",
+      "start": "2026-11-16 18:58:58.146",
+      "end": "2026-11-16 18:58:58.190",
+      "elapsed_seconds": 0.0445,
+      "elapsed": "00:00.04",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Kubernetes IaC",
+      "start": "2026-11-16 18:58:58.191",
+      "end": "2026-11-16 18:58:58.192",
+      "elapsed_seconds": 0.001,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Terraform IaC",
+      "start": "2026-11-16 18:58:58.192",
+      "end": "2026-11-16 18:58:58.193",
+      "elapsed_seconds": 0.0009,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Dockerfile IaC",
+      "start": "2026-11-16 18:58:58.193",
+      "end": "2026-11-16 18:58:58.195",
+      "elapsed_seconds": 0.0015,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Secret Intelligence",
+      "start": "2026-11-16 18:58:58.195",
+      "end": "2026-11-16 18:58:58.196",
+      "elapsed_seconds": 0.0015,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Scanning Git History for Removed Secrets",
+      "start": "2026-11-16 18:58:58.197",
+      "end": "2026-11-16 19:00:06.893",
+      "elapsed_seconds": 68.696,
+      "elapsed": "01:08.70",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Deduplicating, scoring, correlating attack paths",
+      "start": "2026-11-16 19:00:06.893",
+      "end": "2026-11-16 19:00:06.912",
+      "elapsed_seconds": 0.0191,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "UFIB finding intelligence",
+      "start": "2026-11-16 19:00:06.913",
+      "end": "2026-11-16 19:00:06.920",
+      "elapsed_seconds": 0.0074,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Accuracy layer",
+      "start": "2026-11-16 19:00:06.920",
+      "end": "2026-11-16 19:00:06.934",
+      "elapsed_seconds": 0.0134,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Compliance enrichment",
+      "start": "2026-11-16 19:00:06.934",
+      "end": "2026-11-16 19:00:06.935",
+      "elapsed_seconds": 0.0006,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Secret Intelligence enrichment",
+      "start": "2026-11-16 19:00:06.935",
+      "end": "2026-11-16 19:00:06.937",
+      "elapsed_seconds": 0.0022,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Secret blast-radius correlation",
+      "start": "2026-11-16 19:00:06.938",
+      "end": "2026-11-16 19:00:06.938",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Framework mapping enrichment",
+      "start": "2026-11-16 19:00:06.938",
+      "end": "2026-11-16 19:00:06.943",
+      "elapsed_seconds": 0.005,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "AI-BOM <-> ABOM correlation",
+      "start": "2026-11-16 19:00:06.944",
+      "end": "2026-11-16 19:00:06.945",
+      "elapsed_seconds": 0.0013,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Dependency intelligence",
+      "start": "2026-11-16 19:00:06.945",
+      "end": "2026-11-16 19:00:06.946",
+      "elapsed_seconds": 0.0007,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Undeclared dependency intelligence",
+      "start": "2026-11-16 19:00:06.946",
+      "end": "2026-11-16 19:00:06.947",
+      "elapsed_seconds": 0.001,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Reachability analysis",
+      "start": "2026-11-16 19:00:06.948",
+      "end": "2026-11-16 19:00:06.949",
+      "elapsed_seconds": 0.0009,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "KEV intelligence",
+      "start": "2026-11-16 19:00:06.949",
+      "end": "2026-11-16 19:00:06.957",
+      "elapsed_seconds": 0.0078,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Vulnerability age intelligence",
+      "start": "2026-11-16 19:00:06.958",
+      "end": "2026-11-16 19:00:06.958",
+      "elapsed_seconds": 0.0007,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Legacy protocol intelligence",
+      "start": "2026-11-16 19:00:06.959",
+      "end": "2026-11-16 19:00:06.961",
+      "elapsed_seconds": 0.0025,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Exposure surface intelligence",
+      "start": "2026-11-16 19:00:06.962",
+      "end": "2026-11-16 19:00:06.964",
+      "elapsed_seconds": 0.0021,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "EPSS intelligence",
+      "start": "2026-11-16 19:00:06.964",
+      "end": "2026-11-16 19:00:06.965",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Exploitability decision",
+      "start": "2026-11-16 19:00:06.965",
+      "end": "2026-11-16 19:00:06.966",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "License evidence integration",
+      "start": "2026-11-16 19:00:06.966",
+      "end": "2026-11-16 19:00:06.967",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "License policy",
+      "start": "2026-11-16 19:00:06.967",
+      "end": "2026-11-16 19:00:06.967",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Copyright / IP compliance",
+      "start": "2026-11-16 19:00:06.968",
+      "end": "2026-11-16 19:00:06.984",
+      "elapsed_seconds": 0.0163,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Supply-chain trust",
+      "start": "2026-11-16 19:00:06.984",
+      "end": "2026-11-16 19:00:06.985",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Runtime artifact integrity",
+      "start": "2026-11-16 19:00:06.985",
+      "end": "2026-11-16 19:00:06.991",
+      "elapsed_seconds": 0.0056,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Data-flow sensitivity",
+      "start": "2026-11-16 19:00:06.992",
+      "end": "2026-11-16 19:00:07.005",
+      "elapsed_seconds": 0.013,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Data-flow correlation",
+      "start": "2026-11-16 19:00:07.005",
+      "end": "2026-11-16 19:00:07.005",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Privacy data exposure",
+      "start": "2026-11-16 19:00:07.006",
+      "end": "2026-11-16 19:00:07.026",
+      "elapsed_seconds": 0.0204,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "IOC / malware intelligence",
+      "start": "2026-11-16 19:00:07.026",
+      "end": "2026-11-16 19:00:07.074",
+      "elapsed_seconds": 0.0475,
+      "elapsed": "00:00.05",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Identity / access risk",
+      "start": "2026-11-16 19:00:07.075",
+      "end": "2026-11-16 19:00:07.078",
+      "elapsed_seconds": 0.0035,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Identity / access correlation",
+      "start": "2026-11-16 19:00:07.078",
+      "end": "2026-11-16 19:00:07.079",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Authentication hardening risk",
+      "start": "2026-11-16 19:00:07.079",
+      "end": "2026-11-16 19:00:07.088",
+      "elapsed_seconds": 0.0085,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Authentication hardening correlation",
+      "start": "2026-11-16 19:00:07.088",
+      "end": "2026-11-16 19:00:07.089",
+      "elapsed_seconds": 0.0006,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "AI model risk",
+      "start": "2026-11-16 19:00:07.089",
+      "end": "2026-11-16 19:00:07.089",
+      "elapsed_seconds": 0.0003,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Business-logic risk",
+      "start": "2026-11-16 19:00:07.090",
+      "end": "2026-11-16 19:00:07.090",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "API abuse risk",
+      "start": "2026-11-16 19:00:07.090",
+      "end": "2026-11-16 19:00:07.091",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Business-logic correlation",
+      "start": "2026-11-16 19:00:07.091",
+      "end": "2026-11-16 19:00:07.092",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Security control coverage",
+      "start": "2026-11-16 19:00:07.092",
+      "end": "2026-11-16 19:00:07.092",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Crypto misuse analysis",
+      "start": "2026-11-16 19:00:07.093",
+      "end": "2026-11-16 19:00:07.095",
+      "elapsed_seconds": 0.0025,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Final benchmark metadata enrichment",
+      "start": "2026-11-16 19:00:07.095",
+      "end": "2026-11-16 19:00:07.096",
+      "elapsed_seconds": 0.0007,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Final mapping normalization",
+      "start": "2026-11-16 19:00:07.096",
+      "end": "2026-11-16 19:00:07.097",
+      "elapsed_seconds": 0.0003,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Final report integrity pass",
+      "start": "2026-11-16 19:00:07.097",
+      "end": "2026-11-16 19:00:07.126",
+      "elapsed_seconds": 0.0292,
+      "elapsed": "00:00.03",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Final report safety pass",
+      "start": "2026-11-16 19:00:07.127",
+      "end": "2026-11-16 19:00:07.147",
+      "elapsed_seconds": 0.0208,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Writing JSON report",
+      "start": "2026-11-16 19:00:07.148",
+      "end": "2026-11-16 19:00:08.717",
+      "elapsed_seconds": 1.569,
+      "elapsed": "00:01.57",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Changed-line security findings",
+      "start": "2026-11-16 19:00:08.718",
+      "end": "2026-11-16 19:00:08.721",
+      "elapsed_seconds": 0.0031,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Change-impact analysis",
+      "start": "2026-11-16 19:00:08.721",
+      "end": "2026-11-16 19:00:08.722",
+      "elapsed_seconds": 0.0004,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Security change graph",
+      "start": "2026-11-16 19:00:08.722",
+      "end": "2026-11-16 19:00:08.731",
+      "elapsed_seconds": 0.0094,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Security test coverage",
+      "start": "2026-11-16 19:00:08.732",
+      "end": "2026-11-16 19:00:08.750",
+      "elapsed_seconds": 0.0186,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "PR security summary",
+      "start": "2026-11-16 19:00:08.751",
+      "end": "2026-11-16 19:00:08.751",
+      "elapsed_seconds": 0.0006,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Security test generation",
+      "start": "2026-11-16 19:00:08.752",
+      "end": "2026-11-16 19:00:08.775",
+      "elapsed_seconds": 0.0235,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Historical finding intelligence",
+      "start": "2026-11-16 19:00:08.776",
+      "end": "2026-11-16 19:00:08.791",
+      "elapsed_seconds": 0.0146,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Malicious package intelligence",
+      "start": "2026-11-16 19:00:08.791",
+      "end": "2026-11-16 19:00:08.792",
+      "elapsed_seconds": 0.0005,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Fix / patch intelligence",
+      "start": "2026-11-16 19:00:08.792",
+      "end": "2026-11-16 19:00:08.802",
+      "elapsed_seconds": 0.0097,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Python function reachability",
+      "start": "2026-11-16 19:00:08.802",
+      "end": "2026-11-16 19:00:08.817",
+      "elapsed_seconds": 0.0153,
+      "elapsed": "00:00.02",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "PR review integration",
+      "start": "2026-11-16 19:00:08.818",
+      "end": "2026-11-16 19:00:08.819",
+      "elapsed_seconds": 0.0007,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Finding lifecycle intelligence",
+      "start": "2026-11-16 19:00:08.819",
+      "end": "2026-11-16 19:00:08.824",
+      "elapsed_seconds": 0.005,
+      "elapsed": "00:00.01",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating SARIF report",
+      "start": "2026-11-16 19:00:08.825",
+      "end": "2026-11-16 19:00:08.829",
+      "elapsed_seconds": 0.0044,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating VEX report",
+      "start": "2026-11-16 19:00:08.830",
+      "end": "2026-11-16 19:00:08.832",
+      "elapsed_seconds": 0.0029,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating CycloneDX report",
+      "start": "2026-11-16 19:00:08.833",
+      "end": "2026-11-16 19:00:08.837",
+      "elapsed_seconds": 0.0037,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating SPDX report",
+      "start": "2026-11-16 19:00:08.837",
+      "end": "2026-11-16 19:00:08.840",
+      "elapsed_seconds": 0.0026,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating Jira import CSV",
+      "start": "2026-11-16 19:00:08.840",
+      "end": "2026-11-16 19:00:08.843",
+      "elapsed_seconds": 0.0029,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating webhook / DefectDojo import JSON",
+      "start": "2026-11-16 19:00:08.843",
+      "end": "2026-11-16 19:00:08.846",
+      "elapsed_seconds": 0.0026,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating PR decoration comment",
+      "start": "2026-11-16 19:00:08.846",
+      "end": "2026-11-16 19:00:08.848",
+      "elapsed_seconds": 0.002,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.0,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating CycloneDX CBOM report",
+      "start": "2026-11-16 19:00:08.849",
+      "end": "2026-11-16 19:00:08.853",
+      "elapsed_seconds": 0.0046,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    },
+    {
+      "phase": "Generating CycloneDX AI-BOM report",
+      "start": "2026-11-16 19:00:08.854",
+      "end": "2026-11-16 19:00:08.855",
+      "elapsed_seconds": 0.0016,
+      "elapsed": "00:00.00",
+      "gap_seconds": 0.001,
+      "gap_from_previous_end": "00:00.00"
+    }
+  ]
+}

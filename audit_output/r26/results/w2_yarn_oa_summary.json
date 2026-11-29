@@ -1,0 +1,85 @@
+{
+ "benchmark": "yarn_oa",
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_oa",
+ "evidence_class": "REAL (project yarn.lock, committed probe evidence)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_oa --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_yarn_oa --no-pdf",
+ "exit_code": 0,
+ "seconds": 270.5,
+ "inputs": {
+  "\\package.json": {
+   "sha256": "9e51c11946265f911a1cbd644df1ca04411b69e807810da4455a46778b7563b3",
+   "bytes": 1261
+  },
+  "\\yarn.lock": {
+   "sha256": "9f70fc37886b4c8c2847894c2b906ed59b6c95b013896db0e72e0d1e351f8506",
+   "bytes": 423560
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 2309,
+ "edges_total": 2309,
+ "by_evidence_source": {
+  "YARN_ENTRY_DEPENDENCIES": {
+   "total": 2309,
+   "VERIFIED": 2207,
+   "AMBIGUOUS": 67,
+   "UNRESOLVED": 35,
+   "OTHER": 0,
+   "provenance_edges": 2309
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 2207,
+  "matched": 1115,
+  "parented": 787,
+  "ambiguous_parents": 282,
+  "ambiguous_parent_versions": 40,
+  "root_declared_only": 0,
+  "unmatched": 68,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 1115,
+    "parented": 787,
+    "ambiguous_parents": 282,
+    "ambiguous_parent_versions": 40,
+    "root_declared_only": 0,
+    "unmatched": 68
+   }
+  }
+ },
+ "sbom_total": 1183,
+ "sbom_by_ecosystem": {
+  "npm": 1183
+ },
+ "sbom_direct_transitive": {
+  "npm/Direct": 14,
+  "npm/Transitive": 1169
+ },
+ "vulnerability_count": 272,
+ "heuristic_candidates": 0
+}

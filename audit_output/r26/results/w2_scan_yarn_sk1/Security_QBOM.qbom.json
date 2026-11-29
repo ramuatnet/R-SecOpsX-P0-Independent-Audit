@@ -1,0 +1,3146 @@
+{
+  "bom_type": "QBOM",
+  "bom_type_expansion": "Quantum Bill of Materials",
+  "specification": {
+    "document": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM",
+    "version": "v2.0",
+    "date": "2025-07-09",
+    "table": "Table 8: Minimum Elements of QBOM & CBOM",
+    "minimum_elements": 11,
+    "pdf_sha256": "28AA48F329114D665F8E4F8C4D2F33BAF4981E29168A318E6E719C11A5FF5151",
+    "pdf_pages": 66,
+    "source_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
+    "license": "Government of India, Ministry of Electronics and Information Technology. Not a licence grant; cited by reference.",
+    "dataset_label": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 (Table 8)"
+  },
+  "definition": "CERT-In v2.0 Chapter 8.1, quoted from the pinned primary source: 'A Quantum Bill of Materials (QBOM) and a Cryptographic Bill of Materials (CBOM) are structured inventories that provide comprehensive visibility into an organization's cryptographic and quantum-related components. The QBOM focuses on components related to quantum computing and quantum-safe cryptography. It includes quantum algorithms, security frameworks, and related technologies, enabling organizations to maintain integrity, compliance, and resilience as they adopt post-quantum cryptographic (PQC) solutions.'",
+  "scope": "This QBOM is produced by a static source-code analyser. It covers the Table 8 elements that a source inventory can state and marks the rest as NOT_OBSERVABLE_FROM_SOURCE with a reason. Elements describing a physical quantum device -- model, vendor, communication protocol, hardware, energy -- cannot be observed from source and are emitted as null by design, not by omission. A consumer should treat this as PARTIAL coverage of Table 8 and complete it from a device or procurement inventory.",
+  "status": "CERT-In v2.0 Table 8 implementation, partial by construction: 5 of 11 minimum elements are observable from source and 6 describe physical quantum hardware that source analysis cannot see.",
+  "quantum_components_detected": false,
+  "quantum_components": [],
+  "post_quantum_references": [
+    {
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+    }
+  ],
+  "element_coverage": {
+    "minimum_elements": 11,
+    "observable_from_source": 5,
+    "not_observable_from_source": 6,
+    "observable_elements": [
+      "attestations",
+      "cryptographic_asset",
+      "license_information",
+      "software_dependencies",
+      "vulnerabilities_information"
+    ],
+    "not_observable_elements": [
+      "communication_protocol",
+      "environmental_impact",
+      "hardware",
+      "model_name",
+      "vendor_origin",
+      "version"
+    ],
+    "note": "Coverage is a property of the analyser, not of the scanned system. It does not improve when the codebase has more quantum code."
+  },
+  "minimum_elements": {
+    "model_name": {
+      "element": "Model Name",
+      "table": "Table 8",
+      "description": "Provides a unique identifier for the quantum device or system, ensuring easy reference and distinction.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Identifies a physical quantum device or system. A source scan observes code, not installed hardware, so no model name can be asserted.",
+      "value": null
+    },
+    "version": {
+      "element": "Version",
+      "table": "Table 8",
+      "description": "Tracks version numbers and updates, including new features, security patches, and system enhancements.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "The version of a quantum DEVICE. Component versions are recorded under software_dependencies, which is a different element and must not be conflated with the device version.",
+      "value": null
+    },
+    "vendor_origin": {
+      "element": "Vendor & Origin Information",
+      "table": "Table 8",
+      "description": "Records the manufacturer and origin of the quantum device, ensuring clarity in vendor communication, support, and maintenance.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Manufacturer and origin of physical quantum hardware, obtainable only from a device inventory or procurement record.",
+      "value": null
+    },
+    "license_information": {
+      "element": "License Information",
+      "table": "Table 8",
+      "description": "Documents the licensing terms and conditions for the quantum device, ensuring compliance with legal, regulatory, and contractual obligations.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Populated from the licences already resolved for inventoried software components. This covers the SOFTWARE side of the element; a hardware licence would need the device record.",
+      "value": [
+        "0BSD",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "MIT",
+        "Python-2.0",
+        "UNKNOWN"
+      ]
+    },
+    "cryptographic_asset": {
+      "element": "Cryptographic Asset",
+      "table": "Table 8 -> Table 9",
+      "description": "For a cryptographic asset, the minimum elements are those of Table 9, depending on the cryptographic asset type.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Cross-referenced from the Cryptographic Bill of Materials this tool already emits. The per-asset fields of Table 9 live there, not here, so this element points at that artifact rather than duplicating it.",
+      "value": {
+        "assets": [],
+        "total_assets_in_cbom": 0,
+        "assets_listed": 0,
+        "assets_truncated": 0,
+        "by_quantum_status": {},
+        "migration_queue": [],
+        "classification_coverage": {
+          "classified": 0,
+          "unclassified": 0
+        },
+        "observed": true,
+        "note": "This scan found no cryptographic inventory. That is an observation about the scanned source, not a statement that the deployed system uses no cryptography."
+      }
+    },
+    "communication_protocol": {
+      "element": "Communication Protocol",
+      "table": "Table 8",
+      "description": "Specifies the communication protocols used by the quantum device, ensuring seamless integration and compatibility with other systems.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Wire protocols between a quantum device and control infrastructure. Not present in source code.",
+      "value": null
+    },
+    "hardware": {
+      "element": "Hardware",
+      "table": "Table 8",
+      "description": "Describes the hardware components that make up the quantum device, including the processor, simulators, networking components, and sensors required for quantum operations.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Processor, simulator, networking and sensor inventory of a physical device. Explicitly a Hardware Bill of Materials subject, which is tracked separately as NOT_IMPLEMENTED.",
+      "value": null
+    },
+    "software_dependencies": {
+      "element": "Software Dependencies",
+      "table": "Table 8",
+      "description": "Describes the software elements interacting with the quantum hardware, including libraries, APIs, SDKs, and firmware updates.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the SBOM already produced for this scan.",
+      "value": [
+        {
+          "name": "@eslint/js",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "@fluentui-contrib/react-chat",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-components",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "@microsoft/signalr",
+          "version": "8.0.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/grpcweb-transport",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/plugin",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/runtime",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/runtime-rpc",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/react",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "@types/react-dom",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "@vitejs/plugin-react",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "axios",
+          "version": "1.18.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eslint",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "eslint-plugin-react-hooks",
+          "version": "5.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eslint-plugin-react-refresh",
+          "version": "0.4.19",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "globals",
+          "version": "14.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "globals",
+          "version": "15.15.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "react",
+          "version": "unknown",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\package.json"
+        },
+        {
+          "name": "react-dom",
+          "version": "19.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "react-markdown",
+          "version": "10.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "typescript",
+          "version": "3.9.10",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "typescript",
+          "version": "5.7.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "typescript-eslint",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "uuid",
+          "version": "14.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "vite",
+          "version": "8.0.16",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "4.5.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "4.12.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.6.13",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.72.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "2.0.315",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.3.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.11.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.25.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.19.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.5.32",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "0.5.17",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.0.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "19.2.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "19.2.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"acorn",
+          "version": "8.14.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"eslint",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"picomatch",
+          "version": "4.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "\"react",
+          "version": "19.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@babel/runtime",
+          "version": "7.27.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@ctrl/tinycolor",
+          "version": "3.6.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@emotion/hash",
+          "version": "0.9.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/config-array",
+          "version": "0.20.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/config-helpers",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.12.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.13.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/eslintrc",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/object-schema",
+          "version": "2.1.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@eslint/plugin-kit",
+          "version": "0.2.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@floating-ui/core",
+          "version": "1.6.9",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@floating-ui/devtools",
+          "version": "0.2.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@floating-ui/utils",
+          "version": "0.2.9",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/keyboard-keys",
+          "version": "9.0.8",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/priority-overflow",
+          "version": "9.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-accordion",
+          "version": "9.8.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-alert",
+          "version": "9.0.0-beta.129",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-aria",
+          "version": "9.17.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-avatar",
+          "version": "9.9.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-badge",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-breadcrumb",
+          "version": "9.3.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-button",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-card",
+          "version": "9.5.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-carousel",
+          "version": "9.8.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-checkbox",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-color-picker",
+          "version": "9.2.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-combobox",
+          "version": "9.16.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-context-selector",
+          "version": "9.2.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-dialog",
+          "version": "9.16.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-divider",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-drawer",
+          "version": "9.10.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-field",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-image",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-infobutton",
+          "version": "9.0.0-beta.107",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-infolabel",
+          "version": "9.4.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-input",
+          "version": "9.7.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-label",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-link",
+          "version": "9.7.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-list",
+          "version": "9.6.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-menu",
+          "version": "9.20.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-message-bar",
+          "version": "9.6.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-motion-components-preview",
+          "version": "0.14.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-nav",
+          "version": "9.3.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-overflow",
+          "version": "9.6.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-persona",
+          "version": "9.5.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-popover",
+          "version": "9.12.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-portal",
+          "version": "9.8.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-positioning",
+          "version": "9.20.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-progress",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-provider",
+          "version": "9.22.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-radio",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-rating",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-search",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-select",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-shared-contexts",
+          "version": "9.26.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-skeleton",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-slider",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-spinbutton",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-spinner",
+          "version": "9.7.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-swatch-picker",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-switch",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-table",
+          "version": "9.19.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tabs",
+          "version": "9.10.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tabster",
+          "version": "9.26.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tag-picker",
+          "version": "9.7.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tags",
+          "version": "9.7.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-teaching-popover",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-text",
+          "version": "9.6.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-textarea",
+          "version": "9.6.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-theme",
+          "version": "9.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-toast",
+          "version": "9.7.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-toolbar",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tooltip",
+          "version": "9.8.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-tree",
+          "version": "9.15.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/react-virtualizer",
+          "version": "9.0.0-alpha.107",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@fluentui/tokens",
+          "version": "1.0.0-alpha.22",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@griffel/style-types",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@humanfs/core",
+          "version": "0.19.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@humanfs/node",
+          "version": "0.16.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@humanwhocodes/module-importer",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.4.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@nodelib/fs.scandir",
+          "version": "2.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@nodelib/fs.walk",
+          "version": "1.2.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@oxc-project/types",
+          "version": "0.133.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/plugin-framework",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@protobuf-ts/protoc",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@rolldown/binding-darwin-arm64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@rolldown/pluginutils",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/debug",
+          "version": "4.1.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/estree-jsx",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/hast",
+          "version": "3.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/json-schema",
+          "version": "7.0.15",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/mdast",
+          "version": "4.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/ms",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@types/unist",
+          "version": "2.0.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/eslint-plugin",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/scope-manager",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/type-utils",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/types",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/typescript-estree",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/utils",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@typescript-eslint/visitor-keys",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "@ungap/structured-clone",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "abort-controller",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "acorn-jsx",
+          "version": "5.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "agent-base",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ajv",
+          "version": "6.12.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "argparse",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "Python-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "asynckit",
+          "version": "0.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "bail",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "balanced-match",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.18",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "2.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "braces",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "call-bind-apply-helpers",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "callsites",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ccount",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "chalk",
+          "version": "4.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "character-entities",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "character-entities-html4",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "character-entities-legacy",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "character-reference-invalid",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "color-convert",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "combined-stream",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "comma-separated-tokens",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "concat-map",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "7.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "csstype",
+          "version": "3.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "decode-named-character-reference",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "deep-is",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "delayed-stream",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "dequal",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "detect-libc",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "devlop",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "dunder-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "embla-carousel",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "embla-carousel-autoplay",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "embla-carousel-fade",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "es-define-property",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "es-errors",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "es-object-atoms",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "es-set-tostringtag",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "escape-string-regexp",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eslint-scope",
+          "version": "8.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "3.4.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "4.2.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "espree",
+          "version": "10.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "esquery",
+          "version": "1.6.0",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "esrecurse",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "estraverse",
+          "version": "5.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "estree-util-is-identifier-name",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "esutils",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "event-target-shim",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "eventsource",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fast-glob",
+          "version": "3.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fast-json-stable-stringify",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fast-levenshtein",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fastq",
+          "version": "1.19.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fdir",
+          "version": "6.5.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fetch-cookie",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "file-entry-cache",
+          "version": "8.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fill-range",
+          "version": "7.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "find-up",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "flat-cache",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "flatted",
+          "version": "3.4.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "follow-redirects",
+          "version": "1.16.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "form-data",
+          "version": "4.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "fsevents",
+          "version": "2.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "function-bind",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "get-intrinsic",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "get-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "glob-parent",
+          "version": "5.1.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "glob-parent",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "gopd",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "graphemer",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "has-flag",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "has-symbols",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "has-tostringtag",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "hasown",
+          "version": "2.0.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "hast-util-to-jsx-runtime",
+          "version": "2.3.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "hast-util-whitespace",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "html-url-attributes",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "https-proxy-agent",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ignore",
+          "version": "5.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "import-fresh",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "imurmurhash",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "inline-style-parser",
+          "version": "0.2.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-alphabetical",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-alphanumerical",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-decimal",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-extglob",
+          "version": "2.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-glob",
+          "version": "4.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-hexadecimal",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-number",
+          "version": "7.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "is-plain-obj",
+          "version": "4.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "isexe",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "js-yaml",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "json-buffer",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "json-schema-traverse",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "json-stable-stringify-without-jsonify",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "keyborg",
+          "version": "2.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "keyv",
+          "version": "4.5.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "levn",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "lightningcss",
+          "version": "1.32.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "lightningcss-darwin-arm64",
+          "version": "1.32.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "locate-path",
+          "version": "6.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "lodash.merge",
+          "version": "4.6.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "longest-streak",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "math-intrinsics",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-from-markdown",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-mdx-expression",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-mdx-jsx",
+          "version": "3.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-mdxjs-esm",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-phrasing",
+          "version": "4.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-to-hast",
+          "version": "13.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-to-markdown",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mdast-util-to-string",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "merge2",
+          "version": "1.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark",
+          "version": "4.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-core-commonmark",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-factory-destination",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-factory-label",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-factory-space",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-factory-title",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-factory-whitespace",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-character",
+          "version": "2.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-chunked",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-classify-character",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-combine-extensions",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-decode-numeric-character-reference",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-decode-string",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-encode",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-html-tag-name",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-normalize-identifier",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-resolve-all",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-sanitize-uri",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-subtokenize",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-symbol",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromark-util-types",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "micromatch",
+          "version": "4.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mime-db",
+          "version": "1.52.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "mime-types",
+          "version": "2.1.35",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "minimatch",
+          "version": "3.1.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "minimatch",
+          "version": "9.0.9",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ms",
+          "version": "2.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "nanoid",
+          "version": "3.3.16",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "natural-compare",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "node-fetch",
+          "version": "2.7.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "optionator",
+          "version": "0.9.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "p-limit",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "p-locate",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "parent-module",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "parse-entities",
+          "version": "4.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "path-exists",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "path-key",
+          "version": "3.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "picocolors",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "picomatch",
+          "version": "2.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "postcss",
+          "version": "8.5.25",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "prelude-ls",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "property-information",
+          "version": "7.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "proxy-from-env",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "psl",
+          "version": "1.15.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "punycode",
+          "version": "2.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "querystringify",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "queue-microtask",
+          "version": "1.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "react-is",
+          "version": "17.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "regenerator-runtime",
+          "version": "0.14.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "remark-parse",
+          "version": "11.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "remark-rehype",
+          "version": "11.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "requires-port",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "resolve-from",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "reusify",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "rolldown",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "rtl-css-js",
+          "version": "1.16.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "run-parallel",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "scheduler",
+          "version": "0.27.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "semver",
+          "version": "7.7.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "set-cookie-parser",
+          "version": "2.7.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "shebang-command",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "shebang-regex",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "source-map-js",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "space-separated-tokens",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "stringify-entities",
+          "version": "4.0.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "strip-json-comments",
+          "version": "3.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "style-to-js",
+          "version": "1.1.16",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "style-to-object",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "stylis",
+          "version": "4.3.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "supports-color",
+          "version": "7.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "tabster",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "tinyglobby",
+          "version": "0.2.17",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "to-regex-range",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "tough-cookie",
+          "version": "4.1.4",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "tr46",
+          "version": "0.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "trim-lines",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "trough",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ts-api-utils",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "tslib",
+          "version": "2.8.1",
+          "ecosystem": "npm",
+          "license": "0BSD",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "type-check",
+          "version": "0.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unified",
+          "version": "11.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unist-util-is",
+          "version": "6.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unist-util-position",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unist-util-stringify-position",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unist-util-visit",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "unist-util-visit-parents",
+          "version": "6.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "universalify",
+          "version": "0.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "uri-js",
+          "version": "4.4.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "url-parse",
+          "version": "1.5.10",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "use-sync-external-store",
+          "version": "1.5.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "vfile",
+          "version": "6.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "vfile-message",
+          "version": "4.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "webidl-conversions",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "whatwg-url",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "which",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "word-wrap",
+          "version": "1.2.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "ws",
+          "version": "7.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "yocto-queue",
+          "version": "0.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        },
+        {
+          "name": "zwitch",
+          "version": "2.0.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\probe_sk1\\yarn.lock"
+        }
+      ]
+    },
+    "environmental_impact": {
+      "element": "Environmental Impact",
+      "table": "Table 8",
+      "description": "Tracks the environmental impact of the quantum system, including energy consumption and other sustainability factors.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Energy consumption and sustainability of quantum hardware. Requires operational measurement, not source analysis.",
+      "value": null
+    },
+    "vulnerabilities_information": {
+      "element": "Vulnerabilities Information",
+      "table": "Table 8",
+      "description": "Information about known security vulnerabilities or weaknesses associated with the components, including severity ratings and references to security advisories or CVE identifiers.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the advisories and findings of this scan, for the components this scan actually inventoried.",
+      "value": {
+        "findings_total": 0,
+        "by_severity": {},
+        "rules_observed": [],
+        "source": "Findings of this scan only. No external vulnerability database was consulted for this element."
+      }
+    },
+    "attestations": {
+      "element": "Attestations",
+      "table": "Table 8",
+      "description": "Digital signature for the QBOM to ensure authenticity and integrity.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "A SHA-256 content digest over the canonicalised inventory is computable and is emitted. It is a content digest, NOT a digital signature: no signing key is held, so no signature is claimed. The element's authenticity guarantee is therefore only partially satisfied, and that limit is recorded in the artifact.",
+      "value": {
+        "type": "content-digest",
+        "algorithm": "SHA-256",
+        "digest": "81dee5964839e98df7eb844ac16114e6623bed4ed740be0c6802fcfd70be493c",
+        "covers": "every field of this document except this attestations element: the specification block, scope, status, quantum_components, post_quantum_references, element_coverage, limits, and the complete value of all 10 other minimum elements",
+        "excluded": [
+          "minimum_elements.attestations.value"
+        ],
+        "is_digital_signature": false,
+        "note": "This is a content digest, not a signature. It establishes that the document has not changed since it was produced, including the inventory it records. It does NOT establish authenticity, because no signing key is held and no party vouches for the contents."
+      }
+    }
+  },
+  "limits": [
+    "Partial coverage of Table 8 by construction: 6 of 11 elements describe physical quantum hardware and cannot be observed from source.",
+    "The Attestations element is a SHA-256 content digest, NOT a digital signature. No signing key is held.",
+    "No external vulnerability database was consulted for the Vulnerabilities Information element; it reflects this scan only.",
+    "A Hardware Bill of Materials (Table 11) is a separate artifact and is NOT implemented. The Hardware element of Table 8 is correspondingly null.",
+    "A Quantum BOM that lists no quantum components is the correct output for a codebase with no quantum dependency. No component is ever synthesised."
+  ]
+}

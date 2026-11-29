@@ -1,0 +1,29 @@
+.FF.F.F.....                                                             [100%]
+================================== FAILURES ===================================
+E   AssertionError: scan cpu total 1187.5 ms exceeds the isolation band 1040.6 ms (quiet 671.9 ms) -- unrelated-thread CPU leaked into the measurement
+    assert 1187.5 <= 1040.625
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_redos_budget.py:426: AssertionError: scan cpu total 1187.5 ms exceeds the isolation band 1040.6 ms (quiet 671.9 ms) -- unrelated-thread CPU leaked into the measurement
+E   AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 1333.554, 'cpu_ms': 1343.75, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 865.302, 'cpu_ms': 843.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 567.056, 'cpu_ms': 562.5, 'matches': 0}, {'rule_id': 'CLIENT_ASSIGNED_AMOUNT', 'file': 'bundle.min.js', 'wall_ms': 345.793, 'cpu_ms': 406.25, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 403.528, 'cpu_ms': 406.25, 'matches': 0}, {'rule_id': 'NODE_JSYAML_UNSAFE_LOAD', 'file': 'bundle.min.js', 'wall_ms': 417.744, 'cpu_ms': 375.0, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 367.936, 'cpu_ms': 375.0, 'matches': 0}, {'rule_id': 'GENERIC_API_KEY_PASSWORD', 'file': 'bundle.min.js', 'wall_ms': 383.715, 'cpu_ms': 359.375, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 346.809, 'cpu_ms': 343.75, 'matches': 0}]
+    assert not [{'cpu_ms': 359.375, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'GENERIC_API_KEY_PASSWORD', ...}, {'cpu_ms': 13...{'cpu_ms': 562.5, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', ...}, ...]
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_redos_budget.py:445: AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 1333.554, 'cpu_ms': 1343.75, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 865.302, 'cpu_ms': 843.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 567.056, 'cpu_ms': 562.5, 'matches': 0}, {'rule_id': 'CLIENT_ASSIGNED_AMOUNT', 'file': 'bundle.min.js', 'wall_ms': 345.793, 'cpu_ms': 406.25, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 403.528, 'cpu_ms': 406.25, 'matches': 0}, {'rule_id': 'NODE_JSYAML_UNSAFE_LOAD', 'file': 'bundle.min.js', 'wall_ms': 417.744, 'cpu_ms': 375.0, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 367.936, 'cpu_ms': 375.0, 'matches': 0}, {'rule_id': 'GENERIC_API_KEY_PASSWORD', 'file': 'bundle.min.js', 'wall_ms': 383.715, 'cpu_ms': 359.375, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 346.809, 'cpu_ms': 343.75, 'matches': 0}]
+E   AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_REDOS_REGEX', 'file': 'bundle.min.js', 'wall_ms': 387.129, 'cpu_ms': 359.375, 'matches': 0}]
+    assert not [{'cpu_ms': 359.375, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_REDOS_REGEX', ...}]
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_redos_budget.py:501: AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_REDOS_REGEX', 'file': 'bundle.min.js', 'wall_ms': 387.129, 'cpu_ms': 359.375, 'matches': 0}]
+E   AssertionError: process-wide CPU measurement still present -- F-R3 regression
+    assert 'time.process_time()' not in '"""T-0.5: p...argv[1:]))\n'
+      
+      'time.process_time()' is contained here:
+        
+            c0 = time.process_time()
+        
+            def _finish(matches: list[re.Match]) -> iter:
+                wall = (time.perf_counter() - t0) * 1000...
+      
+      ...Full output truncated (317 lines hidden), use '-vv' to show
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_redos_budget.py:540: AssertionError: process-wide CPU measurement still present -- F-R3 regression
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_band - Asse...
+FAILED tests/test_redos_budget.py::test_fr3_s3_eight_spinner_isolation - Asse...
+FAILED tests/test_redos_budget.py::test_fr3_s5_below_budget_under_concurrent_load
+FAILED tests/test_redos_budget.py::test_fr3_s7_measurement_is_per_thread_by_construction
+4 failed, 8 passed, 13 deselected in 32.89s

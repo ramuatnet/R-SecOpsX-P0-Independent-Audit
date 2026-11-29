@@ -1,0 +1,87 @@
+{
+ "benchmark": "railsgoat",
+ "target": "D:\\data\\Code test\\prodtest\\railsgoat-main",
+ "evidence_class": "REAL (project Gemfile.lock, genuine Bundler output)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\railsgoat-main --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_railsgoat",
+ "exit_code": 0,
+ "seconds": 36.2,
+ "inputs": {
+  "\\Gemfile": {
+   "sha256": "e1a8d818a1ca2debec1eefbef77b0574fc13a61b9b5b64bc569fe1b8936fa74e",
+   "bytes": 1150
+  },
+  "\\Gemfile.lock": {
+   "sha256": "59624ee9e09ab22ff390e686c9d708522aaf2712c62ef7ca4be8ef12c90ce40c",
+   "bytes": 31890
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.pdf",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.pdf",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 246,
+ "edges_total": 246,
+ "by_evidence_source": {
+  "BUNDLER_LOCK_SPECS": {
+   "total": 246,
+   "VERIFIED": 232,
+   "AMBIGUOUS": 10,
+   "UNRESOLVED": 4,
+   "OTHER": 0,
+   "provenance_edges": 246
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 232,
+  "matched": 117,
+  "parented": 73,
+  "ambiguous_parents": 39,
+  "ambiguous_parent_versions": 1,
+  "root_declared_only": 0,
+  "unmatched": 80,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {
+   "rubygems": {
+    "matched": 117,
+    "parented": 73,
+    "ambiguous_parents": 39,
+    "ambiguous_parent_versions": 1,
+    "root_declared_only": 0,
+    "unmatched": 80
+   }
+  }
+ },
+ "sbom_total": 197,
+ "sbom_by_ecosystem": {
+  "rubygems": 197
+ },
+ "sbom_direct_transitive": {
+  "rubygems/Direct": 52,
+  "rubygems/Transitive": 145
+ },
+ "vulnerability_count": 226,
+ "heuristic_candidates": 0
+}

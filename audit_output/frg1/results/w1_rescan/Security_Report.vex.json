@@ -1,0 +1,189 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:287a427a-7ab4-4046-8843-161ae173d532",
+    "created": "2026-11-17T00:08:40.108944+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 2,
+    "status_counts": {
+      "under_investigation": 2
+    },
+    "risk_score": 40.5,
+    "executive_decision": "SECURITY_REVIEW_REQUIRED",
+    "release_decision": "SECURITY_REVIEW_REQUIRED",
+    "reachability_summary": {
+      "total_packages": 35,
+      "reachable_packages": 0,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 35,
+      "unknown_packages": 0,
+      "direct_reachable": 0,
+      "transitive_reachable": 0
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 2,
+      "known_age_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 2
+      },
+      "age_buckets": {
+        "AGING": 2
+      },
+      "patch_urgency_counts": {
+        "STANDARD": 2
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 2
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "known_epss_packages": 2,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "LOW_EXPLOIT_PROBABILITY": 2
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 2
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 2
+      },
+      "as_of": "2026-11-15",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "normalized_cve_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 2
+      },
+      "ransomware_use_counts": {
+        "Unknown": 2
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 2
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2026-4800",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "lodash",
+        "version": "4.17.21",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/lodash@4.17.21",
+        "purl": "pkg:npm/lodash@4.17.21"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-17T00:08:40.108778+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.02808,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 8.1,
+        "advisory_id": "GHSA-r5fr-rjxr-66jc",
+        "cve": "CVE-2026-4800",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_preferred_score": 8.1,
+        "fixed_in": "4.17.23, 4.18.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-4800",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/lodash@4.17.15",
+        "purl": "pkg:npm/lodash@4.17.15"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-17T00:08:40.108844+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.02808,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 8.1,
+        "advisory_id": "GHSA-r5fr-rjxr-66jc",
+        "cve": "CVE-2026-4800",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_preferred_score": 8.1,
+        "fixed_in": "4.17.19, 4.17.20, 4.17.21, 4.17.23, 4.18.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    dependencies:
+      palpha: 1.2.0
+
+packages:
+
+  palpha@1.2.0:
+    resolution: {integrity: sha512-aaaa}
+
+  pbeta@1.5.0:
+    resolution: {integrity: sha512-bbbb}
+
+  pgamma@2.3.4:
+    resolution: {integrity: sha512-cccc}
+
+snapshots:
+
+  palpha@1.2.0:
+    dependencies:
+      pbeta: 1.5.0
+
+  pbeta@1.5.0:
+    dependencies:
+      pgamma: 2.3.4
+
+  pgamma@2.3.4: {}

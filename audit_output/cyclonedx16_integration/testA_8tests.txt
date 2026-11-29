@@ -1,0 +1,100 @@
+FF..F.F.                                                                 [100%]
+================================== FAILURES ===================================
+______________ test_16_validates_offline_with_zero_http_attempts ______________
+
+    def test_16_validates_offline_with_zero_http_attempts():
+        with _NetworkGuard() as guard:
+            results = sc._cyclonedx_schema_check(_valid_doc(),
+                                                 target_versions=("1.6",))
+        entry = results.get("1.6", {})
+>       assert entry.get("valid") is True, entry
+E       AssertionError: {'errors': ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d'], 'valid': False}
+E       assert False is True
+E        +  where False = <built-in method get of dict object at 0x000001868CAD1240>('valid')
+E        +    where <built-in method get of dict object at 0x000001868CAD1240> = {'errors': ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d'], 'valid': False}.get
+
+tests\test_cyclonedx16_offline_schema.py:96: AssertionError
+______________ test_16_dns_failure_causes_no_skip_and_no_failure ______________
+
+    def test_16_dns_failure_causes_no_skip_and_no_failure():
+        # DNS/network failure must not degrade 1.6 validation at all: the
+        # result must be a definitive verdict (never a skip-shaped missing
+        # "valid" key, never a fetch-failure error).
+        with _NetworkGuard() as guard:
+            results = sc._cyclonedx_schema_check(_valid_doc(),
+                                                 target_versions=("1.6",))
+        entry = results.get("1.6", {})
+        assert "valid" in entry, f"skip-shaped result on network failure: {entry}"
+>       assert entry["valid"] is True, entry
+E       AssertionError: {'errors': ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d'], 'valid': False}
+E       assert False is True
+
+tests\test_cyclonedx16_offline_schema.py:110: AssertionError
+_________________ test_loaded_schema_is_exactly_cyclonedx_16 __________________
+
+    def test_loaded_schema_is_exactly_cyclonedx_16():
+        manifest = json.loads((VENDORED / "MANIFEST.json").read_text(
+            encoding="utf-8"))
+        assert manifest["schema_version"] == "1.6"
+        assert manifest["canonical_id"] == \
+            "http://cyclonedx.org/schema/bom-1.6.schema.json"
+>       loaded = sc._load_vendored_schema_16()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cyclonedx16_offline_schema.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+base_dir = None
+
+    def _load_vendored_schema_16(base_dir: Path | None = None) -> dict:
+        """Load the pinned CycloneDX 1.6 schema set, offline and hash-verified.
+    
+        Returns ``{"schema": <bom-1.6 dict>, "resources": {<id>: <schema dict>}}``
+        on success.  Any integrity or presence failure raises ``RuntimeError``
+        with an explicit message -- the schema is never fetched, never
+        substituted and never silently skipped.  ``base_dir`` exists for
+        integrity tests (tamper/missing scenarios) only.
+        """
+        import hashlib
+        import json
+        base = Path(base_dir) if base_dir is not None else _VENDORED_SCHEMA_DIR
+        manifest_path = base / "MANIFEST.json"
+        if not manifest_path.is_file():
+            raise RuntimeError(
+                f"vendored schema missing: MANIFEST.json not found under {base}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema_version") != "1.6":
+            raise RuntimeError(
+                f"schema identity failure: manifest declares "
+                f"{manifest.get('schema_version')!r}, expected '1.6'")
+        loaded: dict = {}
+        for name, meta in manifest.get("files", {}).items():
+            path = base / name
+            if not path.is_file():
+                raise RuntimeError(f"vendored schema missing: {path}")
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != meta.get("sha256"):
+>               raise RuntimeError(
+                    f"schema integrity failure: {name} sha256 {digest} != "
+                    f"pinned {meta.get('sha256')}")
+E               RuntimeError: schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d
+
+analysis\validation\sbom_conformance.py:81: RuntimeError
+________________ test_previously_valid_document_remains_valid _________________
+
+    def test_previously_valid_document_remains_valid():
+        with _NetworkGuard():
+            entry = sc._cyclonedx_schema_check(_valid_doc(),
+                                               target_versions=("1.6",))["1.6"]
+>       assert entry["valid"] is True, entry
+E       AssertionError: {'errors': ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d'], 'valid': False}
+E       assert False is True
+
+tests\test_cyclonedx16_offline_schema.py:196: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cyclonedx16_offline_schema.py::test_16_validates_offline_with_zero_http_attempts
+FAILED tests/test_cyclonedx16_offline_schema.py::test_16_dns_failure_causes_no_skip_and_no_failure
+FAILED tests/test_cyclonedx16_offline_schema.py::test_loaded_schema_is_exactly_cyclonedx_16
+FAILED tests/test_cyclonedx16_offline_schema.py::test_previously_valid_document_remains_valid
+4 failed, 4 passed in 1.05s

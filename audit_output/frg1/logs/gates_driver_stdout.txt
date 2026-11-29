@@ -1,0 +1,28 @@
+=== F-RG-1 targeted gates === 2026-11-17 05:36:13
+python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+
+--- gate 1: oracle two-direction -- REJECT (stored pre-fix payload)
+[PASS] oracle rejects pre-fix payload (exit 1) -- exit=1
+
+--- gate 2: oracle two-direction -- ACCEPT (fresh extraction)
+[PASS] oracle accepts post-state extraction (exit 0) -- exit=0
+
+--- gate 3: W1 expected-graph comparison (fresh synthetic-tree scan)
+[PASS] W1 43/43 -- TOTALS: {"expected": 43, "actual": 43, "correct": 43, "wrong": 0, "missing": 0, "invented": 0, "AMBIGUOUS": 3, "UNRESOLV
+
+--- gate 4: npm byte-stability (double-run + stored-artifact content)
+[PASS] npm double-run identical -- 3856 vs 3856 edges
+[PASS] npm deduped edge count == stored (1928) -- run=1928 stored=1928
+[PASS] npm fingerprint sets 1:1 -- run-only=0 stored-only=0
+[PASS] npm content byte-identical modulo source path -- 0 non-source field diffs across 1928 edges
+[PASS] npm canonical hash == 67e638d8 (stored order, stored path) -- hash=67e638d8
+
+--- gate 5: downstream zero leak (W1 + probe payloads)
+[PASS] W1 payload: 0 CDX gradle entries -- 0 entries
+[PASS] W1 payload: 0 SPDX gradle relationships -- 0 relationships
+  W1 gradle-source edges: 2 (fixture is (c)-free)
+[PASS] probe constraint edges unchanged -- [('UNRESOLVED', 'GRADLE_CONSTRAINT_ENTRY_NOT_DEPENDENCY')]
+  probe gradle-source edges: 2 (confidence: ['UNRESOLVED', 'VERIFIED'])
+
+=== gates complete ===
+ALL TARGETED GATES GREEN

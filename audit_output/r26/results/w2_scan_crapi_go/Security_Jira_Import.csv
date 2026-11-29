@@ -1,0 +1,2101 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,GENERIC_API_KEY_PASSWORD in deploy/k8s/base/chatbot/config.yaml:14,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:14
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in deploy/k8s/base/chatbot/config.yaml:20,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:20
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in deploy/k8s/base/chatbot/config.yaml:54,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:54
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,FLASK_DEBUG in services/chatbot/src/chatbot/app.py:39,"Flask debug=True exposes interactive debugger in production.
+
+Remediation: ['Disable debug mode in all non-development environments.', 'Use environment-specific configuration (DEBUG=False in production).', 'Ensure stack traces are not returned to end users.']
+
+Location: services/chatbot/src/chatbot/app.py:39
+
+CWE: CWE-215",Low,rsecopsx FLASK_DEBUG CWE-215,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/auth/middleware.py:74,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/auth/middleware.py:74
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/auth/middleware.py:107,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/auth/middleware.py:107
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/server.py:48,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/server.py:48
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/server.py:91,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/server.py:91
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/server.py:113,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/server.py:113
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/chatbot/src/mcpserver/server.py:153,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/chatbot/src/mcpserver/server.py:153
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,GO_TLS_INSECURE_SKIP_VERIFY in services/community/api/auth/token.go:56,"Enterprise static control matched: Go TLS InsecureSkipVerify true.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/community/api/auth/token.go:56
+
+CWE: CWE-295",Low,rsecopsx GO_TLS_INSECURE_SKIP_VERIFY CWE-295,,
+Bug,GO_UNBOUNDED_READALL in services/community/api/controllers/coupon_controller.go:33,"Enterprise static control matched: Go Unbounded io.ReadAll / ioutil.ReadAll.
+
+Remediation: ['Set explicit request/body/upload limits and operation timeouts at the server boundary.', 'For GraphQL or expensive queries, enforce depth/complexity limits before execution.', 'Stream large inputs where possible and rate-limit expensive operations; add tests for oversized and repeated requests.']
+
+Location: services/community/api/controllers/coupon_controller.go:33
+
+CWE: CWE-400",Low,rsecopsx GO_UNBOUNDED_READALL CWE-400,,
+Bug,GO_UNBOUNDED_READALL in services/community/api/controllers/coupon_controller.go:77,"Enterprise static control matched: Go Unbounded io.ReadAll / ioutil.ReadAll.
+
+Remediation: ['Set explicit request/body/upload limits and operation timeouts at the server boundary.', 'For GraphQL or expensive queries, enforce depth/complexity limits before execution.', 'Stream large inputs where possible and rate-limit expensive operations; add tests for oversized and repeated requests.']
+
+Location: services/community/api/controllers/coupon_controller.go:77
+
+CWE: CWE-400",Low,rsecopsx GO_UNBOUNDED_READALL CWE-400,,
+Bug,GO_UNBOUNDED_READALL in services/community/api/controllers/post_controller.go:36,"Enterprise static control matched: Go Unbounded io.ReadAll / ioutil.ReadAll.
+
+Remediation: ['Set explicit request/body/upload limits and operation timeouts at the server boundary.', 'For GraphQL or expensive queries, enforce depth/complexity limits before execution.', 'Stream large inputs where possible and rate-limit expensive operations; add tests for oversized and repeated requests.']
+
+Location: services/community/api/controllers/post_controller.go:36
+
+CWE: CWE-400",Low,rsecopsx GO_UNBOUNDED_READALL CWE-400,,
+Bug,GO_UNBOUNDED_READALL in services/community/api/controllers/post_controller.go:160,"Enterprise static control matched: Go Unbounded io.ReadAll / ioutil.ReadAll.
+
+Remediation: ['Set explicit request/body/upload limits and operation timeouts at the server boundary.', 'For GraphQL or expensive queries, enforce depth/complexity limits before execution.', 'Stream large inputs where possible and rate-limit expensive operations; add tests for oversized and repeated requests.']
+
+Location: services/community/api/controllers/post_controller.go:160
+
+CWE: CWE-400",Low,rsecopsx GO_UNBOUNDED_READALL CWE-400,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/community/api/router/routes.go:58,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/community/api/router/routes.go:58
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/community/api/router/routes.go:60,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/community/api/router/routes.go:60
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,GO_TLS_INSECURE_SKIP_VERIFY in services/community/api/server.go:47,"Enterprise static control matched: Go TLS InsecureSkipVerify true.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/community/api/server.go:47
+
+CWE: CWE-295",Low,rsecopsx GO_TLS_INSECURE_SKIP_VERIFY CWE-295,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:139,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:139
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:140,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:140
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:141,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:141
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:142,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:142
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:143,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:143
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:144,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:144
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/gateway-service/main.go:173,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/gateway-service/main.go:173
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/config/InitialDataConfig.java:113,"Java security API semantic finding: new Random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/config/InitialDataConfig.java:113
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,SPRING_SECURITY_CSRF_DISABLED in services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:98,"Enterprise static control matched: Spring Security CSRF Disabled.
+
+Remediation: ['Do not globally disable CSRF for browser-based sessions.', 'Enable CSRF for state-changing endpoints or implement stateless token controls.', 'Avoid broad anyRequest().permitAll().', 'Add tests for unauthenticated state-changing requests.']
+
+Location: services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:98
+
+CWE: CWE-352",Low,rsecopsx SPRING_SECURITY_CSRF_DISABLED CWE-352,,
+Bug,SPRING_PERMITALL_BROAD_MATCHER in services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:81,"Enterprise static control matched: Spring Security Broad permitAll Exposure.
+
+Remediation: ['Do not globally disable CSRF for browser-based sessions.', 'Enable CSRF for state-changing endpoints or implement stateless token controls.', 'Avoid broad anyRequest().permitAll().', 'Add tests for unauthenticated state-changing requests.']
+
+Location: services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:81
+
+CWE: CWE-284",Low,rsecopsx SPRING_PERMITALL_BROAD_MATCHER CWE-284,,
+Bug,SPRING_PERMITALL_BROAD_MATCHER in services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:87,"Enterprise static control matched: Spring Security Broad permitAll Exposure.
+
+Remediation: ['Do not globally disable CSRF for browser-based sessions.', 'Enable CSRF for state-changing endpoints or implement stateless token controls.', 'Avoid broad anyRequest().permitAll().', 'Add tests for unauthenticated state-changing requests.']
+
+Location: services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java:87
+
+CWE: CWE-284",Low,rsecopsx SPRING_PERMITALL_BROAD_MATCHER CWE-284,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/AuthController.java:126,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:126
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/AuthController.java:141,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:141
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/AuthController.java:157,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:157
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/AuthController.java:199,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:199
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:22,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:22
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:45,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:45
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:55,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:55
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:56,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:56
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:59,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:59
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:114,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:114
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:126,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:126
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:127,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:127
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:128,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:128
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:129,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:129
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:130,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:130
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:132,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:132
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:141,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:141
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:142,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:142
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:143,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:143
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:144,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:144
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:145,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:145
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:146,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:146
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:147,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:147
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:149,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:149
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:157,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:157
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:158,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:158
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:159,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:159
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:160,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:160
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:169,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:169
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:170,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:170
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:171,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:171
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:172,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:172
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:180,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:180
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:181,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:181
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:184,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:184
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:186,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:186
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/AuthController.java:191,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/AuthController.java:191
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/ChangeEmailController.java:59,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangeEmailController.java:59
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:44,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:44
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:44,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:44
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:45,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:45
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:47,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:47
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:48,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:48
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:49,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:49
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:50,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:50
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:51,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ChangePhoneController.java:51
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:48,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:48
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:56,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:56
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:19,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:19
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:39,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:39
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:58,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:58
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:60,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ManagementControlller.java:60
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/ProfileController.java:95,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/ProfileController.java:95
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in services/identity/src/main/java/com/crapi/controller/UserController.java:58,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:58
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:21,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:21
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:58,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:58
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:59,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:59
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:60,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:60
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:63,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:63
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:64,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:64
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:65,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:65
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/identity/src/main/java/com/crapi/controller/UserController.java:67,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/identity/src/main/java/com/crapi/controller/UserController.java:67
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,TAINT_SPRING_QUERY_INJECTION in services/identity/src/main/java/com/crapi/repository/ChangeEmailRepository.java:19,"Source-to-sink indicator: Request reaches JpaRepository near the same function/block.
+
+Remediation: ['Use parameter binding in @Query/HQL/JPQL.', 'Do not concatenate user input into query strings.', 'Prefer derived query methods or Criteria API with parameters.', 'Add injection tests for repository methods.']
+
+Location: services/identity/src/main/java/com/crapi/repository/ChangeEmailRepository.java:19
+
+CWE: CWE-89",Low,rsecopsx TAINT_SPRING_QUERY_INJECTION CWE-89,,
+Bug,TAINT_SPRING_QUERY_INJECTION in services/identity/src/main/java/com/crapi/repository/ChangePhoneRepository.java:5,"Source-to-sink indicator: Request reaches JpaRepository near the same function/block.
+
+Remediation: ['Use parameter binding in @Query/HQL/JPQL.', 'Do not concatenate user input into query strings.', 'Prefer derived query methods or Criteria API with parameters.', 'Add injection tests for repository methods.']
+
+Location: services/identity/src/main/java/com/crapi/repository/ChangePhoneRepository.java:5
+
+CWE: CWE-89",Low,rsecopsx TAINT_SPRING_QUERY_INJECTION CWE-89,,
+Bug,JAVA_TLS_TRUST_BYPASS in services/identity/src/main/java/com/crapi/service/Impl/VehicleOwnershipServiceImpl.java:29,"Enterprise static control matched: Java TLS TrustManager / HostnameVerifier Bypass.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/VehicleOwnershipServiceImpl.java:29
+
+CWE: CWE-295",Low,rsecopsx JAVA_TLS_TRUST_BYPASS CWE-295,,
+Bug,JAVA_TLS_TRUST_BYPASS in services/identity/src/main/java/com/crapi/service/Impl/VehicleOwnershipServiceImpl.java:74,"Enterprise static control matched: Java TLS TrustManager / HostnameVerifier Bypass.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/VehicleOwnershipServiceImpl.java:74
+
+CWE: CWE-295",Low,rsecopsx JAVA_TLS_TRUST_BYPASS CWE-295,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:92,"Java security API semantic finding: Random random =.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:92
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:178,"Java security API semantic finding: Random random =.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:178
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:261,"Java security API semantic finding: Random random =.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/VehicleServiceImpl.java:261
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/utils/GenerateVIN.java:28,"Java security API semantic finding: new Random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/utils/GenerateVIN.java:28
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/utils/GenerateVIN.java:32,"Java security API semantic finding: new Random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/utils/GenerateVIN.java:32
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/utils/EmailTokenGenerator.java:36,"Java security API semantic finding: Math.random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/utils/EmailTokenGenerator.java:36
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/utils/EmailTokenGenerator.java:42,"Java security API semantic finding: Math.random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/utils/EmailTokenGenerator.java:42
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_J2_WEAK_RANDOM in services/identity/src/main/java/com/crapi/utils/OTPGenerator.java:39,"Java security API semantic finding: Math.random(.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/utils/OTPGenerator.java:39
+
+CWE: CWE-330",Medium,rsecopsx JAVA_J2_WEAK_RANDOM CWE-330,,
+Bug,JAVA_JNDI_LOG4SHELL_LOOKUP in services/identity/src/test/java/com/crapi/service/Impl/UserServiceImplTest.java:166,"Enterprise static control matched: JNDI / Log4Shell-style Lookup Pattern.
+
+Remediation: ['Remove user-controlled JNDI lookups.', 'Disable remote JNDI class loading and restrict providers.', 'Patch Log4j/JNDI-capable libraries.', 'Block LDAP/RMI egress where not required.']
+
+Location: services/identity/src/test/java/com/crapi/service/Impl/UserServiceImplTest.java:166
+
+CWE: CWE-917",Low,rsecopsx JAVA_JNDI_LOG4SHELL_LOOKUP CWE-917,,
+Bug,GENERIC_API_KEY_PASSWORD in services/web/src/constants/APIConstant.ts:41,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: services/web/src/constants/APIConstant.ts:41
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in services/web/src/constants/APIConstant.ts:42,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: services/web/src/constants/APIConstant.ts:42
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in services/web/src/constants/actionTypes.ts:21,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: services/web/src/constants/actionTypes.ts:21
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in services/web/src/constants/actionTypes.ts:28,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: services/web/src/constants/actionTypes.ts:28
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/workshop/core/management/commands/seed_database.py:220,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/workshop/core/management/commands/seed_database.py:220
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,TAINT_MASS_ASSIGNMENT in services/workshop/crapi/mechanic/tests.py:189,"Source-to-sink indicator: body reaches create( near the same function/block.
+
+Remediation: ['Bind request bodies to explicit DTOs, not persistence/domain entities.', 'Use allow-listed fields and validation annotations.', 'Reject privileged fields such as role, tenantId, isAdmin, status.']
+
+Location: services/workshop/crapi/mechanic/tests.py:189
+
+CWE: CWE-915",Low,rsecopsx TAINT_MASS_ASSIGNMENT CWE-915,,
+Bug,DJANGO_CSRF_EXEMPT in services/workshop/crapi/mechanic/views.py:54,"Enterprise static control matched: Django View Exempted from CSRF Protection.
+
+Remediation: ['Do not globally disable CSRF for browser-based sessions.', 'Enable CSRF for state-changing endpoints or implement stateless token controls.', 'Avoid broad anyRequest().permitAll().', 'Add tests for unauthenticated state-changing requests.']
+
+Location: services/workshop/crapi/mechanic/views.py:54
+
+CWE: CWE-352",Medium,rsecopsx DJANGO_CSRF_EXEMPT CWE-352,,
+Bug,PY_IDOR_OBJECT_FETCH in services/workshop/crapi/mechanic/views.py:235,"Enterprise static control matched: Python ORM Object Fetch by Request-Supplied ID Without Ownership Check.
+
+Remediation: ['Authorize every resolver at object level.', 'Verify owner and tenant before returning repository results.', 'Add query tests for cross-user and cross-tenant IDs.']
+
+Location: services/workshop/crapi/mechanic/views.py:235
+
+CWE: CWE-639",Low,rsecopsx PY_IDOR_OBJECT_FETCH CWE-639,,
+Bug,TAINT_PATH_TRAVERSAL in services/workshop/crapi/mechanic/views.py:424,"Taint flow: request.GET['report_id'] -> report_id -> os.path.join
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: services/workshop/crapi/mechanic/views.py:424
+
+CWE: CWE-22",Medium,rsecopsx TAINT_PATH_TRAVERSAL CWE-22,,
+Bug,TAINT_PATH_TRAVERSAL in services/workshop/crapi/mechanic/views.py:428,"Taint flow: request.GET['report_id'] -> report_id -> report_filepath -> open
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: services/workshop/crapi/mechanic/views.py:428
+
+CWE: CWE-22",Medium,rsecopsx TAINT_PATH_TRAVERSAL CWE-22,,
+Bug,TAINT_MASS_ASSIGNMENT in services/workshop/crapi/merchant/tests.py:62,"Source-to-sink indicator: body reaches user near the same function/block.
+
+Remediation: ['Bind request bodies to explicit DTOs, not persistence/domain entities.', 'Use allow-listed fields and validation annotations.', 'Reject privileged fields such as role, tenantId, isAdmin, status.']
+
+Location: services/workshop/crapi/merchant/tests.py:62
+
+CWE: CWE-915",Low,rsecopsx TAINT_MASS_ASSIGNMENT CWE-915,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/workshop/crapi/merchant/views.py:91,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/workshop/crapi/merchant/views.py:91
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,TAINT_SSRF_EXPANDED in services/workshop/crapi/merchant/views.py:87,"Source-to-sink indicator: request.META reaches requests.get( near the same function/block.
+
+Remediation: ['Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.', 'Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.', 'Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.', 'Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.', 'Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses.']
+
+Location: services/workshop/crapi/merchant/views.py:87
+
+CWE: CWE-918",Medium,rsecopsx TAINT_SSRF_EXPANDED CWE-918,,
+Bug,PY_SQL_INTERPOLATED_QUERY in services/workshop/crapi/shop/tests.py:166,"Taint flow: SQL statement text built by concatenation interpolation of non-request value(s): self -- the value crosses a function boundary, so no intra-procedural taint row can see it
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: services/workshop/crapi/shop/tests.py:166
+
+CWE: CWE-89",Medium,rsecopsx PY_SQL_INTERPOLATED_QUERY CWE-89,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in services/workshop/crapi/shop/urls.py:30,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: services/workshop/crapi/shop/urls.py:30
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/workshop/crapi/shop/views.py:148,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/workshop/crapi/shop/views.py:148
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,PY_IDOR_OBJECT_FETCH in services/workshop/crapi/shop/views.py:193,"Enterprise static control matched: Python ORM Object Fetch by Request-Supplied ID Without Ownership Check.
+
+Remediation: ['Authorize every resolver at object level.', 'Verify owner and tenant before returning repository results.', 'Add query tests for cross-user and cross-tenant IDs.']
+
+Location: services/workshop/crapi/shop/views.py:193
+
+CWE: CWE-639",Low,rsecopsx PY_IDOR_OBJECT_FETCH CWE-639,,
+Bug,TAINT_SQL_INJECTION in services/workshop/crapi/shop/views.py:388,"Taint flow: request.data -> coupon_request_body -> cursor.execute
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: services/workshop/crapi/shop/views.py:388
+
+CWE: CWE-89",Medium,rsecopsx TAINT_SQL_INJECTION CWE-89,,
+Bug,PY_SQL_INTERPOLATED_QUERY in services/workshop/crapi/shop/views.py:389,"Taint flow: SQL statement text built by concatenation interpolation of non-request value(s): str, user -- the value crosses a function boundary, so no intra-procedural taint row can see it
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: services/workshop/crapi/shop/views.py:389
+
+CWE: CWE-89",Medium,rsecopsx PY_SQL_INTERPOLATED_QUERY CWE-89,,
+Bug,TAINT_MASS_ASSIGNMENT in services/workshop/crapi/shop/views.py:96,"Source-to-sink indicator: body reaches user near the same function/block.
+
+Remediation: ['Bind request bodies to explicit DTOs, not persistence/domain entities.', 'Use allow-listed fields and validation annotations.', 'Reject privileged fields such as role, tenantId, isAdmin, status.']
+
+Location: services/workshop/crapi/shop/views.py:96
+
+CWE: CWE-915",Low,rsecopsx TAINT_MASS_ASSIGNMENT CWE-915,,
+Bug,GENERIC_API_KEY_PASSWORD in services/workshop/crapi_site/settings.py:68,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: services/workshop/crapi_site/settings.py:68
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,PY_TLS_CERT_VALIDATION_DISABLED in services/workshop/utils/jwt.py:54,"Enterprise static control matched: Python TLS Certificate Validation Disabled.
+
+Remediation: ['Never disable certificate or hostname validation.', 'Use platform trust stores and certificate pinning where appropriate.', 'Fail closed on TLS validation errors.']
+
+Location: services/workshop/utils/jwt.py:54
+
+CWE: CWE-295",Low,rsecopsx PY_TLS_CERT_VALIDATION_DISABLED CWE-295,,
+Bug,TAINT_SSRF_EXPANDED in services/workshop/utils/jwt.py:53,"Source-to-sink indicator: request.META reaches requests.post( near the same function/block.
+
+Remediation: ['Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.', 'Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.', 'Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.', 'Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.', 'Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses.']
+
+Location: services/workshop/utils/jwt.py:53
+
+CWE: CWE-918",Medium,rsecopsx TAINT_SSRF_EXPANDED CWE-918,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/api-gateway-service/deployment.yaml:25,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/api-gateway-service/deployment.yaml:25
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/api-gateway-service/deployment.yaml:25,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/api-gateway-service/deployment.yaml:25
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/api-gateway-service/deployment.yaml:25,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/api-gateway-service/deployment.yaml:25
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/api-gateway-service/deployment.yaml:25,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/api-gateway-service/deployment.yaml:25
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/api-gateway-service/deployment.yaml:25,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/api-gateway-service/deployment.yaml:25
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/chatbot/deployment.yaml:49,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chatbot/deployment.yaml:49
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/chatbot/deployment.yaml:49,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chatbot/deployment.yaml:49
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/chatbot/deployment.yaml:49,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chatbot/deployment.yaml:49
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/chatbot/deployment.yaml:49,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/chatbot/deployment.yaml:49
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/chatbot/deployment.yaml:49,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chatbot/deployment.yaml:49
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/chromadb/statefulset.yaml:23,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chromadb/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/chromadb/statefulset.yaml:23,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chromadb/statefulset.yaml:23
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/chromadb/statefulset.yaml:23,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chromadb/statefulset.yaml:23
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/chromadb/statefulset.yaml:23,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/chromadb/statefulset.yaml:23
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/chromadb/statefulset.yaml:23,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/chromadb/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/community/deployment.yaml:46,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/community/deployment.yaml:46
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/community/deployment.yaml:46,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/community/deployment.yaml:46
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/community/deployment.yaml:46,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/community/deployment.yaml:46
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/community/deployment.yaml:46,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/community/deployment.yaml:46
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/community/deployment.yaml:46,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/community/deployment.yaml:46
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/identity/deployment.yaml:41,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/identity/deployment.yaml:41
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/identity/deployment.yaml:41,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/identity/deployment.yaml:41
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/identity/deployment.yaml:41,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/identity/deployment.yaml:41
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/identity/deployment.yaml:41,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/identity/deployment.yaml:41
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/identity/deployment.yaml:41,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/identity/deployment.yaml:41
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_RUN_AS_ROOT in deploy/helm/templates/mailhog/deployment.yaml:29,"Container is explicitly configured to run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:29
+
+CWE: CWE-250",Medium,rsecopsx K8S_RUN_AS_ROOT CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/mailhog/deployment.yaml:32,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:32
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/mailhog/deployment.yaml:32,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:32
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/mailhog/deployment.yaml:32,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:32
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/mailhog/deployment.yaml:32,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:32
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/mailhog/deployment.yaml:32,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mailhog/deployment.yaml:32
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/mongodb/statefulset.yaml:23,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mongodb/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/mongodb/statefulset.yaml:23,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mongodb/statefulset.yaml:23
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/mongodb/statefulset.yaml:23,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mongodb/statefulset.yaml:23
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/mongodb/statefulset.yaml:23,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/mongodb/statefulset.yaml:23
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/mongodb/statefulset.yaml:23,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/mongodb/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/postgres/statefulset.yaml:23,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/postgres/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/postgres/statefulset.yaml:23,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/postgres/statefulset.yaml:23
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/postgres/statefulset.yaml:23,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/postgres/statefulset.yaml:23
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/postgres/statefulset.yaml:23,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/postgres/statefulset.yaml:23
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/postgres/statefulset.yaml:23,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/postgres/statefulset.yaml:23
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/web/deployment.yaml:22,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/web/deployment.yaml:22
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/web/deployment.yaml:22,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/web/deployment.yaml:22
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/web/deployment.yaml:22,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/web/deployment.yaml:22
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/web/deployment.yaml:22,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/web/deployment.yaml:22
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/web/deployment.yaml:22,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/web/deployment.yaml:22
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/helm/templates/workshop/deployment.yaml:39,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/workshop/deployment.yaml:39
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/helm/templates/workshop/deployment.yaml:39,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/workshop/deployment.yaml:39
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/helm/templates/workshop/deployment.yaml:39,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/workshop/deployment.yaml:39
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/helm/templates/workshop/deployment.yaml:39,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/helm/templates/workshop/deployment.yaml:39
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/helm/templates/workshop/deployment.yaml:39,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/templates/workshop/deployment.yaml:39
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_IMAGE_PULL_ALWAYS in deploy/k8s/base/chatbot/deployment.yaml:18,"ImagePullPolicy Always can introduce uncontrolled image drift.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:18
+
+CWE: CWE-1104",Low,rsecopsx K8S_IMAGE_PULL_ALWAYS CWE-1104,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/chatbot/deployment.yaml:17,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:17
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/chatbot/deployment.yaml:16,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/chatbot/deployment.yaml:16,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:16
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/chatbot/deployment.yaml:16,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:16
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/chatbot/deployment.yaml:16,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/chromadb/statefulset.yaml:20,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:20
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/chromadb/statefulset.yaml:19,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:19
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/chromadb/statefulset.yaml:19,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:19
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/k8s/base/chromadb/statefulset.yaml:19,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:19
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/chromadb/statefulset.yaml:19,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:19
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/chromadb/statefulset.yaml:19,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chromadb/statefulset.yaml:19
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/community/deployment.yaml:36,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/deployment.yaml:36
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/community/deployment.yaml:35,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/deployment.yaml:35
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/community/deployment.yaml:35,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/deployment.yaml:35
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/community/deployment.yaml:35,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/community/deployment.yaml:35
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/community/deployment.yaml:35,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/deployment.yaml:35
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/gateway-service/deployment.yaml:17,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/gateway-service/deployment.yaml:17
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/gateway-service/deployment.yaml:16,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/gateway-service/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/gateway-service/deployment.yaml:16,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/gateway-service/deployment.yaml:16
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/gateway-service/deployment.yaml:16,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/gateway-service/deployment.yaml:16
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/gateway-service/deployment.yaml:16,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/gateway-service/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/identity/deployment.yaml:28,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:28
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/identity/deployment.yaml:27,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:27
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/identity/deployment.yaml:27,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:27
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/identity/deployment.yaml:27,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:27
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/identity/deployment.yaml:27,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:27
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_IMAGE_PULL_ALWAYS in deploy/k8s/base/mailhog/deployment.yaml:26,"ImagePullPolicy Always can introduce uncontrolled image drift.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:26
+
+CWE: CWE-1104",Low,rsecopsx K8S_IMAGE_PULL_ALWAYS CWE-1104,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/mailhog/deployment.yaml:25,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:25
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/mailhog/deployment.yaml:24,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:24
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/mailhog/deployment.yaml:24,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:24
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/mailhog/deployment.yaml:24,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:24
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/mailhog/deployment.yaml:24,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mailhog/deployment.yaml:24
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/mongodb/statefulset.yaml:17,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mongodb/statefulset.yaml:17
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/mongodb/statefulset.yaml:17,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mongodb/statefulset.yaml:17
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/k8s/base/mongodb/statefulset.yaml:17,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mongodb/statefulset.yaml:17
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/mongodb/statefulset.yaml:17,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/mongodb/statefulset.yaml:17
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/mongodb/statefulset.yaml:17,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mongodb/statefulset.yaml:17
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/postgres/statefulset.yaml:17,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/postgres/statefulset.yaml:17
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/postgres/statefulset.yaml:17,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/postgres/statefulset.yaml:17
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in deploy/k8s/base/postgres/statefulset.yaml:17,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/postgres/statefulset.yaml:17
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/postgres/statefulset.yaml:17,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/postgres/statefulset.yaml:17
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/postgres/statefulset.yaml:17,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/postgres/statefulset.yaml:17
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/web/deployment.yaml:17,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/web/deployment.yaml:17
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/web/deployment.yaml:16,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/web/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/web/deployment.yaml:16,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/web/deployment.yaml:16
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/web/deployment.yaml:16,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/web/deployment.yaml:16
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/web/deployment.yaml:16,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/web/deployment.yaml:16
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_LATEST_IMAGE_TAG in deploy/k8s/base/workshop/deployment.yaml:30,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/deployment.yaml:30
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in deploy/k8s/base/workshop/deployment.yaml:29,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/deployment.yaml:29
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in deploy/k8s/base/workshop/deployment.yaml:29,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/deployment.yaml:29
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in deploy/k8s/base/workshop/deployment.yaml:29,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: deploy/k8s/base/workshop/deployment.yaml:29
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in deploy/k8s/base/workshop/deployment.yaml:29,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/deployment.yaml:29
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,DOCKER_MISSING_USER in services/chatbot/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/chatbot/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in services/community/Dockerfile:15,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/community/Dockerfile:15
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/community/Dockerfile:15,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/community/Dockerfile:15
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in services/gateway-service/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/gateway-service/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/gateway-service/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/gateway-service/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in services/identity/Dockerfile:15,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/Dockerfile:15
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/identity/Dockerfile:15,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/Dockerfile:15
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/mailhog/Dockerfile:4,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/mailhog/Dockerfile:4
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in services/web/Dockerfile:16,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/web/Dockerfile:16
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/web/Dockerfile:16,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/web/Dockerfile:16
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in services/workshop/Dockerfile:15,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/workshop/Dockerfile:15
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in services/workshop/Dockerfile:15,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/workshop/Dockerfile:15
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:6,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:6
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:16,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:16
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:26,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:26
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:36,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:36
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:46,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:46
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:56,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:56
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:66,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:66
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:76,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:76
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:86,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:86
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in deploy/docker/docker-compose.minimal.yml:96,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.minimal.yml:96
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_HARDCODED_SECRET in deploy/docker/docker-compose.yml:15,"A service environment variable carries a literal secret value instead of a runtime reference.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:15
+
+CWE: CWE-798",High,rsecopsx COMPOSE_HARDCODED_SECRET CWE-798,,
+Bug,COMPOSE_HARDCODED_SECRET in deploy/docker/docker-compose.yml:52,"A service environment variable carries a literal secret value instead of a runtime reference.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:52
+
+CWE: CWE-798",High,rsecopsx COMPOSE_HARDCODED_SECRET CWE-798,,
+Bug,COMPOSE_HARDCODED_SECRET in deploy/docker/docker-compose.yml:54,"A service environment variable carries a literal secret value instead of a runtime reference.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:54
+
+CWE: CWE-798",High,rsecopsx COMPOSE_HARDCODED_SECRET CWE-798,,
+Bug,COMPOSE_UNPINNED_IMAGE in deploy/docker/docker-compose.yml:220,"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:220
+
+CWE: CWE-1104",Low,rsecopsx COMPOSE_UNPINNED_IMAGE CWE-1104,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in .github/workflows/pr-build.yml:257,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/pr-build.yml:257
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in services/chatbot/src/chatbot/agent_utils.py:4,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/agent_utils.py:4
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in services/chatbot/src/chatbot/chat_api.py:35,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/chat_api.py:35
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in services/chatbot/src/chatbot/extensions.py:1,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/extensions.py:1
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in services/chatbot/src/chatbot/langgraph_agent.py:4,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/langgraph_agent.py:4
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in services/chatbot/src/chatbot/langgraph_agent.py:153,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/langgraph_agent.py:153
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in services/chatbot/src/chatbot/mcp_client.py:1,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/mcp_client.py:1
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in services/chatbot/src/chatbot/retriever_utils.py:4,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/retriever_utils.py:4
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in services/chatbot/src/chatbot/session_service.py:31,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/session_service.py:31
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,AUTONOMOUS_TOOL_EXECUTION in services/identity/src/main/java/com/crapi/service/Impl/ProfileServiceImpl.java:244,"Agent or LLM workflow can invoke tools such as shell, file, browser, network, or deployment actions without sufficient approval or restriction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/java/com/crapi/service/Impl/ProfileServiceImpl.java:244
+
+CWE: CWE-78",Low,rsecopsx AUTONOMOUS_TOOL_EXECUTION CWE-78,,
+Bug,PROMPT_RESPONSE_LOGGING_SENSITIVE_DATA in services/web/src/components/bot/Bot.tsx:97,"Prompts or responses may be logged with secrets, credentials, tokens, or sensitive data.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/web/src/components/bot/Bot.tsx:97
+
+CWE: CWE-532",Low,rsecopsx PROMPT_RESPONSE_LOGGING_SENSITIVE_DATA CWE-532,,
+Bug,API_PAYMENT_DUPLICATE_ACTION in services/gateway-service/main.go:173,"Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: services/gateway-service/main.go:173
+
+CWE: CWE-770",Medium,rsecopsx API_PAYMENT_DUPLICATE_ACTION CWE-770,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/docker/docker-compose.yml:264,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:264
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/docker/docker-compose.yml:286,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/docker/docker-compose.yml:286
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:127,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:127
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:128,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:128
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:260,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:260
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:337,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:337
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:382,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:382
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/helm/values.yaml:26,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/helm/values.yaml:26
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/chatbot/config.yaml:14,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:14
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/chatbot/config.yaml:20,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:20
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/chatbot/config.yaml:54,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/chatbot/config.yaml:54
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/community/config.yaml:11,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/config.yaml:11
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/community/config.yaml:17,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/community/config.yaml:17
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/identity/config.yaml:11,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/config.yaml:11
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/identity/deployment.yaml:25,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/identity/deployment.yaml:25
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/mongodb/config.yaml:9,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/mongodb/config.yaml:9
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/postgres/config.yaml:9,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/postgres/config.yaml:9
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/workshop/config.yaml:12,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/config.yaml:12
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in deploy/k8s/base/workshop/config.yaml:18,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: deploy/k8s/base/workshop/config.yaml:18
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in services/chatbot/certs/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/certs/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,STRUCTURED_CONNECTION_CREDENTIAL in services/chatbot/src/chatbot/dbconnections.py:9,"Potential credential embedded in connection uri detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/chatbot/src/chatbot/dbconnections.py:9
+
+CWE: CWE-798",Low,rsecopsx STRUCTURED_CONNECTION_CREDENTIAL CWE-798,,
+Bug,STRUCTURED_CONNECTION_CREDENTIAL in services/community/api/config/Initialize_mongo.go:33,"Potential credential embedded in connection uri detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/community/api/config/Initialize_mongo.go:33
+
+CWE: CWE-798",Low,rsecopsx STRUCTURED_CONNECTION_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in services/community/certs/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/community/certs/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in services/docker-database.yml:21,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/docker-database.yml:21
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in services/docker-database.yml:36,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/docker-database.yml:36
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in services/gateway-service/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/gateway-service/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in services/identity/src/main/resources/application.properties:49,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/resources/application.properties:49
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in services/identity/src/main/resources/certs/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/identity/src/main/resources/certs/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,PEM_PRIVATE_KEY in services/web/certs/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/web/certs/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,PEM_PRIVATE_KEY in services/workshop/certs/server.key:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: services/workshop/certs/server.key:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,

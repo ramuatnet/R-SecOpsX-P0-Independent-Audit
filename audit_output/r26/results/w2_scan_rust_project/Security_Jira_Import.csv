@@ -1,0 +1,43 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,RUST_HARDCODED_CREDENTIAL in src/engine.rs:23,"Enterprise static control matched: Rust Hardcoded Credential in String Binding.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/engine.rs:23
+
+CWE: CWE-798",Low,rsecopsx RUST_HARDCODED_CREDENTIAL CWE-798,,
+Bug,RUST_HARDCODED_CREDENTIAL in src/engine.rs:24,"Enterprise static control matched: Rust Hardcoded Credential in String Binding.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/engine.rs:24
+
+CWE: CWE-798",Low,rsecopsx RUST_HARDCODED_CREDENTIAL CWE-798,,
+Bug,EVAL_CALL in src/config.rs:105,"eval() executes arbitrary code.
+
+Remediation: ['Never use eval() or exec() on user-controlled input.', 'Use ast.literal_eval() for safe data parsing.', 'Refactor to use safe alternatives for any dynamic evaluation.']
+
+Location: src/config.rs:105
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,RUST_HARDCODED_CREDENTIAL in src/config.rs:13,"Enterprise static control matched: Rust Hardcoded Credential in String Binding.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/config.rs:13
+
+CWE: CWE-798",Low,rsecopsx RUST_HARDCODED_CREDENTIAL CWE-798,,
+Bug,RUST_HARDCODED_CREDENTIAL in src/config.rs:16,"Enterprise static control matched: Rust Hardcoded Credential in String Binding.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/config.rs:16
+
+CWE: CWE-798",Low,rsecopsx RUST_HARDCODED_CREDENTIAL CWE-798,,
+Bug,RUST_HARDCODED_CREDENTIAL in src/spans.rs:32,"Enterprise static control matched: Rust Hardcoded Credential in String Binding.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/spans.rs:32
+
+CWE: CWE-798",Low,rsecopsx RUST_HARDCODED_CREDENTIAL CWE-798,,

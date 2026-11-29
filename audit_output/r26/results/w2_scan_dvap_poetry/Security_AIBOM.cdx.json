@@ -1,0 +1,1109 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d4dc3bda-0bde-43ac-b0bf-8408e0838fae",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T01:56:11Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:1:HuggingFace Transformers",
+      "name": "HuggingFace Transformers",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "HuggingFace"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\backend\\app\\data\\labs\\01_prompt_injection.json"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "22"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate model provenance, license, unsafe model loading, and dependency trust."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "HuggingFace Transformers model library.",
+      "purl": "pkg:pypi/transformers",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/huggingface/transformers"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:2:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\docker-compose.yml"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "62"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:3:DeepSeek AI",
+      "name": "DeepSeek AI",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "DeepSeek"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\frontend\\src\\hooks\\useModels.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "21"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate data residency, vendor governance, and sensitive data handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "DeepSeek LLM API.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://api.deepseek.com"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:4:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\ai-banking-platform\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:5:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\ai-developer-platform\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:6:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\ai-healthcare\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:7:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\autonomous-agent\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:8:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\browser-agent-security\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:9:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\data-exfiltration\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:10:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\memory-poisoning\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:11:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\multi-agent-security\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:12:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\multi-tenant-saas\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "15"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:13:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\prompt-injection\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:14:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\rag-poisoning\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "13"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:15:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\DVAP-main\\labs\\tool-output-injection\\app.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "13"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    }
+  ]
+}

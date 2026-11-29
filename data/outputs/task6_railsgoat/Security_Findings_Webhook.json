@@ -1,0 +1,415 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-11T21:52:00.754706Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\railsgoat-main",
+    "name": "railsgoat-main"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 22,
+    "by_severity": {
+      "Low": 10,
+      "Medium": 12
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "d08dc860-d95e-501e-b8de-5b3cd5b795d5",
+      "rule_id": "NODE_UNSAFE_EVAL_VM_FUNCTION",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/assets/javascripts/bootstrap-editable.min.js",
+      "line": 5,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1733e387-a9a4-544e-94b0-caf94d57aab6",
+      "rule_id": "NODE_UNSAFE_EVAL_VM_FUNCTION",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/assets/javascripts/jquery.min.js",
+      "line": 2,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "be4f55b9-067f-5f28-8429-9d9f1ab0e673",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/assets/javascripts/jquery.snippet.js",
+      "line": 737,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fcfdc5be-233f-5064-a6cf-0d5bad3145ce",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/assets/javascripts/jsapi.js",
+      "line": 8,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "const API_KEY = \"hard-coded credential\";",
+        "after": "const API_KEY = process.env.API_KEY;",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Rotate the exposed credential after extraction.",
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "8f381ecb-18e7-5cc0-8ef3-ff00a364d4cb",
+      "rule_id": "NODE_UNSAFE_EVAL_VM_FUNCTION",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/assets/javascripts/jsapi.js",
+      "line": 17,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "52258c13-5e53-5453-8687-10781db37f21",
+      "rule_id": "RUBY_RAILS_SECRET_TOKEN",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "config/initializers/secret_token.rb",
+      "line": 8,
+      "description": "Enterprise static control matched: Rails Hardcoded Secret Key Base.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6ce17f65-c071-564c-a76c-1601bbf43641",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 10,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1e08a88f-f262-509c-901a-c2e4056cb9a2",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 19,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "31cabc82-08ec-52df-9cf8-a272c1487d10",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 28,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eada446e-6d24-5496-bbd1-94412743db03",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 37,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "993f540d-0d2c-59af-b122-37f7c19b5f41",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 46,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d9c7eb3f-a592-59bf-918b-76e90bd3d8b5",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 55,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2af0ad16-61ce-5f4c-af80-ec4b8deed27e",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "db/seeds.rb",
+      "line": 64,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "15b45221-e2ba-51b1-a90e-9b831b64bdaf",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "spec/vulnerabilities/mass_assignment_spec.rb",
+      "line": 31,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5924d450-4c43-52b8-9b55-f425500c77ac",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f4b05444-9f64-5781-b32a-a793f5ab2fb9",
+      "rule_id": "DOCKER_ADD_VS_COPY",
+      "vuln_type": "docker_add_vs_copy",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile",
+      "line": 5,
+      "description": "ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ff656042-71e3-52b6-8c3a-4b877a80f4d7",
+      "rule_id": "DOCKER_ADD_VS_COPY",
+      "vuln_type": "docker_add_vs_copy",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile",
+      "line": 6,
+      "description": "ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "64ab20b0-112b-5f98-a347-0bbad9848c0d",
+      "rule_id": "DOCKER_ADD_VS_COPY",
+      "vuln_type": "docker_add_vs_copy",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile",
+      "line": 9,
+      "description": "ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "bd4174d8-02c2-5c78-a35e-ddefe4f31b09",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "openshift-configs/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6b03d6ba-5fcd-5356-ad97-3a0e1f07edac",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 3,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "262827d7-78c0-5b63-add6-159ee08796ab",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "database_credential",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "config/database.yml",
+      "line": 6,
+      "description": "Potential hardcoded database credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "078a9b4f-92a1-536c-92e6-5f7d76e5c187",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "database_credential",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "config/database.yml",
+      "line": 7,
+      "description": "Potential hardcoded database credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

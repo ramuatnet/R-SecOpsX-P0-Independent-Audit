@@ -1,0 +1,95 @@
+{
+ "benchmark": "nodegoat",
+ "target": "D:\\data\\Code test\\prodtest\\NodeGoat-master",
+ "evidence_class": "REAL (project source + committed lockfiles)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\NodeGoat-master --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_nodegoat",
+ "exit_code": 0,
+ "seconds": 93.2,
+ "inputs": {
+  "\\package-lock.json": {
+   "sha256": "b9ed49893a9d3bcf6fe567cd38fe8168850591e0018f19d3bb0d1f80a4c2eecc",
+   "bytes": 888024
+  },
+  "\\package.json": {
+   "sha256": "138377cf0f19b955d6ba043e49c24fb5eec4041a789fea5134e1fecda620c829",
+   "bytes": 1979
+  },
+  "\\NodeGoat-master\\package-lock.json": {
+   "sha256": "b9ed49893a9d3bcf6fe567cd38fe8168850591e0018f19d3bb0d1f80a4c2eecc",
+   "bytes": 888024
+  },
+  "\\NodeGoat-master\\package.json": {
+   "sha256": "138377cf0f19b955d6ba043e49c24fb5eec4041a789fea5134e1fecda620c829",
+   "bytes": 1979
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.pdf",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.pdf",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 3856,
+ "edges_total": 3856,
+ "by_evidence_source": {
+  "NPM_LOCKFILE_DEPENDENCIES": {
+   "total": 3856,
+   "VERIFIED": 3856,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 0,
+   "OTHER": 0,
+   "provenance_edges": 0
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 3856,
+  "matched": 1063,
+  "parented": 681,
+  "ambiguous_parents": 277,
+  "ambiguous_parent_versions": 77,
+  "root_declared_only": 14,
+  "unmatched": 28,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 1063,
+    "parented": 681,
+    "ambiguous_parents": 277,
+    "ambiguous_parent_versions": 77,
+    "root_declared_only": 14,
+    "unmatched": 28
+   }
+  }
+ },
+ "sbom_total": 1091,
+ "sbom_by_ecosystem": {
+  "npm": 1091
+ },
+ "sbom_direct_transitive": {
+  "npm/Direct": 46,
+  "npm/Transitive": 1045
+ },
+ "vulnerability_count": 312,
+ "heuristic_candidates": 0
+}

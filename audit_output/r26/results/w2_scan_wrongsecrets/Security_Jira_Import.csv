@@ -1,0 +1,1079 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,GENERIC_API_KEY_PASSWORD in js/index.js:3,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: js/index.js:3
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GO_SHARED_MAP_RACE in scripts/sort_contibutors/main.go:45,"Enterprise static control matched: Go Shared Map/Slice Race Indicator.
+
+Remediation: ['Protect shared mutable state with locks/transactions.', 'Use idempotency keys for duplicate actions.', 'Make check-and-act operations atomic.']
+
+Location: scripts/sort_contibutors/main.go:45
+
+CWE: CWE-362",Low,rsecopsx GO_SHARED_MAP_RACE CWE-362,,
+Bug,GO_SHARED_MAP_RACE in scripts/sort_contibutors/main.go:72,"Enterprise static control matched: Go Shared Map/Slice Race Indicator.
+
+Remediation: ['Protect shared mutable state with locks/transactions.', 'Use idempotency keys for duplicate actions.', 'Make check-and-act operations atomic.']
+
+Location: scripts/sort_contibutors/main.go:72
+
+CWE: CWE-362",Low,rsecopsx GO_SHARED_MAP_RACE CWE-362,,
+Bug,HARDCODED_CREDENTIAL_COMPARISON in scripts/sort_contibutors/main_test.go:27,"A credential-named value is compared against a literal, so the secret is committed to source and doubles as the authorization check.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: scripts/sort_contibutors/main_test.go:27
+
+CWE: CWE-798",Low,rsecopsx HARDCODED_CREDENTIAL_COMPARISON CWE-798,,
+Bug,HARDCODED_CREDENTIAL_COMPARISON in scripts/sort_contibutors/main_test.go:35,"A credential-named value is compared against a literal, so the secret is committed to source and doubles as the authorization check.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: scripts/sort_contibutors/main_test.go:35
+
+CWE: CWE-798",Low,rsecopsx HARDCODED_CREDENTIAL_COMPARISON CWE-798,,
+Bug,SPRING_MISSING_VALIDATION in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:190,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:190
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,SPRING_MISSING_VALIDATION in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:204,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:204
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:190,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:190
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:191,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:191
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:192,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:192
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:195,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java:195
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge10.java:40,"Source-to-sink indicator: fileName reaches Paths.get near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge10.java:40
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge9.java:43,"Source-to-sink indicator: FILENAME reaches Paths.get near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge9.java:43
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,JAVA_J2_WEAK_CRYPTO in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java:29,"Java security API semantic finding: Cipher.getInstance(""RSA/ECB/.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java:29
+
+CWE: CWE-327",Low,rsecopsx JAVA_J2_WEAK_CRYPTO CWE-327,,
+Bug,JAVA_CIPHER_CBC_STATIC_IV in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge35.java:56,"Enterprise static control matched: Java AES/CBC Cipher with Static IV.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge35.java:56
+
+CWE: CWE-329",Low,rsecopsx JAVA_CIPHER_CBC_STATIC_IV CWE-329,,
+Bug,MD5_USAGE in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java:52,"MD5 is cryptographically broken.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java:52
+
+CWE: CWE-327",Medium,rsecopsx MD5_USAGE CWE-327,,
+Bug,JAVA_J2_WEAK_HASH in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java:52,"Java security API semantic finding: MessageDigest.getInstance(""MD5"".
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java:52
+
+CWE: CWE-328",Medium,rsecopsx JAVA_J2_WEAK_HASH CWE-328,,
+Bug,MD5_USAGE in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java:68,"MD5 is cryptographically broken.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java:68
+
+CWE: CWE-327",Medium,rsecopsx MD5_USAGE CWE-327,,
+Bug,JAVA_J2_WEAK_HASH in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java:68,"Java security API semantic finding: MessageDigest.getInstance(""MD5"".
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java:68
+
+CWE: CWE-328",Medium,rsecopsx JAVA_J2_WEAK_HASH CWE-328,,
+Bug,JAVA_CIPHER_CBC_STATIC_IV in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java:42,"Enterprise static control matched: Java AES/CBC Cipher with Static IV.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java:42
+
+CWE: CWE-329",Low,rsecopsx JAVA_CIPHER_CBC_STATIC_IV CWE-329,,
+Bug,SPRING_MISSING_VALIDATION in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge60McpController.java:46,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge60McpController.java:46
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,JAVA_CIPHER_CBC_STATIC_IV in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge63.java:41,"Enterprise static control matched: Java AES/CBC Cipher with Static IV.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge63.java:41
+
+CWE: CWE-329",Low,rsecopsx JAVA_CIPHER_CBC_STATIC_IV CWE-329,,
+Bug,SPRING_MISSING_VALIDATION in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge62McpController.java:87,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge62McpController.java:87
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,GENERIC_API_KEY_PASSWORD in src/main/java/org/owasp/wrongsecrets/challenges/docker/WrongSecretsConstants.java:9,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/WrongSecretsConstants.java:9
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java:23,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java:23
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,SPRING_MISSING_VALIDATION in src/main/java/org/owasp/wrongsecrets/challenges/docker/challenge61/TelegramWebhookController.java:44,"Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.
+
+Remediation: ['Add @Valid/@Validated at controller boundaries.', 'Use DTO-level constraints and reject invalid fields.', 'Validate nested objects and collections.', 'Add negative tests for malformed and over-posted input.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/challenge61/TelegramWebhookController.java:44
+
+CWE: CWE-20",Medium,rsecopsx SPRING_MISSING_VALIDATION CWE-20,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in k8s/challenge53/debug-container.yml:11,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/debug-container.yml:11
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in k8s/challenge53/debug-container.yml:11,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/debug-container.yml:11
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in k8s/challenge53/secret-challenge53-sidecar.yml:24,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/secret-challenge53-sidecar.yml:24
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_RUN_AS_NON_ROOT in k8s/challenge53/secret-challenge53-sidecar.yml:48,"Container does not explicitly enforce non-root execution.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/secret-challenge53-sidecar.yml:48
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_RUN_AS_NON_ROOT CWE-250,,
+Bug,K8S_MISSING_READ_ONLY_ROOT_FS in k8s/challenge53/secret-challenge53-sidecar.yml:48,"Container does not explicitly enforce a read-only root filesystem.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/secret-challenge53-sidecar.yml:48
+
+CWE: CWE-732",Medium,rsecopsx K8S_MISSING_READ_ONLY_ROOT_FS CWE-732,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in k8s/challenge53/secret-challenge53-sidecar.yml:48,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: k8s/challenge53/secret-challenge53-sidecar.yml:48
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in k8s/challenge53/secret-challenge53-sidecar.yml:48,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/secret-challenge53-sidecar.yml:48
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,K8S_IMAGE_PULL_ALWAYS in k8s/sealed-secret-controller.yaml:32,"ImagePullPolicy Always can introduce uncontrolled image drift.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/sealed-secret-controller.yaml:32
+
+CWE: CWE-1104",Low,rsecopsx K8S_IMAGE_PULL_ALWAYS CWE-1104,,
+Bug,K8S_LATEST_IMAGE_TAG in k8s/sealed-secret-controller.yaml:31,"Container image uses the mutable latest tag.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/sealed-secret-controller.yaml:31
+
+CWE: CWE-1104",Medium,rsecopsx K8S_LATEST_IMAGE_TAG CWE-1104,,
+Bug,K8S_MISSING_RESOURCE_LIMITS in k8s/sealed-secret-controller.yaml:28,"Container does not define CPU or memory resource limits.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/sealed-secret-controller.yaml:28
+
+CWE: CWE-770",Medium,rsecopsx K8S_MISSING_RESOURCE_LIMITS CWE-770,,
+Bug,K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION in k8s/sealed-secret-controller.yaml:28,"Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: k8s/sealed-secret-controller.yaml:28
+
+CWE: CWE-269",Medium,rsecopsx K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION CWE-269,,
+Bug,K8S_MISSING_NET_RAW_DROP in k8s/sealed-secret-controller.yaml:28,"Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/sealed-secret-controller.yaml:28
+
+CWE: CWE-250",Medium,rsecopsx K8S_MISSING_NET_RAW_DROP CWE-250,,
+Bug,TF_IAM_WILDCARD_ACTION in aws/irsa.tf:46,"IAM policy allows wildcard actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:46
+
+CWE: CWE-732",High,rsecopsx TF_IAM_WILDCARD_ACTION CWE-732,,
+Bug,TF_IAM_WILDCARD_RESOURCE in aws/irsa.tf:46,"IAM policy applies to wildcard resources.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:46
+
+CWE: CWE-732",Medium,rsecopsx TF_IAM_WILDCARD_RESOURCE CWE-732,,
+Bug,TF_IAM_WILDCARD_RESOURCE in aws/irsa.tf:101,"IAM policy applies to wildcard resources.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:101
+
+CWE: CWE-732",Medium,rsecopsx TF_IAM_WILDCARD_RESOURCE CWE-732,,
+Bug,TF_AWS_IAM_WILDCARD_ACTION_SERVICE in aws/irsa.tf:101,"An IAM policy statement grants a bare '*' or full-service '<service>:*' action, violating least privilege.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:101
+
+CWE: CWE-732",High,rsecopsx TF_AWS_IAM_WILDCARD_ACTION_SERVICE CWE-732,,
+Bug,TF_AWS_IAM_PARTIAL_WILDCARD_ACTION in aws/irsa.tf:46,"An IAM policy statement grants a verb-level wildcard action (e.g. secretsmanager:Get*), which is broader than least privilege.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:46
+
+CWE: CWE-732",Medium,rsecopsx TF_AWS_IAM_PARTIAL_WILDCARD_ACTION CWE-732,,
+Bug,TF_AWS_IAM_PARTIAL_WILDCARD_ACTION in aws/irsa.tf:101,"An IAM policy statement grants a verb-level wildcard action (e.g. secretsmanager:Get*), which is broader than least privilege.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:101
+
+CWE: CWE-732",Medium,rsecopsx TF_AWS_IAM_PARTIAL_WILDCARD_ACTION CWE-732,,
+Bug,TF_AWS_IAM_ADMIN_WILDCARD in aws/irsa.tf:101,"An IAM policy statement combines a wildcard action with a wildcard resource, granting full administrative privileges.
+
+Remediation: ['Never trust role/admin fields from client input.', 'Enforce role checks server-side for every privileged action.', 'Use least-privilege service accounts.', 'Add negative authorization tests.']
+
+Location: aws/irsa.tf:101
+
+CWE: CWE-266",Highest,rsecopsx TF_AWS_IAM_ADMIN_WILDCARD CWE-266,,
+Bug,TF_AWS_SECRETS_KMS in aws/secrets.tf:5,"The Secrets Manager secret does not specify a KMS CMK, so it relies on the default AWS-managed key.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/secrets.tf:5
+
+CWE: CWE-311",High,rsecopsx TF_AWS_SECRETS_KMS CWE-311,,
+Bug,TF_AWS_S3_PUBLIC_ACCESS_ABSENT in aws/shared-state/main.tf:15,"The S3 bucket has no aws_s3_bucket_public_access_block, so its public-access settings are unmanaged.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/shared-state/main.tf:15
+
+CWE: CWE-284",High,rsecopsx TF_AWS_S3_PUBLIC_ACCESS_ABSENT CWE-284,,
+Bug,TF_AWS_S3_VERSIONING_ABSENT in aws/shared-state/main.tf:15,"The S3 bucket has no aws_s3_bucket_versioning, so object versions are not preserved.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/shared-state/main.tf:15
+
+CWE: CWE-693",Medium,rsecopsx TF_AWS_S3_VERSIONING_ABSENT CWE-693,,
+Bug,TF_AWS_S3_ACCESS_LOGGING_ABSENT in aws/shared-state/main.tf:15,"The S3 bucket has no aws_s3_bucket_logging, so request records are not captured.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/shared-state/main.tf:15
+
+CWE: CWE-778",Medium,rsecopsx TF_AWS_S3_ACCESS_LOGGING_ABSENT CWE-778,,
+Bug,TF_AWS_S3_REPLICATION_ABSENT in aws/shared-state/main.tf:15,"The S3 bucket has no replication configuration, so objects are not replicated for redundancy/recovery.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/shared-state/main.tf:15
+
+CWE: CWE-693",Medium,rsecopsx TF_AWS_S3_REPLICATION_ABSENT CWE-693,,
+Bug,TF_AZURE_AKS_NETWORK_POLICY in azure/main.tf:48,"The AKS cluster has no network policy, so pod traffic is unrestricted.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/main.tf:48
+
+CWE: CWE-923",High,rsecopsx TF_AZURE_AKS_NETWORK_POLICY CWE-923,,
+Bug,TF_AZURE_AKS_PRIVATE in azure/main.tf:48,"The AKS API server is reachable from the public internet (private_cluster_enabled is not true).
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/main.tf:48
+
+CWE: CWE-284",Medium,rsecopsx TF_AZURE_AKS_PRIVATE CWE-284,,
+Bug,TF_AZURE_AKS_DISK_ENCRYPTION in azure/main.tf:48,"The AKS cluster does not use a customer-managed disk encryption set.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/main.tf:48
+
+CWE: CWE-311",Medium,rsecopsx TF_AZURE_AKS_DISK_ENCRYPTION CWE-311,,
+Bug,TF_AZURE_AKS_POLICY_ADDON in azure/main.tf:48,"The AKS cluster does not enable the Azure Policy add-on for centralized policy enforcement.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/main.tf:48
+
+CWE: CWE-1188",Low,rsecopsx TF_AZURE_AKS_POLICY_ADDON CWE-1188,,
+Bug,TF_AZURE_AKS_MONITORING in azure/main.tf:48,"The AKS cluster does not send container logs to Azure Monitor / Log Analytics.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/main.tf:48
+
+CWE: CWE-778",Low,rsecopsx TF_AZURE_AKS_MONITORING CWE-778,,
+Bug,TF_AZURE_KV_PURGE_PROTECTION in azure/secrets.tf:17,"Purge protection is explicitly disabled, allowing key vault secrets/keys to be permanently deleted.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/secrets.tf:17
+
+CWE: CWE-704",High,rsecopsx TF_AZURE_KV_PURGE_PROTECTION CWE-704,,
+Bug,TF_AZURE_KV_NETWORK_ACL in azure/secrets.tf:17,"The Key Vault has no network ACL, so it is reachable from any network.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/secrets.tf:17
+
+CWE: CWE-284",High,rsecopsx TF_AZURE_KV_NETWORK_ACL CWE-284,,
+Bug,TF_AZURE_KV_SECRET_EXPIRATION in azure/secrets.tf:55,"The Key Vault secret has no expiration date set, so it is never rotated.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/secrets.tf:55
+
+CWE: CWE-613",Medium,rsecopsx TF_AZURE_KV_SECRET_EXPIRATION CWE-613,,
+Bug,TF_AZURE_KV_SECRET_CONTENT_TYPE in azure/secrets.tf:55,"The Key Vault secret has no content type defined, reducing secret-management metadata.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/secrets.tf:55
+
+CWE: CWE-1188",Low,rsecopsx TF_AZURE_KV_SECRET_CONTENT_TYPE CWE-1188,,
+Bug,TF_AZURE_STORAGE_PUBLIC_ACCESS in azure/shared-state/main.tf:46,"The storage account allows public network access.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-284",High,rsecopsx TF_AZURE_STORAGE_PUBLIC_ACCESS CWE-284,,
+Bug,TF_AZURE_STORAGE_HTTPS in azure/shared-state/main.tf:46,"The storage account does not enforce HTTPS-only traffic.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-319",Highest,rsecopsx TF_AZURE_STORAGE_HTTPS CWE-319,,
+Bug,TF_AZURE_STORAGE_TLS in azure/shared-state/main.tf:46,"The storage account does not set the minimum TLS version to TLS 1.2.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-326",High,rsecopsx TF_AZURE_STORAGE_TLS CWE-326,,
+Bug,TF_AZURE_STORAGE_DEFAULT_DENY in azure/shared-state/main.tf:46,"The storage account network rules do not default to Deny, so unmatched traffic is allowed.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-284",High,rsecopsx TF_AZURE_STORAGE_DEFAULT_DENY CWE-284,,
+Bug,TF_AZURE_STORAGE_BYPASS in azure/shared-state/main.tf:46,"The storage account network rules do not define which trusted Microsoft services may bypass them.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-284",High,rsecopsx TF_AZURE_STORAGE_BYPASS CWE-284,,
+Bug,TF_AZURE_STORAGE_CMK in azure/shared-state/main.tf:46,"The storage account does not use a customer-managed key for encryption.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-311",High,rsecopsx TF_AZURE_STORAGE_CMK CWE-311,,
+Bug,TF_AZURE_STORAGE_QUEUE_LOGGING in azure/shared-state/main.tf:46,"The storage account does not enable queue service logging.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-778",Low,rsecopsx TF_AZURE_STORAGE_QUEUE_LOGGING CWE-778,,
+Bug,TF_AZURE_STORAGE_BLOB_LOGGING in azure/shared-state/main.tf:46,"The storage account does not enable blob service access logging (read/write/delete requests are not recorded).
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: azure/shared-state/main.tf:46
+
+CWE: CWE-778",Low,rsecopsx TF_AZURE_STORAGE_BLOB_LOGGING CWE-778,,
+Bug,TF_GCP_IAM_DIRECT_MEMBER in gcp/iam.tf:23,"IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/iam.tf:23
+
+CWE: CWE-269",Medium,rsecopsx TF_GCP_IAM_DIRECT_MEMBER CWE-269,,
+Bug,TF_GCP_IAM_DIRECT_MEMBER in gcp/iam.tf:49,"IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/iam.tf:49
+
+CWE: CWE-269",Medium,rsecopsx TF_GCP_IAM_DIRECT_MEMBER CWE-269,,
+Bug,TF_GKE_PRIVATE_CONTROL_PLANE in gcp/main.tf:26,"The GKE cluster's control plane endpoint is publicly reachable (private_cluster_config.enable_private_endpoint is not true).
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-284",Highest,rsecopsx TF_GKE_PRIVATE_CONTROL_PLANE CWE-284,,
+Bug,TF_GKE_PRIVATE_NODES in gcp/main.tf:26,"GKE nodes are assigned public IPs (private_cluster_config.private_nodes is not true).
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-284",Medium,rsecopsx TF_GKE_PRIVATE_NODES CWE-284,,
+Bug,TF_GKE_NETWORK_POLICY in gcp/main.tf:26,"Kubernetes NetworkPolicy is disabled on the cluster, so pod traffic is unrestricted.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-923",Medium,rsecopsx TF_GKE_NETWORK_POLICY CWE-923,,
+Bug,TF_GKE_SECURE_BOOT in gcp/main.tf:26,"Shielded GKE nodes do not have secure boot enabled, so unsigned kernel modules can load.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-494",High,rsecopsx TF_GKE_SECURE_BOOT CWE-494,,
+Bug,TF_GKE_INTEGRITY_MONITORING in gcp/main.tf:26,"Shielded GKE nodes do not have integrity monitoring, so boot-component tampering is not alerted.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-354",Medium,rsecopsx TF_GKE_INTEGRITY_MONITORING CWE-354,,
+Bug,TF_GKE_SHIELDED_NODES in gcp/main.tf:26,"Shielded GKE Nodes are not enabled on the cluster.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-1188",Medium,rsecopsx TF_GKE_SHIELDED_NODES CWE-1188,,
+Bug,TF_GKE_INTRANODE_VISIBILITY in gcp/main.tf:26,"Intranode visibility is disabled, so flow logs between nodes are not captured.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-778",Medium,rsecopsx TF_GKE_INTRANODE_VISIBILITY CWE-778,,
+Bug,TF_GKE_ALIAS_IP in gcp/main.tf:26,"Alias IP ranges are not configured on the cluster.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-1188",Medium,rsecopsx TF_GKE_ALIAS_IP CWE-1188,,
+Bug,TF_GKE_CLIENT_CERT in gcp/main.tf:26,"The cluster does not explicitly disable client-certificate authentication to the API server.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-287",Medium,rsecopsx TF_GKE_CLIENT_CERT CWE-287,,
+Bug,TF_GKE_METADATA_SERVER in gcp/main.tf:26,"The GKE metadata server is not enabled, so pods can read node metadata (kubelet credentials, instance identity tokens).
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/main.tf:26
+
+CWE: CWE-200",Low,rsecopsx TF_GKE_METADATA_SERVER CWE-200,,
+Bug,TF_GCP_IAM_DIRECT_MEMBER in gcp/secrets.tf:12,"IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:12
+
+CWE: CWE-269",Medium,rsecopsx TF_GCP_IAM_DIRECT_MEMBER CWE-269,,
+Bug,TF_GCP_STORAGE_LOGGING in gcp/shared-state/main.tf:25,"The GCS bucket does not have access logging enabled.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/shared-state/main.tf:25
+
+CWE: CWE-778",Low,rsecopsx TF_GCP_STORAGE_LOGGING CWE-778,,
+Bug,TF_GCP_SUBNET_FLOW_LOGS in gcp/vpc.tf:6,"VPC flow logs are not enabled on the subnet, so traffic metadata is not recorded for audit.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/vpc.tf:6
+
+CWE: CWE-778",Low,rsecopsx TF_GCP_SUBNET_FLOW_LOGS CWE-778,,
+Bug,TF_GCP_SUBNET_FLOW_LOGS in gcp/vpc.tf:13,"VPC flow logs are not enabled on the subnet, so traffic metadata is not recorded for audit.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/vpc.tf:13
+
+CWE: CWE-778",Low,rsecopsx TF_GCP_SUBNET_FLOW_LOGS CWE-778,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile:16,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:16
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile:18,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:18
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile:21,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:21
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ARG in Dockerfile:12,"Potential secret is defined as Docker build argument.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:12
+
+CWE: CWE-798",High,rsecopsx DOCKER_SECRETS_IN_ARG CWE-798,,
+Bug,DOCKER_MISSING_HEALTHCHECK in Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in Dockerfile.web:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile.web:22,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:22
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile.web:29,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:29
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile.web:30,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:30
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ENV in Dockerfile.web:31,"Potential secret is defined in Dockerfile ENV instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:31
+
+CWE: CWE-798",Highest,rsecopsx DOCKER_SECRETS_IN_ENV CWE-798,,
+Bug,DOCKER_SECRETS_IN_ARG in Dockerfile.web:4,"Potential secret is defined as Docker build argument.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:4
+
+CWE: CWE-798",High,rsecopsx DOCKER_SECRETS_IN_ARG CWE-798,,
+Bug,DOCKER_MISSING_HEALTHCHECK in Dockerfile.web:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile.web:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in k8s/challenge53/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in k8s/challenge53/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/challenge53/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in .github/workflows/desktop-container-publish.yml:131,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/desktop-container-publish.yml:131
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in .github/workflows/desktop-container-publish.yml:132,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/desktop-container-publish.yml:132
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in .github/workflows/desktop-container-publish.yml:138,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/desktop-container-publish.yml:138
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in .github/workflows/desktop-container-publish.yml:144,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/desktop-container-publish.yml:144
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in .github/workflows/master-container-publish.yml:121,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: .github/workflows/master-container-publish.yml:121
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,DOCKER_HARDCODED_CREDENTIAL in Dockerfile:18,"Potential hardcoded credential in dockerfile env detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: Dockerfile:18
+
+CWE: CWE-798",High,rsecopsx DOCKER_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOCKER_HARDCODED_CREDENTIAL in Dockerfile:19,"Potential hardcoded credential in dockerfile env detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: Dockerfile:19
+
+CWE: CWE-798",High,rsecopsx DOCKER_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOCKER_HARDCODED_CREDENTIAL in Dockerfile:21,"Potential hardcoded credential in dockerfile env detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: Dockerfile:21
+
+CWE: CWE-798",High,rsecopsx DOCKER_HARDCODED_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/irsa.tf:52,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:52
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/irsa.tf:57,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/irsa.tf:57
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/k8s/secret-challenge-vault-deployment.yml:27,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/k8s/secret-challenge-vault-deployment.yml:27
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/k8s/secret-challenge-vault-deployment.yml:34,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/k8s/secret-challenge-vault-deployment.yml:34
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/k8s/secret-challenge-vault-deployment.yml:59,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/k8s/secret-challenge-vault-deployment.yml:59
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/secrets.tf:11,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/secrets.tf:11
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/secrets.tf:23,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/secrets.tf:23
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in aws/secrets.tf:57,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: aws/secrets.tf:57
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:6,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:6
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:14,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:14
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:26,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:26
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:37,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:37
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:45,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:45
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:55,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:55
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in gcp/secrets.tf:63,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: gcp/secrets.tf:63
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,K8S_SECRET_MATERIAL in k8s/challenge33.yml:3,"Potential hardcoded kubernetes secret material detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: k8s/challenge33.yml:3
+
+CWE: CWE-798",High,rsecopsx K8S_SECRET_MATERIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in k8s/sealed-challenge48.json:18,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/sealed-challenge48.json:18
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in k8s/secret-challenge-vault-deployment.yml:27,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/secret-challenge-vault-deployment.yml:27
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in k8s/secret-challenge-vault-deployment.yml:34,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: k8s/secret-challenge-vault-deployment.yml:34
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,K8S_SECRET_MATERIAL in k8s/secrets-secret.yml:3,"Potential hardcoded kubernetes secret material detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: k8s/secrets-secret.yml:3
+
+CWE: CWE-798",High,rsecopsx K8S_SECRET_MATERIAL CWE-798,,
+Bug,K8S_SECRET_MATERIAL in okteto/k8s/challenge33.yml:3,"Potential hardcoded kubernetes secret material detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: okteto/k8s/challenge33.yml:3
+
+CWE: CWE-798",High,rsecopsx K8S_SECRET_MATERIAL CWE-798,,
+Bug,K8S_SECRET_MATERIAL in okteto/k8s/secrets-secret.yml:3,"Potential hardcoded kubernetes secret material detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: okteto/k8s/secrets-secret.yml:3
+
+CWE: CWE-798",High,rsecopsx K8S_SECRET_MATERIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java:59,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java:59
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,
+Bug,JDBC_URL_CREDENTIALS in src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge58.java:19,"Potential jdbc connection string credentials detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge58.java:19
+
+CWE: CWE-798",Low,rsecopsx JDBC_URL_CREDENTIALS CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:8,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:8
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:10,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:10
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:11,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:11
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:12,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:12
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:14,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:14
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:15,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:15
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:16,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:16
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:18,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:18
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:32,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:32
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:44,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:44
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:66,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:66
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:75,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:75
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:79,"Potential hardcoded mcp credential/token detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:79
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:80,"Potential hardcoded mcp credential/token detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:80
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:84,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:84
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:94,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:94
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:113,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:113
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:124,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:124
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:129,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:129
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:134,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:134
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:136,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:136
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:137,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:137
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/application.properties:138,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/application.properties:138
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/main/resources/executables/secrchallenge.json:3,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/main/resources/executables/secrchallenge.json:3
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,PEM_PRIVATE_KEY in src/test/resources/RSAprivatekey.pem:1,"Potential private cryptographic key material detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/test/resources/RSAprivatekey.pem:1
+
+CWE: CWE-321",Low,rsecopsx PEM_PRIVATE_KEY CWE-321,,

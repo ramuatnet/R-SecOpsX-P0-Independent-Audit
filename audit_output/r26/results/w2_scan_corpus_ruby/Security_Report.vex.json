@@ -1,0 +1,190 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:906a7b94-aac2-4ff7-9e21-7f2642461c8a",
+    "created": "2026-11-15T02:17:21.803840+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 2,
+    "status_counts": {
+      "under_investigation": 2
+    },
+    "risk_score": 0.0,
+    "executive_decision": "SECURITY_REVIEW_REQUIRED",
+    "release_decision": "SECURITY_REVIEW_REQUIRED",
+    "reachability_summary": {
+      "total_packages": 3,
+      "reachable_packages": 0,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 3,
+      "unknown_packages": 0,
+      "direct_reachable": 0,
+      "transitive_reachable": 0
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 2,
+      "known_age_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 2,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 2
+      },
+      "age_buckets": {
+        "LEGACY_HIGH_RISK": 2
+      },
+      "patch_urgency_counts": {
+        "GOVERNANCE_REVIEW": 2
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 2
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "known_epss_packages": 2,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "LOW_EXPLOIT_PROBABILITY": 1,
+        "VERY_LOW_EXPLOIT_PROBABILITY": 1
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 2
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 2
+      },
+      "as_of": "2026-11-14",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "normalized_cve_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 2
+      },
+      "ransomware_use_counts": {
+        "Unknown": 2
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 2
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2024-26143",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "rails",
+        "version": "7.0.3.1",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/rails@7.0.3.1",
+        "purl": "pkg:gem/rails@7.0.3.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:17:21.803617+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "GOVERNANCE_REVIEW",
+        "epss_score": 0.01034,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 6.1,
+        "advisory_id": "GHSA-9822-6m93-xqf4",
+        "cve": "CVE-2024-26143",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "cvss_preferred_score": 6.1,
+        "fixed_in": "7.0.8.1, 7.1.3.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2023-22797",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "actionpack",
+        "version": "7.0.3.1",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/actionpack@7.0.3.1",
+        "purl": "pkg:gem/actionpack@7.0.3.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:17:21.803682+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "GOVERNANCE_REVIEW",
+        "epss_score": 0.00595,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 6.1,
+        "advisory_id": "GHSA-9445-4cr6-336r",
+        "cve": "CVE-2023-22797",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "cvss_preferred_score": 6.1,
+        "fixed_in": "5.2.8.15, 6.1.7.1, 6.1.7.4, 6.1.7.8, 6.1.7.9, 7.0.4.1, 7.0.5.1, 7.0.8.1, 7.0.8.4, 7.0.8.5, 7.0.8.7, 7.1.3.1, 7.1.3.4, 7.1.4.1, 7.1.5.1, 7.2.0.beta2, 7.2.1.1, 7.2.2.1, 8.0.0.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

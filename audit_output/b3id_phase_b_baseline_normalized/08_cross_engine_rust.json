@@ -1,0 +1,8 @@
+{
+ "cwd": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT",
+ "error": "RuntimeError: Rust engine extension not built. Build it with:\n    cd rust && cargo build --release\nthen re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)",
+ "mode": "rust-uidlist",
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast",
+ "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\janan\\AppData\\Local\\Temp\\b3id_phase_b_baseline_capture.py\", line 41, in main\n    rows = rust_engine.scan_directory(target, workers=workers)\n  File \"D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\scanner\\rust_engine.py\", line 302, in scan_directory\n    core = load_extension()\n  File \"D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\scanner\\rust_engine.py\", line 115, in load_extension\n    raise RuntimeError(_build_help() + detail)\nRuntimeError: Rust engine extension not built. Build it with:\n    cd rust && cargo build --release\nthen re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)\n",
+ "workers": 4
+}

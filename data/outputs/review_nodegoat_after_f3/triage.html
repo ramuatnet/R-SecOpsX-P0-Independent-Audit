@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-SecOpsX Triage</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI",
+       sans-serif; background: #f6f7f9; color: #1c2733; }
+@media (prefers-color-scheme: dark) {
+  body { background: #14181d; color: #dfe6ee; }
+  table, .detail { background: #1b2129 !important; }
+  th { background: #232b35 !important; }
+  input, select, button { background: #232b35 !important;
+    color: #dfe6ee !important; border-color: #3a4552 !important; }
+}
+header { padding: 14px 18px 8px; }
+h1 { margin: 0 0 6px; font-size: 18px; }
+#provenance { font-size: 12px; opacity: .85; margin-bottom: 8px; }
+#filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+           margin-bottom: 8px; }
+#filters input, #filters select { padding: 4px 6px; }
+#counts { font-size: 12px; opacity: .85; margin-left: auto; }
+main { padding: 0 18px 24px; }
+#error { background: #b3261e; color: #fff; padding: 10px 12px;
+         border-radius: 6px; margin: 8px 0; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d5dbe3; padding: 5px 8px; text-align: left;
+         vertical-align: top; }
+th { background: #eceff4; font-size: 12px; cursor: default; }
+tr.row { cursor: pointer; }
+tr.row:hover { outline: 1px solid #7aa2e8; }
+.sev-Critical { border-left: 4px solid #8b0000; }
+.sev-High { border-left: 4px solid #d93025; }
+.sev-Medium { border-left: 4px solid #f9ab00; }
+.sev-Low { border-left: 4px solid #1a73e8; }
+.detail { background: #fbfcfe; }
+.detail td { font-size: 13px; }
+.detail pre { margin: 4px 0; padding: 6px; background: #eef1f6;
+              overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+              }
+.detail ul { margin: 4px 0; padding-left: 18px; }
+#stubbar { margin: 10px 0; display: flex; gap: 8px; align-items: center; }
+.empty { padding: 16px; opacity: .8; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+<h1>R-SecOpsX Triage</h1>
+<div id="provenance">loading&hellip;</div>
+<div id="filters">
+<input id="q" type="search" placeholder="search title/rule/file"
+       aria-label="search">
+<select id="f-severity" aria-label="severity filter"><option value="">severity: all</option></select>
+<select id="f-rule" aria-label="rule filter"><option value="">rule: all</option></select>
+<select id="f-cwe" aria-label="cwe filter"><option value="">CWE: all</option></select>
+<select id="f-owasp" aria-label="owasp filter"><option value="">OWASP: all</option></select>
+<select id="f-verdict" aria-label="verdict filter"><option value="">verdict: all</option></select>
+<button id="reset" type="button">reset</button>
+<span id="counts"></span>
+</div>
+</header>
+<main>
+<div id="error" hidden></div>
+<div id="stubbar">
+<button id="stub" type="button" disabled>download baseline stub (0)</button>
+<span id="stubhint" style="font-size:12px;opacity:.8"></span>
+</div>
+<table id="list">
+<thead><tr><th>sev</th><th>rule</th><th>CWE</th><th>OWASP</th>
+<th>verdict</th><th>file:line</th><th>title</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div id="empty" class="empty" hidden>no findings match the current filters</div>
+</main>
+<script id="rsx-triage-data" type="application/json">{"aggregates":{"consistency":{"checks":{"combined_severity_sums_to_total":true,"total_equals_sast_plus_sca":true},"failing":[],"legacy_metadata_total_matches":true,"ok":true},"counts":{"grouped_records":23,"sast_records":23,"sca_vulnerable_packages":131,"total_reported":154},"legacy_severity_distribution":{"Critical":28,"High":65,"Info":0,"Low":16,"Medium":45},"schema":"rsecopsx.report_aggregates/v1","severity":{"combined":{"Critical":28,"High":65,"Info":0,"Low":16,"Medium":45},"sast":{"Critical":0,"High":0,"Info":0,"Low":8,"Medium":15},"sca":{"Critical":28,"High":65,"Info":0,"Low":8,"Medium":30},"sca_unrated":0,"scope":"SAST records plus unique vulnerable dependency packages; packages with no published severity are counted in Info (see severity.sca_unrated)"},"units":{"counts.grouped_records":{"label":"SAST findings (grouped records)","unit":"records"},"counts.sast_records":{"label":"SAST records","unit":"records"},"counts.sca_vulnerable_packages":{"label":"Vulnerable dependency packages","unit":"packages"},"counts.total_reported":{"label":"Total reported items","unit":"items"},"severity.combined.Critical":{"label":"Combined severity: Critical","unit":"items"},"severity.combined.High":{"label":"Combined severity: High","unit":"items"},"severity.combined.Info":{"label":"Combined severity: Info","unit":"items"},"severity.combined.Low":{"label":"Combined severity: Low","unit":"items"},"severity.combined.Medium":{"label":"Combined severity: Medium","unit":"items"},"severity.sca_unrated":{"label":"Vulnerable packages with no published severity","unit":"packages"}}},"findings":[{"confidence":"HIGH","cwe":"CWE-943","description":"Source-to-sink indicator: query reaches $where near the same function/block.","disposition":"CONFIRMED","evidence":["return {$where: `this.userId == ${parsedUserId} \u0026\u0026 this.stocks > ${parsedThreshold}`};","query -> $where","Enterprise Source-to-Sink Heuristic"],"file":"NodeGoat-master/app/data/allocations-dao.js","id":"4e22e432-644c-5378-a33b-c73126c223d8","line":73,"owasp":"A03:2021 - Injection","rule_id":"TAINT_NOSQL_INJECTION","severity":"Medium","snippet":"return {$where: `this.userId == ${parsedUserId} \u0026\u0026 this.stocks > ${parsedThreshold}`};","title":"NoSQL Injection","verdict":"MISLABELED","vuln_type":"nosql_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/contributions.js","id":"31afdc32-b304-5c93-9e88-8690ea2582ad","line":32,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/contributions.js","id":"a5c5fe92-2907-5de7-91e2-4f88716a00db","line":33,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/contributions.js","id":"20f09325-b6af-5c84-af72-b6e94b91fda0","line":34,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-601","description":"Enterprise static control matched: Express Open Redirect from Request Input.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["return res.redirect(req.query.url);","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/index.js","id":"7ca61d3a-34ab-5df2-98b6-6a4064aff024","line":72,"owasp":"A01:2021 - Broken Access Control","rule_id":"EXPRESS_OPEN_REDIRECT","severity":"Low","snippet":"return res.redirect(req.query.url);","title":"Express Open Redirect from Request Input","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"open_redirect"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"NEEDS_REVIEW","evidence":["app.get(\"/login\", sessionHandler.displayLoginPage);","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/index.js","id":"d86f541e-eb10-5cb1-b96c-31b6f6b2c30b","line":33,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.get(\"/login\", sessionHandler.displayLoginPage);","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"NEEDS_REVIEW","evidence":["app.post(\"/login\", sessionHandler.handleLoginRequest);","Enterprise SAST Pattern"],"file":"NodeGoat-master/app/routes/index.js","id":"da8f65c3-c46b-5404-ae9c-5dcc08b74947","line":34,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.post(\"/login\", sessionHandler.handleLoginRequest);","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"HIGH","cwe":"CWE-829","description":"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["\"dependencies\": {","Enterprise SAST Pattern"],"file":"NodeGoat-master/package.json","id":"cb955d9c-83d1-5443-8d01-bd78c1020a38","line":7,"owasp":"A08:2021 - Software and Data Integrity Failures","rule_id":"NPM_SUPPLY_CHAIN_SCRIPT","severity":"Medium","snippet":"\"dependencies\": {","title":"NPM Supply Chain Lifecycle Script / Unpinned Dependency","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"supply_chain_script"},{"confidence":"HIGH","cwe":"CWE-613","description":"Enterprise static control matched: Session Cookie Without Expiration.","disposition":"CONFIRMED","evidence":["app.use(session({","Enterprise SAST Pattern"],"file":"NodeGoat-master/server.js","id":"cd21c65d-632f-5560-b7fa-c20bd7e564c6","line":78,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"EXPRESS_SESSION_COOKIE_NO_EXPIRY","severity":"Medium","snippet":"app.use(session({","title":"Session Cookie Without Expiration","verdict":"TRUE_POSITIVE","vuln_type":"auth_misconfiguration"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["var sutUserPassword = \"User1_123\";","Enterprise SAST Pattern"],"file":"NodeGoat-master/test/security/profile-test.js","id":"fe7215cc-b59e-572c-96b6-dc0cdfccfe4a","line":37,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"var sutUserPassword = \"User1_123\";","title":"Generic API Key/Password","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-943","description":"Source-to-sink indicator: query reaches $where near the same function/block.","disposition":"CONFIRMED","evidence":["return {$where: `this.userId == ${parsedUserId} \u0026\u0026 this.stocks > ${parsedThreshold}`};","query -> $where","Enterprise Source-to-Sink Heuristic"],"file":"app/data/allocations-dao.js","id":"4ad0a44c-b673-5b0f-a5e9-94fbd5909a83","line":73,"owasp":"A03:2021 - Injection","rule_id":"TAINT_NOSQL_INJECTION","severity":"Medium","snippet":"return {$where: `this.userId == ${parsedUserId} \u0026\u0026 this.stocks > ${parsedThreshold}`};","title":"NoSQL Injection","verdict":"MISLABELED","vuln_type":"nosql_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"app/routes/contributions.js","id":"a0240273-414d-5e16-be64-6db09fe4d19e","line":32,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"app/routes/contributions.js","id":"25384562-00f6-5719-83d6-0ac382271478","line":33,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"app/routes/contributions.js","id":"edb33ae3-be0e-5d3f-8288-6f85dab35a29","line":34,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-601","description":"Enterprise static control matched: Express Open Redirect from Request Input.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["return res.redirect(req.query.url);","Enterprise SAST Pattern"],"file":"app/routes/index.js","id":"29e5c77c-bab7-5bca-a749-0b8cc98811ea","line":72,"owasp":"A01:2021 - Broken Access Control","rule_id":"EXPRESS_OPEN_REDIRECT","severity":"Low","snippet":"return res.redirect(req.query.url);","title":"Express Open Redirect from Request Input","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"open_redirect"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"NEEDS_REVIEW","evidence":["app.get(\"/login\", sessionHandler.displayLoginPage);","Enterprise SAST Pattern"],"file":"app/routes/index.js","id":"344f8333-b381-52cf-a8a9-00c15ad7d7b5","line":33,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.get(\"/login\", sessionHandler.displayLoginPage);","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"NEEDS_REVIEW","evidence":["app.post(\"/login\", sessionHandler.handleLoginRequest);","Enterprise SAST Pattern"],"file":"app/routes/index.js","id":"0ecd1f77-1b1a-5195-99a2-5479625b2950","line":34,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.post(\"/login\", sessionHandler.handleLoginRequest);","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"HIGH","cwe":"CWE-829","description":"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["\"dependencies\": {","Enterprise SAST Pattern"],"file":"package.json","id":"7087023d-457c-5f85-af5e-4b2e359c5b8e","line":7,"owasp":"A08:2021 - Software and Data Integrity Failures","rule_id":"NPM_SUPPLY_CHAIN_SCRIPT","severity":"Medium","snippet":"\"dependencies\": {","title":"NPM Supply Chain Lifecycle Script / Unpinned Dependency","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"supply_chain_script"},{"confidence":"HIGH","cwe":"CWE-613","description":"Enterprise static control matched: Session Cookie Without Expiration.","disposition":"CONFIRMED","evidence":["app.use(session({","Enterprise SAST Pattern"],"file":"server.js","id":"5ef81fe7-190b-506c-a280-f8bce700d765","line":78,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"EXPRESS_SESSION_COOKIE_NO_EXPIRY","severity":"Medium","snippet":"app.use(session({","title":"Session Cookie Without Expiration","verdict":"TRUE_POSITIVE","vuln_type":"auth_misconfiguration"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["var sutUserPassword = \"User1_123\";","Enterprise SAST Pattern"],"file":"test/security/profile-test.js","id":"533571eb-eb4d-5af2-b71f-a97ee4e0a066","line":37,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"var sutUserPassword = \"User1_123\";","title":"Generic API Key/Password","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service web defines no user:","docker-compose IaC Static Analysis"],"file":"NodeGoat-master/docker-compose.yml","id":"31dbfc8f-fba5-5b3c-bc2c-296aed244b2d","line":4,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service web defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.","disposition":"NEEDS_REVIEW","evidence":["app.post(\"/login\", sessionHandler.handleLoginRequest);","API Abuse Heuristic"],"file":"NodeGoat-master/app/routes/index.js","id":"56ac2ac8-f450-5ebe-8d09-002a8ae5b246","line":34,"owasp":"API4:2023 - Unrestricted Resource Consumption","rule_id":"API_LOGIN_BRUTE_FORCE","severity":"Medium","snippet":"app.post(\"/login\", sessionHandler.handleLoginRequest);","title":"Login Brute Force Rate Limit Missing","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_abuse_missing_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.","disposition":"NEEDS_REVIEW","evidence":["app.post(\"/login\", sessionHandler.handleLoginRequest);","API Abuse Heuristic"],"file":"app/routes/index.js","id":"6734a266-1c58-536d-bf93-231b8b447bb3","line":34,"owasp":"API4:2023 - Unrestricted Resource Consumption","rule_id":"API_LOGIN_BRUTE_FORCE","severity":"Medium","snippet":"app.post(\"/login\", sessionHandler.handleLoginRequest);","title":"Login Brute Force Rate Limit Missing","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_abuse_missing_rate_limit"}],"report":{"aggregates_inconsistent":false,"sast_findings":23,"sca_findings":131,"scan_date":"2026-11-11T00:42:17.848016Z","tool":"R-SecOpsX SAST v2.1","total_findings":154},"schema":"rsecopsx.triage_spa/v1"}</script>
+<script>
+(function () {
+"use strict";
+var SCHEMA = "rsecopsx.triage_spa/v1";
+function el(id) { return document.getElementById(id); }
+function showErr(msg) { var e = el("error"); e.hidden = false; e.textContent = msg; }
+function normRow(f) { return f; }
+function rowFromFull(f) {
+  var acc = (f && typeof f === "object" && f.accuracy) ? f.accuracy : {};
+  return {
+    id: (f.finding_id || f.fingerprint || (f.rule_id + ":" + f.file + ":" + f.line)),
+    rule_id: f.rule_id != null ? f.rule_id : null,
+    title: (f.title || f.vuln_type || f.rule_id || ""),
+    severity: f.severity != null ? f.severity : null,
+    cwe: f.cwe != null ? f.cwe : null,
+    owasp: f.owasp != null ? f.owasp : null,
+    verdict: acc.verdict != null ? acc.verdict : null,
+    disposition: f.disposition != null ? f.disposition : null,
+    file: f.file != null ? f.file : null,
+    line: (typeof f.line === "number" ? f.line : null),
+    confidence: f.confidence != null ? f.confidence : null,
+    vuln_type: f.vuln_type != null ? f.vuln_type : null,
+    snippet: f.snippet != null ? f.snippet : null,
+    evidence: Array.isArray(f.evidence) ? f.evidence : [],
+    description: f.description != null ? f.description : null
+  };
+}
+function normalize(doc) {
+  if (doc && doc.schema === SCHEMA) {
+    return { report: doc.report || {},
+             agg: (doc && doc.aggregates) || {},
+             rows: (doc.findings || []).map(normRow) };
+  }
+  var meta = (doc && doc.metadata) ? doc.metadata : {};
+  var fs = (doc && Array.isArray(doc.findings)) ? doc.findings : [];
+  // clean_report.json carries the canonical aggregate at the top level
+  // (payload["aggregates"]); older files do not, and boot() falls back.
+  return { report: meta, agg: (doc && doc.aggregates) || {},
+           rows: fs.map(rowFromFull) };
+}
+var DATA = [], selected = {}, filters =
+  { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+var SAST_N = null;   // aggregates.counts.sast_records once boot() runs
+function text(v) { return (v === null || v === undefined || v === "") ? "—" : String(v); }
+function distinct(key) {
+  var seen = {}, out = [];
+  for (var i = 0; i < DATA.length; i++) {
+    var v = DATA[i][key];
+    if (v === null || v === undefined || v === "") continue;
+    var s = String(v);
+    if (!seen[s]) { seen[s] = 1; out.push(s); }
+  }
+  out.sort();
+  return out;
+}
+function fillSelect(id, dataKey, filterKey) {
+  var sel = el(id), vals = distinct(dataKey);
+  for (var i = 0; i < vals.length; i++) {
+    var o = document.createElement("option");
+    o.value = vals[i]; o.textContent = vals[i];
+    sel.appendChild(o);
+  }
+  sel.addEventListener("change", function () {
+    filters[filterKey] = sel.value; render();
+  });
+}
+function matches(r) {
+  if (filters.severity && String(r.severity) !== filters.severity) return false;
+  if (filters.rule && String(r.rule_id) !== filters.rule) return false;
+  if (filters.cwe && String(r.cwe) !== filters.cwe) return false;
+  if (filters.owasp && String(r.owasp) !== filters.owasp) return false;
+  if (filters.verdict && String(r.verdict) !== filters.verdict) return false;
+  if (filters.q) {
+    var hay = [r.title, r.rule_id, r.file, r.cwe, r.owasp]
+      .map(function (v) { return v == null ? "" : String(v).toLowerCase(); })
+      .join(" ");
+    if (hay.indexOf(filters.q) === -1) return false;
+  }
+  return true;
+}
+function td(parent, cls, val) {
+  var c = document.createElement("td");
+  if (cls) c.className = cls;
+  c.textContent = text(val);
+  parent.appendChild(c);
+  return c;
+}
+function fillEvidence(cell, r) {
+  var pre = document.createElement("pre");
+  pre.textContent = r.snippet != null ? String(r.snippet) : "—";
+  cell.appendChild(pre);
+  if (Array.isArray(r.evidence) && r.evidence.length) {
+    var ul = document.createElement("ul");
+    for (var i = 0; i < r.evidence.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = String(r.evidence[i]);
+      ul.appendChild(li);
+    }
+    cell.appendChild(ul);
+  }
+  if (r.description) {
+    var p = document.createElement("p");
+    p.textContent = String(r.description);
+    cell.appendChild(p);
+  }
+  var meta = document.createElement("div");
+  meta.textContent = "disposition: " + text(r.disposition) +
+    " | confidence: " + text(r.confidence);
+  cell.appendChild(meta);
+}
+function stubJson(ids) {
+  var picked = {};
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!ids[r.id] || r.file == null) continue;
+    var rule = String(r.rule_id || "UNKNOWN");
+    if (!picked[rule]) picked[rule] = [];
+    var entry = { file: String(r.file) };
+    if (r.line != null) entry.line = r.line;
+    picked[rule].push(entry);
+  }
+  var rules = Object.keys(picked).sort(), out = {};
+  for (var j = 0; j < rules.length; j++) {
+    picked[rules[j]].sort(function (a, b) {
+      return a.file === b.file ? (a.line || 0) - (b.line || 0)
+                               : (a.file < b.file ? -1 : 1);
+    });
+    out[rules[j]] = picked[rules[j]];
+  }
+  return JSON.stringify(out, null, 2) + "\n";
+}
+function updateStubBar() {
+  var n = 0;
+  for (var k in selected) { if (selected[k]) n++; }
+  var btn = el("stub");
+  btn.textContent = "download baseline stub (" + n + ")";
+  btn.disabled = n === 0;
+  el("stubhint").textContent = n === 0
+    ? "expand a row and press suppress to build a baseline/sast_baseline.json patch stub"
+    : "stub shape: {rule_id: [{file, line}]} -- merge into baseline/sast_baseline.json";
+}
+function render() {
+  var body = el("rows");
+  while (body.firstChild) body.removeChild(body.firstChild);
+  var shown = 0;
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!matches(r)) continue;
+    shown++;
+    var tr = document.createElement("tr");
+    tr.className = "row";
+    var sevCls = r.severity ? "sev-" + String(r.severity) : "";
+    td(tr, sevCls, r.severity);
+    td(tr, "", r.rule_id);
+    td(tr, "", r.cwe);
+    td(tr, "", r.owasp);
+    td(tr, "", r.verdict);
+    td(tr, "", r.file != null && r.line != null ? r.file + ":" + r.line : r.file);
+    td(tr, "", r.title);
+    body.appendChild(tr);
+    var detail = document.createElement("tr");
+    detail.className = "detail";
+    detail.hidden = true;
+    var dcell = document.createElement("td");
+    dcell.colSpan = 7;
+    fillEvidence(dcell, r);
+    detail.appendChild(dcell);
+    body.appendChild(detail);
+    (function (det, row) {
+      tr.addEventListener("click", function () { det.hidden = !det.hidden; });
+      var sup = document.createElement("button");
+      sup.type = "button";
+      sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+      sup.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        selected[row.id] = !selected[row.id];
+        sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+        updateStubBar();
+      });
+      dcell.appendChild(sup);
+    })(detail, r);
+  }
+  el("empty").hidden = shown !== 0;
+  // Counter names its population (taskf T-4.3): the denominator is the
+  // artifact's SAST record count, not an unlabelled "findings" total that
+  // readers would confuse with the reported items figure.
+  var denom = (SAST_N != null) ? SAST_N : DATA.length;
+  el("counts").textContent = shown + " / " + denom + " SAST records";
+}
+function boot(doc) {
+  var model = normalize(doc);
+  DATA = model.rows;
+  var rep = model.report || {};
+  var counts = (model.agg && typeof model.agg === "object")
+    ? (model.agg.counts || {}) : {};
+  // Fail loud (taskf T-4.3 / ground rule 12): the artifact's own SAST
+  // record count must equal the list it embeds; a mismatch is shown in the
+  // error banner, never silently reconciled.
+  if (counts.sast_records != null && counts.sast_records !== DATA.length) {
+    showErr("count parity broken: artifact says " + counts.sast_records +
+            ", list has " + DATA.length);
+  }
+  SAST_N = (counts.sast_records != null) ? counts.sast_records : DATA.length;
+  var bits = [];
+  if (rep.tool) bits.push("tool: " + rep.tool);
+  if (rep.scan_date) bits.push("scanned: " + rep.scan_date);
+  if (counts.total_reported != null) {
+    bits.push(counts.total_reported + " reported items (" +
+              counts.sast_records + " SAST records + " +
+              counts.sca_vulnerable_packages + " vulnerable packages)");
+  } else {
+    // Payload without an aggregate (older clean_report.json): honest
+    // fallback to the metadata it does carry.
+    bits.push("findings in artifact: " + text(rep.total_findings != null
+      ? rep.total_findings : DATA.length));
+    if (rep.sast_findings != null) bits.push("sast: " + rep.sast_findings);
+    if (rep.sca_findings != null) bits.push("sca: " + rep.sca_findings);
+  }
+  if (rep.aggregates_inconsistent) {
+    bits.push("WARNING: aggregates inconsistent -- treat totals as unreliable");
+  }
+  el("provenance").textContent = bits.join(" | ");
+  fillSelect("f-severity", "severity", "severity");
+  fillSelect("f-rule", "rule_id", "rule");
+  fillSelect("f-cwe", "cwe", "cwe");
+  fillSelect("f-owasp", "owasp", "owasp");
+  fillSelect("f-verdict", "verdict", "verdict");
+  el("q").addEventListener("input", function () {
+    filters.q = el("q").value.trim().toLowerCase(); render();
+  });
+  el("reset").addEventListener("click", function () {
+    filters = { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+    el("q").value = "";
+    var sels = ["f-severity", "f-rule", "f-cwe", "f-owasp", "f-verdict"];
+    for (var i = 0; i < sels.length; i++) el(sels[i]).value = "";
+    render();
+  });
+  el("stub").addEventListener("click", function () {
+    var json = stubJson(selected);
+    var blob = new Blob([json],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sast_baseline_patch.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  updateStubBar();
+  render();
+  window.__rsx = { rows: function () { return DATA.slice(); },
+                   matches: matches, stubJson: stubJson, boot: boot };
+}
+function fromRaw(raw) {
+  try {
+    boot(JSON.parse(raw));
+  } catch (e) {
+    showErr("embedded data is not valid JSON: " + e);
+  }
+}
+var dataEl = el("rsx-triage-data");
+var raw = dataEl ? (dataEl.textContent || "").trim() : "";
+if (raw) {
+  fromRaw(raw);
+} else {
+  fetch("./clean_report.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    })
+    .then(fromRaw)
+    .catch(function (e) {
+      showErr("could not load ./clean_report.json (" + e + ").\n" +
+        "Most browsers block fetch() from file:// pages.\n" +
+        "Remedies: generate an embedded copy (--html-embedded, or " +
+        "python -m reporting.triage_spa --report clean_report.json " +
+        "--out triage.html) or serve this folder over HTTP.");
+    });
+}
+})();
+</script>
+</body>
+</html>

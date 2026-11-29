@@ -1,0 +1,64 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,TAINT_MULTIPART_TRAVERSAL in samples/dev-team/seed-memory/Program.cs:42,"Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: samples/dev-team/seed-memory/Program.cs:42
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,TAINT_SSRF_EXPANDED in src/AutoGen.Gemini/GoogleGeminiClient.cs:39,"Source-to-sink indicator: request. reaches httpClient near the same function/block.
+
+Remediation: ['Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.', 'Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.', 'Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.', 'Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.', 'Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses.']
+
+Location: src/AutoGen.Gemini/GoogleGeminiClient.cs:39
+
+CWE: CWE-918",Medium,rsecopsx TAINT_SSRF_EXPANDED CWE-918,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/AutoGen.SourceGenerator/FunctionCallGenerator.cs:110,"Source-to-sink indicator: filename reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/AutoGen.SourceGenerator/FunctionCallGenerator.cs:110
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,DOTNET_LOG_INJECTION in src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs:365,"Enterprise static control matched: ILogger Raw User Input Log Injection.
+
+Remediation: ['Normalize CR/LF and control characters before logging.', 'Use structured logging and encode untrusted fields.', 'Avoid logging secrets or raw request payloads.']
+
+Location: src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs:365
+
+CWE: CWE-117",Low,rsecopsx DOTNET_LOG_INJECTION CWE-117,,
+Bug,DOCKER_MISSING_USER in samples/dev-team/seed-memory/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/dev-team/seed-memory/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_HEALTHCHECK in samples/dev-team/seed-memory/Dockerfile:1,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/dev-team/seed-memory/Dockerfile:1
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_HEALTHCHECK in src/Microsoft.AutoGen/AgentHost/Dockerfile:4,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Microsoft.AutoGen/AgentHost/Dockerfile:4
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,LLM05_SUPPLY_CHAIN_VULNERABILITY in samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs:94,"AI dependency, model, plugin, or framework supply chain controls are insufficient.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs:94
+
+CWE: CWE-1104",Low,rsecopsx LLM05_SUPPLY_CHAIN_VULNERABILITY CWE-1104,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs:76,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs:76
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,

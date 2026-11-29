@@ -1,0 +1,10 @@
+oracle expected VERIFIED edges: 3 (direct declarations counted: 4)
+oracle expected (n)-class UNRESOLVED edges: 3
+extractor VERIFIED edges: 4 | (n)-class UNRESOLVED: 3 | other UNRESOLVED (project-parent): 0
+WRONG (VERIFIED):   1  [('org.gradle.test:gd-b', '2.0.0', 'org.gradle.test:gd-constrained', '2.0.0')]
+MISSING (VERIFIED): 0  []
+WRONG ((n) UNRESOLVED):   0  []
+MISSING ((n) UNRESOLVED): 0  []
+CONFIDENCE MISMATCHES ((n) identity emitted VERIFIED): 0
+CONSTRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 1
+ORACLE RESULT: FAIL

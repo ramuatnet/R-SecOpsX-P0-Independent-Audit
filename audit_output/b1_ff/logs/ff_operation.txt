@@ -1,0 +1,47 @@
+== B1 checkout feature ==
+Switched to branch 'feature/r2-multiecosystem-graph'
+M	data/.vuln_cache.json
+== B2 HEAD verify ==
+20542e319e4c102163ecb04cc30ca258cf33bc82
+YES
+== B3 direct descendant ==
+1
+== B4 STRICT FF ==
+Updating 20542e3..f100e3e
+Fast-forward
+ tests/test_oracle_diagnostics.py | 247 +++++++++++++++++++++++++++++++++++++++
+ tools/oracle_cargo.py            |   8 +-
+ tools/oracle_go.py               |   6 +-
+ tools/oracle_gradle.py           |  12 +-
+ tools/oracle_maven.py            |   4 +-
+ tools/oracle_nodegoat.py         |   4 +-
+ tools/oracle_nuget.py            |   4 +-
+ tools/oracle_pnpm.py             |   8 +-
+ tools/oracle_poetry.py           |   4 +-
+ tools/oracle_rubygems.py         |   4 +-
+ tools/oracle_uv.py               |   4 +-
+ tools/oracle_yarn.py             |   8 +-
+ 12 files changed, 280 insertions(+), 33 deletions(-)
+ create mode 100644 tests/test_oracle_diagnostics.py
+MERGE_EXIT=0
+== B5 post-FF verification ==
+branch=feature/r2-multiecosystem-graph HEAD=f100e3e493719a79d0901117cf089732475badf8
+HEAD==f100e3e: YES
+== B6 graph (no merge commit) ==
+* f100e3e fix(oracle): preserve complete diagnostic evidence output
+* 20542e3 F-RG-1: Gradle conflict+elision combo (g:a:req -> sel (*)) -
+* 3fbc317 F-RG-2: Gradle platform/BOM-selected version shape (g:a -> s
+== B7 one commit introduced ==
+1
+== B8 tree identical to reviewed commit ==
+0
+== B9 metadata unchanged ==
+R-SecOpsX 2026-11-17 10:56:20 +0530
+== B10 dirty state ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/

@@ -1,0 +1,4137 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "R-SecOpsX",
+          "informationUri": "https://r-secopsx.local",
+          "semanticVersion": "2.0.0",
+          "rules": [
+            {
+              "id": "TAINT_NOSQL_INJECTION",
+              "name": "NoSQL Injection",
+              "shortDescription": {
+                "text": "NoSQL Injection"
+              },
+              "fullDescription": {
+                "text": "Source-to-sink indicator: query reaches $where near the same function/block."
+              },
+              "help": {
+                "text": "CWE: CWE-943\n\nOWASP: A03:2021 - Injection\n\nTaint path: query -> $where\n\nRemediation:\n- If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.\n- Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.\n- Do not pass request objects directly into database filters; construct the filter explicitly after validation.\n- Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.",
+                "markdown": "CWE: CWE-943\n\nOWASP: A03:2021 - Injection\n\nTaint path: query -> $where\n\nRemediation:\n- If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.\n- Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.\n- Do not pass request objects directly into database filters; construct the filter explicitly after validation.\n- Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "nosql_injection",
+                "cwe": "CWE-943",
+                "owasp": "A03:2021 - Injection",
+                "mitre": "",
+                "tags": [
+                  "CWE-943",
+                  "A03:2021 - Injection",
+                  "nosql_injection"
+                ]
+              }
+            },
+            {
+              "id": "EVAL_CALL",
+              "name": "eval() Call",
+              "shortDescription": {
+                "text": "eval() Call"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: Node Unsafe eval/vm/new Function."
+              },
+              "help": {
+                "text": "CWE: CWE-94\n\nOWASP: A03:2021 - Injection\n\nMITRE: T1059\n\nPCI DSS: Req 6.2.4 - Prevent injection attacks\n\nNIST: SI-10 Information Input Validation\n\nISO 27001: A.14.2.5 Secure System Engineering Principles\n\nSOC2: CC6.6 Logical Access Security Measures\n\nRemediation:\n- Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.\n- Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.\n- If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.\n- Add regression tests proving crafted expressions are rejected and cannot execute code.",
+                "markdown": "CWE: CWE-94\n\nOWASP: A03:2021 - Injection\n\nMITRE: T1059\n\nPCI DSS: Req 6.2.4 - Prevent injection attacks\n\nNIST: SI-10 Information Input Validation\n\nISO 27001: A.14.2.5 Secure System Engineering Principles\n\nSOC2: CC6.6 Logical Access Security Measures\n\nRemediation:\n- Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.\n- Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.\n- If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.\n- Add regression tests proving crafted expressions are rejected and cannot execute code."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "code_injection",
+                "cwe": "CWE-94",
+                "owasp": "A03:2021 - Injection",
+                "mitre": "T1059",
+                "tags": [
+                  "CWE-94",
+                  "A03:2021 - Injection",
+                  "T1059",
+                  "code_injection"
+                ]
+              }
+            },
+            {
+              "id": "EXPRESS_OPEN_REDIRECT",
+              "name": "Express Open Redirect from Request Input",
+              "shortDescription": {
+                "text": "Express Open Redirect from Request Input"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: Express Open Redirect from Request Input."
+              },
+              "help": {
+                "text": "CWE: CWE-601\n\nOWASP: A01:2021 - Broken Access Control\n\nMITRE: T1566\n\nPCI DSS: Req 6.2.4 - Prevent redirect attacks\n\nNIST: SC-23 Session Authenticity\n\nISO 27001: A.14.2.5 Secure System Engineering Principles\n\nSOC2: CC6.6 Logical Access Security\n\nRemediation:\n- Validate redirect URLs against an allow-list of trusted domains.\n- Use relative URLs for internal redirects.\n- Never trust user-supplied next/redirect URL parameters without validation.",
+                "markdown": "CWE: CWE-601\n\nOWASP: A01:2021 - Broken Access Control\n\nMITRE: T1566\n\nPCI DSS: Req 6.2.4 - Prevent redirect attacks\n\nNIST: SC-23 Session Authenticity\n\nISO 27001: A.14.2.5 Secure System Engineering Principles\n\nSOC2: CC6.6 Logical Access Security\n\nRemediation:\n- Validate redirect URLs against an allow-list of trusted domains.\n- Use relative URLs for internal redirects.\n- Never trust user-supplied next/redirect URL parameters without validation."
+              },
+              "defaultConfiguration": {
+                "level": "note",
+                "rank": 20.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Low",
+                "security-severity": "2.0",
+                "priority": "P4",
+                "confidence": "HIGH",
+                "vuln_type": "open_redirect",
+                "cwe": "CWE-601",
+                "owasp": "A01:2021 - Broken Access Control",
+                "mitre": "T1566",
+                "tags": [
+                  "CWE-601",
+                  "A01:2021 - Broken Access Control",
+                  "T1566",
+                  "open_redirect"
+                ]
+              }
+            },
+            {
+              "id": "MISSING_RATE_LIMIT_ENDPOINT",
+              "name": "Abuse-Prone Endpoint Missing Rate-Limit Control",
+              "shortDescription": {
+                "text": "Abuse-Prone Endpoint Missing Rate-Limit Control"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control."
+              },
+              "help": {
+                "text": "CWE: CWE-770\n\nOWASP: A04:2021 - Insecure Design\n\nPCI DSS: Req 6.2.4 / Req 8 - Abuse prevention and authentication controls\n\nNIST: AC-7 / SC-5 / SI-10\n\nISO 27001: A.8.16 / A.8.20\n\nSOC2: CC7.2 / CC6.6\n\nRemediation:\n- Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.\n- Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.\n- Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.",
+                "markdown": "CWE: CWE-770\n\nOWASP: A04:2021 - Insecure Design\n\nPCI DSS: Req 6.2.4 / Req 8 - Abuse prevention and authentication controls\n\nNIST: AC-7 / SC-5 / SI-10\n\nISO 27001: A.8.16 / A.8.20\n\nSOC2: CC7.2 / CC6.6\n\nRemediation:\n- Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.\n- Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.\n- Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "MEDIUM",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "MEDIUM",
+                "vuln_type": "api_rate_limit",
+                "cwe": "CWE-770",
+                "owasp": "A04:2021 - Insecure Design",
+                "mitre": "",
+                "tags": [
+                  "CWE-770",
+                  "A04:2021 - Insecure Design",
+                  "api_rate_limit"
+                ]
+              }
+            },
+            {
+              "id": "NPM_SUPPLY_CHAIN_SCRIPT",
+              "name": "NPM Supply Chain Lifecycle Script / Unpinned Dependency",
+              "shortDescription": {
+                "text": "NPM Supply Chain Lifecycle Script / Unpinned Dependency"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency."
+              },
+              "help": {
+                "text": "CWE: CWE-829\n\nOWASP: A08:2021 - Software and Data Integrity Failures\n\nMITRE: T1195\n\nRemediation:\n- Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.\n- Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.\n- Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.\n- Review package provenance and regenerate the SBOM after dependency changes.",
+                "markdown": "CWE: CWE-829\n\nOWASP: A08:2021 - Software and Data Integrity Failures\n\nMITRE: T1195\n\nRemediation:\n- Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.\n- Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.\n- Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.\n- Review package provenance and regenerate the SBOM after dependency changes."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "supply_chain_script",
+                "cwe": "CWE-829",
+                "owasp": "A08:2021 - Software and Data Integrity Failures",
+                "mitre": "T1195",
+                "tags": [
+                  "CWE-829",
+                  "A08:2021 - Software and Data Integrity Failures",
+                  "T1195",
+                  "supply_chain_script"
+                ]
+              }
+            },
+            {
+              "id": "EXPRESS_SESSION_COOKIE_NO_EXPIRY",
+              "name": "Session Cookie Without Expiration",
+              "shortDescription": {
+                "text": "Session Cookie Without Expiration"
+              },
+              "fullDescription": {
+                "text": "Enterprise static control matched: Session Cookie Without Expiration."
+              },
+              "help": {
+                "text": "CWE: CWE-613\n\nOWASP: A07:2021 - Identification and Authentication Failures\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-613\n\nOWASP: A07:2021 - Identification and Authentication Failures\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "auth_misconfiguration",
+                "cwe": "CWE-613",
+                "owasp": "A07:2021 - Identification and Authentication Failures",
+                "mitre": "",
+                "tags": [
+                  "CWE-613",
+                  "A07:2021 - Identification and Authentication Failures",
+                  "auth_misconfiguration"
+                ]
+              }
+            },
+            {
+              "id": "GENERIC_API_KEY_PASSWORD",
+              "name": "Generic API Key/Password",
+              "shortDescription": {
+                "text": "Generic API Key/Password"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded credential or API key."
+              },
+              "help": {
+                "text": "CWE: CWE-798\n\nOWASP: A07:2021 - Identification and Authentication Failures\n\nMITRE: T1552\n\nPCI DSS: Req 8.3.2 - Strong cryptography for credential management\n\nNIST: IA-5 Authenticator Management\n\nISO 27001: A.9.4.3 Password Management System\n\nSOC2: CC6.1 Logical Access Controls\n\nRemediation:\n- Remove all hardcoded credentials immediately.\n- Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).\n- Rotate any exposed credentials immediately.\n- Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.\n- Add pre-commit hooks (detect-secrets) to prevent future leakage.",
+                "markdown": "CWE: CWE-798\n\nOWASP: A07:2021 - Identification and Authentication Failures\n\nMITRE: T1552\n\nPCI DSS: Req 8.3.2 - Strong cryptography for credential management\n\nNIST: IA-5 Authenticator Management\n\nISO 27001: A.9.4.3 Password Management System\n\nSOC2: CC6.1 Logical Access Controls\n\nRemediation:\n- Remove all hardcoded credentials immediately.\n- Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).\n- Rotate any exposed credentials immediately.\n- Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.\n- Add pre-commit hooks (detect-secrets) to prevent future leakage."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "hardcoded_secret",
+                "cwe": "CWE-798",
+                "owasp": "A07:2021 - Identification and Authentication Failures",
+                "mitre": "T1552",
+                "tags": [
+                  "CWE-798",
+                  "A07:2021 - Identification and Authentication Failures",
+                  "T1552",
+                  "hardcoded_secret"
+                ]
+              }
+            },
+            {
+              "id": "COMPOSE_MISSING_USER",
+              "name": "Service Does Not Run As A Non-Root User",
+              "shortDescription": {
+                "text": "Service Does Not Run As A Non-Root User"
+              },
+              "fullDescription": {
+                "text": "The service defines no user: directive, so the container process may run as root."
+              },
+              "help": {
+                "text": "CWE: CWE-250\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern.",
+                "markdown": "CWE: CWE-250\n\nOWASP: A05:2021 - Security Misconfiguration\n\nRemediation:\n- Validate all user-controlled input at trust boundaries.\n- Use safe framework APIs and least privilege.\n- Add unit tests and security regression tests for this pattern."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "HIGH",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "HIGH",
+                "vuln_type": "compose_missing_user",
+                "cwe": "CWE-250",
+                "owasp": "A05:2021 - Security Misconfiguration",
+                "mitre": null,
+                "tags": [
+                  "CWE-250",
+                  "A05:2021 - Security Misconfiguration",
+                  "compose_missing_user"
+                ]
+              }
+            },
+            {
+              "id": "API_LOGIN_BRUTE_FORCE",
+              "name": "Login Brute Force Rate Limit Missing",
+              "shortDescription": {
+                "text": "Login Brute Force Rate Limit Missing"
+              },
+              "fullDescription": {
+                "text": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls."
+              },
+              "help": {
+                "text": "CWE: CWE-770\n\nOWASP: API4:2023 - Unrestricted Resource Consumption\n\nPCI DSS: Req 6.2.4 / Req 8 - Abuse prevention and authentication controls\n\nNIST: AC-7 / SC-5 / SI-10\n\nISO 27001: A.8.16 / A.8.20\n\nSOC2: CC7.2 / CC6.6\n\nRemediation:\n- Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.\n- For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.\n- For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.\n- Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.\n- Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.",
+                "markdown": "CWE: CWE-770\n\nOWASP: API4:2023 - Unrestricted Resource Consumption\n\nPCI DSS: Req 6.2.4 / Req 8 - Abuse prevention and authentication controls\n\nNIST: AC-7 / SC-5 / SI-10\n\nISO 27001: A.8.16 / A.8.20\n\nSOC2: CC7.2 / CC6.6\n\nRemediation:\n- Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.\n- For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.\n- For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.\n- Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.\n- Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+              },
+              "defaultConfiguration": {
+                "level": "warning",
+                "rank": 50.0
+              },
+              "properties": {
+                "precision": "MEDIUM",
+                "problem.severity": "Medium",
+                "security-severity": "5.0",
+                "priority": "P3",
+                "confidence": "MEDIUM",
+                "vuln_type": "api_abuse_missing_rate_limit",
+                "cwe": "CWE-770",
+                "owasp": "API4:2023 - Unrestricted Resource Consumption",
+                "mitre": null,
+                "tags": [
+                  "CWE-770",
+                  "API4:2023 - Unrestricted Resource Consumption",
+                  "api_abuse_missing_rate_limit"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "rsecopsx-sast-scan"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "total_findings": 154,
+            "risk_score": 66.3,
+            "executive_decision": "DO_NOT_RELEASE",
+            "release_decision": "REMEDIATE_BEFORE_RELEASE",
+            "framework_mapping_status": "RULE_BASED_FRAMEWORK_ENRICHMENT_V1"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "TAINT_NOSQL_INJECTION",
+          "level": "warning",
+          "message": {
+            "text": "NoSQL Injection: return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/data/allocations-dao.js"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/data/allocations-dao.js:73:TAINT_NOSQL_INJECTION"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 51.0,
+            "confidence": "HIGH",
+            "vuln_type": "nosql_injection",
+            "issue_group": "Injection",
+            "taint_path": "query -> $where",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete source-to-sink evidence validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/data/allocations-dao.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/contributions.js:32:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/contributions.js:33:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/contributions.js:34:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EXPRESS_OPEN_REDIRECT",
+          "level": "note",
+          "message": {
+            "text": "Express Open Redirect from Request Input: return res.redirect(req.query.url);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/index.js:72:EXPRESS_OPEN_REDIRECT"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "open_redirect",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "MISSING_RATE_LIMIT_ENDPOINT",
+          "level": "warning",
+          "message": {
+            "text": "Abuse-Prone Endpoint Missing Rate-Limit Control: app.get(\"/login\", sessionHandler.displayLoginPage);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/index.js:33:MISSING_RATE_LIMIT_ENDPOINT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "MISSING_RATE_LIMIT_ENDPOINT",
+          "level": "warning",
+          "message": {
+            "text": "Abuse-Prone Endpoint Missing Rate-Limit Control: app.post(\"/login\", sessionHandler.handleLoginRequest);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/index.js:34:MISSING_RATE_LIMIT_ENDPOINT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "NPM_SUPPLY_CHAIN_SCRIPT",
+          "level": "warning",
+          "message": {
+            "text": "NPM Supply Chain Lifecycle Script / Unpinned Dependency: \"dependencies\": {"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/package.json:7:NPM_SUPPLY_CHAIN_SCRIPT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "supply_chain_script",
+            "issue_group": "AI",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "REJECTED_FALSE_POSITIVE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/package.json"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EXPRESS_SESSION_COOKIE_NO_EXPIRY",
+          "level": "warning",
+          "message": {
+            "text": "Session Cookie Without Expiration: app.use(session({"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/server.js"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/server.js:78:EXPRESS_SESSION_COOKIE_NO_EXPIRY"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "auth_misconfiguration",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/server.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GENERIC_API_KEY_PASSWORD",
+          "level": "warning",
+          "message": {
+            "text": "Generic API Key/Password: var sutUserPassword = \"User1_123\";"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/test/security/profile-test.js"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/test/security/profile-test.js:37:GENERIC_API_KEY_PASSWORD"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 41.5,
+            "confidence": "HIGH",
+            "vuln_type": "hardcoded_secret",
+            "issue_group": "Credentials",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "REVIEW_REQUIRED",
+            "reportable_finding": "true",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/test/security/profile-test.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "TAINT_NOSQL_INJECTION",
+          "level": "warning",
+          "message": {
+            "text": "NoSQL Injection: return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/data/allocations-dao.js"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/data/allocations-dao.js:73:TAINT_NOSQL_INJECTION"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 51.0,
+            "confidence": "HIGH",
+            "vuln_type": "nosql_injection",
+            "issue_group": "Injection",
+            "taint_path": "query -> $where",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete source-to-sink evidence validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/data/allocations-dao.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/contributions.js:32:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/contributions.js:33:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EVAL_CALL",
+          "level": "note",
+          "message": {
+            "text": "eval() Call: eval("
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/contributions.js:34:EVAL_CALL"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "code_injection",
+            "issue_group": "Injection",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/contributions.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EXPRESS_OPEN_REDIRECT",
+          "level": "note",
+          "message": {
+            "text": "Express Open Redirect from Request Input: return res.redirect(req.query.url);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/index.js:72:EXPRESS_OPEN_REDIRECT"
+          },
+          "properties": {
+            "severity": "Low",
+            "priority": "P4",
+            "risk_score": 39.0,
+            "confidence": "HIGH",
+            "vuln_type": "open_redirect",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "INSUFFICIENT_EVIDENCE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete code evidence and sink consistency validated.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "MISSING_RATE_LIMIT_ENDPOINT",
+          "level": "warning",
+          "message": {
+            "text": "Abuse-Prone Endpoint Missing Rate-Limit Control: app.get(\"/login\", sessionHandler.displayLoginPage);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/index.js:33:MISSING_RATE_LIMIT_ENDPOINT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "MISSING_RATE_LIMIT_ENDPOINT",
+          "level": "warning",
+          "message": {
+            "text": "Abuse-Prone Endpoint Missing Rate-Limit Control: app.post(\"/login\", sessionHandler.handleLoginRequest);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/index.js:34:MISSING_RATE_LIMIT_ENDPOINT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "NPM_SUPPLY_CHAIN_SCRIPT",
+          "level": "warning",
+          "message": {
+            "text": "NPM Supply Chain Lifecycle Script / Unpinned Dependency: \"dependencies\": {"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "package.json:7:NPM_SUPPLY_CHAIN_SCRIPT"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "supply_chain_script",
+            "issue_group": "AI",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "REJECTED_FALSE_POSITIVE",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "EXPRESS_SESSION_COOKIE_NO_EXPIRY",
+          "level": "warning",
+          "message": {
+            "text": "Session Cookie Without Expiration: app.use(session({"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "server.js:78:EXPRESS_SESSION_COOKIE_NO_EXPIRY"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "auth_misconfiguration",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GENERIC_API_KEY_PASSWORD",
+          "level": "warning",
+          "message": {
+            "text": "Generic API Key/Password: var sutUserPassword = \"User1_123\";"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/security/profile-test.js"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "test/security/profile-test.js:37:GENERIC_API_KEY_PASSWORD"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 41.5,
+            "confidence": "HIGH",
+            "vuln_type": "hardcoded_secret",
+            "issue_group": "Credentials",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "REVIEW_REQUIRED",
+            "reportable_finding": "true",
+            "evidence_valid": "true",
+            "ufib_disposition": "CONFIRMED",
+            "ufib_release_eligible": "true",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": true
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/security/profile-test.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "COMPOSE_MISSING_USER",
+          "level": "warning",
+          "message": {
+            "text": "Service Does Not Run As A Non-Root User: service web defines no user:"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/docker-compose.yml"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/docker-compose.yml:4:COMPOSE_MISSING_USER"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 33.5,
+            "confidence": "HIGH",
+            "vuln_type": "compose_missing_user",
+            "issue_group": "Application Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/docker-compose.yml"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "API_LOGIN_BRUTE_FORCE",
+          "level": "warning",
+          "message": {
+            "text": "Login Brute Force Rate Limit Missing: app.post(\"/login\", sessionHandler.handleLoginRequest);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "NodeGoat-master/app/routes/index.js:34:API_LOGIN_BRUTE_FORCE"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_abuse_missing_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NodeGoat-master/app/routes/index.js"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "API_LOGIN_BRUTE_FORCE",
+          "level": "warning",
+          "message": {
+            "text": "Login Brute Force Rate Limit Missing: app.post(\"/login\", sessionHandler.handleLoginRequest);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "app/routes/index.js:34:API_LOGIN_BRUTE_FORCE"
+          },
+          "properties": {
+            "severity": "Medium",
+            "priority": "P3",
+            "risk_score": 28.5,
+            "confidence": "MEDIUM",
+            "vuln_type": "api_abuse_missing_rate_limit",
+            "issue_group": "API Security",
+            "taint_path": "",
+            "framework_mappings": null,
+            "secret_category": null,
+            "secret_provider": null,
+            "blast_radius": null,
+            "correlation_evidence": null,
+            "reachability_status": null,
+            "kev_status": null,
+            "epss_score": null,
+            "release_gate": null,
+            "decision_state": "NOT_RECORDED",
+            "reportable_finding": "NOT_RECORDED",
+            "evidence_valid": "true",
+            "ufib_disposition": "NEEDS_REVIEW",
+            "ufib_release_eligible": "false",
+            "evidence_state": "validated",
+            "evidence_reason": "Concrete evidence validated; no callable sink is required for this finding type.",
+            "quality_state": {
+              "classification": "UNCLASSIFIED",
+              "fp_status": "NOT_ASSESSED",
+              "noise_status": "NOT_ASSESSED",
+              "suppression_status": "NOT_SUPPRESSED",
+              "benchmark_status": "NOT_ADJUDICATED"
+            },
+            "is_synthetic": false
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/routes/index.js"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "tool": "R-SecOpsX",
+        "report_type": "SARIF",
+        "schema_maturity": "SARIF_HARDENED_PHASE6",
+        "release_decision": "REMEDIATE_BEFORE_RELEASE",
+        "executive_decision": "DO_NOT_RELEASE",
+        "reachability_summary": {
+          "total_packages": 1091,
+          "reachable_packages": 22,
+          "manifest_referenced_packages": 4,
+          "not_observed_packages": 1065,
+          "unknown_packages": 0,
+          "direct_reachable": 22,
+          "transitive_reachable": 0
+        },
+        "kev_intelligence_summary": {
+          "total_vulnerable_packages": 131,
+          "normalized_cve_packages": 128,
+          "kev_packages": 0,
+          "reachable_kev_packages": 0,
+          "known_ransomware_use_packages": 0,
+          "kev_priority_counts": {
+            "NO_KEV_SIGNAL": 131
+          },
+          "ransomware_use_counts": {
+            "Unknown": 131
+          },
+          "summary_status": "LIVE_CISA_KEV_V1",
+          "provenance": "LIVE_FEED",
+          "provenance_counts": {
+            "LIVE_FEED": 128,
+            "NOT_AVAILABLE": 3
+          },
+          "sources": {
+            "CISA_KEV_LIVE": 128,
+            "NONE": 3
+          },
+          "catalog_version": "2026.11.10",
+          "as_of": "2026-11-10T19:03:29.8375Z",
+          "live_feeds_used": true
+        },
+        "epss_intelligence_summary": {
+          "total_vulnerable_packages": 131,
+          "known_epss_packages": 128,
+          "very_high_exploit_probability": 0,
+          "p0_immediate_packages": 0,
+          "epss_buckets": {
+            "LOW_EXPLOIT_PROBABILITY": 82,
+            "VERY_LOW_EXPLOIT_PROBABILITY": 41,
+            "UNKNOWN": 3,
+            "MODERATE_EXPLOIT_PROBABILITY": 4,
+            "HIGH_EXPLOIT_PROBABILITY": 1
+          },
+          "epss_priority_counts": {
+            "P3_STANDARD": 126,
+            "P2_MEDIUM": 5
+          },
+          "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+          "provenance": "LIVE_FEED",
+          "provenance_counts": {
+            "LIVE_FEED": 128,
+            "NOT_AVAILABLE": 3
+          },
+          "sources": {
+            "FIRST_ORG_EPSS": 128,
+            "NONE": 3
+          },
+          "as_of": "2026-11-10",
+          "live_feeds_used": true
+        },
+        "license_policy_summary": {
+          "total_components": 1091,
+          "risk_counts": {
+            "LOW": 624,
+            "MEDIUM": 467
+          },
+          "decision_counts": {
+            "ALLOW": 624,
+            "REVIEW_REQUIRED": 467
+          },
+          "license_counts": {
+            "MIT": 446,
+            "UNKNOWN": 462,
+            "ISC": 120,
+            "BSD-3-Clause AND MIT": 1,
+            "Python-2.0": 1,
+            "BSD-4-Clause": 1,
+            "BSD-2-Clause": 14,
+            "Apache-2.0": 9,
+            "BSD-3-Clause": 24,
+            "WTFPL": 1,
+            "AFL-2.1": 1,
+            "(WTFPL OR MIT)": 3,
+            "(BSD-2-Clause OR MIT OR Apache-2.0)": 1,
+            "(BSD-2-Clause OR MIT)": 1,
+            "CC-BY-3.0": 2,
+            "(MIT AND CC-BY-3.0)": 1,
+            "Unlicense": 2,
+            "UNRESOLVED_FILE_REFERENCE": 1
+          },
+          "issue_counts": {
+            "PERMISSIVE_LICENSE": 624,
+            "UNKNOWN_LICENSE": 462,
+            "UNCLASSIFIED_LICENSE": 5
+          },
+          "notice_required_components": 622,
+          "legal_review_required_components": 0,
+          "unknown_license_components": 462,
+          "summary_status": "RULE_BASED_LICENSE_POLICY_V3"
+        },
+        "copyright_ip_compliance_summary": {
+          "copyright_ip_findings": 6,
+          "critical": 0,
+          "high": 0,
+          "medium": 6,
+          "low": 0,
+          "decision": "THIRD_PARTY_CODE_REVIEW",
+          "risk_score": 60,
+          "review_required": true
+        },
+        "supply_chain_trust_summary": {
+          "total_supply_chain_trust_indicators": 1,
+          "critical_affected_components": 0,
+          "high_affected_components": 0,
+          "unique_affected_component_risks": 1,
+          "unique_high_component_risks": 0,
+          "unique_critical_component_risks": 0,
+          "unpinned_dependencies": 0,
+          "git_dependencies": 0,
+          "mutable_tags": 0,
+          "recent_packages": 0,
+          "private_namespace_hints": 0,
+          "package_risk_summary": {
+            "affected_components": 0,
+            "unique_affected_component_risks": 1,
+            "unique_critical_component_risks": 0,
+            "unique_high_component_risks": 0,
+            "critical_affected_components": 0,
+            "high_affected_components": 0,
+            "unpinned_dependencies": 0,
+            "git_dependencies": 0,
+            "mutable_tags": 0,
+            "recent_packages": 0,
+            "private_namespace_hints": 0
+          },
+          "global_risk_summary": {
+            "total_global_indicators": 1,
+            "manifest_trust_indicators": 0,
+            "namespace_trust_indicators": 0,
+            "freshness_trust_indicators": 0
+          },
+          "engine_mode": "OFFLINE_RULE_BASED",
+          "summary_status": "SUPPLY_CHAIN_TRUST_RISK_IDENTIFIED"
+        },
+        "runtime_artifact_integrity_summary": {
+          "total_artifact_integrity_indicators": 14,
+          "total_artifact_presence_indicators": 0,
+          "critical_affected_components": 0,
+          "high_affected_components": 14,
+          "unsigned_artifacts": 0,
+          "tampered_artifacts": 1,
+          "packed_binaries": 0,
+          "embedded_secret_artifacts": 0,
+          "provenance_gaps": 0,
+          "digest_pinning_gaps": 13,
+          "checksum_gaps": 0,
+          "sbom_gaps": 0,
+          "global_artifact_integrity_indicators": 0,
+          "global_artifact_presence_indicators": 0,
+          "global_critical_indicators": 0,
+          "global_high_indicators": 0,
+          "executive_relevant_global_indicators": 0,
+          "engine_mode": "OFFLINE_RULE_BASED",
+          "summary_status": "ARTIFACT_INTEGRITY_RISK_IDENTIFIED"
+        },
+        "data_flow_sensitivity_summary": {
+          "total_data_flow_sensitivity_indicators": 3,
+          "critical_indicators": 0,
+          "high_indicators": 3,
+          "medium_indicators": 0,
+          "executive_relevant_indicators": 3,
+          "highest_risk_indicator": "HIGH",
+          "global_indicators": [
+            {
+              "indicator": "IBAN_FINANCIAL_FLOW",
+              "risk_level": "HIGH",
+              "evidence_match": "IBAN_FINANCIAL_FLOW",
+              "executive_relevant": true,
+              "flow_confirmed": false,
+              "indicator_only": true
+            },
+            {
+              "indicator": "SWIFT_FINANCIAL_FLOW",
+              "risk_level": "HIGH",
+              "evidence_match": "SWIFT_FINANCIAL_FLOW",
+              "executive_relevant": true,
+              "flow_confirmed": false,
+              "indicator_only": true
+            },
+            {
+              "indicator": "IBAN_FINANCIAL_FLOW",
+              "risk_level": "HIGH",
+              "evidence_match": "IBAN_FINANCIAL_FLOW",
+              "executive_relevant": true,
+              "flow_confirmed": false,
+              "indicator_only": true
+            }
+          ],
+          "flow_confirmed": false,
+          "indicator_only": true,
+          "enterprise_impact": "Sensitive data handling indicator may materially increase privacy, regulatory, or exfiltration risk.",
+          "recommended_action": "Review data classification, logging, storage, and third-party transfer controls.",
+          "engine_mode": "OFFLINE_RULE_BASED_INDICATOR_ONLY",
+          "summary_status": "DATA_FLOW_SENSITIVITY_INDICATORS_IDENTIFIED"
+        },
+        "data_flow_correlation_summary": {
+          "total_correlated_flows": 2,
+          "critical_correlated_flows": 0,
+          "high_correlated_flows": 0,
+          "confirmed_flows": 0,
+          "fallback_candidate_flows": 2,
+          "by_context": {
+            "file_context": 2,
+            "function_context": 0
+          },
+          "correlated_flows": [
+            {
+              "rule_id": "CORR_IDOR_BOLA",
+              "title": "IDOR / BOLA: User-Controlled Object ID Reaches Data Access",
+              "vuln_type": "idor_bola",
+              "severity": "Medium",
+              "priority": "P3",
+              "confidence": "Medium",
+              "language": "javascript",
+              "file": "NodeGoat-master/app/data/allocations-dao.js",
+              "line": 73,
+              "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+              "description": "User-controlled object identifier appears to reach repository/database access and no authorization guard was found in the bounded source context.",
+              "remediation": [
+                "Enforce object-level authorization before repository/database access.",
+                "Validate tenant ownership in every data access path.",
+                "Use centralized authorization guards and regression tests.",
+                "Make workflow state transitions atomic and server-side enforced."
+              ],
+              "owasp": "A01:2021 - Broken Access Control",
+              "cwe": "CWE-639",
+              "evidence": "NodeGoat-master/app/data/allocations-dao.js:73:NoSQL Injection",
+              "detection": "Data Flow Correlation",
+              "engine": "analysis.data_flow_correlation_engine",
+              "correlation_type": "idor_bola",
+              "correlated_findings": [
+                {
+                  "title": "NoSQL Injection",
+                  "vuln_type": "nosql_injection",
+                  "severity": "Medium",
+                  "priority": "P3",
+                  "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                  "instances": 1,
+                  "affected_files": [
+                    "NodeGoat-master/app/data/allocations-dao.js"
+                  ],
+                  "file": "NodeGoat-master/app/data/allocations-dao.js",
+                  "line": 73,
+                  "owasp": "A03:2021 - Injection",
+                  "mitre": "",
+                  "cwe": "CWE-943",
+                  "pci_dss": "",
+                  "nist": "",
+                  "iso27001": "",
+                  "soc2": "",
+                  "taint_path": "query -> $where",
+                  "description": "Source-to-sink indicator: query reaches $where near the same function/block.",
+                  "business_impact": "",
+                  "remediation": [
+                    "Use safe framework APIs.",
+                    "Validate and authorize user-controlled input before sink use.",
+                    "Add security regression tests for this flow."
+                  ],
+                  "risk_score": 51.0,
+                  "engine": "scanner.taint_engine",
+                  "rule_id": "TAINT_NOSQL_INJECTION",
+                  "detection": "Enterprise Source-to-Sink Heuristic",
+                  "sink_category": "database",
+                  "group_key": "TAINT_NOSQL_INJECTION|D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js|73",
+                  "evidence_valid": true,
+                  "source_type": null,
+                  "source": null,
+                  "sink": null,
+                  "source_variable": null,
+                  "sink_variable": null,
+                  "source_line": null,
+                  "sink_line": null,
+                  "data_flow": null,
+                  "semantic_layer": null,
+                  "confidence": "HIGH",
+                  "sink_call": "$where",
+                  "source_expr": "query",
+                  "source_var": null,
+                  "taint_chain": [
+                    "query",
+                    "$where"
+                  ],
+                  "function": null,
+                  "language": "javascript",
+                  "cve": null,
+                  "cvss": null,
+                  "enterprise_control": true,
+                  "finding_id": "4e22e432-644c-5378-a33b-c73126c223d8",
+                  "classification": "heuristic",
+                  "evidence_state": "validated",
+                  "canonical_evidence_state": "qualified",
+                  "analysis_scope": "production",
+                  "context_classification": "production",
+                  "is_synthetic": false,
+                  "preserved_for_evaluation": true,
+                  "context_path": "nodegoat-master/app/data/allocations-dao.js",
+                  "context_is_not_validity": true,
+                  "rule_contract_version": "1.0",
+                  "rule_contract": {
+                    "rule_id": "TAINT_NOSQL_INJECTION",
+                    "rule_version": "V10_ADAPTER",
+                    "title": "NoSQL Injection",
+                    "description": "Source-to-sink indicator: query reaches $where near the same function/block.",
+                    "mode": "TAINT",
+                    "languages": [
+                      "javascript"
+                    ],
+                    "paths": [
+                      "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js"
+                    ]
+                  },
+                  "rule_security": {
+                    "severity": "Low",
+                    "confidence": "Medium",
+                    "cwe": "CWE-943",
+                    "owasp": "A03:2021 - Injection",
+                    "mitre": "",
+                    "remediation": [
+                      "Use safe framework APIs.",
+                      "Validate and authorize user-controlled input before sink use.",
+                      "Add security regression tests for this flow."
+                    ],
+                    "references": null
+                  },
+                  "rule_evidence": {
+                    "evidence_requirements": null,
+                    "required_evidence": null,
+                    "evidence_types": [
+                      "SINK",
+                      "SOURCE",
+                      "TAINT_PATH"
+                    ],
+                    "provenance": {
+                      "engine": "scanner.taint_engine",
+                      "detection": "Enterprise Source-to-Sink Heuristic"
+                    }
+                  },
+                  "rule_quality": {
+                    "fp_indicators": [],
+                    "noise_categories": [],
+                    "suppression_policy": null
+                  },
+                  "rule_dataflow": {
+                    "sources": [
+                      "query"
+                    ],
+                    "sinks": [
+                      "$where"
+                    ]
+                  },
+                  "quality_state": {
+                    "classification": "UNCLASSIFIED",
+                    "fp_status": "NOT_ASSESSED",
+                    "noise_status": "NOT_ASSESSED",
+                    "suppression_status": "NOT_SUPPRESSED",
+                    "benchmark_status": "NOT_ADJUDICATED"
+                  },
+                  "occurrences": [
+                    {
+                      "file": "NodeGoat-master/app/data/allocations-dao.js",
+                      "line": 73,
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                      "file_path": "NodeGoat-master/app/data/allocations-dao.js",
+                      "file_name": "allocations-dao.js",
+                      "taint_path": "query -> $where",
+                      "detection": "Enterprise Source-to-Sink Heuristic",
+                      "sink_category": null,
+                      "evidence_valid": null,
+                      "confidence": "Medium"
+                    }
+                  ],
+                  "evidence_validation_detail": {
+                    "valid": true,
+                    "evidence_present": true,
+                    "sink_present": true,
+                    "sink_valid": true,
+                    "taint_validated": true,
+                    "evidence_score": 100,
+                    "reason": "Concrete source-to-sink evidence validated.",
+                    "evidence": [
+                      "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "query -> $where"
+                    ],
+                    "sink_candidates": [
+                      "nosql",
+                      "sql"
+                    ],
+                    "expected_sinks": [
+                      "nosql",
+                      "sql"
+                    ]
+                  },
+                  "evidence_validation": "Concrete source-to-sink evidence validated.",
+                  "evidence_score": 100,
+                  "evidence_quality": 100,
+                  "evidence_reason": "Concrete source-to-sink evidence validated.",
+                  "sink_validated": true,
+                  "fingerprint": "2af65b7b292f0baa16dd6062b7d7b614",
+                  "detected_at": "2026-11-12T00:22:44.521625Z",
+                  "evidence_confidence": "HIGH",
+                  "context_confidence": "MEDIUM",
+                  "runtime_validation_status": "NOT_PERFORMED",
+                  "confidence_basis": "STATIC_EVIDENCE_SEPARATE_FROM_RUNTIME_VALIDATION",
+                  "exploitability": "High",
+                  "confidence_score": 90,
+                  "confidence_label": "HIGH",
+                  "occurrence_count": 1,
+                  "unique_file_count": 1,
+                  "cve_note": "Code-level vulnerability (no CVE). Mapped to CWE-943.",
+                  "attack_scenario": "",
+                  "risk_category": "High",
+                  "score_breakdown": {
+                    "severity_factor": 4,
+                    "exploitability_factor": 9,
+                    "data_sensitivity_factor": 4,
+                    "exposure_factor": 3,
+                    "privilege_factor": 4,
+                    "confidence_multiplier": 1.0,
+                    "final_score": 51.0,
+                    "explanation": "Severity(Medium=4)\u201430% + Exploitability(High=9)\u201425% + DataSensitivity(4)\u201420% + Exposure(3)\u201415% + Privilege(4)\u201410% = 5.10/10 \u2020\u2019 51.0 \u2014 1.0 confidence = 51.0"
+                  },
+                  "file_count": 1,
+                  "file_path": "NodeGoat-master/app/data/allocations-dao.js",
+                  "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                  "evidence": [
+                    "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                    "query -> $where",
+                    "Enterprise Source-to-Sink Heuristic"
+                  ],
+                  "file_name": "allocations-dao.js",
+                  "issue_group": "Injection",
+                  "issue_type": "NoSQL Injection",
+                  "canonical_evidence": {
+                    "evidence_id": "8e297b1d-443c-42d3-88fe-74bdaac83de6",
+                    "source": {
+                      "engine": "R-SecOpsX",
+                      "component": "finding-normalization",
+                      "tool": null
+                    },
+                    "timestamp": "2026-11-12T00:22:44.521625Z",
+                    "provenance": {
+                      "source": "Enterprise Source-to-Sink Heuristic",
+                      "observed_at": "2026-11-12T00:22:44.521625Z",
+                      "engine": "R-SecOpsX",
+                      "component": "finding-normalization",
+                      "tool": null,
+                      "decision_consumer": null
+                    },
+                    "type": "sink",
+                    "content_or_context": {
+                      "evidence": [
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "query",
+                        "$where",
+                        "database",
+                        "Source-to-sink indicator: query reaches $where near the same function/block.",
+                        "Concrete source-to-sink evidence validated."
+                      ],
+                      "vuln_type": "nosql_injection",
+                      "rule_id": "TAINT_NOSQL_INJECTION",
+                      "file": "NodeGoat-master/app/data/allocations-dao.js",
+                      "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                      "line": 73,
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "taint_path": "query -> $where",
+                      "source_expr": "query",
+                      "sink_category": "database",
+                      "sink_call": "$where",
+                      "detection": "Enterprise Source-to-Sink Heuristic",
+                      "evidence_score": 100,
+                      "evidence_quality": 100,
+                      "evidence_valid": true,
+                      "evidence_state": "validated",
+                      "evidence_confidence": "HIGH",
+                      "confidence_score": 90,
+                      "confidence_label": "HIGH"
+                    },
+                    "confidence": "HIGH",
+                    "related_finding_id": "4e22e432-644c-5378-a33b-c73126c223d8",
+                    "verification_status": "UNTESTED"
+                  },
+                  "canonical_qualified_evidence": {
+                    "evidence": {
+                      "evidence_id": "8e297b1d-443c-42d3-88fe-74bdaac83de6",
+                      "source": {
+                        "engine": "R-SecOpsX",
+                        "component": "finding-normalization",
+                        "tool": null
+                      },
+                      "timestamp": "2026-11-12T00:22:44.521625Z",
+                      "provenance": {
+                        "source": "Enterprise Source-to-Sink Heuristic",
+                        "observed_at": "2026-11-12T00:22:44.521625Z",
+                        "engine": "R-SecOpsX",
+                        "component": "finding-normalization",
+                        "tool": null,
+                        "decision_consumer": null
+                      },
+                      "type": "sink",
+                      "content_or_context": {
+                        "evidence": [
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "query",
+                          "$where",
+                          "database",
+                          "Source-to-sink indicator: query reaches $where near the same function/block.",
+                          "Concrete source-to-sink evidence validated."
+                        ],
+                        "vuln_type": "nosql_injection",
+                        "rule_id": "TAINT_NOSQL_INJECTION",
+                        "file": "NodeGoat-master/app/data/allocations-dao.js",
+                        "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                        "line": 73,
+                        "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "taint_path": "query -> $where",
+                        "source_expr": "query",
+                        "sink_category": "database",
+                        "sink_call": "$where",
+                        "detection": "Enterprise Source-to-Sink Heuristic",
+                        "evidence_score": 100,
+                        "evidence_quality": 100,
+                        "evidence_valid": true,
+                        "evidence_state": "validated",
+                        "evidence_confidence": "HIGH",
+                        "confidence_score": 90,
+                        "confidence_label": "HIGH"
+                      },
+                      "confidence": "HIGH",
+                      "related_finding_id": "4e22e432-644c-5378-a33b-c73126c223d8",
+                      "verification_status": "UNTESTED"
+                    },
+                    "qualified": true,
+                    "qualification_reason": "Concrete source-to-sink evidence validated.",
+                    "qualified_at": "2026-11-12T00:22:44.578653+00:00"
+                  },
+                  "ufib_data": {
+                    "required_evidence": {
+                      "sink": "SATISFIED",
+                      "query_construction": "SATISFIED"
+                    },
+                    "dimensions": {
+                      "severity": "Medium",
+                      "confidence": "HIGH",
+                      "reachability": "NOT_APPLICABLE",
+                      "environmental_applicability": "STATIC_ANALYSIS_SCOPE"
+                    }
+                  },
+                  "ufib": {
+                    "schema": "UFIB-BRAIN-1",
+                    "contract_schema": "UFIB-CONTRACT-1",
+                    "category": "sql_injection",
+                    "claim": "An externally influenced value may be incorporated into a SQL command without effective parameterization.",
+                    "claim_strength": "STRONG",
+                    "evidence": [
+                      {
+                        "kind": "schema",
+                        "state": "OBSERVED",
+                        "provenance": "ufib",
+                        "detail": "UFIB-EVIDENCE-1"
+                      },
+                      {
+                        "kind": "raw_detection",
+                        "state": "OBSERVED",
+                        "provenance": "rule:TAINT_NOSQL_INJECTION",
+                        "detail": "detector observation accepted unchanged"
+                      },
+                      {
+                        "kind": "security_claim",
+                        "state": "INFERRED",
+                        "provenance": "contract:sql_injection",
+                        "detail": "An externally influenced value may be incorporated into a SQL command without effective parameterization."
+                      },
+                      {
+                        "kind": "claim_strength",
+                        "state": "INFERRED",
+                        "provenance": "contract:sql_injection",
+                        "detail": "STRONG"
+                      },
+                      {
+                        "kind": "required:sink",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G3",
+                        "detail": "satisfied"
+                      },
+                      {
+                        "kind": "required:query_construction",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G3",
+                        "detail": "satisfied"
+                      },
+                      {
+                        "kind": "data_flow",
+                        "state": "VALIDATED",
+                        "provenance": "evidex",
+                        "detail": "source-to-sink validated by the evidex stage"
+                      },
+                      {
+                        "kind": "decision_dimensions",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G8",
+                        "detail": "severity/confidence/reachability recorded as separate dimensions; none overrides a failed gate"
+                      }
+                    ],
+                    "gates": [
+                      {
+                        "gate": "G1",
+                        "name": "raw_detection_validity",
+                        "result": "PASS",
+                        "reason": "observation well-formed"
+                      },
+                      {
+                        "gate": "G2",
+                        "name": "semantic_claim_validation",
+                        "result": "PASS",
+                        "reason": "claim strength: STRONG"
+                      },
+                      {
+                        "gate": "G3",
+                        "name": "evidence_contract",
+                        "result": "PASS",
+                        "reason": "all mandatory evidence satisfied"
+                      },
+                      {
+                        "gate": "G4",
+                        "name": "dataflow_validation",
+                        "result": "PASS",
+                        "reason": "taint validated"
+                      },
+                      {
+                        "gate": "G5",
+                        "name": "security_control_context",
+                        "result": "NOT_APPLICABLE",
+                        "reason": "no control-presence question for this category"
+                      },
+                      {
+                        "gate": "G6",
+                        "name": "contradiction_analysis",
+                        "result": "PASS",
+                        "reason": "no counterevidence found"
+                      },
+                      {
+                        "gate": "G7",
+                        "name": "correlation_dedup",
+                        "result": "PASS",
+                        "reason": "single-occurrence root"
+                      },
+                      {
+                        "gate": "G8",
+                        "name": "severity_confidence_applicability",
+                        "result": "PASS",
+                        "reason": "dimensions recorded"
+                      }
+                    ],
+                    "limitations": [
+                      "f",
+                      "r",
+                      "a",
+                      "m",
+                      "e",
+                      "w",
+                      "o",
+                      "r",
+                      "k",
+                      " ",
+                      "q",
+                      "u",
+                      "e",
+                      "r",
+                      "y",
+                      " ",
+                      "b",
+                      "u",
+                      "i",
+                      "l",
+                      "d",
+                      "e",
+                      "r",
+                      "s",
+                      " ",
+                      "m",
+                      "a",
+                      "y",
+                      " ",
+                      "p",
+                      "a",
+                      "r",
+                      "a",
+                      "m",
+                      "e",
+                      "t",
+                      "e",
+                      "r",
+                      "i",
+                      "z",
+                      "e",
+                      " ",
+                      "i",
+                      "n",
+                      "t",
+                      "e",
+                      "r",
+                      "n",
+                      "a",
+                      "l",
+                      "l",
+                      "y",
+                      ";",
+                      " ",
+                      "s",
+                      "t",
+                      "a",
+                      "t",
+                      "i",
+                      "c",
+                      " ",
+                      "a",
+                      "n",
+                      "a",
+                      "l",
+                      "y",
+                      "s",
+                      "i",
+                      "s",
+                      " ",
+                      "c",
+                      "a",
+                      "n",
+                      "n",
+                      "o",
+                      "t",
+                      " ",
+                      "p",
+                      "r",
+                      "o",
+                      "v",
+                      "e",
+                      " ",
+                      "s",
+                      "t",
+                      "r",
+                      "i",
+                      "n",
+                      "g",
+                      " ",
+                      "b",
+                      "u",
+                      "i",
+                      "l",
+                      "d",
+                      "i",
+                      "n",
+                      "g",
+                      " ",
+                      "r",
+                      "e",
+                      "a",
+                      "c",
+                      "h",
+                      "e",
+                      "s",
+                      " ",
+                      "t",
+                      "h",
+                      "e",
+                      " ",
+                      "d",
+                      "r",
+                      "i",
+                      "v",
+                      "e",
+                      "r",
+                      " ",
+                      "w",
+                      "i",
+                      "t",
+                      "h",
+                      "o",
+                      "u",
+                      "t",
+                      " ",
+                      "i",
+                      "n",
+                      "t",
+                      "e",
+                      "r",
+                      "p",
+                      "r",
+                      "o",
+                      "c",
+                      "e",
+                      "d",
+                      "u",
+                      "r",
+                      "a",
+                      "l",
+                      " ",
+                      "d",
+                      "a",
+                      "t",
+                      "a",
+                      " ",
+                      "f",
+                      "l",
+                      "o",
+                      "w"
+                    ],
+                    "confirmation_policy": "ALL_MANDATORY_AND_DATAFLOW",
+                    "disposition_rationale": "all mandatory gates passed with no counterevidence under the category's confirmation policy",
+                    "original_detector_fields": {
+                      "rule_id": "TAINT_NOSQL_INJECTION",
+                      "severity": "Medium",
+                      "confidence": "HIGH",
+                      "cve": null,
+                      "package": null,
+                      "version": null,
+                      "line": 73,
+                      "file": "NodeGoat-master/app/data/allocations-dao.js",
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "evidence": [
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where"
+                      ]
+                    }
+                  },
+                  "disposition": "CONFIRMED",
+                  "release_eligible": true,
+                  "accuracy": {
+                    "schema": "RSECOPSX-ACCURACY-1",
+                    "policy_version": "1.0.0",
+                    "verdict": "MISLABELED",
+                    "confidence": 60,
+                    "reason": "ufib verdict: CONFIRMED | flagged window has no sql sink; a command sink is present (suggested rule: TAINT_CMDI)"
+                  },
+                  "compliance_controls": {
+                    "NIST 800-53": [
+                      "RA-5"
+                    ],
+                    "ISO 27001": [
+                      "A.8.8"
+                    ],
+                    "SOC 2": [
+                      "CC7.1"
+                    ]
+                  },
+                  "control_theme": "Security Review",
+                  "framework": "Security Review",
+                  "control": "Security Review"
+                }
+              ],
+              "group_key": "CORR_IDOR_BOLA|NodeGoat-master/app/data/allocations-dao.js|73",
+              "enterprise_control": true,
+              "confirmed": false,
+              "evidence_status": "CONTEXTUAL_NOT_CONFIRMED",
+              "requires_manual_verification": true
+            },
+            {
+              "rule_id": "CORR_IDOR_BOLA",
+              "title": "IDOR / BOLA: User-Controlled Object ID Reaches Data Access",
+              "vuln_type": "idor_bola",
+              "severity": "Medium",
+              "priority": "P3",
+              "confidence": "Medium",
+              "language": "javascript",
+              "file": "app/data/allocations-dao.js",
+              "line": 73,
+              "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+              "description": "User-controlled object identifier appears to reach repository/database access and no authorization guard was found in the bounded source context.",
+              "remediation": [
+                "Enforce object-level authorization before repository/database access.",
+                "Validate tenant ownership in every data access path.",
+                "Use centralized authorization guards and regression tests.",
+                "Make workflow state transitions atomic and server-side enforced."
+              ],
+              "owasp": "A01:2021 - Broken Access Control",
+              "cwe": "CWE-639",
+              "evidence": "app/data/allocations-dao.js:73:NoSQL Injection",
+              "detection": "Data Flow Correlation",
+              "engine": "analysis.data_flow_correlation_engine",
+              "correlation_type": "idor_bola",
+              "correlated_findings": [
+                {
+                  "title": "NoSQL Injection",
+                  "vuln_type": "nosql_injection",
+                  "severity": "Medium",
+                  "priority": "P3",
+                  "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                  "instances": 1,
+                  "affected_files": [
+                    "app/data/allocations-dao.js"
+                  ],
+                  "file": "app/data/allocations-dao.js",
+                  "line": 73,
+                  "owasp": "A03:2021 - Injection",
+                  "mitre": "",
+                  "cwe": "CWE-943",
+                  "pci_dss": "",
+                  "nist": "",
+                  "iso27001": "",
+                  "soc2": "",
+                  "taint_path": "query -> $where",
+                  "description": "Source-to-sink indicator: query reaches $where near the same function/block.",
+                  "business_impact": "",
+                  "remediation": [
+                    "Use safe framework APIs.",
+                    "Validate and authorize user-controlled input before sink use.",
+                    "Add security regression tests for this flow."
+                  ],
+                  "risk_score": 51.0,
+                  "engine": "scanner.taint_engine",
+                  "rule_id": "TAINT_NOSQL_INJECTION",
+                  "detection": "Enterprise Source-to-Sink Heuristic",
+                  "sink_category": "database",
+                  "group_key": "TAINT_NOSQL_INJECTION|D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js|73",
+                  "evidence_valid": true,
+                  "source_type": null,
+                  "source": null,
+                  "sink": null,
+                  "source_variable": null,
+                  "sink_variable": null,
+                  "source_line": null,
+                  "sink_line": null,
+                  "data_flow": null,
+                  "semantic_layer": null,
+                  "confidence": "HIGH",
+                  "sink_call": "$where",
+                  "source_expr": "query",
+                  "source_var": null,
+                  "taint_chain": [
+                    "query",
+                    "$where"
+                  ],
+                  "function": null,
+                  "language": "javascript",
+                  "cve": null,
+                  "cvss": null,
+                  "enterprise_control": true,
+                  "finding_id": "4ad0a44c-b673-5b0f-a5e9-94fbd5909a83",
+                  "classification": "heuristic",
+                  "evidence_state": "validated",
+                  "canonical_evidence_state": "qualified",
+                  "analysis_scope": "production",
+                  "context_classification": "production",
+                  "is_synthetic": false,
+                  "preserved_for_evaluation": true,
+                  "context_path": "app/data/allocations-dao.js",
+                  "context_is_not_validity": true,
+                  "rule_contract_version": "1.0",
+                  "rule_contract": {
+                    "rule_id": "TAINT_NOSQL_INJECTION",
+                    "rule_version": "V10_ADAPTER",
+                    "title": "NoSQL Injection",
+                    "description": "Source-to-sink indicator: query reaches $where near the same function/block.",
+                    "mode": "TAINT",
+                    "languages": [
+                      "javascript"
+                    ],
+                    "paths": [
+                      "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js"
+                    ]
+                  },
+                  "rule_security": {
+                    "severity": "Low",
+                    "confidence": "Medium",
+                    "cwe": "CWE-943",
+                    "owasp": "A03:2021 - Injection",
+                    "mitre": "",
+                    "remediation": [
+                      "Use safe framework APIs.",
+                      "Validate and authorize user-controlled input before sink use.",
+                      "Add security regression tests for this flow."
+                    ],
+                    "references": null
+                  },
+                  "rule_evidence": {
+                    "evidence_requirements": null,
+                    "required_evidence": null,
+                    "evidence_types": [
+                      "SINK",
+                      "SOURCE",
+                      "TAINT_PATH"
+                    ],
+                    "provenance": {
+                      "engine": "scanner.taint_engine",
+                      "detection": "Enterprise Source-to-Sink Heuristic"
+                    }
+                  },
+                  "rule_quality": {
+                    "fp_indicators": [],
+                    "noise_categories": [],
+                    "suppression_policy": null
+                  },
+                  "rule_dataflow": {
+                    "sources": [
+                      "query"
+                    ],
+                    "sinks": [
+                      "$where"
+                    ]
+                  },
+                  "quality_state": {
+                    "classification": "UNCLASSIFIED",
+                    "fp_status": "NOT_ASSESSED",
+                    "noise_status": "NOT_ASSESSED",
+                    "suppression_status": "NOT_SUPPRESSED",
+                    "benchmark_status": "NOT_ADJUDICATED"
+                  },
+                  "occurrences": [
+                    {
+                      "file": "app/data/allocations-dao.js",
+                      "line": 73,
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                      "file_path": "app/data/allocations-dao.js",
+                      "file_name": "allocations-dao.js",
+                      "taint_path": "query -> $where",
+                      "detection": "Enterprise Source-to-Sink Heuristic",
+                      "sink_category": null,
+                      "evidence_valid": null,
+                      "confidence": "Medium"
+                    }
+                  ],
+                  "evidence_validation_detail": {
+                    "valid": true,
+                    "evidence_present": true,
+                    "sink_present": true,
+                    "sink_valid": true,
+                    "taint_validated": true,
+                    "evidence_score": 100,
+                    "reason": "Concrete source-to-sink evidence validated.",
+                    "evidence": [
+                      "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "query -> $where"
+                    ],
+                    "sink_candidates": [
+                      "nosql",
+                      "sql"
+                    ],
+                    "expected_sinks": [
+                      "nosql",
+                      "sql"
+                    ]
+                  },
+                  "evidence_validation": "Concrete source-to-sink evidence validated.",
+                  "evidence_score": 100,
+                  "evidence_quality": 100,
+                  "evidence_reason": "Concrete source-to-sink evidence validated.",
+                  "sink_validated": true,
+                  "fingerprint": "52d798d7429a3a9efba470acaf0363fc",
+                  "detected_at": "2026-11-12T00:22:44.523625Z",
+                  "evidence_confidence": "HIGH",
+                  "context_confidence": "MEDIUM",
+                  "runtime_validation_status": "NOT_PERFORMED",
+                  "confidence_basis": "STATIC_EVIDENCE_SEPARATE_FROM_RUNTIME_VALIDATION",
+                  "exploitability": "High",
+                  "confidence_score": 90,
+                  "confidence_label": "HIGH",
+                  "occurrence_count": 1,
+                  "unique_file_count": 1,
+                  "cve_note": "Code-level vulnerability (no CVE). Mapped to CWE-943.",
+                  "attack_scenario": "",
+                  "risk_category": "High",
+                  "score_breakdown": {
+                    "severity_factor": 4,
+                    "exploitability_factor": 9,
+                    "data_sensitivity_factor": 4,
+                    "exposure_factor": 3,
+                    "privilege_factor": 4,
+                    "confidence_multiplier": 1.0,
+                    "final_score": 51.0,
+                    "explanation": "Severity(Medium=4)\u201430% + Exploitability(High=9)\u201425% + DataSensitivity(4)\u201420% + Exposure(3)\u201415% + Privilege(4)\u201410% = 5.10/10 \u2020\u2019 51.0 \u2014 1.0 confidence = 51.0"
+                  },
+                  "file_count": 1,
+                  "file_path": "app/data/allocations-dao.js",
+                  "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                  "evidence": [
+                    "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                    "query -> $where",
+                    "Enterprise Source-to-Sink Heuristic"
+                  ],
+                  "file_name": "allocations-dao.js",
+                  "issue_group": "Injection",
+                  "issue_type": "NoSQL Injection",
+                  "canonical_evidence": {
+                    "evidence_id": "abcb9889-b7f5-4d0a-9f76-a52e89d4ac53",
+                    "source": {
+                      "engine": "R-SecOpsX",
+                      "component": "finding-normalization",
+                      "tool": null
+                    },
+                    "timestamp": "2026-11-12T00:22:44.523625Z",
+                    "provenance": {
+                      "source": "Enterprise Source-to-Sink Heuristic",
+                      "observed_at": "2026-11-12T00:22:44.523625Z",
+                      "engine": "R-SecOpsX",
+                      "component": "finding-normalization",
+                      "tool": null,
+                      "decision_consumer": null
+                    },
+                    "type": "sink",
+                    "content_or_context": {
+                      "evidence": [
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where",
+                        "query",
+                        "$where",
+                        "database",
+                        "Source-to-sink indicator: query reaches $where near the same function/block.",
+                        "Concrete source-to-sink evidence validated."
+                      ],
+                      "vuln_type": "nosql_injection",
+                      "rule_id": "TAINT_NOSQL_INJECTION",
+                      "file": "app/data/allocations-dao.js",
+                      "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                      "line": 73,
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "taint_path": "query -> $where",
+                      "source_expr": "query",
+                      "sink_category": "database",
+                      "sink_call": "$where",
+                      "detection": "Enterprise Source-to-Sink Heuristic",
+                      "evidence_score": 100,
+                      "evidence_quality": 100,
+                      "evidence_valid": true,
+                      "evidence_state": "validated",
+                      "evidence_confidence": "HIGH",
+                      "confidence_score": 90,
+                      "confidence_label": "HIGH"
+                    },
+                    "confidence": "HIGH",
+                    "related_finding_id": "4ad0a44c-b673-5b0f-a5e9-94fbd5909a83",
+                    "verification_status": "UNTESTED"
+                  },
+                  "canonical_qualified_evidence": {
+                    "evidence": {
+                      "evidence_id": "abcb9889-b7f5-4d0a-9f76-a52e89d4ac53",
+                      "source": {
+                        "engine": "R-SecOpsX",
+                        "component": "finding-normalization",
+                        "tool": null
+                      },
+                      "timestamp": "2026-11-12T00:22:44.523625Z",
+                      "provenance": {
+                        "source": "Enterprise Source-to-Sink Heuristic",
+                        "observed_at": "2026-11-12T00:22:44.523625Z",
+                        "engine": "R-SecOpsX",
+                        "component": "finding-normalization",
+                        "tool": null,
+                        "decision_consumer": null
+                      },
+                      "type": "sink",
+                      "content_or_context": {
+                        "evidence": [
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                          "query -> $where",
+                          "query",
+                          "$where",
+                          "database",
+                          "Source-to-sink indicator: query reaches $where near the same function/block.",
+                          "Concrete source-to-sink evidence validated."
+                        ],
+                        "vuln_type": "nosql_injection",
+                        "rule_id": "TAINT_NOSQL_INJECTION",
+                        "file": "app/data/allocations-dao.js",
+                        "full_path": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\app\\data\\allocations-dao.js",
+                        "line": 73,
+                        "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "taint_path": "query -> $where",
+                        "source_expr": "query",
+                        "sink_category": "database",
+                        "sink_call": "$where",
+                        "detection": "Enterprise Source-to-Sink Heuristic",
+                        "evidence_score": 100,
+                        "evidence_quality": 100,
+                        "evidence_valid": true,
+                        "evidence_state": "validated",
+                        "evidence_confidence": "HIGH",
+                        "confidence_score": 90,
+                        "confidence_label": "HIGH"
+                      },
+                      "confidence": "HIGH",
+                      "related_finding_id": "4ad0a44c-b673-5b0f-a5e9-94fbd5909a83",
+                      "verification_status": "UNTESTED"
+                    },
+                    "qualified": true,
+                    "qualification_reason": "Concrete source-to-sink evidence validated.",
+                    "qualified_at": "2026-11-12T00:22:44.579480+00:00"
+                  },
+                  "ufib_data": {
+                    "required_evidence": {
+                      "sink": "SATISFIED",
+                      "query_construction": "SATISFIED"
+                    },
+                    "dimensions": {
+                      "severity": "Medium",
+                      "confidence": "HIGH",
+                      "reachability": "NOT_APPLICABLE",
+                      "environmental_applicability": "STATIC_ANALYSIS_SCOPE"
+                    }
+                  },
+                  "ufib": {
+                    "schema": "UFIB-BRAIN-1",
+                    "contract_schema": "UFIB-CONTRACT-1",
+                    "category": "sql_injection",
+                    "claim": "An externally influenced value may be incorporated into a SQL command without effective parameterization.",
+                    "claim_strength": "STRONG",
+                    "evidence": [
+                      {
+                        "kind": "schema",
+                        "state": "OBSERVED",
+                        "provenance": "ufib",
+                        "detail": "UFIB-EVIDENCE-1"
+                      },
+                      {
+                        "kind": "raw_detection",
+                        "state": "OBSERVED",
+                        "provenance": "rule:TAINT_NOSQL_INJECTION",
+                        "detail": "detector observation accepted unchanged"
+                      },
+                      {
+                        "kind": "security_claim",
+                        "state": "INFERRED",
+                        "provenance": "contract:sql_injection",
+                        "detail": "An externally influenced value may be incorporated into a SQL command without effective parameterization."
+                      },
+                      {
+                        "kind": "claim_strength",
+                        "state": "INFERRED",
+                        "provenance": "contract:sql_injection",
+                        "detail": "STRONG"
+                      },
+                      {
+                        "kind": "required:sink",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G3",
+                        "detail": "satisfied"
+                      },
+                      {
+                        "kind": "required:query_construction",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G3",
+                        "detail": "satisfied"
+                      },
+                      {
+                        "kind": "data_flow",
+                        "state": "VALIDATED",
+                        "provenance": "evidex",
+                        "detail": "source-to-sink validated by the evidex stage"
+                      },
+                      {
+                        "kind": "decision_dimensions",
+                        "state": "OBSERVED",
+                        "provenance": "gate:G8",
+                        "detail": "severity/confidence/reachability recorded as separate dimensions; none overrides a failed gate"
+                      }
+                    ],
+                    "gates": [
+                      {
+                        "gate": "G1",
+                        "name": "raw_detection_validity",
+                        "result": "PASS",
+                        "reason": "observation well-formed"
+                      },
+                      {
+                        "gate": "G2",
+                        "name": "semantic_claim_validation",
+                        "result": "PASS",
+                        "reason": "claim strength: STRONG"
+                      },
+                      {
+                        "gate": "G3",
+                        "name": "evidence_contract",
+                        "result": "PASS",
+                        "reason": "all mandatory evidence satisfied"
+                      },
+                      {
+                        "gate": "G4",
+                        "name": "dataflow_validation",
+                        "result": "PASS",
+                        "reason": "taint validated"
+                      },
+                      {
+                        "gate": "G5",
+                        "name": "security_control_context",
+                        "result": "NOT_APPLICABLE",
+                        "reason": "no control-presence question for this category"
+                      },
+                      {
+                        "gate": "G6",
+                        "name": "contradiction_analysis",
+                        "result": "PASS",
+                        "reason": "no counterevidence found"
+                      },
+                      {
+                        "gate": "G7",
+                        "name": "correlation_dedup",
+                        "result": "PASS",
+                        "reason": "single-occurrence root"
+                      },
+                      {
+                        "gate": "G8",
+                        "name": "severity_confidence_applicability",
+                        "result": "PASS",
+                        "reason": "dimensions recorded"
+                      }
+                    ],
+                    "limitations": [
+                      "f",
+                      "r",
+                      "a",
+                      "m",
+                      "e",
+                      "w",
+                      "o",
+                      "r",
+                      "k",
+                      " ",
+                      "q",
+                      "u",
+                      "e",
+                      "r",
+                      "y",
+                      " ",
+                      "b",
+                      "u",
+                      "i",
+                      "l",
+                      "d",
+                      "e",
+                      "r",
+                      "s",
+                      " ",
+                      "m",
+                      "a",
+                      "y",
+                      " ",
+                      "p",
+                      "a",
+                      "r",
+                      "a",
+                      "m",
+                      "e",
+                      "t",
+                      "e",
+                      "r",
+                      "i",
+                      "z",
+                      "e",
+                      " ",
+                      "i",
+                      "n",
+                      "t",
+                      "e",
+                      "r",
+                      "n",
+                      "a",
+                      "l",
+                      "l",
+                      "y",
+                      ";",
+                      " ",
+                      "s",
+                      "t",
+                      "a",
+                      "t",
+                      "i",
+                      "c",
+                      " ",
+                      "a",
+                      "n",
+                      "a",
+                      "l",
+                      "y",
+                      "s",
+                      "i",
+                      "s",
+                      " ",
+                      "c",
+                      "a",
+                      "n",
+                      "n",
+                      "o",
+                      "t",
+                      " ",
+                      "p",
+                      "r",
+                      "o",
+                      "v",
+                      "e",
+                      " ",
+                      "s",
+                      "t",
+                      "r",
+                      "i",
+                      "n",
+                      "g",
+                      " ",
+                      "b",
+                      "u",
+                      "i",
+                      "l",
+                      "d",
+                      "i",
+                      "n",
+                      "g",
+                      " ",
+                      "r",
+                      "e",
+                      "a",
+                      "c",
+                      "h",
+                      "e",
+                      "s",
+                      " ",
+                      "t",
+                      "h",
+                      "e",
+                      " ",
+                      "d",
+                      "r",
+                      "i",
+                      "v",
+                      "e",
+                      "r",
+                      " ",
+                      "w",
+                      "i",
+                      "t",
+                      "h",
+                      "o",
+                      "u",
+                      "t",
+                      " ",
+                      "i",
+                      "n",
+                      "t",
+                      "e",
+                      "r",
+                      "p",
+                      "r",
+                      "o",
+                      "c",
+                      "e",
+                      "d",
+                      "u",
+                      "r",
+                      "a",
+                      "l",
+                      " ",
+                      "d",
+                      "a",
+                      "t",
+                      "a",
+                      " ",
+                      "f",
+                      "l",
+                      "o",
+                      "w"
+                    ],
+                    "confirmation_policy": "ALL_MANDATORY_AND_DATAFLOW",
+                    "disposition_rationale": "all mandatory gates passed with no counterevidence under the category's confirmation policy",
+                    "original_detector_fields": {
+                      "rule_id": "TAINT_NOSQL_INJECTION",
+                      "severity": "Medium",
+                      "confidence": "HIGH",
+                      "cve": null,
+                      "package": null,
+                      "version": null,
+                      "line": 73,
+                      "file": "app/data/allocations-dao.js",
+                      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                      "evidence": [
+                        "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+                        "query -> $where"
+                      ]
+                    }
+                  },
+                  "disposition": "CONFIRMED",
+                  "release_eligible": true,
+                  "accuracy": {
+                    "schema": "RSECOPSX-ACCURACY-1",
+                    "policy_version": "1.0.0",
+                    "verdict": "MISLABELED",
+                    "confidence": 60,
+                    "reason": "ufib verdict: CONFIRMED | flagged window has no sql sink; a command sink is present (suggested rule: TAINT_CMDI)"
+                  },
+                  "compliance_controls": {
+                    "NIST 800-53": [
+                      "RA-5"
+                    ],
+                    "ISO 27001": [
+                      "A.8.8"
+                    ],
+                    "SOC 2": [
+                      "CC7.1"
+                    ]
+                  },
+                  "control_theme": "Security Review",
+                  "framework": "Security Review",
+                  "control": "Security Review"
+                }
+              ],
+              "group_key": "CORR_IDOR_BOLA|app/data/allocations-dao.js|73",
+              "enterprise_control": true,
+              "confirmed": false,
+              "evidence_status": "CONTEXTUAL_NOT_CONFIRMED",
+              "requires_manual_verification": true
+            }
+          ],
+          "correlation_confidence": "MIXED_OR_CONTEXTUAL",
+          "correlation_mode": "STATIC_CONTEXT_SOURCE_SINK_CORRELATION_V2_WITH_FILE_FALLBACK",
+          "correlation_status": "DATA_FLOW_CORRELATION_REQUIRES_VALIDATION"
+        },
+        "identity_access_risk_summary": {
+          "total_identity_access_indicators": 0,
+          "critical_identity_access_indicators": 0,
+          "high_identity_access_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "enterprise_impact": "No material identity or access risk indicator identified.",
+          "recommended_action": "No action required.",
+          "engine_mode": "OFFLINE_RULE_BASED_IDENTITY_ACCESS_RISK_V1",
+          "summary_status": "NO_IDENTITY_ACCESS_RISK_IDENTIFIED"
+        },
+        "identity_access_correlation_summary": {
+          "total_identity_access_correlations": 2,
+          "critical_identity_access_correlations": 0,
+          "high_identity_access_correlations": 2,
+          "medium_identity_access_correlations": 0,
+          "executive_relevant_correlations": 2,
+          "by_type": {
+            "PRIVILEGED_TOKEN_EXPOSURE": 2
+          },
+          "privileged_routes_observed": 0,
+          "unauthenticated_privileged_routes": 0,
+          "correlation_mode": "STATIC_IDENTITY_ACCESS_CORRELATION_V2_HARDENED",
+          "summary_status": "IDENTITY_ACCESS_CORRELATION_RISK_IDENTIFIED",
+          "correlations": [
+            {
+              "correlation_id": "IACORR_PRIVILEGED_TOKEN_EXPOSURE",
+              "rule_id": "PRIVILEGED_TOKEN_EXPOSURE",
+              "title": "Privileged token or service identity exposure",
+              "severity": "High",
+              "confidence": "Medium",
+              "file": "NodeGoat-master/test/security/profile-test.js",
+              "line": 37,
+              "route": "",
+              "evidence": "var sutUserPassword = \"User1_123\";",
+              "source_rule_id": "GENERIC_API_KEY_PASSWORD",
+              "business_impact": "Privileged token material may grant access to source control, cloud APIs, service accounts, or administrative automation.",
+              "remediation": "Move secrets to a vault, rotate tokens, and constrain identity privileges.",
+              "correlation_mode": "STATIC_IDENTITY_ACCESS_CORRELATION_V2_HARDENED",
+              "executive_relevant": true
+            },
+            {
+              "correlation_id": "IACORR_PRIVILEGED_TOKEN_EXPOSURE",
+              "rule_id": "PRIVILEGED_TOKEN_EXPOSURE",
+              "title": "Privileged token or service identity exposure",
+              "severity": "High",
+              "confidence": "Medium",
+              "file": "test/security/profile-test.js",
+              "line": 37,
+              "route": "",
+              "evidence": "var sutUserPassword = \"User1_123\";",
+              "source_rule_id": "GENERIC_API_KEY_PASSWORD",
+              "business_impact": "Privileged token material may grant access to source control, cloud APIs, service accounts, or administrative automation.",
+              "remediation": "Move secrets to a vault, rotate tokens, and constrain identity privileges.",
+              "correlation_mode": "STATIC_IDENTITY_ACCESS_CORRELATION_V2_HARDENED",
+              "executive_relevant": true
+            }
+          ]
+        },
+        "auth_hardening_risk_summary": {
+          "total_auth_hardening_indicators": 0,
+          "critical_auth_hardening_indicators": 0,
+          "high_auth_hardening_indicators": 0,
+          "medium_auth_hardening_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "summary_status": "NO_AUTH_HARDENING_RISK_IDENTIFIED",
+          "engine_mode": "STATIC_AUTH_HARDENING_RISK_V2_TARGET_SCAN"
+        },
+        "auth_hardening_correlation_summary": {
+          "total_auth_hardening_correlations": 0,
+          "critical_auth_hardening_correlations": 0,
+          "high_auth_hardening_correlations": 0,
+          "medium_auth_hardening_correlations": 0,
+          "executive_relevant_correlations": 0,
+          "by_type": {},
+          "correlation_mode": "STATIC_AUTH_HARDENING_CORRELATION_V1",
+          "summary_status": "NO_AUTH_HARDENING_CORRELATION_RISK_IDENTIFIED",
+          "correlations": []
+        },
+        "ai_model_risk_summary": {
+          "total_ai_model_risk_indicators": 0,
+          "confirmed_executive_risk_indicators": 0,
+          "critical_ai_model_risk_indicators": 0,
+          "high_ai_model_risk_indicators": 0,
+          "medium_ai_model_risk_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "enterprise_impact": "No material AI model risk indicator identified.",
+          "recommended_action": "No action required.",
+          "engine_mode": "OFFLINE_RULE_BASED_AI_MODEL_RISK_V2_CONTEXT_GATED",
+          "summary_status": "NO_AI_MODEL_RISK_IDENTIFIED",
+          "executive_risk_status": "NO_CONFIRMED_EXECUTIVE_AI_RISK"
+        },
+        "business_logic_risk_summary": {
+          "total_business_logic_indicators": 3,
+          "critical_business_logic_indicators": 0,
+          "high_business_logic_indicators": 0,
+          "medium_business_logic_indicators": 3,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "Medium",
+          "unique_indicator_types": [
+            "BL_MULTI_VECTOR_BUSINESS_LOGIC_CLUSTER",
+            "BL_PAYMENT_TAMPERING_CHAIN",
+            "BL_WORKFLOW_BYPASS_AUDIT_GAP"
+          ],
+          "unique_indicator_type_count": 3,
+          "by_context": {
+            "file": 3,
+            "function": 0,
+            "api_route": 0
+          },
+          "workflow_confirmed": false,
+          "enterprise_impact": "No material business logic risk indicator identified.",
+          "recommended_action": "No action required.",
+          "engine_mode": "OFFLINE_RULE_BASED_BUSINESS_LOGIC_CONTEXT_V2",
+          "summary_status": "BUSINESS_LOGIC_RISK_IDENTIFIED_FROM_CORRELATION"
+        },
+        "business_logic_correlation_summary": {
+          "workflow_confirmed": false,
+          "total_business_logic_correlations": 3,
+          "critical_business_logic_correlations": 0,
+          "high_business_logic_correlations": 0,
+          "medium_business_logic_correlations": 3,
+          "executive_relevant_correlations": 0,
+          "by_type": {
+            "BL_PAYMENT_TAMPERING_CHAIN": 1,
+            "BL_WORKFLOW_BYPASS_AUDIT_GAP": 1,
+            "BL_MULTI_VECTOR_BUSINESS_LOGIC_CLUSTER": 1
+          },
+          "correlation_mode": "STATIC_BUSINESS_LOGIC_CORRELATION_V1",
+          "summary_status": "BUSINESS_LOGIC_CORRELATION_REQUIRES_VALIDATION",
+          "correlations": [
+            {
+              "rule_id": "BL_PAYMENT_TAMPERING_CHAIN",
+              "title": "Payment or price manipulation risk correlated with workflow or ownership weakness",
+              "severity": "Medium",
+              "confidence": "Low",
+              "source_count": 2,
+              "files": [
+                "nodegoat-master/app/routes/index.js"
+              ],
+              "routes": [],
+              "evidence": "Payment/price indicators appear with workflow bypass or ownership-control weakness.",
+              "remediation": "Recalculate prices server-side, enforce object ownership, validate state transitions, and audit payment changes.",
+              "executive_relevant": false,
+              "correlation_mode": "STATIC_BUSINESS_LOGIC_CORRELATION_V1",
+              "source_indicators": [
+                {
+                  "rule_id": "API_ABUSE_LOGIN",
+                  "title": "Login Brute Force Missing Rate Limit",
+                  "vuln_type": "api_rate_limit",
+                  "finding_class": "control_gap",
+                  "severity": "High",
+                  "priority": "P2",
+                  "confidence": "Medium",
+                  "language": "api",
+                  "file": "NodeGoat-master/app/routes/index.js",
+                  "line": 33,
+                  "snippet": "/login",
+                  "description": "Abuse-prone endpoint lacks clear rate-limit, replay, lockout, or idempotency controls.",
+                  "business_impact": "Attackers can automate brute-force, replay, duplicate transaction, coupon, OTP, or reset workflows leading to account takeover, fraud, and service abuse.",
+                  "remediation": [
+                    "Add per-user/IP/tenant rate limits.",
+                    "Add lockout/backoff for login, OTP and reset workflows.",
+                    "Use idempotency keys for payment and state-changing actions.",
+                    "Monitor and alert on abuse patterns."
+                  ],
+                  "owasp": "API4:2023 - Unrestricted Resource Consumption",
+                  "cwe": "CWE-770",
+                  "pci_dss": "Req 6.2.4 / Req 8 - Abuse prevention and authentication controls",
+                  "nist": "AC-7 / SC-5 / SI-10",
+                  "nist_800_53": "AC-7 / SC-5 / SI-10",
+                  "iso27001": "A.8.16 / A.8.20",
+                  "iso_27001": "A.8.16 / A.8.20",
+                  "soc2": "CC7.2 / CC6.6",
+                  "evidence": "/login",
+                  "detection": "API Abuse Heuristic",
+                  "engine": "analysis.api_abuse_risk_engine",
+                  "api_abuse_type": "login",
+                  "group_key": "API_ABUSE_LOGIN||/login",
+                  "evidence_type": "route_definition_without_detected_control",
+                  "requires_manual_verification": true,
+                  "control_gap_basis": "A server-side API route matched an abuse-prone category and no matching rate-limit, lockout, replay-protection, throttle, or idempotency control was detected in the inspected route context. Static analysis does not establish exploitability or runtime absence of controls outside the inspected evidence.",
+                  "enterprise_control": true
+                },
+                {
+                  "rule_id": "API_ABUSE_LOGIN",
+                  "title": "Login Brute Force Missing Rate Limit",
+                  "vuln_type": "api_rate_limit",
+                  "finding_class": "control_gap",
+                  "severity": "High",
+                  "priority": "P2",
+                  "confidence": "Medium",
+                  "language": "api",
+                  "file": "NodeGoat-master/app/routes/index.js",
+                  "line": 33,
+                  "snippet": "/login",
+                  "description": "Abuse-prone endpoint lacks clear rate-limit, replay, lockout, or idempotency controls.",
+                  "business_impact": "Attackers can automate brute-force, replay, duplicate transaction, coupon, OTP, or reset workflows leading to account takeover, fraud, and service abuse.",
+                  "remediation": [
+                    "Add per-user/IP/tenant rate limits.",
+                    "Add lockout/backoff for login, OTP and reset workflows.",
+                    "Use idempotency keys for payment and state-changing actions.",
+                    "Monitor and alert on abuse patterns."
+                  ],
+                  "owasp": "API4:2023 - Unrestricted Resource Consumption",
+                  "cwe": "CWE-770",
+                  "pci_dss": "Req 6.2.4 / Req 8 - Abuse prevention and authentication controls",
+                  "nist": "AC-7 / SC-5 / SI-10",
+                  "nist_800_53": "AC-7 / SC-5 / SI-10",
+                  "iso27001": "A.8.16 / A.8.20",
+                  "iso_27001": "A.8.16 / A.8.20",
+                  "soc2": "CC7.2 / CC6.6",
+                  "evidence": "/login",
+                  "detection": "API Abuse Heuristic",
+                  "engine": "analysis.api_abuse_risk_engine",
+                  "api_abuse_type": "login",
+                  "group_key": "API_ABUSE_LOGIN||/login",
+                  "evidence_type": "route_definition_without_detected_control",
+                  "requires_manual_verification": true,
+                  "control_gap_basis": "A server-side API route matched an abuse-prone category and no matching rate-limit, lockout, replay-protection, throttle, or idempotency control was detected in the inspected route context. Static analysis does not establish exploitability or runtime absence of controls outside the inspected evidence.",
+                  "enterprise_control": true
+                }
+              ],
+              "requires_manual_verification": true,
+              "evidence_status": "POTENTIAL_REVIEW_ONLY",
+              "governance_note": "Business-logic correlation was not promoted because workflow confirmation was not established."
+            },
+            {
+              "rule_id": "BL_WORKFLOW_BYPASS_AUDIT_GAP",
+              "title": "Workflow/state-transition risk without audit evidence",
+              "severity": "Medium",
+              "confidence": "Low",
+              "source_count": 1,
+              "files": [
+                "nodegoat-master/app/routes/index.js"
+              ],
+              "routes": [],
+              "evidence": "Workflow or state-transition bypass indicators exist, but audit evidence is not observed in the same signal set.",
+              "remediation": "Add state-machine enforcement and audit events for all sensitive workflow transitions.",
+              "executive_relevant": false,
+              "correlation_mode": "STATIC_BUSINESS_LOGIC_CORRELATION_V1",
+              "source_indicators": [
+                {
+                  "rule_id": "API_ABUSE_LOGIN",
+                  "title": "Login Brute Force Missing Rate Limit",
+                  "vuln_type": "api_rate_limit",
+                  "finding_class": "control_gap",
+                  "severity": "High",
+                  "priority": "P2",
+                  "confidence": "Medium",
+                  "language": "api",
+                  "file": "NodeGoat-master/app/routes/index.js",
+                  "line": 33,
+                  "snippet": "/login",
+                  "description": "Abuse-prone endpoint lacks clear rate-limit, replay, lockout, or idempotency controls.",
+                  "business_impact": "Attackers can automate brute-force, replay, duplicate transaction, coupon, OTP, or reset workflows leading to account takeover, fraud, and service abuse.",
+                  "remediation": [
+                    "Add per-user/IP/tenant rate limits.",
+                    "Add lockout/backoff for login, OTP and reset workflows.",
+                    "Use idempotency keys for payment and state-changing actions.",
+                    "Monitor and alert on abuse patterns."
+                  ],
+                  "owasp": "API4:2023 - Unrestricted Resource Consumption",
+                  "cwe": "CWE-770",
+                  "pci_dss": "Req 6.2.4 / Req 8 - Abuse prevention and authentication controls",
+                  "nist": "AC-7 / SC-5 / SI-10",
+                  "nist_800_53": "AC-7 / SC-5 / SI-10",
+                  "iso27001": "A.8.16 / A.8.20",
+                  "iso_27001": "A.8.16 / A.8.20",
+                  "soc2": "CC7.2 / CC6.6",
+                  "evidence": "/login",
+                  "detection": "API Abuse Heuristic",
+                  "engine": "analysis.api_abuse_risk_engine",
+                  "api_abuse_type": "login",
+                  "group_key": "API_ABUSE_LOGIN||/login",
+                  "evidence_type": "route_definition_without_detected_control",
+                  "requires_manual_verification": true,
+                  "control_gap_basis": "A server-side API route matched an abuse-prone category and no matching rate-limit, lockout, replay-protection, throttle, or idempotency control was detected in the inspected route context. Static analysis does not establish exploitability or runtime absence of controls outside the inspected evidence.",
+                  "enterprise_control": true
+                }
+              ],
+              "requires_manual_verification": true,
+              "evidence_status": "POTENTIAL_REVIEW_ONLY",
+              "governance_note": "Business-logic correlation was not promoted because workflow confirmation was not established."
+            },
+            {
+              "rule_id": "BL_MULTI_VECTOR_BUSINESS_LOGIC_CLUSTER",
+              "title": "Multiple business-logic weakness classes observed",
+              "severity": "Medium",
+              "confidence": "Low",
+              "source_count": 1,
+              "files": [
+                "nodegoat-master/app/routes/index.js"
+              ],
+              "routes": [],
+              "evidence": "Four or more business-logic weakness classes are present across the scan.",
+              "remediation": "Perform focused business-logic abuse testing for authorization, workflow, payment, replay, and tenant boundaries.",
+              "executive_relevant": false,
+              "correlation_mode": "STATIC_BUSINESS_LOGIC_CORRELATION_V1",
+              "source_indicators": [
+                {
+                  "rule_id": "API_ABUSE_LOGIN",
+                  "title": "Login Brute Force Missing Rate Limit",
+                  "vuln_type": "api_rate_limit",
+                  "finding_class": "control_gap",
+                  "severity": "High",
+                  "priority": "P2",
+                  "confidence": "Medium",
+                  "language": "api",
+                  "file": "NodeGoat-master/app/routes/index.js",
+                  "line": 33,
+                  "snippet": "/login",
+                  "description": "Abuse-prone endpoint lacks clear rate-limit, replay, lockout, or idempotency controls.",
+                  "business_impact": "Attackers can automate brute-force, replay, duplicate transaction, coupon, OTP, or reset workflows leading to account takeover, fraud, and service abuse.",
+                  "remediation": [
+                    "Add per-user/IP/tenant rate limits.",
+                    "Add lockout/backoff for login, OTP and reset workflows.",
+                    "Use idempotency keys for payment and state-changing actions.",
+                    "Monitor and alert on abuse patterns."
+                  ],
+                  "owasp": "API4:2023 - Unrestricted Resource Consumption",
+                  "cwe": "CWE-770",
+                  "pci_dss": "Req 6.2.4 / Req 8 - Abuse prevention and authentication controls",
+                  "nist": "AC-7 / SC-5 / SI-10",
+                  "nist_800_53": "AC-7 / SC-5 / SI-10",
+                  "iso27001": "A.8.16 / A.8.20",
+                  "iso_27001": "A.8.16 / A.8.20",
+                  "soc2": "CC7.2 / CC6.6",
+                  "evidence": "/login",
+                  "detection": "API Abuse Heuristic",
+                  "engine": "analysis.api_abuse_risk_engine",
+                  "api_abuse_type": "login",
+                  "group_key": "API_ABUSE_LOGIN||/login",
+                  "evidence_type": "route_definition_without_detected_control",
+                  "requires_manual_verification": true,
+                  "control_gap_basis": "A server-side API route matched an abuse-prone category and no matching rate-limit, lockout, replay-protection, throttle, or idempotency control was detected in the inspected route context. Static analysis does not establish exploitability or runtime absence of controls outside the inspected evidence.",
+                  "enterprise_control": true
+                }
+              ],
+              "requires_manual_verification": true,
+              "evidence_status": "POTENTIAL_REVIEW_ONLY",
+              "governance_note": "Business-logic correlation was not promoted because workflow confirmation was not established."
+            }
+          ]
+        },
+        "api_abuse_risk_summary": {
+          "total_api_abuse_indicators": 1,
+          "total_unique_api_abuse_indicators": 1,
+          "critical_api_abuse_indicators": 0,
+          "high_api_abuse_indicators": 1,
+          "executive_relevant_indicators": 1,
+          "by_context": {
+            "api_route_context": 1
+          },
+          "by_type": {
+            "login": 1
+          },
+          "indicators": [
+            {
+              "rule_id": "API_ABUSE_LOGIN",
+              "title": "Login Brute Force Missing Rate Limit",
+              "vuln_type": "api_rate_limit",
+              "finding_class": "control_gap",
+              "severity": "High",
+              "priority": "P2",
+              "confidence": "Medium",
+              "language": "api",
+              "file": "NodeGoat-master/app/routes/index.js",
+              "line": 33,
+              "snippet": "/login",
+              "description": "Abuse-prone endpoint lacks clear rate-limit, replay, lockout, or idempotency controls.",
+              "business_impact": "Attackers can automate brute-force, replay, duplicate transaction, coupon, OTP, or reset workflows leading to account takeover, fraud, and service abuse.",
+              "remediation": [
+                "Add per-user/IP/tenant rate limits.",
+                "Add lockout/backoff for login, OTP and reset workflows.",
+                "Use idempotency keys for payment and state-changing actions.",
+                "Monitor and alert on abuse patterns."
+              ],
+              "owasp": "API4:2023 - Unrestricted Resource Consumption",
+              "cwe": "CWE-770",
+              "pci_dss": "Req 6.2.4 / Req 8 - Abuse prevention and authentication controls",
+              "nist": "AC-7 / SC-5 / SI-10",
+              "nist_800_53": "AC-7 / SC-5 / SI-10",
+              "iso27001": "A.8.16 / A.8.20",
+              "iso_27001": "A.8.16 / A.8.20",
+              "soc2": "CC7.2 / CC6.6",
+              "evidence": "/login",
+              "detection": "API Abuse Heuristic",
+              "engine": "analysis.api_abuse_risk_engine",
+              "api_abuse_type": "login",
+              "group_key": "API_ABUSE_LOGIN||/login",
+              "evidence_type": "route_definition_without_detected_control",
+              "requires_manual_verification": true,
+              "control_gap_basis": "A server-side API route matched an abuse-prone category and no matching rate-limit, lockout, replay-protection, throttle, or idempotency control was detected in the inspected route context. Static analysis does not establish exploitability or runtime absence of controls outside the inspected evidence.",
+              "enterprise_control": true
+            }
+          ],
+          "summary_status": "API_ABUSE_RISK_IDENTIFIED"
+        },
+        "security_control_coverage_summary": {
+          "total_controls_evaluated": 32,
+          "controls_observed": 1,
+          "controls_not_observed": 31,
+          "control_coverage_ratio": 0.03,
+          "static_evidence_control_coverage_ratio": 0.03,
+          "domains_evaluated": 10,
+          "domains_observed_count": 1,
+          "domains_not_observed_count": 9,
+          "coverage_ratio": 0.1,
+          "domain_coverage_ratio": 0.1,
+          "coverage_ratio_semantics": "STATIC_EVIDENCE_ONLY_NOT_CONTROL_EFFECTIVENESS",
+          "control_coverage_semantics": "UNIQUE_OBSERVED_CONTROL_RULES_DIVIDED_BY_DEFINED_CONTROL_RULES",
+          "domain_coverage_semantics": "OBSERVED_DOMAINS_DIVIDED_BY_REQUIRED_DOMAINS",
+          "coverage_grade": "LIMITED",
+          "defense_in_depth_status": "CONTROL_COVERAGE_GAPS_IDENTIFIED",
+          "executive_relevant_gaps": 7,
+          "domains_observed": [
+            "CRYPTO"
+          ],
+          "domains_not_observed": [
+            "AUTHENTICATION",
+            "AUTHORIZATION",
+            "INPUT_VALIDATION",
+            "OUTPUT_PROTECTION",
+            "ABUSE_PREVENTION",
+            "WEB_SECURITY",
+            "SECRETS",
+            "MONITORING",
+            "RESILIENCE"
+          ],
+          "by_domain": {
+            "AUTHENTICATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "AUTHORIZATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "INPUT_VALIDATION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "OUTPUT_PROTECTION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "ABUSE_PREVENTION": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "WEB_SECURITY": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "MEDIUM"
+            },
+            "CRYPTO": {
+              "status": "OBSERVED",
+              "observed_controls": 2,
+              "not_observed_controls": 0,
+              "risk_level": "INFO"
+            },
+            "SECRETS": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "HIGH"
+            },
+            "MONITORING": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "LOW"
+            },
+            "RESILIENCE": {
+              "status": "NOT_OBSERVED",
+              "observed_controls": 0,
+              "not_observed_controls": 1,
+              "risk_level": "LOW"
+            }
+          },
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "api_route_context": 0,
+            "cbom_component_context": 2,
+            "ai_agent_context": 0,
+            "domain_coverage_context": 9
+          },
+          "control_findings": [
+            {
+              "context_id": "cbom_component_0",
+              "context_type": "CBOM_COMPONENT",
+              "control": "ENCRYPTION_CONTROL",
+              "domain": "CRYPTO",
+              "status": "OBSERVED",
+              "risk_level": "INFO",
+              "coverage_observed": true,
+              "confidence": "Medium",
+              "evidence_match": "TLS",
+              "evidence": {
+                "algorithm": null,
+                "file": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\server.js",
+                "line": 152
+              },
+              "mapped_frameworks": [
+                "OWASP_ASVS_V6"
+              ],
+              "recommended_action": "Validate whether this control is consistently enforced across applicable routes, functions, and deployment paths."
+            },
+            {
+              "context_id": "cbom_component_1",
+              "context_type": "CBOM_COMPONENT",
+              "control": "ENCRYPTION_CONTROL",
+              "domain": "CRYPTO",
+              "status": "OBSERVED",
+              "risk_level": "INFO",
+              "coverage_observed": true,
+              "confidence": "Medium",
+              "evidence_match": "TLS",
+              "evidence": {
+                "algorithm": null,
+                "file": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\server.js",
+                "line": 152
+              },
+              "mapped_frameworks": [
+                "OWASP_ASVS_V6"
+              ],
+              "recommended_action": "Validate whether this control is consistently enforced across applicable routes, functions, and deployment paths."
+            },
+            {
+              "context_id": "AUTHENTICATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "AUTHENTICATION_CONTROL_NOT_OBSERVED",
+              "domain": "AUTHENTICATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review whether authentication enforcement is consistently applied to protected routes and services."
+            },
+            {
+              "context_id": "AUTHORIZATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "AUTHORIZATION_CONTROL_NOT_OBSERVED",
+              "domain": "AUTHORIZATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review object-level, role-level, and permission-level authorization controls."
+            },
+            {
+              "context_id": "INPUT_VALIDATION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "INPUT_VALIDATION_CONTROL_NOT_OBSERVED",
+              "domain": "INPUT_VALIDATION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review schema validation, input normalization, and sanitization coverage."
+            },
+            {
+              "context_id": "OUTPUT_PROTECTION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "OUTPUT_PROTECTION_CONTROL_NOT_OBSERVED",
+              "domain": "OUTPUT_PROTECTION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review response filtering and output encoding for sensitive or user-controlled data."
+            },
+            {
+              "context_id": "ABUSE_PREVENTION",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "ABUSE_PREVENTION_CONTROL_NOT_OBSERVED",
+              "domain": "ABUSE_PREVENTION",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review rate limits, replay protection, and idempotency controls for abuse-prone flows."
+            },
+            {
+              "context_id": "WEB_SECURITY",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "WEB_SECURITY_CONTROL_NOT_OBSERVED",
+              "domain": "WEB_SECURITY",
+              "status": "NOT_OBSERVED",
+              "risk_level": "MEDIUM",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review CSRF protection, CORS restrictions, and browser security headers."
+            },
+            {
+              "context_id": "SECRETS",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "SECRETS_CONTROL_NOT_OBSERVED",
+              "domain": "SECRETS",
+              "status": "NOT_OBSERVED",
+              "risk_level": "HIGH",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review use of secrets managers, environment isolation, and runtime secret handling."
+            },
+            {
+              "context_id": "MONITORING",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "MONITORING_CONTROL_NOT_OBSERVED",
+              "domain": "MONITORING",
+              "status": "NOT_OBSERVED",
+              "risk_level": "LOW",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review audit logging, security event logging, and SIEM integration."
+            },
+            {
+              "context_id": "RESILIENCE",
+              "context_type": "DOMAIN_COVERAGE",
+              "control": "RESILIENCE_CONTROL_NOT_OBSERVED",
+              "domain": "RESILIENCE",
+              "status": "NOT_OBSERVED",
+              "risk_level": "LOW",
+              "coverage_observed": false,
+              "confidence": "Low",
+              "evidence_match": null,
+              "evidence": {
+                "note": "Control was not observed in available static evidence. This is not proof the control is absent."
+              },
+              "recommended_action": "Review structured error handling and safe exception disclosure."
+            }
+          ],
+          "engine_mode": "STATIC_SECURITY_CONTROL_COVERAGE_V2_SEMANTICALLY_ALIGNED"
+        },
+        "crypto_misuse_summary": {
+          "total_crypto_misuse_indicators": 0,
+          "critical_crypto_misuse_indicators": 0,
+          "high_crypto_misuse_indicators": 0,
+          "medium_crypto_misuse_indicators": 0,
+          "executive_relevant_indicators": 0,
+          "highest_risk_indicator": "NONE",
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "cbom_component_context": 0
+          },
+          "crypto_confirmed": false,
+          "engine_mode": "STATIC_CONTEXT_CRYPTO_MISUSE_INTELLIGENCE_V2",
+          "summary_status": "NO_CRYPTO_MISUSE_IDENTIFIED",
+          "executive_risk_status": "NO_CONFIRMED_EXECUTIVE_CRYPTO_RISK",
+          "enterprise_impact": "No material cryptographic misuse identified.",
+          "recommended_action": "No action required."
+        },
+        "secret_intelligence_summary": {
+          "total_secrets": 2,
+          "critical_blast_radius": 0,
+          "high_blast_radius": 0,
+          "validation_status": "OFFLINE_ONLY_NOT_VALIDATED",
+          "summary_status": "SECRET_INTELLIGENCE_SUMMARY_AVAILABLE",
+          "by_secret_type": {
+            "generic_secret": 2
+          },
+          "by_severity": {
+            "Medium": 2
+          },
+          "total_detected": 2,
+          "review_required": 2,
+          "confirmed_active": 0,
+          "confirmed_inactive": 0,
+          "validity_model": {
+            "UNKNOWN": "Review required; validity not established",
+            "VALID": "Confirmed active credential",
+            "INVALID": "Confirmed inactive credential",
+            "CANNOT_CHECK": "Validation not possible",
+            "FAILED_TO_CHECK": "Validation attempted but failed"
+          },
+          "live_validation_mode": "OFFLINE_ONLY_NOT_VALIDATED",
+          "live_validated_secrets": 0,
+          "live_validation_status": "SECRET_LIVE_VALIDATION_DISABLED"
+        },
+        "secret_blast_radius_correlation_summary": {
+          "total_secret_blast_radius_correlations": 0,
+          "critical_secret_blast_radius": 0,
+          "high_secret_blast_radius": 0,
+          "executive_relevant_correlations": 0,
+          "total_unique_secret_blast_radius": 0,
+          "critical_unique_secret_blast_radius": 0,
+          "high_unique_secret_blast_radius": 0,
+          "total_unique_secret_types": 0,
+          "critical_unique_secret_types": 0,
+          "high_unique_secret_types": 0,
+          "providers_affected": [],
+          "providers_affected_count": 0,
+          "likely_assets_affected": [],
+          "likely_assets_affected_count": 0,
+          "by_context": {
+            "finding_context": 0,
+            "file_context": 0,
+            "function_context": 0,
+            "api_route_context": 0,
+            "ai_agent_context": 0,
+            "ai_bom_context": 0
+          },
+          "correlation_mode": "STATIC_SECRET_PROVIDER_BLAST_RADIUS_CORRELATION_V2",
+          "correlation_status": "NO_SECRET_BLAST_RADIUS_CORRELATION_IDENTIFIED",
+          "correlations": [],
+          "unique_secret_blast_radius_correlations": []
+        },
+        "governance_signal_summary": {
+          "total_signals": 7,
+          "high_signals": 4,
+          "medium_signals": 3,
+          "low_signals": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+
+======== scan_w1_synthetic_run2 ========
+payload: 35 rows, 35 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=35
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=35 payload=35
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+PASS  Security_Report PDF present  
+PASS  Executive PDF present  
+PASS  HTML triage excludes heuristic candidates  
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=3/32 sbom=3/32
+PASS  sbom_summary total == payload rows  total=35 rows=35
+
+CROSS-FORMAT RESULT: PASS
+JSON ecosystems: {'crates.io': 7, 'npm': 14, 'nuget': 1, 'pypi': 9, 'rubygems': 4}
+CDX  purl prefixes: {'cargo': 7, 'gem': 4, 'npm': 14, 'nuget': 1, 'pypi': 9}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 35 externalRefs-with-purl: 35
+SPDX relationships present: True (35 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=3 (candidates on 3), UNRESOLVED=2, join ambiguous_parents=1
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=35 CDX(pkg: comps)=35 SPDX=35 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: PASS
+
+W3 OVERALL: PASS

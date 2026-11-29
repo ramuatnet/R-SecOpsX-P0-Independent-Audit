@@ -1,0 +1,27 @@
+== V1 branch: feature/r2-multiecosystem-graph
+== V2 HEAD: 5f3243104aff76c4688b98db6182642dfb12f5ee
+== V2 HEAD==5f32431: 1
+== V3 all 3 ancestors:
+  3563a0e ancestor=YES
+  972fbe3 ancestor=YES
+  5f32431 ancestor=YES
+== V4 linear history:
+5f32431 R-FR3-1 S2 v4: measurement-window equivalence -- hoist scanner.sast import out of all measurement windows, in-window spinner floor 450ms (>300 allowance), envelope-first ordering (10/10 pre-fix FAIL via contamination assertion, 10/10 post-fix PASS, standalone + module contexts)
+972fbe3 R-FR3-1: stabilize S2 -- load-adaptive calling-thread CPU envelope replaces the quiet-relative band (10/10 post-fix PASS, 10/10 pre-fix FAIL; 2.5q+150 rejected by the 12+12-pass distribution study)
+3563a0e F-R3: per-thread CPU budget measurement (thread_time at all six sites, red-first 12-scenario concurrency matrix)
+== V4 count: 3 | merge-base==3d1ec9c: YES
+== V5 no unrelated commits: count==3 above => YES
+== V6 thread_time sites: 6
+== V7 process_time sites: 0
+== V8 hoist+boundaries:
+59:from scanner import sast  # noqa: E402
+8
+== V9 dirty state (AFTER):
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== V10 before/after HEAD: before=3d1ec9ce1e290f65fc40a0b9a94145d16dc33fd0 after=5f3243104aff76c4688b98db6182642dfb12f5ee

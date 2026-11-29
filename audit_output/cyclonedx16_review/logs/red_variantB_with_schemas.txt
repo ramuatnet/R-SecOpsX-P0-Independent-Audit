@@ -1,0 +1,37 @@
+FFFFFFF.                                                                 [100%]
+================================== FAILURES ===================================
+E   AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+    assert False is True
+     +  where False = <built-in method get of dict object at 0x000002C09AD22300>('valid')
+     +    where <built-in method get of dict object at 0x000002C09AD22300> = {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}.get
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:96: AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+E   AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+    assert False is True
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:110: AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+E   AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+    assert False
+     +  where False = any(<generator object test_tampered_schema_content_is_rejected.<locals>.<genexpr> at 0x000002C09B1C9FF0>)
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:131: AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+E   AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+    assert False
+     +  where False = any(<generator object test_missing_vendored_schema_fails_explicitly.<locals>.<genexpr> at 0x000002C09B1CA190>)
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:143: AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+E   AttributeError: module 'analysis.validation.sbom_conformance' has no attribute '_load_vendored_schema_16'
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:158: AttributeError: module 'analysis.validation.sbom_conformance' has no attribute '_load_vendored_schema_16'
+E   AssertionError: assert ['requests.get'] == []
+      
+      Left contains one more item: 'requests.get'
+      Use -v to get more diff
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:185: AssertionError: assert ['requests.get'] == []
+E   AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+    assert False is True
+D:\Data\Code test\cdx16_review_scratch\red_f100e3e\tests\test_cyclonedx16_offline_schema.py:196: AssertionError: {'errors': ['schema fetch failed: network disabled by offline test'], 'valid': False}
+=========================== short test summary info ===========================
+FAILED tests/test_cyclonedx16_offline_schema.py::test_16_validates_offline_with_zero_http_attempts
+FAILED tests/test_cyclonedx16_offline_schema.py::test_16_dns_failure_causes_no_skip_and_no_failure
+FAILED tests/test_cyclonedx16_offline_schema.py::test_tampered_schema_content_is_rejected
+FAILED tests/test_cyclonedx16_offline_schema.py::test_missing_vendored_schema_fails_explicitly
+FAILED tests/test_cyclonedx16_offline_schema.py::test_loaded_schema_is_exactly_cyclonedx_16
+FAILED tests/test_cyclonedx16_offline_schema.py::test_external_refs_resolve_offline
+FAILED tests/test_cyclonedx16_offline_schema.py::test_previously_valid_document_remains_valid
+7 failed, 1 passed in 0.43s

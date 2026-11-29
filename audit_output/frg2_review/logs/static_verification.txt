@@ -1,0 +1,10 @@
+== branch/HEAD: fix/rg2-platform-selected-version 3fbc317dfbef917ca7205059f81bbbe33936a744
+== parent: 5f3243104aff76c4688b98db6182642dfb12f5ee
+== parent==5f32431: 1
+== changed files:
+ analysis/lock_graph/gradle.py   |  86 ++++++++--
+ tests/test_lock_graph_gradle.py | 341 +++++++++++++++++++++++++++++++++++++++-
+ tools/oracle_gradle.py          |  39 ++++-
+ 3 files changed, 451 insertions(+), 15 deletions(-)
+== dirty state:
+ M data/.vuln_cache.json

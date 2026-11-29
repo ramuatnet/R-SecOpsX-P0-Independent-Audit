@@ -1,0 +1,41 @@
+== DEV-1 REMEDIATION — STATE CAPTURE (2026-11-17) ==
+
+== BEFORE ==
+branch (worktree label): fix/cyclonedx16-offline-schema @ 34b07ed8dd15f4b66296636fc8943f773b96735d
+feature/r2-multiecosystem-graph: 34b07ed8dd15f4b66296636fc8943f773b96735d (trees identical, 0-line diff)
+parent: f100e3e493719a79d0901117cf089732475badf8 (exact)
+status_hash: 98fadb83a053b2d8 (M data/.vuln_cache.json + 6 untracked)
+cache_hash: dab348e44c8484c1
+D-log: 3678caec28a082a3426f3bb70932ab2587f1a7672d5d29f69422c2bf42ab4916 (D-040 x1)
+V-ledger: d944dfe89a00c045b77ad0c5b504c3070527d92608dc905a473288898222d1ed (V-033 x1)
+stash: 1 entry (untouched); remotes: 24 refs; V11: 889170a
+core.autocrlf = true (origin file:D:/Program Files/Git/etc/gitconfig — system; NOT modified)
+core.eol / core.safecrlf: unset
+.gitattributes (before): tests/replay/** text eol=lf ; tests/fixtures/baseline/** -text
+check-attr (before): schemas/* -> text: unspecified (no rule)
+blobs (== pins): schema.json 18f57f74/262666 ; spdx 4b345e23/63418 ; jsf 8bae002c/8058
+
+== ACTION ==
+1. label-only checkout fix/cyclonedx16-offline-schema -> feature/r2-multiecosystem-graph
+   (same commit; zero file changes; status_hash unchanged)
+2. .gitattributes += "schemas/** -text" (FND-08 convention; existing rules preserved)
+3. tests/test_cyclonedx16_offline_schema.py += test_schema_fixture_checkout_bytes_and_attributes
+4. commit d695aa2732cb3ccc28991c335635a22e88ab6316 on feature (2 files, +42), parent 34b07ed
+
+== VALIDATION (fresh worktree at d695aa2, autocrlf=true untouched) ==
+byte check 3/3: blob==file, CR=0, sha256==pins==manifest  -> PASS
+A: 9 passed / 0 failed / 0 skipped (8 existing + 1 new guard)
+B: 2 passed / 0 failed / 0 skipped
+C: harness 53 passed, NETWORK_ATTEMPTS 0; probes: wrong-$id/version/hash-lie explicit
+   RuntimeError; refs resolve offline (spdx True, jsf bad-True/good-quirk-False); battery T/F/F/F
+D: focused CBOM/SBOM 59 passed / 0 failed (test_phase4_cbom_conformance + cbom_purpose +
+   v4_validation_modules + v4_real_tool_conformance)
+
+== AFTER ==
+worktree: feature/r2-multiecosystem-graph @ d695aa2732cb3ccc28991c335635a22e88ab6316
+fix/cyclonedx16-offline-schema: 34b07ed (unchanged); 34b07ed parent f100e3e (unchanged)
+status_hash: 98fadb83a053b2d8 (identical) ; cache_hash: dab348e44c8484c1 (identical)
+D-log/V-ledger hashes: unchanged ; stash: 1 (untouched) ; remotes: 24 (unchanged)
+V11: 889170a (untouched) ; commit content: .gitattributes +7 / test file +35 ONLY
+check-attr (after): schemas/* -> text: unset ; unrelated paths -> text: unspecified
+NO PUSH. NO DEPLOYMENT.

@@ -1,0 +1,52 @@
+{
+ "mode": "post",
+ "root": "D:/Data/Code test/dev1_verify_scratch/fresh",
+ "battery": {
+  "valid-basic": {
+   "valid": true,
+   "has_valid_key": true,
+   "errors": []
+  },
+  "invalid-component-type": {
+   "valid": false,
+   "has_valid_key": true,
+   "errors": [
+    "'not-a-cyclonedx-component-type' is not one of ['application', 'framework', 'library', 'container', 'platform', 'operating-system', 'device', 'device-driver', 'firmware', 'file', 'machine-learning-model', 'data', 'cryptographic-asset']"
+   ]
+  },
+  "license+bad-signature": {
+   "valid": false,
+   "has_valid_key": true,
+   "errors": [
+    "{'algorithm': 'not-a-real-jsf-algorithm'} is not valid under any of the given schemas"
+   ]
+  },
+  "missing-bomFormat": {
+   "valid": false,
+   "has_valid_key": true,
+   "errors": [
+    "'bomFormat' is a required property"
+   ]
+  }
+ },
+ "probes": {
+  "probe_spdx_valid": {
+   "valid": true,
+   "has_valid_key": true,
+   "errors": []
+  },
+  "probe_jsf_valid": {
+   "valid": false,
+   "has_valid_key": true,
+   "errors": [
+    "{'algorithm': 'HS256', 'value': 'c2lnbmF0dXJl'} is not valid under any of the given schemas"
+   ]
+  },
+  "probe_jsf_bad": {
+   "valid": true,
+   "has_valid_key": true,
+   "errors": []
+  }
+ },
+ "network_attempts": 0
+}

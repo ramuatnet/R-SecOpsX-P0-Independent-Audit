@@ -1,0 +1,76 @@
+FFFFFF..FFFFF.                                                           [100%]
+================================== FAILURES ===================================
+E   AssertionError: ["unparseable gradle node: 'io.netty:netty-transport -> 4.2.20.Final'"]
+    assert 'EXTRACTION_ERROR' == 'VERIFIED_EDGES_AVAILABLE'
+      
+      - VERIFIED_EDGES_AVAILABLE
+      + EXTRACTION_ERROR
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:693: AssertionError: ["unparseable gradle node: 'io.netty:netty-transport -> 4.2.20.Final'"]
+E   AssertionError: ["unparseable gradle node: 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21'"]
+    assert 'EXTRACTION_ERROR' != 'EXTRACTION_ERROR'
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:707: AssertionError: ["unparseable gradle node: 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21'"]
+E   AssertionError: ["unparseable gradle node: 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21'"]
+    assert 'EXTRACTION_ERROR' == 'VERIFIED_EDGES_AVAILABLE'
+      
+      - VERIFIED_EDGES_AVAILABLE
+      + EXTRACTION_ERROR
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:721: AssertionError: ["unparseable gradle node: 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21'"]
+E   KeyError: ('io.netty:netty-transport', '4.2.20.Final', 'io.netty:netty-common', '4.2.20.Final')
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:742: KeyError: ('io.netty:netty-transport', '4.2.20.Final', 'io.netty:netty-common', '4.2.20.Final')
+E   AssertionError: ["unparseable gradle node: 'org.junit.jupiter:junit-jupiter -> 5.14.4 (*)'"]
+    assert 'EXTRACTION_ERROR' == 'VERIFIED_EDGES_AVAILABLE'
+      
+      - VERIFIED_EDGES_AVAILABLE
+      + EXTRACTION_ERROR
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:758: AssertionError: ["unparseable gradle node: 'org.junit.jupiter:junit-jupiter -> 5.14.4 (*)'"]
+E   StopIteration
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:776: StopIteration
+E   assert None is not None
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:810: assert None is not None
+E   assert None is not None
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:820: assert None is not None
+E   AssertionError: children of a skipped/unparseable parent must not be counted as direct declarations (got 2)
+    assert 2 == 1
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:843: AssertionError: children of a skipped/unparseable parent must not be counted as direct declarations (got 2)
+E   AssertionError: oracle expected VERIFIED edges: 0 (direct declarations counted: 1)
+      oracle expected (n)-class UNRESOLVED edges: 0
+      extractor VERIFIED edges: 0 | (n)-class UNRESOLVED: 0 | other UNRESOLVED (project-parent): 0
+      WRONG (VERIFIED):   0  []
+      MISSING (VERIFIED): 0  []
+      WRONG ((n) UNRESOLVED):   0  []
+      MISSING ((n) UNRESOLVED): 0  []
+      CONFIDENCE MISMATCHES ((n) identity emitted VERIFIED): 0
+      WRONG ((c) UNRESOLVED):   0  []
+      MISSING ((c) UNRESOLVED): 0  []
+      CONSTRAINT FINGERPRINT VIOLATIONS: 0
+      CONSTRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 0
+      ORACLE RESULT: PASS
+      
+    assert 0 == 1
+     +  where 0 = CompletedProcess(args=['C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', '-I', 'D:\\Data\\Co...STRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 0\nORACLE RESULT: PASS\n', stderr='').returncode
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:864: AssertionError: oracle expected VERIFIED edges: 0 (direct declarations counted: 1)
+E   AssertionError: ["unparseable gradle node: 'org.gradle.test:gd-bad: (c)'"]
+    assert 'EXTRACTION_ERROR' == 'VERIFIED_EDGES_AVAILABLE'
+      
+      - VERIFIED_EDGES_AVAILABLE
+      + EXTRACTION_ERROR
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:891: AssertionError: ["unparseable gradle node: 'org.gradle.test:gd-bad: (c)'"]
+============================== warnings summary ===============================
+tests\test_lock_graph_gradle.py:299
+  D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:299: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+    |    \--- org.gradle.test:gd-constrained:2.0.0 (c)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s1_depth1_platform_selection
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s2_platform_bom_node - Asse...
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s3_platform_elision_combo
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s4_subtree_parenting_under_platform_node
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s5_platform_qualifier_disclosure
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s6_platform_fingerprint_minted
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s9_oracle_expects_platform_verified
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s10_oracle_platform_elision_strips_marker
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s11_oracle_skip_orphan_not_misattributed
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s12_oracle_two_direction - ...
+FAILED tests/test_lock_graph_gradle.py::test_frg2_s13_unparseable_leaf_tallied_not_fatal
+11 failed, 3 passed, 35 deselected, 1 warning in 0.34s

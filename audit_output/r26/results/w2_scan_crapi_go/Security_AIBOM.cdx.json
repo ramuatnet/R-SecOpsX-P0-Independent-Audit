@@ -1,0 +1,760 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a62cc221-1bfd-4357-9466-57fc81c193fa",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T02:04:38Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:1:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "4"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:2:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "5"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:3:Google Gemini / Generative AI",
+      "name": "Google Gemini / Generative AI",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Google"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\langgraph_agent.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "28"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate data processing region, prompt logging, model access controls, and safety settings."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Google Gemini generative AI Python SDK.",
+      "purl": "pkg:pypi/google-generativeai",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/google-gemini/deprecated-generative-ai-python"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:4:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\langgraph_agent.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "4"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:5:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\langgraph_agent.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "12"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:6:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\langgraph_agent.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "81"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:7:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\tests\\test_agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "13"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:8:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\tests\\test_agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "14"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:9:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\tests\\test_agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "28"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:10:LangChain Framework",
+      "name": "LangChain Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "LangChain"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\chatbot\\src\\chatbot\\tests\\test_agent_utils.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "29"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate tool permissions, prompt injection controls, memory handling, and external data access."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "LangChain LLM application framework.",
+      "purl": "pkg:pypi/langchain",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/langchain-ai/langchain"
+        }
+      ]
+    }
+  ]
+}

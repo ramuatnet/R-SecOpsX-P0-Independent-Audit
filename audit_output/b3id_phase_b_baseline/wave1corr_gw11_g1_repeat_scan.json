@@ -1,0 +1,157 @@
+{
+ "procedure": "5 reproduction (G1) on Wave-1-corrected tree",
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast",
+ "workers": 4,
+ "baseline_shape": {
+  "count_A": 23,
+  "count_B": 23,
+  "identical": true,
+  "procedure": 5
+ },
+ "count_A": 23,
+ "count_B": 23,
+ "identical": true,
+ "baseline_count_A": 23,
+ "baseline_count_B": 23,
+ "count_matches_baseline": true,
+ "rows": [
+  {
+   "rule_id": "CPP_HARDCODED_CREDENTIAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+   "line": 11,
+   "finding_uid": "b3id1-68aaa9b6e01d083affc82d27bf917c6c"
+  },
+  {
+   "rule_id": "CPP_SYSTEM_VARIABLE",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+   "line": 41,
+   "finding_uid": "b3id1-c0248025d455b24613389cb6e2f88d34"
+  },
+  {
+   "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+   "line": 12,
+   "finding_uid": "b3id1-442e32e78dd907e587d2ce34e43c7ec7"
+  },
+  {
+   "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+   "line": 54,
+   "finding_uid": "b3id1-53ccf56070800dd587ee5be8854029b7"
+  },
+  {
+   "rule_id": "GO_HARDCODED_CREDENTIAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   "line": 25,
+   "finding_uid": "b3id1-136f66601fe7eb22918ccd355819ccb7"
+  },
+  {
+   "rule_id": "GO_SQL_CONCAT_INTERMEDIATE",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   "line": 35,
+   "finding_uid": "b3id1-66e6de40be93bf5b33710d924f33b97f"
+  },
+  {
+   "rule_id": "GO_EXEC_SH_C",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   "line": 48,
+   "finding_uid": "b3id1-d7da05069040ed7db86c2a04764d4d20"
+  },
+  {
+   "rule_id": "JAVA_JDBC_SQL_INTERMEDIATE_QUERY",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   "line": 23,
+   "finding_uid": "b3id1-7f77024d32f47c520ec72c886feb7d93"
+  },
+  {
+   "rule_id": "JAVA_TAINT_COMMAND_INJECTION",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   "line": 32,
+   "finding_uid": "b3id1-90732840229ad1f00ef82229e5267617"
+  },
+  {
+   "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   "line": 38,
+   "finding_uid": "b3id1-136edd7905405f1dae08c64e9a94fef6"
+  },
+  {
+   "rule_id": "PHP_HARDCODED_CREDENTIAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   "line": 5,
+   "finding_uid": "b3id1-36bf1e22c571914efc2cdcb4c957e77d"
+  },
+  {
+   "rule_id": "TAINT_PHP_SQL_INJECTION",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   "line": 16,
+   "finding_uid": "b3id1-bd29ccc155ca8698e44a3579aeaa6053"
+  },
+  {
+   "rule_id": "TAINT_PHP_COMMAND_INJECTION",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   "line": 23,
+   "finding_uid": "b3id1-6ddb0a42edab1e33bc9022281ef4922a"
+  },
+  {
+   "rule_id": "PHP_PATH_USER_INPUT_VAR",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   "line": 27,
+   "finding_uid": "b3id1-11a93ff4385ce63f46375a7eb43b939a"
+  },
+  {
+   "rule_id": "EVAL_CALL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   "line": 31,
+   "finding_uid": "b3id1-a8d698af2127be227c41fa2f54a114f3"
+  },
+  {
+   "rule_id": "PHP_XSS_TAINTED_ECHO",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable_xss.php",
+   "line": 4,
+   "finding_uid": "b3id1-56f3ed88c8659000531a2edc44937386"
+  },
+  {
+   "rule_id": "TAINT_SQL_INJECTION",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   "line": 17,
+   "finding_uid": "b3id1-6bd8a8c20c97b259b88f219d7ebf94da"
+  },
+  {
+   "rule_id": "PYTHON_PICKLE_LOADS",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   "line": 34,
+   "finding_uid": "b3id1-665f25eedc7bbb698bbca1a293ead491"
+  },
+  {
+   "rule_id": "FLASK_DEBUG",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   "line": 45,
+   "finding_uid": "b3id1-1c09ad1c11c4acbc46650c8a833ed53f"
+  },
+  {
+   "rule_id": "PY_IDOR_OBJECT_FETCH",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_idor.py",
+   "line": 9,
+   "finding_uid": "b3id1-63e38cc56e89542f49ef770a421945ba"
+  },
+  {
+   "rule_id": "TAINT_SSRF_EXPANDED",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_ssrf.py",
+   "line": 11,
+   "finding_uid": "b3id1-d02e871c561adec5bccb98a282ad6013"
+  },
+  {
+   "rule_id": "PY_TLS_CERT_VALIDATION_DISABLED",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_tls.py",
+   "line": 9,
+   "finding_uid": "b3id1-deeea5fb2d6127bf0adb4e6e92c542ea"
+  },
+  {
+   "rule_id": "RUST_HARDCODED_CREDENTIAL",
+   "file": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\rust\\vulnerable.rs",
+   "line": 9,
+   "finding_uid": "b3id1-d0ca8dd43cf94349a3bcd1aac29d63cd"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,NODE_UNSAFE_EVAL_VM_FUNCTION in app/assets/javascripts/bootstrap-editable.min.js:5,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/assets/javascripts/bootstrap-editable.min.js:5
+
+CWE: CWE-94",Low,rsecopsx NODE_UNSAFE_EVAL_VM_FUNCTION CWE-94,,
+Bug,NODE_UNSAFE_EVAL_VM_FUNCTION in app/assets/javascripts/jquery.min.js:2,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/assets/javascripts/jquery.min.js:2
+
+CWE: CWE-94",Low,rsecopsx NODE_UNSAFE_EVAL_VM_FUNCTION CWE-94,,
+Bug,EVAL_CALL in app/assets/javascripts/jquery.snippet.js:737,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/assets/javascripts/jquery.snippet.js:737
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,GENERIC_API_KEY_PASSWORD in app/assets/javascripts/jsapi.js:8,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: app/assets/javascripts/jsapi.js:8
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,NODE_UNSAFE_EVAL_VM_FUNCTION in app/assets/javascripts/jsapi.js:17,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/assets/javascripts/jsapi.js:17
+
+CWE: CWE-94",Low,rsecopsx NODE_UNSAFE_EVAL_VM_FUNCTION CWE-94,,
+Bug,RUBY_RAILS_SECRET_TOKEN in config/initializers/secret_token.rb:8,"Enterprise static control matched: Rails Hardcoded Secret Key Base.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: config/initializers/secret_token.rb:8
+
+CWE: CWE-798",Low,rsecopsx RUBY_RAILS_SECRET_TOKEN CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:10,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:10
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:19,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:19
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:28,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:28
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:37,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:37
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:46,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:46
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:55,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:55
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in db/seeds.rb:64,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: db/seeds.rb:64
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in spec/vulnerabilities/mass_assignment_spec.rb:31,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: spec/vulnerabilities/mass_assignment_spec.rb:31
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,DOCKER_MISSING_USER in Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_ADD_VS_COPY in Dockerfile:5,"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:5
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_ADD_VS_COPY CWE-1059,,
+Bug,DOCKER_ADD_VS_COPY in Dockerfile:6,"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:6
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_ADD_VS_COPY CWE-1059,,
+Bug,DOCKER_ADD_VS_COPY in Dockerfile:9,"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: Dockerfile:9
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_ADD_VS_COPY CWE-1059,,
+Bug,DOCKER_MISSING_USER in openshift-configs/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: openshift-configs/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:3,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:3
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in config/database.yml:6,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: config/database.yml:6
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in config/database.yml:7,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: config/database.yml:7
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,

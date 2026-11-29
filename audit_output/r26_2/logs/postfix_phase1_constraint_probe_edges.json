@@ -1,0 +1,43 @@
+[
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-parent",
+  "parent_version": "1.0.0",
+  "child_name": "org.gradle.test:gd-constrained",
+  "child_version": "",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-parent@1.0.0",
+  "child_purl": "",
+  "source": "audit_output/r26_2/logs/phase1_constraint_probe.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "requested_version": "2.0.0",
+   "constraint_version": "2.0.0"
+  },
+  "kind": "",
+  "resolution_status": "GRADLE_CONSTRAINT_ENTRY_NOT_DEPENDENCY",
+  "confidence": "UNRESOLVED"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-real",
+  "parent_version": "3.0.0",
+  "child_name": "org.gradle.test:gd-dep",
+  "child_version": "4.0.0",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-real@3.0.0",
+  "child_purl": "pkg:maven/org.gradle.test/gd-dep@4.0.0",
+  "source": "audit_output/r26_2/logs/phase1_constraint_probe.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath"
+  },
+  "kind": "",
+  "resolution_status": "",
+  "confidence": "VERIFIED",
+  "fingerprint": "sha256:c5335d6d61392aa150968186ebe5f90ff1b7cf2d39ee5ec20a8c998401abfce5"
+ }
+]

@@ -1,0 +1,48 @@
+=== SAST ACCEPTANCE CLOSURE — PHASE A BASELINE CAPTURE ===
+timestamp: 2026-11-18T05:39:12+05:30
+
+--- HEAD / branch ---
+feature/r2-multiecosystem-graph
+b42316c8fc94773e34f70081a64b42b3448a2881
+docs: SAST overnight closure -- execution report + test summary + reconciled inventory/matrix/roadmap (SAST_overnight_tasks.md complete)
+2026-11-18 00:32:51 +0530
+
+--- ancestry pins ---
+6a07066eafb9efa116872ed47963110cc58cdc36 ancestor: OK
+2603e5873dee4e78c7dd5a001cdfefbed60c737d ancestor: OK
+b42316c8fc94773e34f70081a64b42b3448a2881 ancestor: OK
+
+--- tracked-modified (preserve; expect exactly the cache slot) ---
+ M data/.vuln_cache.json
+--- status totals ---
+porcelain entries: 153
+
+--- ignored fixture paths (gitignored, preserved) ---
+.gitignore:7:reports/	reports/gap_register.json
+.gitignore:14:quarantine/	quarantine/MANIFEST.txt
+.gitignore:13:backup/	backup/abom.py.before_canonical_contract_20261005-052813.py
+reports files: 1 | quarantine files: 56 | backup py files: 127
+
+--- staged diff (expect empty) ---
+0
+--- unstaged diff stat (cache slot only) ---
+ data/.vuln_cache.json | 22641 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 20494 insertions(+), 2147 deletions(-)
+
+--- stash ---
+stash@{0}: WIP on fix/dependency-quarantine-edge-join: d39b2aa Task 3: quarantine heuristic candidates + verified-edge integration
+
+--- commit chain 6a07066..HEAD ---
+b42316c docs: SAST overnight closure -- execution report + test summary + reconciled inventory/matrix/roadmap (SAST_overnight_tasks.md complete)
+2603e58 fix(self-scan): explain_scores.json also joins the taint-engine ARTIFACT_FILE_NAMES union (set-agreement invariant)
+f1f0805 fix(self-scan): explain_scores.json joins EXCLUDED_FILES (self-scan hazard guard)
+5476f3b feat(audit-gate): B8 -- SAST invariants in the fail-closed report audit + full-suite fixture tests
+fe33c6b feat(accuracy): B5 -- ground-truth coverage invariants + named matcher windows + NOT_MEASURED code-detectable disclosure
+12a17d8 feat(scoring): B6/E7 -- wire the existing scoring service into payload['scoring'] + --explain-score (real contributors, no third model)
+bc830c7 feat(sarif): E1 -- emit codeFlows/threadFlowLocations for supported taint paths (no invented locations)
+6e18771 refactor(rules): G2.1/C1 -- migrate the nine PHP webshell rules into declarative YAML (pack de-registered, kill switch preserved)
+9293b1b chore(self-sbom): P0-6 regenerate tracked self-SBOM after test-extra declaration
+a8a9b52 fix(dead-code-gate): P0-5 evidence-tree exclusion + entry-root registration (R2 prescribed fix)
+6bec6ed test(policy): A2 registered-marker infrastructure + Rust-conditional skips (10 baseline failures root-caused)
+3ff8c20 fix(test-infra): A1 collection config -- evidence trees excluded from unscoped collection + pymupdf test extra declared
+merges in range: 0

@@ -1,0 +1,408 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-12T00:22:00.177889Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\flask",
+    "name": "flask"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 22,
+    "by_severity": {
+      "Medium": 14,
+      "Low": 8
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "ebcfea78-00b2-59c4-83f5-0096757e3143",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/auth.py",
+      "line": 19,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "9794d066-7662-5ec2-a5a0-9edf2672dcc5",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/auth.py",
+      "line": 85,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "82651388-4c9e-522d-9954-b28a68cf812f",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/blog.py",
+      "line": 10,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d79cffe1-7edb-5f93-99b9-14af51829c24",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/blog.py",
+      "line": 61,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "6ca1313a-05c2-570b-b10e-013c74d88b93",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/blog.py",
+      "line": 87,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "c40afc47-f488-5ef9-af8f-c48e81bf620f",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "examples/tutorial/flaskr/blog.py",
+      "line": 114,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "08075f8c-2639-5548-957c-0b2865d1c36e",
+      "rule_id": "PY_LOG_INJECTION",
+      "vuln_type": "log_injection",
+      "severity": "Medium",
+      "cwe": "CWE-117",
+      "file": "src/flask/app.py",
+      "line": 962,
+      "description": "Enterprise static control matched: Python Logging of Untrusted Request Data.",
+      "remediation": [
+        "Normalize CR/LF and control characters before logging.",
+        "Use structured logging and encode untrusted fields.",
+        "Avoid logging secrets or raw request payloads."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "71ecd4f3-8555-57e5-b82b-ad022a54228a",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "src/flask/cli.py",
+      "line": 1022,
+      "description": "eval() executes arbitrary code.",
+      "remediation": [
+        "Never use eval() or exec() on user-controlled input.",
+        "Use ast.literal_eval() for safe data parsing.",
+        "Refactor to use safe alternatives for any dynamic evaluation."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "635dd300-582a-5156-a529-c5042b9fd530",
+      "rule_id": "PYTHON_EXEC_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "src/flask/config.py",
+      "line": 209,
+      "description": "Python exec() executes arbitrary code.",
+      "remediation": [
+        "Never use eval() or exec() on user-controlled input.",
+        "Use ast.literal_eval() for safe data parsing.",
+        "Refactor to use safe alternatives for any dynamic evaluation."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cb0ad119-57de-5545-8838-1a1ab9a2408c",
+      "rule_id": "SHA1_USAGE",
+      "vuln_type": "weak_crypto",
+      "severity": "Low",
+      "cwe": "CWE-327",
+      "file": "src/flask/sessions.py",
+      "line": 281,
+      "description": "SHA-1 is deprecated for cryptographic use.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "hashlib.md5(password).hexdigest()",
+        "after": "hashlib.pbkdf2_hmac(\"sha256\", password, salt, 600000).hex()",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "note": "For PASSWORDS use a dedicated KDF (argon2/bcrypt/scrypt preferred); pbkdf2_hmac stands in for a general digest upgrade. Persist the salt with the stored hash.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "8394e225-b5e9-555c-b599-468c6e0e96c6",
+      "rule_id": "PYTHON_JINJA_FROM_STRING",
+      "vuln_type": "template_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "src/flask/templating.py",
+      "line": 159,
+      "description": "from_string compiles template syntax held in a string at runtime; attacker-controlled template text is server-side template injection (SSTI, CWE-94).",
+      "remediation": [
+        "Do not evaluate user-controlled templates.",
+        "Use safe template contexts and escaping.",
+        "Separate template names from template content."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ff2b35ed-aa6d-57d9-b091-813033d665a3",
+      "rule_id": "PYTHON_JINJA_FROM_STRING",
+      "vuln_type": "template_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "src/flask/templating.py",
+      "line": 211,
+      "description": "from_string compiles template syntax held in a string at runtime; attacker-controlled template text is server-side template injection (SSTI, CWE-94).",
+      "remediation": [
+        "Do not evaluate user-controlled templates.",
+        "Use safe template contexts and escaping.",
+        "Separate template names from template content."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eb08508f-9b83-560b-a9f5-3d7b43470b35",
+      "rule_id": "FLASK_DEBUG",
+      "vuln_type": "debug_exposure",
+      "severity": "Low",
+      "cwe": "CWE-215",
+      "file": "tests/test_basic.py",
+      "line": 1902,
+      "description": "Flask debug=True exposes interactive debugger in production.",
+      "remediation": [
+        "Disable debug mode in all non-development environments.",
+        "Use environment-specific configuration (DEBUG=False in production).",
+        "Ensure stack traces are not returned to end users."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "42ca74f7-e38e-56f5-9461-a3a8d10954f8",
+      "rule_id": "PY_COOKIE_MISSING_SECURE",
+      "vuln_type": "insecure_cookie_secure_flag",
+      "severity": "Medium",
+      "cwe": "CWE-614",
+      "file": "tests/test_basic.py",
+      "line": 1947,
+      "description": "Enterprise static control matched: Cookie Missing Secure Flag.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0d659fc1-9fb3-5eb0-9fbe-b1333a51f47a",
+      "rule_id": "PY_COOKIE_MISSING_HTTPONLY",
+      "vuln_type": "insecure_cookie_httponly_flag",
+      "severity": "Medium",
+      "cwe": "CWE-1004",
+      "file": "tests/test_basic.py",
+      "line": 1947,
+      "description": "Enterprise static control matched: Cookie Missing HttpOnly Flag.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c7686724-1569-5519-bc33-4a2c7b5f6b28",
+      "rule_id": "PY_COOKIE_MISSING_SAMESITE",
+      "vuln_type": "insecure_cookie_samesite_flag",
+      "severity": "Medium",
+      "cwe": "CWE-1275",
+      "file": "tests/test_basic.py",
+      "line": 1947,
+      "description": "Enterprise static control matched: Cookie Missing SameSite Restriction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "30f5ccbd-8505-5cc3-8f23-382b4caa803d",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "tests/test_basic.py",
+      "line": 603,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "27e4a632-4b17-58de-ab60-625173bb161b",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "tests/test_basic.py",
+      "line": 605,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d158fc70-a01a-593e-9296-ed05f41d1238",
+      "rule_id": "DJANGO_SESSION_COOKIE_INSECURE",
+      "vuln_type": "insecure_cookie_secure_flag",
+      "severity": "Medium",
+      "cwe": "CWE-614",
+      "file": "tests/test_basic.py",
+      "line": 318,
+      "description": "Enterprise static control matched: Django Session Cookie Security Flag Disabled.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "beaaf0b7-f51b-5b71-a5f9-c1600d30815b",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "tests/test_reqctx.py",
+      "line": 215,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "690e2d1b-737a-5bc9-b398-225fb93e5b02",
+      "rule_id": "FLASK_DEBUG",
+      "vuln_type": "debug_exposure",
+      "severity": "Low",
+      "cwe": "CWE-215",
+      "file": "tests/test_templating.py",
+      "line": 484,
+      "description": "Flask debug=True exposes interactive debugger in production.",
+      "remediation": [
+        "Disable debug mode in all non-development environments.",
+        "Use environment-specific configuration (DEBUG=False in production).",
+        "Ensure stack traces are not returned to end users."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "da2fc273-54f0-5710-9eb1-c3997ce1e054",
+      "rule_id": "LLM05_SUPPLY_CHAIN_VULNERABILITY",
+      "vuln_type": "llm_supply_chain",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": ".devcontainer/on-create-command.sh",
+      "line": 5,
+      "description": "AI dependency, model, plugin, or framework supply chain controls are insufficient.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

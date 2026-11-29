@@ -1,0 +1,37 @@
+== A1 root ==
+/d/Data/Code test/R-SecOpsX_P0_AUDIT
+== A2 branch/HEAD ==
+fix/b1-diagnostic-truncation
+f100e3e493719a79d0901117cf089732475badf8
+== A3 status --short ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== A4 local pointers (key) ==
+fix_b1=f100e3e493719a79d0901117cf089732475badf8
+feature=20542e319e4c102163ecb04cc30ca258cf33bc82
+== A5 remote refs (no fetch) ==
+3
+0
+== A8 parent relationship ==
+20542e319e4c102163ecb04cc30ca258cf33bc82
+PARENT_OK
+== A9 commit stat + metadata ==
+f100e3e493719a79d0901117cf089732475badf8 2026-11-17 10:56:20 +0530
+
+ tests/test_oracle_diagnostics.py | 247 +++++++++++++++++++++++++++++++++++++++
+== A10 review verdict ==
+## Verdict: **ACCEPTED_WITH_DISCLOSED_LIMITATIONS**
+== A11 ledger heads ==
+## D-038
+## V-031
+== A12/A13 dirty + cache hashes (pre-integration) ==
+4d85afbc0def5ca9
+98fadb83a053b2d8
+== FF feasibility ==
+20542e319e4c102163ecb04cc30ca258cf33bc82
+1

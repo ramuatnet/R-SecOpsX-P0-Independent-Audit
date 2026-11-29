@@ -1,0 +1,71 @@
+{
+ "case1_git_sufficient_provenance": {
+  "membership_rows": [
+   {
+    "name": "actionpack",
+    "version": "7.0.0",
+    "direct": false
+   }
+  ],
+  "membership_collected": 1,
+  "graph_edge_source_kinds": [
+   "git"
+  ],
+  "graph_status": "NO_VERIFIED_EDGES"
+ },
+ "case2_git_missing_provenance": {
+  "membership_rows": [],
+  "membership_collected": 0,
+  "graph_edge_source_kinds": [],
+  "graph_status": "NO_VERIFIED_EDGES"
+ },
+ "case3_path_local_evidence": {
+  "membership_rows": [
+   {
+    "name": "other_dep",
+    "version": "1.0.0",
+    "direct": false
+   }
+  ],
+  "membership_collected": 1,
+  "graph_edge_source_kinds": [
+   "path"
+  ],
+  "graph_status": "VERIFIED_EDGES_AVAILABLE"
+ },
+ "case4_path_missing_target": {
+  "membership_rows": [],
+  "membership_collected": 0,
+  "graph_edge_source_kinds": [],
+  "graph_status": "NO_VERIFIED_EDGES"
+ },
+ "case5_plugin_explicit_metadata": {
+  "membership_rows": [
+   {
+    "name": "unrelated",
+    "version": "5.0.0",
+    "direct": false
+   }
+  ],
+  "membership_collected": 1,
+  "graph_edge_source_kinds": [],
+  "graph_status": "NO_VERIFIED_EDGES"
+ },
+ "case6_not_plugin_despite_name": {
+  "membership_rows": [
+   {
+    "name": "my-plugin-tools",
+    "version": "1.0.0",
+    "direct": true
+   },
+   {
+    "name": "plugins-manager",
+    "version": "2.0.0",
+    "direct": true
+   }
+  ],
+  "membership_collected": 2,
+  "graph_edge_source_kinds": [],
+  "graph_status": "NO_VERIFIED_EDGES"
+ }
+}

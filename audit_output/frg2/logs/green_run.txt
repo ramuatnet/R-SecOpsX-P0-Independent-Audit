@@ -1,0 +1,18 @@
+.........F.......................................                        [100%]
+================================== FAILURES ===================================
+________________ test_malformed_output_is_disclosed_not_fatal _________________
+tests\test_lock_graph_gradle.py:181: in test_malformed_output_is_disclosed_not_fatal
+    assert broken["graph_status"] == "EXTRACTION_ERROR"
+E   AssertionError: assert 'NO_VERIFIED_EDGES' == 'EXTRACTION_ERROR'
+E     
+E     - EXTRACTION_ERROR
+E     + NO_VERIFIED_EDGES
+============================== warnings summary ===============================
+tests\test_lock_graph_gradle.py:299
+  D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\test_lock_graph_gradle.py:299: SyntaxWarning: "\-" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\-"? A raw string is also an option.
+    |    \--- org.gradle.test:gd-constrained:2.0.0 (c)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_lock_graph_gradle.py::test_malformed_output_is_disclosed_not_fatal
+1 failed, 48 passed, 1 warning in 0.81s

@@ -1,0 +1,11 @@
+
+[v4r] core=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\core\regex_budget.py clock=process_time sast=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\scanner\sast.py scanner_preimported_at_setup=True
+F[v4r] recorded=1203.1 external=656.2 excess=+546.9 sp_in_win=562.5 sp_total=562.5 scan_wall=1243 gap_wall=0.013ms rows=43 worst=156.2 env=X floor=OK budget=OK -> FAIL
+
+================================== FAILURES ===================================
+E   AssertionError: recorded cpu total 1203.1 ms exceeds the calling thread's own CPU envelope (656.2 ms + 300 ms allowance) by 546.9 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 562.5 ms INSIDE those windows)
+    assert 1203.125 <= (656.25 + 300.0)
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:544: AssertionError: recorded cpu total 1203.1 ms exceeds the calling thread's own CPU envelope (656.2 ms + 300 ms allowance) by 546.9 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 562.5 ms INSIDE those windows)
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+1 failed in 2.46s

@@ -1,0 +1,11 @@
+{
+ "PHP_ASSERT_REQUEST_CODE_EXEC": "\\bassert\\s*\\([^;]{0,200}?\\$_(?:GET|POST|REQUEST|COOKIE)[^;]{0,120}\\)",
+ "PHP_DYNAMIC_CALLABLE_REQUEST": "\\b(?:call_user_func(?:_array)?|array_map|array_filter|array_walk(?:_recursive)?|usort|uasort|uksort|preg_replace_callback|forward_static_call(?:_array)?)\\s*\\([^;]{0,120}?\\$_(?:GET|POST|REQUEST|COOKIE)[^;]{0,80}\\)",
+ "PHP_CREATE_FUNCTION_REQUEST": "\\bcreate_function\\s*\\([^;]{0,160}?\\$_(?:GET|POST|REQUEST|COOKIE)[^;]{0,80}\\)",
+ "PHP_VARIABLE_FUNCTION_REQUEST": "(?:\\$_(?:GET|POST|REQUEST|COOKIE)\\s*\\[[^\\]]{1,60}\\]\\s*\\(|\\$([A-Za-z_]\\w{0,40})\\s*=\\s*\\$_(?:GET|POST|REQUEST|COOKIE)[^;\\n]{0,80};[\\s\\S]{0,300}?\\$\\1\\s*\\()",
+ "PHP_PREG_REPLACE_EVAL_MODIFIER": "\\bpreg_replace\\s*\\(\\s*(['\\\"])(.)(?:(?!(?:\\1|\\2)).){0,160}\\2[a-zA-Z]{0,7}e[a-zA-Z]{0,7}\\1",
+ "PHP_WEBSHELL_DROPPER_REQUEST": "\\b(?:file_put_contents|fwrite|fputs)\\s*\\([^;]{0,200}?\\$_(?:GET|POST|REQUEST|COOKIE)|\\$_(?:GET|POST|REQUEST|COOKIE)[^;]{0,120}?\\b(?:file_put_contents|fwrite|fputs)\\s*\\(",
+ "PHP_UPLOAD_CLIENT_FILENAME": "\\bmove_uploaded_file\\s*\\([^;]{0,200}?\\$_FILES\\s*\\[[^\\]]{1,60}\\]\\s*\\[\\s*['\\\"]name['\\\"]\\s*\\]",
+ "PHP_UPLOAD_INDIRECT_CLIENT_FILENAME": "\\$([A-Za-z_]\\w{0,40})\\s*\\.?=\\s*[^;\\n]{0,160}?\\$_FILES\\s*\\[[^\\]]{1,60}\\]\\s*\\[\\s*['\\\"]name['\\\"]\\s*\\][^;\\n]{0,60};[\\s\\S]{0,700}?move_uploaded_file\\s*\\([^;]{0,200}?\\$\\1\\s*\\)",
+ "PHP_EXTRACT_REQUEST_SCOPE_INJECTION": "\\b(?:extract|parse_str)\\s*\\(\\s*\\$_(?:GET|POST|REQUEST|COOKIE)"
+}

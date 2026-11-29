@@ -1,0 +1,7 @@
+pre_standalone: n=10 sp_in_win min=484.4 med=578.1 max=718.8 | excess min=+484.4 max=+718.8 | gap_wall max=0.036ms | plugin-verdicts={'FAIL'}
+post_standalone: n=10 sp_in_win min=515.6 med=546.9 max=578.1 | excess min=-31.2 max=+0.0 | gap_wall max=0.098ms | plugin-verdicts={'PASS'}
+pre_module: n=10 sp_in_win min=500.0 med=562.5 max=640.6 | excess min=+484.4 max=+609.4 | gap_wall max=0.046ms | plugin-verdicts={'FAIL'}
+post_module: n=10 sp_in_win min=515.6 med=562.5 max=1234.4 | excess min=-31.2 max=+0.0 | gap_wall max=0.051ms | plugin-verdicts={'PASS'}
+load_standalone(4 burners): n=10 sp_in_win min=687.5 med=781.2 max=921.9 | excess min=-15.6 max=+0.0 | gap_wall max=0.022ms | plugin-verdicts={'PASS'}
+
+ALL sp_in_win min=484.4

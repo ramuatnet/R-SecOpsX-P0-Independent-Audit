@@ -1,0 +1,13 @@
+== W4 payload capability: w1_synthetic ==
+payload: 35 SBOM records, 43 graph edges
+[1] direct/transitive: {'Direct': 3, 'Transitive': 32} | vuln-bearing: {'Transitive': 2} | is_direct/is_transitive flags on 35/35
+[2] dependency_depth populated: 35/35 distinct=['0', '1', '2']
+[3] introduced_by multi-path records: 17 (example keys: ['actively_exploited', 'advisory_count', 'advisory_id', 'advisory_ids', 'age_as_of', 'component'])
+[4] multi-parent identities: 3 (join ambiguous_parents=1, ambiguous_parent_versions=0)
+[5] same-name multi-version identities: 4 (examples: [('crates.io', 'cserde'), ('npm', 'lodash'), ('pypi', 'pchain')])
+[6] AMBIGUOUS edges: 3 with candidate disclosure 3/3
+[7] reachability fields populated: {'reachability_status': 35, 'reachability_method': 35, 'reachability_confidence': 35, 'reachability_evidence_type': 35, 'reachability_evidence': 0, 'reachability_priority': 35} (capability only - NOT an accuracy claim)
+[8] vuln-bearing packages: 2; total vuln associations: 9; vuln entry keys: ['advisory_id', 'aliases', 'cve', 'cvss', 'cvss_alternate_assessments', 'cvss_preferred_score', 'cvss_vector', 'cvss_version']
+[9] field_provenance on 35/35 records; manifest_file on 35
+[10] edge confidence vocabulary: {'VERIFIED': 38, 'AMBIGUOUS': 3, 'UNRESOLVED': 2}; heuristic candidates count=0 excluded from canonical SBOM by disclosure
+W4 capability matrix recorded (capability, not accuracy).

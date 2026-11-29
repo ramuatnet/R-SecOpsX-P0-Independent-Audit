@@ -1,0 +1,74 @@
+S2 v4 related-scenario phase-boundary inspection (cgptask2-v4 §3)
+Method: code inspection of tests/test_redos_budget.py at 972fbe3 + the v4
+working-tree change (import hoist).  Read-only for S3/S5/S10/S11.
+
+======================================================================
+SHARED NOTE (applies to S3, S5, S10 via _run_js_rules)
+- v3 defect recap: _run_js_rules contained `from scanner import sast`
+  (cold CPU ~562 ms standalone / up to ~7 s wall under spinner GIL
+  contention) inside spinner windows but outside every rule row window.
+- v4 correction (the ONLY shared change): scanner.sast hoisted to module
+  scope (collection time); _run_js_rules body is now pure scan work.
+  S3/S5/S10 code (assertions, windows, bands) UNCHANGED; S11 does not
+  use _run_js_rules and is untouched.  No scenario-specific edit was
+  required: with the hoist, no import/setup work capable of material CPU
+  remains inside any spinner window in any of these scenarios.
+======================================================================
+
+S3 test_fr3_s3_eight_spinner_isolation
+  setup:          src = _fr3_bundle(5MB) [outside windows];
+                  regex_budget.begin_scan() [quiet phase]
+  quiet rows:     _run_js_rules(src) -> 43 rule windows (no spinner)
+  spinner start:  _spinners(8) __enter__ (thread start)
+  inside spinner: regex_budget.begin_scan() [~us, negligible] then
+                  _run_js_rules(src) -> 43 rule windows
+  spinner stop:   _spinners(8) __exit__ (stop+join)
+  external CPU:   none measured (rows-vs-rows comparison)
+  row windows:    each timed_finditer window (production path)
+  overlap:        YES by construction -- spinners wrap exactly the
+                  contended scan; contamination (pre-fix) lands in rows.
+  residual risk:  none material (no cross-phase metric compared).
+  action:         NO CHANGE.
+
+S5 test_fr3_s5_below_budget_under_concurrent_load
+  Identical structure to S3 with a 1 MB bundle and S5 floor (75 ms).
+  same boundaries; rows-vs-rows bands; overlap by construction.
+  residual risk:  none material.
+  action:         NO CHANGE.
+
+S10 test_fr3_s10_telemetry_row_shapes_unchanged
+  setup:          src = _fr3_bundle(256KB) [outside windows]
+  spinner start:  _spinners(8) __enter__
+  inside spinner: begin_scan() + _run_js_rules(src) + one forced-breach
+                  timed_finditer(CATASTROPHIC, budget_ms=1)
+  spinner stop:   __exit__
+  external CPU:   none measured (shape assertions only)
+  row windows:    the 43 rule windows + the forced-breach window
+  overlap:        YES -- spinner wraps all measured work; scenario asserts
+                  ROW SHAPES (not cpu magnitude), so no contamination-
+                  sensitivity at all; a hidden phase could not have
+                  corrupted its assertions even in v3.
+  residual risk:  none material.
+  action:         NO CHANGE.
+
+S11 test_fr3_s11_production_line_path_under_contention
+  setup:          pat + 3-line source incl. a 70KB guard-threshold line;
+                  quiet parity + quiet line_guard checks (no spinner)
+  spinner start:  _spinners(8) __enter__
+  inside spinner: begin_scan(); rule_finditer(parity); rule_finditer(guard)
+  spinner stop:   __exit__
+  external CPU:   none measured
+  row windows:    rule_finditer per-line walls (wall-driven) + guard rows
+  overlap:        YES -- spinner wraps the contended calls; scenario
+                  asserts MATCH PARITY and line_guard child-kill rows
+                  (wall/child-side), not cpu magnitude.
+  residual risk:  none material; no imports inside the window at all.
+  action:         NO CHANGE.
+
+CONCLUSION: the S2-v3 hidden-phase defect structurally affected only
+scenarios that compared CPU magnitudes across the spinner window against
+a separately-measured envelope (S2 alone).  S3/S5 compare rows-vs-rows
+through the same helper on both sides (and benefit from the shared import
+hoist); S10/S11 assert shapes/parity/guard behaviour, immune to cpu
+magnitude.  No scenario-specific correction is required; the module-scope
+import hoist is the only cross-scenario effect and is mandated by §2A.

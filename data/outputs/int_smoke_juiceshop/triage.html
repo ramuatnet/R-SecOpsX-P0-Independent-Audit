@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-SecOpsX Triage</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI",
+       sans-serif; background: #f6f7f9; color: #1c2733; }
+@media (prefers-color-scheme: dark) {
+  body { background: #14181d; color: #dfe6ee; }
+  table, .detail { background: #1b2129 !important; }
+  th { background: #232b35 !important; }
+  input, select, button { background: #232b35 !important;
+    color: #dfe6ee !important; border-color: #3a4552 !important; }
+}
+header { padding: 14px 18px 8px; }
+h1 { margin: 0 0 6px; font-size: 18px; }
+#provenance { font-size: 12px; opacity: .85; margin-bottom: 8px; }
+#filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+           margin-bottom: 8px; }
+#filters input, #filters select { padding: 4px 6px; }
+#counts { font-size: 12px; opacity: .85; margin-left: auto; }
+main { padding: 0 18px 24px; }
+#error { background: #b3261e; color: #fff; padding: 10px 12px;
+         border-radius: 6px; margin: 8px 0; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d5dbe3; padding: 5px 8px; text-align: left;
+         vertical-align: top; }
+th { background: #eceff4; font-size: 12px; cursor: default; }
+tr.row { cursor: pointer; }
+tr.row:hover { outline: 1px solid #7aa2e8; }
+.sev-Critical { border-left: 4px solid #8b0000; }
+.sev-High { border-left: 4px solid #d93025; }
+.sev-Medium { border-left: 4px solid #f9ab00; }
+.sev-Low { border-left: 4px solid #1a73e8; }
+.detail { background: #fbfcfe; }
+.detail td { font-size: 13px; }
+.detail pre { margin: 4px 0; padding: 6px; background: #eef1f6;
+              overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+              }
+.detail ul { margin: 4px 0; padding-left: 18px; }
+#stubbar { margin: 10px 0; display: flex; gap: 8px; align-items: center; }
+.empty { padding: 16px; opacity: .8; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+<h1>R-SecOpsX Triage</h1>
+<div id="provenance">loading&hellip;</div>
+<div id="filters">
+<input id="q" type="search" placeholder="search title/rule/file"
+       aria-label="search">
+<select id="f-severity" aria-label="severity filter"><option value="">severity: all</option></select>
+<select id="f-rule" aria-label="rule filter"><option value="">rule: all</option></select>
+<select id="f-cwe" aria-label="cwe filter"><option value="">CWE: all</option></select>
+<select id="f-owasp" aria-label="owasp filter"><option value="">OWASP: all</option></select>
+<select id="f-verdict" aria-label="verdict filter"><option value="">verdict: all</option></select>
+<button id="reset" type="button">reset</button>
+<span id="counts"></span>
+</div>
+</header>
+<main>
+<div id="error" hidden></div>
+<div id="stubbar">
+<button id="stub" type="button" disabled>download baseline stub (0)</button>
+<span id="stubhint" style="font-size:12px;opacity:.8"></span>
+</div>
+<table id="list">
+<thead><tr><th>sev</th><th>rule</th><th>CWE</th><th>OWASP</th>
+<th>verdict</th><th>file:line</th><th>title</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div id="empty" class="empty" hidden>no findings match the current filters</div>
+</main>
+<script id="rsx-triage-data" type="application/json">{"aggregates":{"consistency":{"checks":{"combined_severity_sums_to_total":true,"total_equals_sast_plus_sca":true},"failing":[],"legacy_metadata_total_matches":true,"ok":true},"counts":{"grouped_records":63,"sast_records":63,"sca_vulnerable_packages":3,"total_reported":66},"legacy_severity_distribution":{"Critical":2,"High":4,"Info":0,"Low":26,"Medium":34},"schema":"rsecopsx.report_aggregates/v1","severity":{"combined":{"Critical":2,"High":4,"Info":0,"Low":26,"Medium":34},"sast":{"Critical":1,"High":2,"Info":0,"Low":26,"Medium":34},"sca":{"Critical":1,"High":2,"Info":0,"Low":0,"Medium":0},"sca_unrated":0,"scope":"SAST records plus unique vulnerable dependency packages; packages with no published severity are counted in Info (see severity.sca_unrated)"},"units":{"counts.grouped_records":{"label":"SAST findings (grouped records)","unit":"records"},"counts.sast_records":{"label":"SAST records","unit":"records"},"counts.sca_vulnerable_packages":{"label":"Vulnerable dependency packages","unit":"packages"},"counts.total_reported":{"label":"Total reported items","unit":"items"},"severity.combined.Critical":{"label":"Combined severity: Critical","unit":"items"},"severity.combined.High":{"label":"Combined severity: High","unit":"items"},"severity.combined.Info":{"label":"Combined severity: Info","unit":"items"},"severity.combined.Low":{"label":"Combined severity: Low","unit":"items"},"severity.combined.Medium":{"label":"Combined severity: Medium","unit":"items"},"severity.sca_unrated":{"label":"Vulnerable packages with no published severity","unit":"packages"}}},"findings":[{"confidence":"HIGH","cwe":"CWE-79","description":"Enterprise static control matched: JavaScript DOM XSS via innerHTML/outerHTML/insertAdjacentHTML/document.write.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["b);c.revert()}},width:{get:function(){return a.width},set:function(b){a.width=b;F(c,b)}},name:{get:function(){return a.name},set:function(b){a.name=b;q\u0026\u0026(q.innerHTML=a.name)}},closed:{get:function(){return a.closed},set:function(b){a.closed=b;a.closed?g.addClass(c.__ul,m.CLASS_CLOSED):g.removeClass(c.__ul,m.CLASS_CLOSED);this.onResize();c.__closeButton\u0026\u0026(c.__closeButton.innerHTML=b?m.TEXT_OPEN:m.TEXT_CLOSED)}},load:{get:function(){return a.load}},useLocalStorage:{get:function(){return e},set:function(a){w\u0026\u0026","Enterprise SAST Pattern"],"file":"frontend/src/assets/private/dat.gui.min.js","id":"0bce4f4b-1cf1-5622-89f9-f27479526ae3","line":48,"owasp":"A03:2021 - Injection","rule_id":"NODE_DOM_XSS","severity":"Low","snippet":"b);c.revert()}},width:{get:function(){return a.width},set:function(b){a.width=b;F(c,b)}},name:{get:function(){return a.name},set:function(b){a.name=b;q\u0026\u0026(q.innerHTML=a.name)}},closed:{get:function(){return a.closed},set:function(b){a.closed=b;a.closed?g.addClass(c.__ul,m.CLASS_CLOSED):g.removeClass(c.__ul,m.CLASS_CLOSED);this.onResize();c.__closeButton\u0026\u0026(c.__closeButton.innerHTML=b?m.TEXT_OPEN:m.TEXT_CLOSED)}},load:{get:function(){return a.load}},useLocalStorage:{get:function(){return e},set:function(a){w\u0026\u0026","title":"JavaScript DOM XSS via innerHTML/outerHTML/insertAdjacentHTML/document.write","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"xss"},{"confidence":"HIGH","cwe":"CWE-200","description":"Enterprise static control matched: GraphQL Introspection Exposure.","disposition":"NEEDS_REVIEW","evidence":["geometryGroup.__typeArray = UintArray;","Enterprise SAST Pattern"],"file":"frontend/src/assets/private/three.js","id":"58cfe353-dc7d-5e19-85e4-b25f692538bc","line":21705,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"GRAPHQL_INTROSPECTION_ENABLED","severity":"Low","snippet":"geometryGroup.__typeArray = UintArray;","title":"GraphQL Introspection Exposure","verdict":"NEEDS_REVIEW","vuln_type":"graphql_exposure"},{"confidence":"HIGH","cwe":"CWE-798","description":"Private key material in source code.","disposition":"CONFIRMED","evidence":["private_key      = \"[REDACTED PRIVATE KEY]\" # vuln-code-snippet vuln-line iacLeakedKeyChallenge","Enterprise SAST Pattern"],"file":"infrastructure/terraform/networking.tf","id":"5f6da96a-36b8-53f7-9c6c-f8412bcbfcb6","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"PRIVATE_KEY_HEADER","severity":"High","snippet":"private_key      = \"[REDACTED PRIVATE KEY]\" # vuln-code-snippet vuln-line iacLeakedKeyChallenge","title":"Private Key Header","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-327","description":"MD5 is cryptographically broken.","disposition":"CONFIRMED","evidence":["export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')","Enterprise SAST Pattern"],"file":"lib/insecurity.ts","id":"d965f295-7deb-537d-93ec-a6b9e0feae10","line":41,"owasp":"A02:2021 - Cryptographic Failures","rule_id":"MD5_USAGE","severity":"Medium","snippet":"export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')","title":"MD5 Usage","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"weak_crypto"},{"confidence":"HIGH","cwe":"CWE-614","description":"Enterprise static control matched: Express Cookie Missing secure Flag.","disposition":"CONFIRMED","evidence":["res.cookie('token', token)","Enterprise SAST Pattern"],"file":"lib/insecurity.ts","id":"ae268283-f556-5b29-9ce1-d720b152c295","line":192,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"EXPRESS_COOKIE_MISSING_SECURE","severity":"Medium","snippet":"res.cookie('token', token)","title":"Express Cookie Missing secure Flag","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"insecure_cookie_secure_flag"},{"confidence":"HIGH","cwe":"CWE-829","description":"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["\"postinstall\": \"cd frontend \u0026\u0026 npm install \u0026\u0026 cd .. \u0026\u0026 npm run build:frontend \u0026\u0026 (npm run --silent build:server || cd .)\",","Enterprise SAST Pattern"],"file":"package.json","id":"62cca0d0-d860-50a7-b1fc-2c3e749fb4f1","line":56,"owasp":"A08:2021 - Software and Data Integrity Failures","rule_id":"NPM_SUPPLY_CHAIN_SCRIPT","severity":"Medium","snippet":"\"postinstall\": \"cd frontend \u0026\u0026 npm install \u0026\u0026 cd .. \u0026\u0026 npm run build:frontend \u0026\u0026 (npm run --silent build:server || cd .)\",","title":"NPM Supply Chain Lifecycle Script / Unpinned Dependency","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"supply_chain_script"},{"confidence":"HIGH","cwe":"CWE-347","description":"Enterprise static control matched: JWT Decoded Without Signature Verification.","disposition":"CONFIRMED","evidence":["const parsedToken = decode(userToken, { json: true })","Enterprise SAST Pattern"],"file":"routes/authenticatedUsers.ts","id":"fe96623a-c853-564b-961c-2eefd03fa5b8","line":20,"owasp":"A02:2021 - Cryptographic Failures","rule_id":"NODE_JWT_DECODE_NO_VERIFY","severity":"Low","snippet":"const parsedToken = decode(userToken, { json: true })","title":"JWT Decoded Without Signature Verification","verdict":"NEEDS_REVIEW","vuln_type":"auth_misconfiguration"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"routes/captcha.ts","id":"f413e294-2c1a-5018-9bf7-c886d376f460","line":22,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-943","description":"Enterprise static control matched: NoSQL Injection Indicator.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["return await db.reviewsCollection.find({ $where: 'this.product == ' + productId }) as Review[]","Enterprise SAST Pattern"],"file":"routes/chat.ts","id":"1761c495-628c-5544-b3a5-4a4a9c0fd77f","line":149,"owasp":"A03:2021 - Injection","rule_id":"GENERIC_NOSQL_INJECTION","severity":"Medium","snippet":"return await db.reviewsCollection.find({ $where: 'this.product == ' + productId }) as Review[]","title":"NoSQL Injection Indicator","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"nosql_injection"},{"confidence":"HIGH","cwe":"CWE-89","description":"Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '[REDACTED SECRET]' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge","Enterprise SAST Pattern"],"file":"routes/login.ts","id":"756f4e58-ed59-5615-b46b-1084cb0a957b","line":34,"owasp":"A03:2021 - Injection","rule_id":"NODE_SQL_TEMPLATE_INTERPOLATION","severity":"Medium","snippet":"models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '[REDACTED SECRET]' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge","title":"JavaScript/TypeScript SQL Built via Template-Literal Interpolation","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"sql_injection"},{"confidence":"HIGH","cwe":"CWE-918","description":"Source-to-sink indicator: req. reaches fetch( near the same function/block.","disposition":"CONFIRMED","evidence":["const response = await fetch(url)","req. -> fetch(","Enterprise Source-to-Sink Heuristic"],"file":"routes/profileImageUrlUpload.ts","id":"b8ac959e-5f7e-56d4-81d1-7cb7a0a8c77c","line":24,"owasp":"A10:2021 - Server-Side Request Forgery","rule_id":"TAINT_SSRF_EXPANDED","severity":"Medium","snippet":"const response = await fetch(url)","title":"SSRF Dynamic Outbound Request","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"ssrf"},{"confidence":"HIGH","cwe":"CWE-89","description":"Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge","Enterprise SAST Pattern"],"file":"routes/search.ts","id":"a7eca891-6a04-541c-957b-f765bbc5deae","line":23,"owasp":"A03:2021 - Injection","rule_id":"NODE_SQL_TEMPLATE_INTERPOLATION","severity":"Medium","snippet":"models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge","title":"JavaScript/TypeScript SQL Built via Template-Literal Interpolation","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"sql_injection"},{"confidence":"HIGH","cwe":"CWE-943","description":"Source-to-sink indicator: req. reaches find( near the same function/block.","disposition":"CONFIRMED","evidence":["db.reviewsCollection.find({ $where: 'this.product == ' + id }).then((reviews: Review[]) => {","req. -> find(","Enterprise Source-to-Sink Heuristic"],"file":"routes/showProductReviews.ts","id":"edfbd8c1-a36f-5ae9-8b44-659e58a46866","line":36,"owasp":"A03:2021 - Injection","rule_id":"TAINT_NOSQL_INJECTION","severity":"Medium","snippet":"db.reviewsCollection.find({ $where: 'this.product == ' + id }).then((reviews: Review[]) => {","title":"NoSQL Injection","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"nosql_injection"},{"confidence":"HIGH","cwe":"CWE-943","description":"Source-to-sink indicator: req. reaches find( near the same function/block.","disposition":"CONFIRMED","evidence":["db.ordersCollection.find({ $where: `this.orderId === '${id}'` }).then((order: any) => {","req. -> find(","Enterprise Source-to-Sink Heuristic"],"file":"routes/trackOrder.ts","id":"4312ed00-2e71-5d61-93b9-bf901a1d467f","line":18,"owasp":"A03:2021 - Injection","rule_id":"TAINT_NOSQL_INJECTION","severity":"Medium","snippet":"db.ordersCollection.find({ $where: `this.orderId === '${id}'` }).then((order: any) => {","title":"NoSQL Injection","verdict":"MISLABELED","vuln_type":"nosql_injection"},{"confidence":"HIGH","cwe":"CWE-614","description":"Enterprise static control matched: Express Cookie Missing secure Flag.","disposition":"CONFIRMED","evidence":["res.cookie('token', updatedToken)","Enterprise SAST Pattern"],"file":"routes/updateUserProfile.ts","id":"3c9b5711-0ac5-5f5d-b16c-bdfe85eaa239","line":42,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"EXPRESS_COOKIE_MISSING_SECURE","severity":"Medium","snippet":"res.cookie('token', updatedToken)","title":"Express Cookie Missing secure Flag","verdict":"TRUE_POSITIVE","vuln_type":"insecure_cookie_secure_flag"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"routes/userProfile.ts","id":"a8fb1f90-141c-5dce-80b7-ef21e22c8c40","line":65,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-502","description":"Enterprise static control matched: js-yaml Unsafe load.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["yaml.load(content","Enterprise SAST Pattern"],"file":"rsn/rsnUtil.ts","id":"cd10450f-8bd3-565a-a580-f099ef3064b3","line":135,"owasp":"A08:2021 - Software and Data Integrity Failures","rule_id":"NODE_JSYAML_UNSAFE_LOAD","severity":"Low","snippet":"yaml.load(content","title":"js-yaml Unsafe load","verdict":"NEEDS_REVIEW","vuln_type":"insecure_deserialization"},{"confidence":"HIGH","cwe":"CWE-352","description":"Enterprise static control matched: Express App Missing CSRF Protection.","disposition":"CONFIRMED","evidence":["const app = express()","Enterprise SAST Pattern"],"file":"server.ts","id":"eb3d6135-4cdd-5953-af30-f4b9bdcb8d50","line":130,"owasp":"A01:2021 - Broken Access Control","rule_id":"EXPRESS_CSRF_MISSING","severity":"Medium","snippet":"const app = express()","title":"Express App Missing CSRF Protection","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"auth_misconfiguration"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.post('/rest/user/login', login())","Enterprise SAST Pattern"],"file":"server.ts","id":"5d000b5a-bfd1-5ce0-9fc6-26036403aaee","line":615,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.post('/rest/user/login', login())","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.post('/rest/user/reset-password', utils.asyncHandler(resetPassword()))","Enterprise SAST Pattern"],"file":"server.ts","id":"5e728a58-9b93-5641-882a-1dfabc68fb5b","line":617,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.post('/rest/user/reset-password', utils.asyncHandler(resetPassword()))","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.post('/rest/basket/:id/checkout', placeOrder())","Enterprise SAST Pattern"],"file":"server.ts","id":"d6f56a82-4a58-50f8-b64b-768e5974e343","line":623,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.post('/rest/basket/:id/checkout', placeOrder())","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))","Enterprise SAST Pattern"],"file":"server.ts","id":"61d508c8-924b-5989-b6e4-9994e8cb6e9d","line":624,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.get('/rest/saveLoginIp', utils.asyncHandler(saveLoginIp()))","Enterprise SAST Pattern"],"file":"server.ts","id":"cf90cd5f-8e27-5ec2-a0fe-9a5705b559c2","line":638,"owasp":"A04:2021 - Insecure Design","rule_id":"MISSING_RATE_LIMIT_ENDPOINT","severity":"Medium","snippet":"app.get('/rest/saveLoginIp', utils.asyncHandler(saveLoginIp()))","title":"Abuse-Prone Endpoint Missing Rate-Limit Control","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_rate_limit"},{"confidence":"HIGH","cwe":"CWE-798","description":"Private key material in source code.","disposition":"CONFIRMED","evidence":["private_key      = \"[REDACTED PRIVATE KEY]\" # vuln-code-snippet vuln-line iacLeakedKeyChallenge","Enterprise SAST Pattern"],"file":"terraform/networking.tf","id":"bf2b7fd3-b3b8-5c36-962d-ce9683b9d07d","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"PRIVATE_KEY_HEADER","severity":"High","snippet":"private_key      = \"[REDACTED PRIVATE KEY]\" # vuln-code-snippet vuln-line iacLeakedKeyChallenge","title":"Private Key Header","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"test/cypress/e2e/contact.spec.ts","id":"02e358ce-50cd-5588-bdde-efbe290a2798","line":267,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"NEEDS_REVIEW","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-284","description":"Security group ingress allows traffic from the public internet.","disposition":"CONFIRMED","evidence":["cidr_blocks = [\"0.0.0.0/0\"]","Terraform IaC Static Analysis"],"file":"infrastructure/terraform/networking.tf","id":"70bfb559-5d95-536a-a0c6-6cf0c9fa04e9","line":63,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"TF_OPEN_SECURITY_GROUP_INGRESS","severity":"Critical","snippet":"cidr_blocks = [\"0.0.0.0/0\"]","title":"Security Group Allows Ingress From 0.0.0.0/0","verdict":"NEEDS_REVIEW","vuln_type":"tf_open_security_group_ingress"},{"confidence":"HIGH","cwe":"CWE-1104","description":"Base image does not specify a version tag or digest.","disposition":"CONFIRMED","evidence":["FROM gcr.io/distroless/nodejs24-debian13","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"8de76a27-4cb8-52ac-83d6-9228333ed6bd","line":22,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_UNPINNED_BASE_IMAGE","severity":"Low","snippet":"FROM gcr.io/distroless/nodejs24-debian13","title":"Base Image Version Not Pinned","verdict":"NEEDS_REVIEW","vuln_type":"docker_unpinned_base_image"},{"confidence":"HIGH","cwe":"CWE-1059","description":"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.","disposition":"CONFIRMED","evidence":["FROM node:24 AS installer","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"76c1999c-5d77-5901-b4dc-6d82fb9d24d5","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_HEALTHCHECK","severity":"Low","snippet":"FROM node:24 AS installer","title":"Dockerfile Missing HEALTHCHECK","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_healthcheck"},{"confidence":"HIGH","cwe":"CWE-1059","description":"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.","disposition":"CONFIRMED","evidence":["FROM node:20.19.2-bookworm-slim AS base","Dockerfile IaC Static Analysis"],"file":"infrastructure/Dockerfile","id":"9a720fd0-6eac-56f5-a075-eb617ca8b2d2","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_HEALTHCHECK","severity":"Low","snippet":"FROM node:20.19.2-bookworm-slim AS base","title":"Dockerfile Missing HEALTHCHECK","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_healthcheck"},{"confidence":"HIGH","cwe":"CWE-250","description":"Dockerfile does not appear to define a non-root USER instruction.","disposition":"CONFIRMED","evidence":["FROM alpine","Dockerfile IaC Static Analysis"],"file":"test/smoke/Dockerfile","id":"dbb4b384-4c4e-5310-b52d-4e7755d6ba4a","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_USER","severity":"Medium","snippet":"FROM alpine","title":"Dockerfile Missing Non-Root USER","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_user"},{"confidence":"HIGH","cwe":"CWE-1104","description":"Base image does not specify a version tag or digest.","disposition":"CONFIRMED","evidence":["FROM alpine","Dockerfile IaC Static Analysis"],"file":"test/smoke/Dockerfile","id":"2c4cc50c-8365-5884-832e-1165564b6d8c","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_UNPINNED_BASE_IMAGE","severity":"Low","snippet":"FROM alpine","title":"Base Image Version Not Pinned","verdict":"NEEDS_REVIEW","vuln_type":"docker_unpinned_base_image"},{"confidence":"HIGH","cwe":"CWE-1059","description":"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.","disposition":"CONFIRMED","evidence":["FROM alpine","Dockerfile IaC Static Analysis"],"file":"test/smoke/Dockerfile","id":"8e4565d4-4458-5b7f-ab2e-192a06aaf710","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_HEALTHCHECK","severity":"Low","snippet":"FROM alpine","title":"Dockerfile Missing HEALTHCHECK","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_healthcheck"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service sut defines no user:","docker-compose IaC Static Analysis"],"file":"docker-compose.test.yml","id":"0164557b-8a55-58a6-8a0a-a3cd035bf7bd","line":2,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service sut defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-1104","description":"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.","disposition":"NEEDS_REVIEW","evidence":["image: bkimminich/juice-shop:latest","docker-compose IaC Static Analysis"],"file":"docker-compose.test.yml","id":"91f2a79d-b36d-5eee-972c-5fb7fcf06416","line":7,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_UNPINNED_IMAGE","severity":"Low","snippet":"image: bkimminich/juice-shop:latest","title":"Service Image Not Pinned To A Version","verdict":"NEEDS_REVIEW","vuln_type":"compose_unpinned_image"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service app defines no user:","docker-compose IaC Static Analysis"],"file":"docker-compose.test.yml","id":"6d520767-8a80-5ea1-9d89-d215eb4246cd","line":6,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service app defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service nginx defines no user:","docker-compose IaC Static Analysis"],"file":"infrastructure/docker-compose.yml","id":"79ddcb05-b8b4-57a6-920a-1ccdec48454c","line":3,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service nginx defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-1104","description":"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.","disposition":"NEEDS_REVIEW","evidence":["image: juice-shop:latest","docker-compose IaC Static Analysis"],"file":"infrastructure/docker-compose.yml","id":"ced4dccc-5cfc-52fd-aaf0-a5384d661bc4","line":21,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_UNPINNED_IMAGE","severity":"Low","snippet":"image: juice-shop:latest","title":"Service Image Not Pinned To A Version","verdict":"NEEDS_REVIEW","vuln_type":"compose_unpinned_image"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service juice-shop defines no user:","docker-compose IaC Static Analysis"],"file":"infrastructure/docker-compose.yml","id":"16dba06d-8049-5491-9e99-920c40e39576","line":17,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service juice-shop defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service redis defines no user:","docker-compose IaC Static Analysis"],"file":"infrastructure/docker-compose.yml","id":"a4408cc3-96db-574d-b469-52917d74957e","line":30,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service redis defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service mongo defines no user:","docker-compose IaC Static Analysis"],"file":"infrastructure/docker-compose.yml","id":"1f2c5c8f-57c7-5e2b-a51c-6892d857f259","line":32,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service mongo defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"LOW","cwe":"CWE-200","description":"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.","disposition":"NEEDS_REVIEW","evidence":["models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '[REDACTED SECRET]' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge","LLM Security Heuristic"],"file":"routes/login.ts","id":"2d0880ee-806b-5b68-9021-95b7b0bc2b59","line":34,"owasp":"LLM02:2025 - Sensitive Information Disclosure","rule_id":"LLM06_SENSITIVE_INFORMATION_DISCLOSURE","severity":"Low","snippet":"models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '[REDACTED SECRET]' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge","title":"LLM Sensitive Information Disclosure","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"llm_sensitive_disclosure"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.post('/rest/user/login', login())","API Abuse Heuristic"],"file":"server.ts","id":"d02688ac-be1a-5c7c-9525-2b6c845f8d29","line":615,"owasp":"API4:2023 - Unrestricted Resource Consumption","rule_id":"API_LOGIN_BRUTE_FORCE","severity":"Medium","snippet":"app.post('/rest/user/login', login())","title":"Login Brute Force Rate Limit Missing","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_abuse_missing_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.","disposition":"NEEDS_REVIEW","evidence":["app.post('/rest/basket/:id/checkout', placeOrder())","API Abuse Heuristic"],"file":"server.ts","id":"97ec8271-5814-5b52-af12-716ac7b2959c","line":623,"owasp":"API4:2023 - Unrestricted Resource Consumption","rule_id":"API_PAYMENT_DUPLICATE_ACTION","severity":"Medium","snippet":"app.post('/rest/basket/:id/checkout', placeOrder())","title":"Payment Duplicate Action / Missing Idempotency","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_abuse_missing_rate_limit"},{"confidence":"MEDIUM","cwe":"CWE-770","description":"Abuse-prone coupon endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.","disposition":"REJECTED_FALSE_POSITIVE","evidence":["app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))","API Abuse Heuristic"],"file":"server.ts","id":"507320c0-59e2-530d-b26a-0e67fed401ce","line":624,"owasp":"API4:2023 - Unrestricted Resource Consumption","rule_id":"API_COUPON_REPLAY","severity":"Medium","snippet":"app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))","title":"Coupon Replay / Redemption Abuse","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"api_abuse_missing_rate_limit"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"data/static/users.yml","id":"bfa4c7bb-3d9a-5de9-8189-09740cf820a5","line":88,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential jwt/token credential material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"frontend/src/app/app.guard.spec.ts","id":"d9f61f18-4d4c-503b-8214-a44f5f745fe5","line":46,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"NEEDS_REVIEW","vuln_type":"jwt_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential jwt/token credential material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"frontend/src/app/last-login-ip/last-login-ip.component.spec.ts","id":"077aafc8-85ba-53bc-ae01-c5d047969f37","line":72,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"NEEDS_REVIEW","vuln_type":"jwt_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential hardcoded configuration credential detected in source/configuration.","disposition":"CONFIRMED","evidence":["private_key=[REDACTED]","Enterprise Secret Intelligence"],"file":"infrastructure/terraform/networking.tf","id":"ab308d01-440c-5f72-8061-339d162473fc","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"CONFIG_CONTEXTUAL_CREDENTIAL","severity":"Low","snippet":"private_key=[REDACTED]","title":"Hardcoded configuration credential","verdict":"NEEDS_REVIEW","vuln_type":"configuration_secret"},{"confidence":"HIGH","cwe":"CWE-321","description":"Potential private cryptographic key material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[PRIVATE KEY MATERIAL REDACTED]","Enterprise Secret Intelligence"],"file":"infrastructure/terraform/networking.tf","id":"308a03cb-05cd-595e-b593-4d10cd28a924","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"PEM_PRIVATE_KEY","severity":"Low","snippet":"[PRIVATE KEY MATERIAL REDACTED]","title":"Private cryptographic key material","verdict":"NEEDS_REVIEW","vuln_type":"cryptographic_private_key"},{"confidence":"HIGH","cwe":"CWE-321","description":"Potential private cryptographic key material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[PRIVATE KEY MATERIAL REDACTED]","Enterprise Secret Intelligence"],"file":"lib/insecurity.ts","id":"fa1aea96-c026-5615-891e-5714c7b9d91a","line":21,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"PEM_PRIVATE_KEY","severity":"Low","snippet":"[PRIVATE KEY MATERIAL REDACTED]","title":"Private cryptographic key material","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"cryptographic_private_key"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential hardcoded configuration credential detected in source/configuration.","disposition":"CONFIRMED","evidence":["private_key=[REDACTED]","Enterprise Secret Intelligence"],"file":"terraform/networking.tf","id":"729b4374-c6e9-5915-94aa-ea3231ac6b6b","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"CONFIG_CONTEXTUAL_CREDENTIAL","severity":"Low","snippet":"private_key=[REDACTED]","title":"Hardcoded configuration credential","verdict":"NEEDS_REVIEW","vuln_type":"configuration_secret"},{"confidence":"HIGH","cwe":"CWE-321","description":"Potential private cryptographic key material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[PRIVATE KEY MATERIAL REDACTED]","Enterprise Secret Intelligence"],"file":"terraform/networking.tf","id":"7c60d788-a530-58c7-b485-a2fb8844943a","line":171,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"PEM_PRIVATE_KEY","severity":"Low","snippet":"[PRIVATE KEY MATERIAL REDACTED]","title":"Private cryptographic key material","verdict":"NEEDS_REVIEW","vuln_type":"cryptographic_private_key"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["totpSecret=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/2fa.test.ts","id":"9451b457-9891-56b0-bcba-1fb6a9a25c80","line":142,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"totpSecret=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/basket.test.ts","id":"dfbf8af9-e7e8-5d9c-967a-b8434125ab70","line":114,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/feedback.test.ts","id":"6bd73f06-1496-5bfa-9a63-ffebfc30bfec","line":117,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/login.test.ts","id":"45b54029-95be-589b-aab0-8ab717384227","line":147,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/product-review.test.ts","id":"f0d3b993-889d-5b5b-aa1b-bfbb6439b6e1","line":101,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential jwt/token credential material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/user.test.ts","id":"beba1214-0370-5fc1-96a0-e0fbac0d1616","line":280,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"NEEDS_REVIEW","vuln_type":"jwt_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["password=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/api/user.test.ts","id":"268eecee-2003-505d-8b29-01d7e3d1df85","line":240,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"password=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential high-entropy credential candidate detected in source/configuration.","disposition":"CONFIRMED","evidence":["totpSecret=[HIGH-ENTROPY VALUE REDACTED]","Enterprise Secret Intelligence"],"file":"test/cypress/e2e/totpSetup.spec.ts","id":"445483ae-9e93-59df-bbca-333d8fb60cf2","line":7,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_HIGH_ENTROPY_SECRET","severity":"Medium","snippet":"totpSecret=[HIGH-ENTROPY VALUE REDACTED]","title":"High-entropy credential candidate","verdict":"NEEDS_REVIEW","vuln_type":"generic_high_entropy_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential jwt/token credential material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"test/server/currentUser.unit.test.ts","id":"57ba9c38-2642-5391-bac8-8fbbb0d235c6","line":31,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"jwt_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential jwt/token credential material detected in source/configuration.","disposition":"CONFIRMED","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"test/server/verify.unit.test.ts","id":"5b564b39-7177-544c-a7c8-e739cb7ce951","line":308,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"jwt_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Secret committed in git history and no longer present in the working tree; rotate the credential and purge it from history.","disposition":"LIKELY","evidence":["[JWT REDACTED]","Enterprise Secret Intelligence"],"file":"test/server/verifySpec.ts","id":"4accf0e9-e484-5b7d-b42a-b71e07edd208","line":297,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"JWT_TOKEN_SIGNATURE","severity":"Low","snippet":"[JWT REDACTED]","title":"JWT/token credential material","verdict":"NEEDS_REVIEW","vuln_type":"jwt_secret"}],"report":{"aggregates_inconsistent":false,"sast_findings":63,"sca_findings":3,"scan_date":"2026-11-11T22:31:57.343020Z","tool":"R-SecOpsX SAST v2.1","total_findings":66},"schema":"rsecopsx.triage_spa/v1"}</script>
+<script>
+(function () {
+"use strict";
+var SCHEMA = "rsecopsx.triage_spa/v1";
+function el(id) { return document.getElementById(id); }
+function showErr(msg) { var e = el("error"); e.hidden = false; e.textContent = msg; }
+function normRow(f) { return f; }
+function rowFromFull(f) {
+  var acc = (f && typeof f === "object" && f.accuracy) ? f.accuracy : {};
+  return {
+    id: (f.finding_id || f.fingerprint || (f.rule_id + ":" + f.file + ":" + f.line)),
+    rule_id: f.rule_id != null ? f.rule_id : null,
+    title: (f.title || f.vuln_type || f.rule_id || ""),
+    severity: f.severity != null ? f.severity : null,
+    cwe: f.cwe != null ? f.cwe : null,
+    owasp: f.owasp != null ? f.owasp : null,
+    verdict: acc.verdict != null ? acc.verdict : null,
+    disposition: f.disposition != null ? f.disposition : null,
+    file: f.file != null ? f.file : null,
+    line: (typeof f.line === "number" ? f.line : null),
+    confidence: f.confidence != null ? f.confidence : null,
+    vuln_type: f.vuln_type != null ? f.vuln_type : null,
+    snippet: f.snippet != null ? f.snippet : null,
+    evidence: Array.isArray(f.evidence) ? f.evidence : [],
+    description: f.description != null ? f.description : null
+  };
+}
+function normalize(doc) {
+  if (doc && doc.schema === SCHEMA) {
+    return { report: doc.report || {},
+             agg: (doc && doc.aggregates) || {},
+             rows: (doc.findings || []).map(normRow) };
+  }
+  var meta = (doc && doc.metadata) ? doc.metadata : {};
+  var fs = (doc && Array.isArray(doc.findings)) ? doc.findings : [];
+  // clean_report.json carries the canonical aggregate at the top level
+  // (payload["aggregates"]); older files do not, and boot() falls back.
+  return { report: meta, agg: (doc && doc.aggregates) || {},
+           rows: fs.map(rowFromFull) };
+}
+var DATA = [], selected = {}, filters =
+  { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+var SAST_N = null;   // aggregates.counts.sast_records once boot() runs
+function text(v) { return (v === null || v === undefined || v === "") ? "—" : String(v); }
+function distinct(key) {
+  var seen = {}, out = [];
+  for (var i = 0; i < DATA.length; i++) {
+    var v = DATA[i][key];
+    if (v === null || v === undefined || v === "") continue;
+    var s = String(v);
+    if (!seen[s]) { seen[s] = 1; out.push(s); }
+  }
+  out.sort();
+  return out;
+}
+function fillSelect(id, dataKey, filterKey) {
+  var sel = el(id), vals = distinct(dataKey);
+  for (var i = 0; i < vals.length; i++) {
+    var o = document.createElement("option");
+    o.value = vals[i]; o.textContent = vals[i];
+    sel.appendChild(o);
+  }
+  sel.addEventListener("change", function () {
+    filters[filterKey] = sel.value; render();
+  });
+}
+function matches(r) {
+  if (filters.severity && String(r.severity) !== filters.severity) return false;
+  if (filters.rule && String(r.rule_id) !== filters.rule) return false;
+  if (filters.cwe && String(r.cwe) !== filters.cwe) return false;
+  if (filters.owasp && String(r.owasp) !== filters.owasp) return false;
+  if (filters.verdict && String(r.verdict) !== filters.verdict) return false;
+  if (filters.q) {
+    var hay = [r.title, r.rule_id, r.file, r.cwe, r.owasp]
+      .map(function (v) { return v == null ? "" : String(v).toLowerCase(); })
+      .join(" ");
+    if (hay.indexOf(filters.q) === -1) return false;
+  }
+  return true;
+}
+function td(parent, cls, val) {
+  var c = document.createElement("td");
+  if (cls) c.className = cls;
+  c.textContent = text(val);
+  parent.appendChild(c);
+  return c;
+}
+function fillEvidence(cell, r) {
+  var pre = document.createElement("pre");
+  pre.textContent = r.snippet != null ? String(r.snippet) : "—";
+  cell.appendChild(pre);
+  if (Array.isArray(r.evidence) && r.evidence.length) {
+    var ul = document.createElement("ul");
+    for (var i = 0; i < r.evidence.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = String(r.evidence[i]);
+      ul.appendChild(li);
+    }
+    cell.appendChild(ul);
+  }
+  if (r.description) {
+    var p = document.createElement("p");
+    p.textContent = String(r.description);
+    cell.appendChild(p);
+  }
+  var meta = document.createElement("div");
+  meta.textContent = "disposition: " + text(r.disposition) +
+    " | confidence: " + text(r.confidence);
+  cell.appendChild(meta);
+}
+function stubJson(ids) {
+  var picked = {};
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!ids[r.id] || r.file == null) continue;
+    var rule = String(r.rule_id || "UNKNOWN");
+    if (!picked[rule]) picked[rule] = [];
+    var entry = { file: String(r.file) };
+    if (r.line != null) entry.line = r.line;
+    picked[rule].push(entry);
+  }
+  var rules = Object.keys(picked).sort(), out = {};
+  for (var j = 0; j < rules.length; j++) {
+    picked[rules[j]].sort(function (a, b) {
+      return a.file === b.file ? (a.line || 0) - (b.line || 0)
+                               : (a.file < b.file ? -1 : 1);
+    });
+    out[rules[j]] = picked[rules[j]];
+  }
+  return JSON.stringify(out, null, 2) + "\n";
+}
+function updateStubBar() {
+  var n = 0;
+  for (var k in selected) { if (selected[k]) n++; }
+  var btn = el("stub");
+  btn.textContent = "download baseline stub (" + n + ")";
+  btn.disabled = n === 0;
+  el("stubhint").textContent = n === 0
+    ? "expand a row and press suppress to build a baseline/sast_baseline.json patch stub"
+    : "stub shape: {rule_id: [{file, line}]} -- merge into baseline/sast_baseline.json";
+}
+function render() {
+  var body = el("rows");
+  while (body.firstChild) body.removeChild(body.firstChild);
+  var shown = 0;
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!matches(r)) continue;
+    shown++;
+    var tr = document.createElement("tr");
+    tr.className = "row";
+    var sevCls = r.severity ? "sev-" + String(r.severity) : "";
+    td(tr, sevCls, r.severity);
+    td(tr, "", r.rule_id);
+    td(tr, "", r.cwe);
+    td(tr, "", r.owasp);
+    td(tr, "", r.verdict);
+    td(tr, "", r.file != null && r.line != null ? r.file + ":" + r.line : r.file);
+    td(tr, "", r.title);
+    body.appendChild(tr);
+    var detail = document.createElement("tr");
+    detail.className = "detail";
+    detail.hidden = true;
+    var dcell = document.createElement("td");
+    dcell.colSpan = 7;
+    fillEvidence(dcell, r);
+    detail.appendChild(dcell);
+    body.appendChild(detail);
+    (function (det, row) {
+      tr.addEventListener("click", function () { det.hidden = !det.hidden; });
+      var sup = document.createElement("button");
+      sup.type = "button";
+      sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+      sup.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        selected[row.id] = !selected[row.id];
+        sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+        updateStubBar();
+      });
+      dcell.appendChild(sup);
+    })(detail, r);
+  }
+  el("empty").hidden = shown !== 0;
+  // Counter names its population (taskf T-4.3): the denominator is the
+  // artifact's SAST record count, not an unlabelled "findings" total that
+  // readers would confuse with the reported items figure.
+  var denom = (SAST_N != null) ? SAST_N : DATA.length;
+  el("counts").textContent = shown + " / " + denom + " SAST records";
+}
+function boot(doc) {
+  var model = normalize(doc);
+  DATA = model.rows;
+  var rep = model.report || {};
+  var counts = (model.agg && typeof model.agg === "object")
+    ? (model.agg.counts || {}) : {};
+  // Fail loud (taskf T-4.3 / ground rule 12): the artifact's own SAST
+  // record count must equal the list it embeds; a mismatch is shown in the
+  // error banner, never silently reconciled.
+  if (counts.sast_records != null && counts.sast_records !== DATA.length) {
+    showErr("count parity broken: artifact says " + counts.sast_records +
+            ", list has " + DATA.length);
+  }
+  SAST_N = (counts.sast_records != null) ? counts.sast_records : DATA.length;
+  var bits = [];
+  if (rep.tool) bits.push("tool: " + rep.tool);
+  if (rep.scan_date) bits.push("scanned: " + rep.scan_date);
+  if (counts.total_reported != null) {
+    bits.push(counts.total_reported + " reported items (" +
+              counts.sast_records + " SAST records + " +
+              counts.sca_vulnerable_packages + " vulnerable packages)");
+  } else {
+    // Payload without an aggregate (older clean_report.json): honest
+    // fallback to the metadata it does carry.
+    bits.push("findings in artifact: " + text(rep.total_findings != null
+      ? rep.total_findings : DATA.length));
+    if (rep.sast_findings != null) bits.push("sast: " + rep.sast_findings);
+    if (rep.sca_findings != null) bits.push("sca: " + rep.sca_findings);
+  }
+  if (rep.aggregates_inconsistent) {
+    bits.push("WARNING: aggregates inconsistent -- treat totals as unreliable");
+  }
+  el("provenance").textContent = bits.join(" | ");
+  fillSelect("f-severity", "severity", "severity");
+  fillSelect("f-rule", "rule_id", "rule");
+  fillSelect("f-cwe", "cwe", "cwe");
+  fillSelect("f-owasp", "owasp", "owasp");
+  fillSelect("f-verdict", "verdict", "verdict");
+  el("q").addEventListener("input", function () {
+    filters.q = el("q").value.trim().toLowerCase(); render();
+  });
+  el("reset").addEventListener("click", function () {
+    filters = { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+    el("q").value = "";
+    var sels = ["f-severity", "f-rule", "f-cwe", "f-owasp", "f-verdict"];
+    for (var i = 0; i < sels.length; i++) el(sels[i]).value = "";
+    render();
+  });
+  el("stub").addEventListener("click", function () {
+    var json = stubJson(selected);
+    var blob = new Blob([json],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sast_baseline_patch.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  updateStubBar();
+  render();
+  window.__rsx = { rows: function () { return DATA.slice(); },
+                   matches: matches, stubJson: stubJson, boot: boot };
+}
+function fromRaw(raw) {
+  try {
+    boot(JSON.parse(raw));
+  } catch (e) {
+    showErr("embedded data is not valid JSON: " + e);
+  }
+}
+var dataEl = el("rsx-triage-data");
+var raw = dataEl ? (dataEl.textContent || "").trim() : "";
+if (raw) {
+  fromRaw(raw);
+} else {
+  fetch("./clean_report.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    })
+    .then(fromRaw)
+    .catch(function (e) {
+      showErr("could not load ./clean_report.json (" + e + ").\n" +
+        "Most browsers block fetch() from file:// pages.\n" +
+        "Remedies: generate an embedded copy (--html-embedded, or " +
+        "python -m reporting.triage_spa --report clean_report.json " +
+        "--out triage.html) or serve this folder over HTTP.");
+    });
+}
+})();
+</script>
+</body>
+</html>

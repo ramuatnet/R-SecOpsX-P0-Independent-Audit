@@ -1,0 +1,13 @@
+
+[v4r] core=D:\Data\Code test\R-SecOpsX_S2V4R_POST_WT\core\regex_budget.py clock=thread_time sast=D:\Data\Code test\R-SecOpsX_S2V4R_POST_WT\scanner\sast.py scanner_preimported_at_setup=True
+
+[v4r-weak] spinner sabotaged: start->immediate stop
+F[v4r] recorded=656.2 external=656.2 excess=+0.0 sp_in_win=0.0 sp_total=0.0 scan_wall=660 gap_wall=0.014ms rows=43 worst=93.8 env=OK floor=X budget=OK -> FAIL
+
+================================== FAILURES ===================================
+E   AssertionError: contamination source too weak inside the measurement window: spinner burned only 0.0 ms of CPU during the rule scan (floor 450 ms) -- the envelope comparison would not be meaningful
+    assert 0.0 >= 450.0
+D:\Data\Code test\R-SecOpsX_S2V4R_POST_WT\tests\test_redos_budget.py:553: AssertionError: contamination source too weak inside the measurement window: spinner burned only 0.0 ms of CPU during the rule scan (floor 450 ms) -- the envelope comparison would not be meaningful
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+1 failed in 1.80s

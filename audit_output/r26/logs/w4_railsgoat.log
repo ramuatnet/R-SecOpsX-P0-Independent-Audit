@@ -1,0 +1,13 @@
+== W4 payload capability: railsgoat_real ==
+payload: 197 SBOM records, 246 graph edges
+[1] direct/transitive: {'Direct': 52, 'Transitive': 145} | vuln-bearing: {'Direct': 11, 'Transitive': 27} | is_direct/is_transitive flags on 197/197
+[2] dependency_depth populated: 197/197 distinct=['0', '1', '2']
+[3] introduced_by multi-path records: 125 (example keys: ['actively_exploited', 'advisory_count', 'advisory_id', 'advisory_ids', 'age_as_of', 'component'])
+[4] multi-parent identities: 41 (join ambiguous_parents=39, ambiguous_parent_versions=1)
+[5] same-name multi-version identities: 4 (examples: [('rubygems', 'pg'), ('rubygems', 'sqlite3'), ('rubygems', 'ffi')])
+[6] AMBIGUOUS edges: 10 with candidate disclosure 10/10
+[7] reachability fields populated: {'reachability_status': 197, 'reachability_method': 197, 'reachability_confidence': 197, 'reachability_evidence_type': 197, 'reachability_evidence': 0, 'reachability_priority': 197} (capability only - NOT an accuracy claim)
+[8] vuln-bearing packages: 38; total vuln associations: 226; vuln entry keys: ['advisory_id', 'aliases', 'cve', 'cvss', 'cvss_alternate_assessments', 'cvss_preferred_score', 'cvss_vector', 'cvss_version']
+[9] field_provenance on 197/197 records; manifest_file on 197
+[10] edge confidence vocabulary: {'VERIFIED': 232, 'AMBIGUOUS': 10, 'UNRESOLVED': 4}; heuristic candidates count=0 excluded from canonical SBOM by disclosure
+W4 capability matrix recorded (capability, not accuracy).

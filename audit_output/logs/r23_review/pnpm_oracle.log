@@ -1,0 +1,10 @@
+oracle: lockfileVersion 9.0, 822 packages, 1365 expected identities
+extractor edges: 1365  identities: 1365
+CORRECT:   1360
+WRONG:     5  [(('grunt-if', 'https://github.com/binarymist/grunt-if/tarball/master', 'q', '1.5.1'), 'VERIFIED', [('UNRESOLVED', '')]), (('grunt-if', 'https://github.com/binarymist/grunt-if/tarball/master', 'grunt-contrib-clean', '1.1.0'), 'VERIFIED', [('UNRESOLVED', '')]), (('grunt-if', 'https://github.com/binarymist/grunt-if/tarball/master', 'grunt-contrib-nodeunit', '1.0.0'), 'VERIFIED', [('UNRESOLVED', '')]), (('grunt-if', 'https://github.com/binarymist/grunt-if/tarball/master', 'grunt', '1.0.3'), 'VERIFIED', [('UNRESOLVED', '')]), (('grunt-if', 'https://github.com/binarymist/grunt-if/tarball/master', 'grunt-contrib-jshint', '1.1.0'), 'VERIFIED', [('UNRESOLVED', '')])]
+MISSING:   0  []
+INVENTED:  0  []
+STATUS mismatches: 0  []
+cross-format: npm unique 1912 (root-declared 16, not edges), pnpm unique 1360; npm-only 609, pnpm-only 57
+cross-format unexplained: 66  [('pnpm-only but missing from package-lock', ('@types/keyv', '3.1.4', '@types/node', '10.12.18')), ('pnpm-only but missing from package-lock', ('@types/responselike', '1.0.3', '@types/node', '10.12.18')), ('pnpm-only but missing from package-lock', ('consolidate', '0.14.5', 'lodash', '4.17.21'))]
+ORACLE RESULT: FAIL

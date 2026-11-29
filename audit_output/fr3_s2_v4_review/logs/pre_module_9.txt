@@ -1,0 +1,32 @@
+..............
+[v4r] core=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\core\regex_budget.py clock=process_time sast=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\scanner\sast.py scanner_preimported_at_setup=True
+F[v4r] recorded=1187.5 external=625.0 excess=+562.5 sp_in_win=578.1 sp_total=593.8 scan_wall=1218 gap_wall=0.012ms rows=43 worst=156.2 env=X floor=OK budget=OK -> FAIL
+F.F.F.....
+================================== FAILURES ===================================
+E   AssertionError: recorded cpu total 1187.5 ms exceeds the calling thread's own CPU envelope (625.0 ms + 300 ms allowance) by 562.5 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 578.1 ms INSIDE those windows)
+    assert 1187.5 <= (625.0 + 300.0)
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:544: AssertionError: recorded cpu total 1187.5 ms exceeds the calling thread's own CPU envelope (625.0 ms + 300 ms allowance) by 562.5 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 578.1 ms INSIDE those windows)
+E   AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 1567.301, 'cpu_ms': 1562.5, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 1025.211, 'cpu_ms': 1015.625, 'matches': 0}, {'rule_id': 'FLASK_DEBUG', 'file': 'bundle.min.js', 'wall_ms': 903.167, 'cpu_ms': 906.25, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 599.223, 'cpu_ms': 593.75, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 533.708, 'cpu_ms': 562.5, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 546.6, 'cpu_ms': 546.875, 'matches': 0}, {'rule_id': 'MD5_USAGE', 'file': 'bundle.min.js', 'wall_ms': 342.223, 'cpu_ms': 343.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 345.85, 'cpu_ms': 343.75, 'matches': 0}, {'rule_id': 'GENERIC_ZIPSLIP', 'file': 'bundle.min.js', 'wall_ms': 283.923, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 283.671, 'cpu_ms': 281.25, 'matches': 0}]
+    assert not [{'cpu_ms': 343.75, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'MD5_USAGE', ...}, {'cpu_ms': 906.25, 'file': 'b...'cpu_ms': 343.75, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', ...}, ...]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:576: AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 1567.301, 'cpu_ms': 1562.5, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 1025.211, 'cpu_ms': 1015.625, 'matches': 0}, {'rule_id': 'FLASK_DEBUG', 'file': 'bundle.min.js', 'wall_ms': 903.167, 'cpu_ms': 906.25, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 599.223, 'cpu_ms': 593.75, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 533.708, 'cpu_ms': 562.5, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 546.6, 'cpu_ms': 546.875, 'matches': 0}, {'rule_id': 'MD5_USAGE', 'file': 'bundle.min.js', 'wall_ms': 342.223, 'cpu_ms': 343.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 345.85, 'cpu_ms': 343.75, 'matches': 0}, {'rule_id': 'GENERIC_ZIPSLIP', 'file': 'bundle.min.js', 'wall_ms': 283.923, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 283.671, 'cpu_ms': 281.25, 'matches': 0}]
+E   AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 621.784, 'cpu_ms': 625.0, 'matches': 0}, {'rule_id': 'NODE_WEBSOCKET_SINK', 'file': 'bundle.min.js', 'wall_ms': 638.258, 'cpu_ms': 609.375, 'matches': 0}]
+    assert not [{'cpu_ms': 625.0, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', ...}, {'cpu_ms': 609.375, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_WEBSOCKET_SINK', ...}]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:628: AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 621.784, 'cpu_ms': 625.0, 'matches': 0}, {'rule_id': 'NODE_WEBSOCKET_SINK', 'file': 'bundle.min.js', 'wall_ms': 638.258, 'cpu_ms': 609.375, 'matches': 0}]
+E   AssertionError: process-wide CPU measurement still present -- F-R3 regression
+    assert 'time.process_time()' not in '"""T-0.5: p...argv[1:]))\n'
+      
+      'time.process_time()' is contained here:
+        
+            c0 = time.process_time()
+        
+            def _finish(matches: list[re.Match]) -> iter:
+                wall = (time.perf_counter() - t0) * 1000...
+      
+      ...Full output truncated (317 lines hidden), use '-vv' to show
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:667: AssertionError: process-wide CPU measurement still present -- F-R3 regression
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+FAILED tests/test_redos_budget.py::test_fr3_s3_eight_spinner_isolation - Asse...
+FAILED tests/test_redos_budget.py::test_fr3_s5_below_budget_under_concurrent_load
+FAILED tests/test_redos_budget.py::test_fr3_s7_measurement_is_per_thread_by_construction
+4 failed, 21 passed in 40.21s

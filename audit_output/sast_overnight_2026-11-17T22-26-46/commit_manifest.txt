@@ -1,0 +1,65 @@
+=== SAST overnight commit manifest (6a07066..HEAD) ===
+5476f3b feat(audit-gate): B8 -- SAST invariants in the fail-closed report audit + full-suite fixture tests
+fe33c6b feat(accuracy): B5 -- ground-truth coverage invariants + named matcher windows + NOT_MEASURED code-detectable disclosure
+12a17d8 feat(scoring): B6/E7 -- wire the existing scoring service into payload['scoring'] + --explain-score (real contributors, no third model)
+bc830c7 feat(sarif): E1 -- emit codeFlows/threadFlowLocations for supported taint paths (no invented locations)
+6e18771 refactor(rules): G2.1/C1 -- migrate the nine PHP webshell rules into declarative YAML (pack de-registered, kill switch preserved)
+9293b1b chore(self-sbom): P0-6 regenerate tracked self-SBOM after test-extra declaration
+a8a9b52 fix(dead-code-gate): P0-5 evidence-tree exclusion + entry-root registration (R2 prescribed fix)
+6bec6ed test(policy): A2 registered-marker infrastructure + Rust-conditional skips (10 baseline failures root-caused)
+3ff8c20 fix(test-infra): A1 collection config -- evidence trees excluded from unscoped collection + pymupdf test extra declared
+
+ scanner/rules/enterprise_v1.yaml      | 117 +++++++++++++++++++++++++++++++-
+ scanner/sast.py                       |  39 ++++++-----
+ supplychain/rsecopsx_sbom.json        |  15 ++++-
+ tests/test_ground_truth_invariants.py | 105 +++++++++++++++++++++++++++++
+ tests/test_report_audit_gate.py       | 121 ++++++++++++++++++++++++++++++++++
+ tests/test_report_parity.py           |  15 +++--
+ tests/test_sarif_codeflows.py         |  89 +++++++++++++++++++++++++
+ tests/test_scoring_payload_wire.py    |  87 ++++++++++++++++++++++++
+ tests/test_t111_fuzz_targets.py       |   8 +++
+ tests/test_t14_span_layer.py          |   4 ++
+ tests/test_v11_dead_code_guard.py     |  20 ++++++
+ tools/emit_rule_yaml.py               |  15 ++---
+ tools/report_audit.py                 |  65 ++++++++++++++++++
+ 20 files changed, 910 insertions(+), 40 deletions(-)
+
+=== per-commit files ===
+-- 5476f3b
+
+tests/test_report_audit_gate.py
+tools/report_audit.py
+-- fe33c6b
+
+analysis/juice_shop_ground_truth.py
+tests/test_ground_truth_invariants.py
+-- 12a17d8
+
+analysis/scoring/connect.py
+main.py
+tests/test_scoring_payload_wire.py
+-- bc830c7
+
+reporting/sarif_export.py
+tests/test_sarif_codeflows.py
+-- 6e18771
+
+scanner/rules/enterprise_v1.yaml
+scanner/sast.py
+tests/test_report_parity.py
+tools/emit_rule_yaml.py
+-- 9293b1b
+
+supplychain/rsecopsx_sbom.json
+-- a8a9b52
+
+analysis/audit_dead_code.py
+tests/test_v11_dead_code_guard.py
+-- 6bec6ed
+
+conftest.py
+tests/test_t111_fuzz_targets.py
+tests/test_t14_span_layer.py
+-- 3ff8c20
+
+pyproject.toml

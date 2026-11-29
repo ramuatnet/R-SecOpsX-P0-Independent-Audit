@@ -1,0 +1,70 @@
+=== remotes (read-only, no fetch) ===
+audit	https://github.com/ramuatnet/R-SecOpsX-P0-Independent-Audit.git (fetch)
+audit	https://github.com/ramuatnet/R-SecOpsX-P0-Independent-Audit.git (push)
+origin	https://github.com/ramuatnet/R-SecopsX.git (fetch)
+origin	https://github.com/ramuatnet/R-SecopsX.git (push)
+
+=== feature branch vs recorded remote-tracking ref ===
+0	8
+(left=behind on remote-tracking, right=ahead local)
+
+=== commits ahead (full list with scope) ===
+40c0b4b docs: B-3 -- canonical-interpretation note for the historical mangled commit subject 3fbc317 (history untouched)
+b8df396 docs: F-CDX16-R9 -- handover header correction (stale R2.1-era HEAD line + dated note; body preserved)
+dbe1f3c docs: F-CDX16-R5 -- correct misleading _attach_official_schema docstring + two stale test headers (comment-only)
+77f21f4 docs: F-CDX16-R4 erratum -- dated cache-hash clarification addendum (historical report preserved byte-identical)
+0929dbd docs: record CycloneDX R2 R3 independent acceptance
+74c4515 test: strengthen CycloneDX offline reference and identity checks
+d695aa2 fix: preserve CycloneDX schema bytes across checkout
+34b07ed fix(sbom): vendor pinned CycloneDX 1.6 schema
+
+=== per-commit file scope ===
+-- 40c0b4b docs: B-3 -- canonical-interpretation note for the historical mangled commit subject 3fbc317 (history untouched)
+
+audit_output/overnight_nov17/b3/B3_COMMIT_SUBJECT_NOTE.md
+-- b8df396 docs: F-CDX16-R9 -- handover header correction (stale R2.1-era HEAD line + dated note; body preserved)
+
+audit_output/PROJECT_SESSION_HANDOVER.md
+-- dbe1f3c docs: F-CDX16-R5 -- correct misleading _attach_official_schema docstring + two stale test headers (comment-only)
+
+analysis/validation/sbom_conformance.py
+tests/test_phase4_cbom_conformance.py
+tests/test_phase4_cbom_purpose.py
+-- 77f21f4 docs: F-CDX16-R4 erratum -- dated cache-hash clarification addendum (historical report preserved byte-identical)
+
+audit_output/CYCLONEDX16_OFFLINE_SCHEMA_IMPLEMENTATION_REPORT.md
+-- 0929dbd docs: record CycloneDX R2 R3 independent acceptance
+
+audit_output/PROJECT_DECISION_LOG.md
+audit_output/PROJECT_VALIDATION_LEDGER.md
+-- 74c4515 test: strengthen CycloneDX offline reference and identity checks
+
+tests/test_cyclonedx16_offline_schema.py
+-- d695aa2 fix: preserve CycloneDX schema bytes across checkout
+
+.gitattributes
+tests/test_cyclonedx16_offline_schema.py
+-- 34b07ed fix(sbom): vendor pinned CycloneDX 1.6 schema
+
+analysis/validation/sbom_conformance.py
+schemas/cyclonedx/1.6/MANIFEST.json
+schemas/cyclonedx/1.6/jsf-0.82.schema.json
+schemas/cyclonedx/1.6/schema.json
+schemas/cyclonedx/1.6/spdx.schema.json
+tests/test_cyclonedx16_offline_schema.py
+
+=== ancestry/divergence checks ===
+REMOTE_TRACKING_IS_ANCESTOR_OF_HEAD (clean fast-forward possible)
+f100e3e493719a79d0901117cf089732475badf8
+40c0b4b92c65159b8a1db948ef3e069ae7935d28
+
+=== other local branches ahead of their audit-tracking counterparts ===
+feature/r2-multiecosystem-graph: ahead=8 behind=0
+
+=== tags on remote-tracking? ===
+r1-validated-20261112 d91dce0
+v2.1 534c237
+
+=== conflict check: worktree tree vs HEAD (uncommitted tracked changes) ===
+data/.vuln_cache.json
+(empty = only the cache file class); status count: 148

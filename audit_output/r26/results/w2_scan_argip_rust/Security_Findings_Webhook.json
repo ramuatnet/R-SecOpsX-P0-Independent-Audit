@@ -1,0 +1,43 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:22:57.359152Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\argip-platform\\rust",
+    "name": "rust"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 1,
+    "by_severity": {
+      "Medium": 1
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "65337d2a-0164-5c9c-b7b7-0a3d78f53201",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "argip_collector/src/telemetry.rs",
+      "line": 284,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

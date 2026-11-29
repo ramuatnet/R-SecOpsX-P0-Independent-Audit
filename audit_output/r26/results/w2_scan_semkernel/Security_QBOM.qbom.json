@@ -1,0 +1,4212 @@
+{
+  "bom_type": "QBOM",
+  "bom_type_expansion": "Quantum Bill of Materials",
+  "specification": {
+    "document": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM",
+    "version": "v2.0",
+    "date": "2025-07-09",
+    "table": "Table 8: Minimum Elements of QBOM & CBOM",
+    "minimum_elements": 11,
+    "pdf_sha256": "28AA48F329114D665F8E4F8C4D2F33BAF4981E29168A318E6E719C11A5FF5151",
+    "pdf_pages": 66,
+    "source_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
+    "license": "Government of India, Ministry of Electronics and Information Technology. Not a licence grant; cited by reference.",
+    "dataset_label": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 (Table 8)"
+  },
+  "definition": "CERT-In v2.0 Chapter 8.1, quoted from the pinned primary source: 'A Quantum Bill of Materials (QBOM) and a Cryptographic Bill of Materials (CBOM) are structured inventories that provide comprehensive visibility into an organization's cryptographic and quantum-related components. The QBOM focuses on components related to quantum computing and quantum-safe cryptography. It includes quantum algorithms, security frameworks, and related technologies, enabling organizations to maintain integrity, compliance, and resilience as they adopt post-quantum cryptographic (PQC) solutions.'",
+  "scope": "This QBOM is produced by a static source-code analyser. It covers the Table 8 elements that a source inventory can state and marks the rest as NOT_OBSERVABLE_FROM_SOURCE with a reason. Elements describing a physical quantum device -- model, vendor, communication protocol, hardware, energy -- cannot be observed from source and are emitted as null by design, not by omission. A consumer should treat this as PARTIAL coverage of Table 8 and complete it from a device or procurement inventory.",
+  "status": "CERT-In v2.0 Table 8 implementation, partial by construction: 5 of 11 minimum elements are observable from source and 6 describe physical quantum hardware that source analysis cannot see.",
+  "quantum_components_detected": false,
+  "quantum_components": [],
+  "post_quantum_references": [
+    {
+      "name": "AWSSDK.BedrockAgentRuntime",
+      "version": "unknown",
+      "ecosystem": "NuGet",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "Directory.Packages.props"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+    }
+  ],
+  "element_coverage": {
+    "minimum_elements": 11,
+    "observable_from_source": 5,
+    "not_observable_from_source": 6,
+    "observable_elements": [
+      "attestations",
+      "cryptographic_asset",
+      "license_information",
+      "software_dependencies",
+      "vulnerabilities_information"
+    ],
+    "not_observable_elements": [
+      "communication_protocol",
+      "environmental_impact",
+      "hardware",
+      "model_name",
+      "vendor_origin",
+      "version"
+    ],
+    "note": "Coverage is a property of the analyser, not of the scanned system. It does not improve when the codebase has more quantum code."
+  },
+  "minimum_elements": {
+    "model_name": {
+      "element": "Model Name",
+      "table": "Table 8",
+      "description": "Provides a unique identifier for the quantum device or system, ensuring easy reference and distinction.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Identifies a physical quantum device or system. A source scan observes code, not installed hardware, so no model name can be asserted.",
+      "value": null
+    },
+    "version": {
+      "element": "Version",
+      "table": "Table 8",
+      "description": "Tracks version numbers and updates, including new features, security patches, and system enhancements.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "The version of a quantum DEVICE. Component versions are recorded under software_dependencies, which is a different element and must not be conflated with the device version.",
+      "value": null
+    },
+    "vendor_origin": {
+      "element": "Vendor & Origin Information",
+      "table": "Table 8",
+      "description": "Records the manufacturer and origin of the quantum device, ensuring clarity in vendor communication, support, and maintenance.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Manufacturer and origin of physical quantum hardware, obtainable only from a device inventory or procurement record.",
+      "value": null
+    },
+    "license_information": {
+      "element": "License Information",
+      "table": "Table 8",
+      "description": "Documents the licensing terms and conditions for the quantum device, ensuring compliance with legal, regulatory, and contractual obligations.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Populated from the licences already resolved for inventoried software components. This covers the SOFTWARE side of the element; a hardware licence would need the device record.",
+      "value": [
+        "(Apache-2.0 AND BSD-3-Clause)",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "MIT",
+        "Python-2.0",
+        "UNKNOWN",
+        "Unlicense"
+      ]
+    },
+    "cryptographic_asset": {
+      "element": "Cryptographic Asset",
+      "table": "Table 8 -> Table 9",
+      "description": "For a cryptographic asset, the minimum elements are those of Table 9, depending on the cryptographic asset type.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Cross-referenced from the Cryptographic Bill of Materials this tool already emits. The per-asset fields of Table 9 live there, not here, so this element points at that artifact rather than duplicating it.",
+      "value": {
+        "assets": [],
+        "total_assets_in_cbom": 0,
+        "assets_listed": 0,
+        "assets_truncated": 0,
+        "by_quantum_status": {},
+        "migration_queue": [],
+        "classification_coverage": {
+          "classified": 0,
+          "unclassified": 0
+        },
+        "observed": true,
+        "note": "This scan found no cryptographic inventory. That is an observation about the scanned source, not a statement that the deployed system uses no cryptography."
+      }
+    },
+    "communication_protocol": {
+      "element": "Communication Protocol",
+      "table": "Table 8",
+      "description": "Specifies the communication protocols used by the quantum device, ensuring seamless integration and compatibility with other systems.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Wire protocols between a quantum device and control infrastructure. Not present in source code.",
+      "value": null
+    },
+    "hardware": {
+      "element": "Hardware",
+      "table": "Table 8",
+      "description": "Describes the hardware components that make up the quantum device, including the processor, simulators, networking components, and sensors required for quantum operations.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Processor, simulator, networking and sensor inventory of a physical device. Explicitly a Hardware Bill of Materials subject, which is tracked separately as NOT_IMPLEMENTED.",
+      "value": null
+    },
+    "software_dependencies": {
+      "element": "Software Dependencies",
+      "table": "Table 8",
+      "description": "Describes the software elements interacting with the quantum hardware, including libraries, APIs, SDKs, and firmware updates.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the SBOM already produced for this scan.",
+      "value": [
+        {
+          "name": "@eslint/js",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui-contrib/react-chat",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui-contrib/react-chat",
+          "version": "0.1.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-components",
+          "version": "9.72.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-components",
+          "version": "9.61.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@microsoft/signalr",
+          "version": "8.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/grpcweb-transport",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/plugin",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/runtime",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "(Apache-2.0 AND BSD-3-Clause)",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/runtime-rpc",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/react",
+          "version": "19.2.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/react-dom",
+          "version": "19.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@vitejs/plugin-react",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@vitejs/plugin-react",
+          "version": "6.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "A2A",
+          "version": "0.3.1-preview",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "A2A.AspNetCore",
+          "version": "0.3.1-preview",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Azure.AI.OpenAI",
+          "version": "9.3.1-preview.1.25305.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Azure.Search.Documents",
+          "version": "13.4.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Hosting.AppHost",
+          "version": "13.4.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Hosting.Azure.CognitiveServices",
+          "version": "13.4.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Hosting.Azure.Search",
+          "version": "13.4.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Aspire.Hosting.NodeJs",
+          "version": "9.5.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWS.Bedrock.MEAI",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWSSDK.Core",
+          "version": "4.0.101",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "axios",
+          "version": "1.18.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "axios",
+          "version": "1.18.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "Azure.AI.Agents.Persistent",
+          "version": "1.1.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Azure.AI.ContentSafety",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Azure.AI.OpenAI",
+          "version": "2.9.0-beta.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Azure.AI.Projects",
+          "version": "2.0.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Azure.Identity",
+          "version": "1.21.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Azure.Monitor.OpenTelemetry.Exporter",
+          "version": "1.8.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "bert_score",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "cmake",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "Community.OData.Linq",
+          "version": "2.1.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.Aspire.Hosting.Dapr",
+          "version": "9.9.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.Aspire.Hosting.NodeJS.Extensions",
+          "version": "9.9.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.AzureAISearch",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.AzureCosmosDB",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.AzureDocumentDB",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.InMemory",
+          "version": "1.0.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.PgVector",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.Qdrant",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.Redis",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "CommunityToolkit.VectorData.Weaviate",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "coverlet.collector",
+          "version": "6.0.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Dapr.Actors",
+          "version": "1.16.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Dapr.Actors.AspNetCore",
+          "version": "1.16.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Dapr.AspNetCore",
+          "version": "1.16.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Docker.DotNet",
+          "version": "3.125.15",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "DocumentFormat.OpenXml",
+          "version": "3.3.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "EntityFramework",
+          "version": "6.5.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "eslint",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-react-hooks",
+          "version": "5.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-react-refresh",
+          "version": "0.4.19",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "evaluate",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "fastapi",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "FastBertTokenizer",
+          "version": "1.0.28",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "FluentAssertions",
+          "version": "8.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Fluid.Core",
+          "version": "2.31.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "globals",
+          "version": "14.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "15.15.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "Google.Apis.Auth",
+          "version": "1.73.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Google.GenAI",
+          "version": "0.11.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Google.Protobuf",
+          "version": "3.33.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.AspNetCore",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.AspNetCore.Server.Reflection",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.AspNetCore.Web",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.Net.Client",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.Net.ClientFactory",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Grpc.Tools",
+          "version": "2.76.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Handlebars.Net",
+          "version": "2.1.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Handlebars.Net.Helpers",
+          "version": "2.5.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "HtmlAgilityPack",
+          "version": "1.12.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "JmesPath.Net",
+          "version": "1.0.330",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "JsonSchema.Net",
+          "version": "7.3.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "JsonSchema.Net.Generation",
+          "version": "5.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Markdig",
+          "version": "0.40.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "MessagePack",
+          "version": "3.1.7",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Agents.AI.Abstractions",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Agents.AI.Foundry",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Agents.AI.OpenAI",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Agents.AI.Workflows",
+          "version": "1.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Agents.CopilotStudio.Client",
+          "version": "1.1.107-beta",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.AspNetCore.Mvc.Testing",
+          "version": "8.0.13",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.AspNetCore.OData",
+          "version": "9.5.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.AspNetCore.OpenApi",
+          "version": "8.0.30",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.AspNetCore.SignalR.Client",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Bcl.HashCode",
+          "version": "1.1.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Bcl.Memory",
+          "version": "10.0.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Bcl.TimeProvider",
+          "version": "8.0.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.AI",
+          "version": "10.5.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.AI.AzureAIInference",
+          "version": "10.0.0-preview.1.25559.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.AI.OpenAI",
+          "version": "10.5.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration.Abstractions",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration.Binder",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration.EnvironmentVariables",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration.Json",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Configuration.UserSecrets",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.DependencyInjection",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+          "version": "10.0.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.FileProviders.Embedded",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.FileProviders.Physical",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Hosting",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Http",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Http.Resilience",
+          "version": "10.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Logging",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Logging.Abstractions",
+          "version": "10.0.9",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Logging.Console",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Logging.Debug",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Options.ConfigurationExtensions",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.Options.DataAnnotations",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.ServiceDiscovery",
+          "version": "10.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.TimeProvider.Testing",
+          "version": "10.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Extensions.VectorData.Abstractions",
+          "version": "10.5.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Graph",
+          "version": "5.105.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Graph.Core",
+          "version": "3.2.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Identity.Client",
+          "version": "4.81.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Identity.Client.Extensions.Msal",
+          "version": "4.81.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.IdentityModel.JsonWebTokens",
+          "version": "8.16.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Kiota.Authentication.Azure",
+          "version": "1.22.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Kiota.Http.HttpClientLibrary",
+          "version": "1.22.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Kiota.Serialization.Json",
+          "version": "1.22.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.OnnxRuntime",
+          "version": "1.23.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.OnnxRuntime.Gpu",
+          "version": "1.23.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.OnnxRuntimeGenAI",
+          "version": "0.11.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.OnnxRuntimeGenAI.Cuda",
+          "version": "0.11.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.OnnxRuntimeGenAI.DirectML",
+          "version": "0.8.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.Tokenizers",
+          "version": "2.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.ML.Tokenizers.Data.Cl100kBase",
+          "version": "2.0.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Net.Compilers.Toolset",
+          "version": "4.14.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.NET.Test.Sdk",
+          "version": "18.0.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.OpenApi",
+          "version": "1.6.31",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.OpenApi.ApiManifest",
+          "version": "0.5.6-preview",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.OpenApi.Readers",
+          "version": "1.6.31",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.Plugins.Manifest",
+          "version": "1.0.0-rc3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.SemanticKernel.Abstractions",
+          "version": "1.71.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.SemanticKernel.Connectors.OpenAI",
+          "version": "1.71.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.SemanticKernel.Core",
+          "version": "1.71.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.SemanticKernel.Planners.OpenAI",
+          "version": "1.47.0-preview",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Microsoft.VisualStudio.Threading",
+          "version": "17.14.15",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Milvus.Client",
+          "version": "2.3.0-preview.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "ModelContextProtocol",
+          "version": "0.4.0-preview.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Moq",
+          "version": "4.18.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "MSTest.TestFramework",
+          "version": "3.8.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "NAudio",
+          "version": "2.2.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "nltk",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "Npgsql",
+          "version": "10.0.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OData2Linq",
+          "version": "2.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OllamaSharp",
+          "version": "5.4.25",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenAI",
+          "version": "2.10.0",
+          "ecosystem": "NuGet",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Api",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Api.ProviderBuilderExtensions",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Exporter.Console",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Extensions.Hosting",
+          "version": "1.15.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Instrumentation.AspNetCore",
+          "version": "1.15.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Instrumentation.Http",
+          "version": "1.15.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "OpenTelemetry.Instrumentation.Runtime",
+          "version": "1.15.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "PdfPig",
+          "version": "0.1.13",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Prompty.Core",
+          "version": "2.0.0-beta.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "protobuf-net",
+          "version": "3.2.56",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "protobuf-net.Reflection",
+          "version": "3.2.52",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "PuppeteerSharp",
+          "version": "20.2.5",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "pydantic",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "react",
+          "version": "19.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "react",
+          "version": "18.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "react-dom",
+          "version": "19.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "react-dom",
+          "version": "18.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "react-markdown",
+          "version": "10.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "Spectre.Console.Cli",
+          "version": "0.49.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Spectre.Console.Json",
+          "version": "0.49.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.CommandLine",
+          "version": "2.0.0-beta4.22272.1",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.IdentityModel.Tokens.Jwt",
+          "version": "8.16.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.IO.Packaging",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Linq.AsyncEnumerable",
+          "version": "10.0.4",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Memory.Data",
+          "version": "10.0.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Numerics.Tensors",
+          "version": "10.0.10",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Text.Json",
+          "version": "10.0.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Threading.Channels",
+          "version": "10.0.6",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "System.Threading.Tasks.Extensions",
+          "version": "4.6.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Testcontainers.Milvus",
+          "version": "4.14.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "Testcontainers.MongoDB",
+          "version": "4.14.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "typescript",
+          "version": "3.9.10",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "typescript",
+          "version": "5.7.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "typescript-eslint",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "unbabel-comet",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "uuid",
+          "version": "14.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "uvicorn",
+          "version": "unknown",
+          "ecosystem": "PyPI",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\QualityCheck\\python-server\\requirements.txt"
+        },
+        {
+          "name": "vite",
+          "version": "8.0.16",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "vite",
+          "version": "8.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "WebRtcVadSharp",
+          "version": "1.3.2",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "xretry",
+          "version": "1.9.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "xunit",
+          "version": "2.9.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "xunit.abstractions",
+          "version": "2.0.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "xunit.runner.visualstudio",
+          "version": "3.1.5",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "YamlDotNet",
+          "version": "16.3.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "\"",
+          "version": "4.5.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "4.12.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.6.13",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.72.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "2.0.315",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.3.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.11.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.25.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.19.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.5.32",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "0.5.17",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.0.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "19.2.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "19.2.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.17.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.9.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.16.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.16.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.7.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.7.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.12.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.8.8",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.20.10",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.26.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.26.10",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.7.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.6.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "9.8.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "0.5.15",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock"
+        },
+        {
+          "name": "\"acorn",
+          "version": "8.14.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"eslint",
+          "version": "9.24.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"picomatch",
+          "version": "4.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "\"react",
+          "version": "19.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock"
+        },
+        {
+          "name": "@babel/runtime",
+          "version": "7.27.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@ctrl/tinycolor",
+          "version": "3.6.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/core",
+          "version": "1.10.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/core",
+          "version": "1.11.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/runtime",
+          "version": "1.10.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/runtime",
+          "version": "1.11.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/wasi-threads",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@emnapi/wasi-threads",
+          "version": "1.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@emotion/hash",
+          "version": "0.9.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint-community/eslint-utils",
+          "version": "4.5.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint-community/regexpp",
+          "version": "4.12.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-array",
+          "version": "0.20.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-helpers",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.12.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.13.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/eslintrc",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/object-schema",
+          "version": "2.1.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@eslint/plugin-kit",
+          "version": "0.2.8",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/core",
+          "version": "1.6.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/core",
+          "version": "1.7.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/devtools",
+          "version": "0.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/dom",
+          "version": "1.6.13",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/dom",
+          "version": "1.7.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/utils",
+          "version": "0.2.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@floating-ui/utils",
+          "version": "0.2.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/keyboard-keys",
+          "version": "9.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/priority-overflow",
+          "version": "9.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-accordion",
+          "version": "9.8.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-alert",
+          "version": "9.0.0-beta.129",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-alert",
+          "version": "9.0.0-beta.124",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-aria",
+          "version": "9.17.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-avatar",
+          "version": "9.9.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-badge",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-breadcrumb",
+          "version": "9.3.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-button",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-card",
+          "version": "9.5.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-carousel",
+          "version": "9.8.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-checkbox",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-color-picker",
+          "version": "9.2.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-combobox",
+          "version": "9.16.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-context-selector",
+          "version": "9.2.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-dialog",
+          "version": "9.16.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-divider",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-drawer",
+          "version": "9.10.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-field",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-icons",
+          "version": "2.0.315",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-image",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-infobutton",
+          "version": "9.0.0-beta.107",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-infobutton",
+          "version": "9.0.0-beta.102",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-infolabel",
+          "version": "9.4.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-input",
+          "version": "9.7.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-jsx-runtime",
+          "version": "9.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-label",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-link",
+          "version": "9.7.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-list",
+          "version": "9.6.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-menu",
+          "version": "9.20.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-message-bar",
+          "version": "9.6.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-motion",
+          "version": "9.11.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-motion-components-preview",
+          "version": "0.14.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-nav",
+          "version": "9.3.14",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-overflow",
+          "version": "9.6.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-persona",
+          "version": "9.5.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-popover",
+          "version": "9.12.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-portal",
+          "version": "9.8.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-positioning",
+          "version": "9.20.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-progress",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-provider",
+          "version": "9.22.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-radio",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-rating",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-search",
+          "version": "9.3.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-select",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-shared-contexts",
+          "version": "9.26.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-skeleton",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-slider",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-spinbutton",
+          "version": "9.5.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-spinner",
+          "version": "9.7.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-swatch-picker",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-switch",
+          "version": "9.4.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-table",
+          "version": "9.19.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tabs",
+          "version": "9.10.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tabster",
+          "version": "9.26.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tag-picker",
+          "version": "9.7.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tags",
+          "version": "9.7.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-teaching-popover",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-text",
+          "version": "9.6.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-textarea",
+          "version": "9.6.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-theme",
+          "version": "9.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-toast",
+          "version": "9.7.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-toolbar",
+          "version": "9.6.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tooltip",
+          "version": "9.8.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-tree",
+          "version": "9.15.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-utilities",
+          "version": "9.25.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-virtualizer",
+          "version": "9.0.0-alpha.107",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/react-virtualizer",
+          "version": "9.0.0-alpha.95",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@fluentui/tokens",
+          "version": "1.0.0-alpha.22",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@griffel/core",
+          "version": "1.19.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@griffel/react",
+          "version": "1.5.32",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@griffel/style-types",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/core",
+          "version": "0.19.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/node",
+          "version": "0.16.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/module-importer",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.4.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@napi-rs/wasm-runtime",
+          "version": "1.1.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@nodelib/fs.scandir",
+          "version": "2.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@nodelib/fs.stat",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@nodelib/fs.walk",
+          "version": "1.2.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@oxc-project/types",
+          "version": "0.133.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@oxc-project/types",
+          "version": "0.139.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/plugin-framework",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "(Apache-2.0 AND BSD-3-Clause)",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@protobuf-ts/protoc",
+          "version": "2.9.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-android-arm64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-android-arm64",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-darwin-arm64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-darwin-arm64",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-darwin-x64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-darwin-x64",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-freebsd-x64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-freebsd-x64",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm-gnueabihf",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm-gnueabihf",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm64-gnu",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm64-gnu",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm64-musl",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-arm64-musl",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-ppc64-gnu",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-ppc64-gnu",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-s390x-gnu",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-s390x-gnu",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-x64-gnu",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-x64-gnu",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-x64-musl",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-linux-x64-musl",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-openharmony-arm64",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-openharmony-arm64",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-wasm32-wasi",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-wasm32-wasi",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-win32-arm64-msvc",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-win32-arm64-msvc",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-win32-x64-msvc",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/binding-win32-x64-msvc",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@rolldown/pluginutils",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@rollup/rollup-linux-x64-gnu",
+          "version": "4.53.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@swc/helpers",
+          "version": "0.5.17",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@swc/helpers",
+          "version": "0.5.15",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@tybys/wasm-util",
+          "version": "0.10.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/debug",
+          "version": "4.1.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/estree",
+          "version": "1.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/estree",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "@types/estree-jsx",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/hast",
+          "version": "3.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/json-schema",
+          "version": "7.0.15",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/mdast",
+          "version": "4.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/ms",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/unist",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@types/unist",
+          "version": "2.0.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/eslint-plugin",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/parser",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/scope-manager",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/type-utils",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/types",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/typescript-estree",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/utils",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@typescript-eslint/visitor-keys",
+          "version": "8.29.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "@ungap/structured-clone",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "abort-controller",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "acorn",
+          "version": "8.14.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "acorn-jsx",
+          "version": "5.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "agent-base",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "ajv",
+          "version": "6.12.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "argparse",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "Python-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "asynckit",
+          "version": "0.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "AWSSDK.BedrockAgent",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWSSDK.BedrockAgentRuntime",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWSSDK.BedrockRuntime",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWSSDK.Extensions.NETCore.Setup",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "AWSSDK.SecurityToken",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "bail",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "balanced-match",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "2.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.18",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.16",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json"
+        },
+        {
+          "name": "braces",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "call-bind-apply-helpers",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "callsites",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "ccount",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "4.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "character-entities",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "character-entities-html4",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "character-entities-legacy",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "character-reference-invalid",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "color-convert",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "combined-stream",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "comma-separated-tokens",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "concat-map",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "7.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "csstype",
+          "version": "3.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "decode-named-character-reference",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "deep-is",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "delayed-stream",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "dequal",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "detect-libc",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "devlop",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "DuckDB.NET.Data",
+          "version": "1.1.3",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "DuckDB.NET.Data.Full",
+          "version": "1.2.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "dunder-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "embla-carousel",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "embla-carousel-autoplay",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "embla-carousel-fade",
+          "version": "8.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "es-define-property",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "es-errors",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "es-object-atoms",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "es-set-tostringtag",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "escape-string-regexp",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eslint-scope",
+          "version": "8.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "3.4.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "4.2.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "espree",
+          "version": "10.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "esquery",
+          "version": "1.6.0",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "esrecurse",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "estraverse",
+          "version": "5.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "estree-util-is-identifier-name",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "esutils",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "event-target-shim",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "eventsource",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fast-glob",
+          "version": "3.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fast-json-stable-stringify",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fast-levenshtein",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fastq",
+          "version": "1.19.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fdir",
+          "version": "6.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fetch-cookie",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "Unlicense",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "file-entry-cache",
+          "version": "8.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "fill-range",
+          "version": "7.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "find-up",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "flat-cache",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "flatted",
+          "version": "3.4.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "follow-redirects",
+          "version": "1.16.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "4.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "fsevents",
+          "version": "2.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "function-bind",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "get-intrinsic",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "get-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "5.1.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "Google.Apis.CustomSearchAPI.v1",
+          "version": "unknown",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "gopd",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        },
+        {
+          "name": "graphemer",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "Grpc.AspNetCore.Server",
+          "version": "2.70.0",
+          "ecosystem": "NuGet",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "Directory.Packages.props"
+        },
+        {
+          "name": "has-flag",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json"
+        },
+        {
+          "name": "has-symbols",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json"
+        }
+      ]
+    },
+    "environmental_impact": {
+      "element": "Environmental Impact",
+      "table": "Table 8",
+      "description": "Tracks the environmental impact of the quantum system, including energy consumption and other sustainability factors.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Energy consumption and sustainability of quantum hardware. Requires operational measurement, not source analysis.",
+      "value": null
+    },
+    "vulnerabilities_information": {
+      "element": "Vulnerabilities Information",
+      "table": "Table 8",
+      "description": "Information about known security vulnerabilities or weaknesses associated with the components, including severity ratings and references to security advisories or CVE identifiers.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the advisories and findings of this scan, for the components this scan actually inventoried.",
+      "value": {
+        "findings_total": 69,
+        "by_severity": {
+          "Medium": 15,
+          "Low": 54
+        },
+        "rules_observed": [
+          "CLOUD_METADATA_TOKEN_USE",
+          "COMPOSE_MISSING_USER",
+          "CONFIG_CONTEXTUAL_CREDENTIAL",
+          "DOTNET_HARDCODED_CREDENTIAL",
+          "DOTNET_LOG_INJECTION",
+          "DOTNET_PROCESS_START_INFO",
+          "DOTNET_XXE_DTD_PROCESSING",
+          "GENERIC_API_KEY_PASSWORD",
+          "LLM04_MODEL_DENIAL_OF_SERVICE",
+          "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+          "LLM07_INSECURE_PLUGIN_DESIGN",
+          "LLM10_MODEL_THEFT",
+          "PROMPT_TEMPLATE_SECRET_EXPOSURE",
+          "TAINT_MULTIPART_TRAVERSAL"
+        ],
+        "source": "Findings of this scan only. No external vulnerability database was consulted for this element."
+      }
+    },
+    "attestations": {
+      "element": "Attestations",
+      "table": "Table 8",
+      "description": "Digital signature for the QBOM to ensure authenticity and integrity.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "A SHA-256 content digest over the canonicalised inventory is computable and is emitted. It is a content digest, NOT a digital signature: no signing key is held, so no signature is claimed. The element's authenticity guarantee is therefore only partially satisfied, and that limit is recorded in the artifact.",
+      "value": {
+        "type": "content-digest",
+        "algorithm": "SHA-256",
+        "digest": "d93947b94877672d89601e066e240ee5c906b39cf6a9c3b5003821314d184732",
+        "covers": "every field of this document except this attestations element: the specification block, scope, status, quantum_components, post_quantum_references, element_coverage, limits, and the complete value of all 10 other minimum elements",
+        "excluded": [
+          "minimum_elements.attestations.value"
+        ],
+        "is_digital_signature": false,
+        "note": "This is a content digest, not a signature. It establishes that the document has not changed since it was produced, including the inventory it records. It does NOT establish authenticity, because no signing key is held and no party vouches for the contents."
+      }
+    }
+  },
+  "limits": [
+    "Partial coverage of Table 8 by construction: 6 of 11 elements describe physical quantum hardware and cannot be observed from source.",
+    "The Attestations element is a SHA-256 content digest, NOT a digital signature. No signing key is held.",
+    "No external vulnerability database was consulted for the Vulnerabilities Information element; it reflects this scan only.",
+    "A Hardware Bill of Materials (Table 11) is a separate artifact and is NOT implemented. The Hardware element of Table 8 is correspondingly null.",
+    "A Quantum BOM that lists no quantum components is the correct output for a codebase with no quantum dependency. No component is ever synthesised."
+  ]
+}

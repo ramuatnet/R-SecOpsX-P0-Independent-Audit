@@ -1,0 +1,32 @@
+..............
+[v4r] core=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\core\regex_budget.py clock=process_time sast=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\scanner\sast.py scanner_preimported_at_setup=True
+F[v4r] recorded=1171.9 external=640.6 excess=+531.2 sp_in_win=531.2 sp_total=546.9 scan_wall=1183 gap_wall=0.010ms rows=43 worst=156.2 env=X floor=OK budget=OK -> FAIL
+F.F.F.....
+================================== FAILURES ===================================
+E   AssertionError: recorded cpu total 1171.9 ms exceeds the calling thread's own CPU envelope (640.6 ms + 300 ms allowance) by 531.2 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 531.2 ms INSIDE those windows)
+    assert 1171.875 <= (640.625 + 300.0)
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:544: AssertionError: recorded cpu total 1171.9 ms exceeds the calling thread's own CPU envelope (640.6 ms + 300 ms allowance) by 531.2 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 531.2 ms INSIDE those windows)
+E   AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 765.613, 'cpu_ms': 828.125, 'matches': 0}, {'rule_id': 'NODE_REDOS_REGEX', 'file': 'bundle.min.js', 'wall_ms': 648.597, 'cpu_ms': 656.25, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 549.348, 'cpu_ms': 546.875, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 536.378, 'cpu_ms': 531.25, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 532.103, 'cpu_ms': 500.0, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 333.028, 'cpu_ms': 328.125, 'matches': 0}, {'rule_id': 'TENANT_ISOLATION_MISSING', 'file': 'bundle.min.js', 'wall_ms': 309.192, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'EXPRESS_COOKIE_MISSING_SECURE', 'file': 'bundle.min.js', 'wall_ms': 284.183, 'cpu_ms': 281.25, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 265.186, 'cpu_ms': 265.625, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 281.609, 'cpu_ms': 265.625, 'matches': 0}]
+    assert not [{'cpu_ms': 828.125, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', ...}, {'cpu_m...TION', ...}, {'cpu_ms': 312.5, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'TENANT_ISOLATION_MISSING', ...}, ...]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:576: AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 765.613, 'cpu_ms': 828.125, 'matches': 0}, {'rule_id': 'NODE_REDOS_REGEX', 'file': 'bundle.min.js', 'wall_ms': 648.597, 'cpu_ms': 656.25, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 549.348, 'cpu_ms': 546.875, 'matches': 0}, {'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 536.378, 'cpu_ms': 531.25, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 532.103, 'cpu_ms': 500.0, 'matches': 0}, {'rule_id': 'MISSING_RATE_LIMIT_ENDPOINT', 'file': 'bundle.min.js', 'wall_ms': 333.028, 'cpu_ms': 328.125, 'matches': 0}, {'rule_id': 'TENANT_ISOLATION_MISSING', 'file': 'bundle.min.js', 'wall_ms': 309.192, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'EXPRESS_COOKIE_MISSING_SECURE', 'file': 'bundle.min.js', 'wall_ms': 284.183, 'cpu_ms': 281.25, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 265.186, 'cpu_ms': 265.625, 'matches': 0}, {'rule_id': 'NODE_DOM_XSS', 'file': 'bundle.min.js', 'wall_ms': 281.609, 'cpu_ms': 265.625, 'matches': 0}]
+E   AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 298.088, 'cpu_ms': 296.875, 'matches': 0}, {'rule_id': 'NODE_CHILD_PROCESS_EXEC', 'file': 'bundle.min.js', 'wall_ms': 445.138, 'cpu_ms': 437.5, 'matches': 0}, {'rule_id': 'PRIVILEGE_ESCALATION_FIELD_BINDING', 'file': 'bundle.min.js', 'wall_ms': 336.947, 'cpu_ms': 328.125, 'matches': 0}]
+    assert not [{'cpu_ms': 296.875, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', ...}, {'cpu_m......}, {'cpu_ms': 328.125, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'PRIVILEGE_ESCALATION_FIELD_BINDING', ...}]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:628: AssertionError: rows over budget under concurrent load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 298.088, 'cpu_ms': 296.875, 'matches': 0}, {'rule_id': 'NODE_CHILD_PROCESS_EXEC', 'file': 'bundle.min.js', 'wall_ms': 445.138, 'cpu_ms': 437.5, 'matches': 0}, {'rule_id': 'PRIVILEGE_ESCALATION_FIELD_BINDING', 'file': 'bundle.min.js', 'wall_ms': 336.947, 'cpu_ms': 328.125, 'matches': 0}]
+E   AssertionError: process-wide CPU measurement still present -- F-R3 regression
+    assert 'time.process_time()' not in '"""T-0.5: p...argv[1:]))\n'
+      
+      'time.process_time()' is contained here:
+        
+            c0 = time.process_time()
+        
+            def _finish(matches: list[re.Match]) -> iter:
+                wall = (time.perf_counter() - t0) * 1000...
+      
+      ...Full output truncated (317 lines hidden), use '-vv' to show
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:667: AssertionError: process-wide CPU measurement still present -- F-R3 regression
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+FAILED tests/test_redos_budget.py::test_fr3_s3_eight_spinner_isolation - Asse...
+FAILED tests/test_redos_budget.py::test_fr3_s5_below_budget_under_concurrent_load
+FAILED tests/test_redos_budget.py::test_fr3_s7_measurement_is_per_thread_by_construction
+4 failed, 21 passed in 38.82s

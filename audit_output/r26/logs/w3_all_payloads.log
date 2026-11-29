@@ -1,0 +1,695 @@
+
+======== w2_scan_pnpm_probe ========
+payload: 1091 rows, 1091 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=1091
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=1091 payload=1091
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=46/1045 sbom=46/1045
+PASS  sbom_summary total == payload rows  total=1091 rows=1091
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 1091}
+CDX  purl prefixes: {'npm': 1091}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 1091 externalRefs-with-purl: 1091
+SPDX relationships present: True (1091 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=5, join ambiguous_parents=286
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=1091 CDX(pkg: comps)=1091 SPDX=1091 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_yarn_sk1 ========
+payload: 370 rows, 370 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=370
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=370 payload=370
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=25/345 sbom=25/345
+PASS  sbom_summary total == payload rows  total=370 rows=370
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 370}
+CDX  purl prefixes: {'?': 6, 'npm': 364}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 370 externalRefs-with-purl: 370
+SPDX relationships present: True (370 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=2 (candidates on 2), UNRESOLVED=28, join ambiguous_parents=91
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=370 CDX(pkg: comps)=370 SPDX=370 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_yarn_sk2 ========
+payload: 321 rows, 321 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=321
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=321 payload=321
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=23/298 sbom=23/298
+PASS  sbom_summary total == payload rows  total=321 rows=321
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 321}
+CDX  purl prefixes: {'?': 1, 'npm': 320}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 321 externalRefs-with-purl: 321
+SPDX relationships present: True (321 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=2 (candidates on 2), UNRESOLVED=25, join ambiguous_parents=61
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=321 CDX(pkg: comps)=321 SPDX=321 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_yarn_oa ========
+payload: 1183 rows, 1183 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=1183
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=1183 payload=1183
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=14/1169 sbom=14/1169
+PASS  sbom_summary total == payload rows  total=1183 rows=1183
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 1183}
+CDX  purl prefixes: {'npm': 1183}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 1183 externalRefs-with-purl: 1183
+SPDX relationships present: True (1183 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=67 (candidates on 67), UNRESOLVED=35, join ambiguous_parents=282
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=1183 CDX(pkg: comps)=1183 SPDX=1183 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_yarn_auto ========
+payload: 1643 rows, 1643 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=1643
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=1643 payload=1643
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=37/1606 sbom=37/1606
+PASS  sbom_summary total == payload rows  total=1643 rows=1643
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 1643}
+CDX  purl prefixes: {'npm': 1643}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 1643 externalRefs-with-purl: 1643
+SPDX relationships present: True (1643 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=86 (candidates on 86), UNRESOLVED=12, join ambiguous_parents=479
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=1643 CDX(pkg: comps)=1643 SPDX=1643 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_dvap_poetry2 ========
+payload: 75 rows, 75 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=75
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=75 payload=75
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=21/54 sbom=21/54
+PASS  sbom_summary total == payload rows  total=75 rows=75
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'pypi': 75}
+CDX  purl prefixes: {'?': 28, 'pypi': 75}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 75 externalRefs-with-purl: 75
+SPDX relationships present: True (75 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=13
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=75 CDX(pkg: comps)=75 SPDX=75 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_flask_uv ========
+payload: 99 rows, 99 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=99
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=99 payload=99
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=30/69 sbom=30/69
+PASS  sbom_summary total == payload rows  total=99 rows=99
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'pypi': 99}
+CDX  purl prefixes: {'?': 267, 'pypi': 99}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 99 externalRefs-with-purl: 99
+SPDX relationships present: True (99 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=99 CDX(pkg: comps)=99 SPDX=99 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_maven_bj ========
+payload: 6 rows, 6 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=6
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=6 payload=6
+PASS  Excel Type renders only declared classes  ['Direct']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=6/0 sbom=6/0
+PASS  sbom_summary total == payload rows  total=6 rows=6
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'maven': 6}
+CDX  purl prefixes: {'maven': 6}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 6 externalRefs-with-purl: 6
+SPDX relationships present: True (6 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=6 CDX(pkg: comps)=6 SPDX=6 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_maven_wg ========
+payload: 0 rows, 0 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=0
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=0 payload=0
+PASS  Excel Type renders only declared classes  []
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=0/0 sbom=0/0
+PASS  sbom_summary total == payload rows  total=0 rows=0
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {}
+CDX  purl prefixes: {}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 0 externalRefs-with-purl: 0
+SPDX relationships present: False (0 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=0 CDX(pkg: comps)=0 SPDX=0 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_crapi_go ========
+payload: 1675 rows, 1675 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=1675
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=1675 payload=1675
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=129/1546 sbom=129/1546
+PASS  sbom_summary total == payload rows  total=1675 rows=1675
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'golang': 33, 'npm': 1586, 'pypi': 56}
+CDX  purl prefixes: {'?': 105, 'golang': 33, 'npm': 1586, 'pypi': 47}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 1675 externalRefs-with-purl: 1675
+SPDX relationships present: True (1675 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=495
+heuristic candidates: 2, leaks into canonical SBOM: 0
+counts: JSON=1675 CDX(pkg: comps)=1675 SPDX=1675 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_wrongsecrets ========
+payload: 747 rows, 747 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=747
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=747 payload=747
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=151/596 sbom=151/596
+PASS  sbom_summary total == payload rows  total=747 rows=747
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'golang': 76, 'maven': 49, 'npm': 622}
+CDX  purl prefixes: {'?': 41, 'golang': 76, 'maven': 36, 'npm': 622}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 747 externalRefs-with-purl: 747
+SPDX relationships present: True (747 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=159
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=747 CDX(pkg: comps)=747 SPDX=747 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_rust_project ========
+payload: 65 rows, 65 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=65
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=65 payload=65
+PASS  Excel Type renders only declared classes  ['Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=0/65 sbom=0/65
+PASS  sbom_summary total == payload rows  total=65 rows=65
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'crates.io': 65}
+CDX  purl prefixes: {'cargo': 65}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 65 externalRefs-with-purl: 65
+SPDX relationships present: True (65 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=21
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=65 CDX(pkg: comps)=65 SPDX=65 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_corpus_crates ========
+payload: 1 rows, 1 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=1
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=1 payload=1
+PASS  Excel Type renders only declared classes  ['Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=0/1 sbom=0/1
+PASS  sbom_summary total == payload rows  total=1 rows=1
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'crates.io': 1}
+CDX  purl prefixes: {'cargo': 1}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 1 externalRefs-with-purl: 1
+SPDX relationships present: True (1 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=1 CDX(pkg: comps)=1 SPDX=1 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_corpus_ruby ========
+payload: 3 rows, 3 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=3
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=3 payload=3
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=1/2 sbom=1/2
+PASS  sbom_summary total == payload rows  total=3 rows=3
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'rubygems': 3}
+CDX  purl prefixes: {'gem': 3}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 3 externalRefs-with-purl: 3
+SPDX relationships present: True (3 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=3 CDX(pkg: comps)=3 SPDX=3 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_corpus_rails ========
+payload: 3 rows, 3 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=3
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=3 payload=3
+PASS  Excel Type renders only declared classes  ['Direct']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=3/0 sbom=3/0
+PASS  sbom_summary total == payload rows  total=3 rows=3
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'rubygems': 3}
+CDX  purl prefixes: {'gem': 3}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 3 externalRefs-with-purl: 3
+SPDX relationships present: True (3 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=3 CDX(pkg: comps)=3 SPDX=3 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_autogen ========
+payload: 112 rows, 112 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=112
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=112 payload=112
+PASS  Excel Type renders only declared classes  ['Direct', 'Unknown']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=52/0 sbom=52/0
+PASS  sbom_summary total == payload rows  total=112 rows=112
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'nuget': 112}
+CDX  purl prefixes: {'?': 165, 'nuget': 71}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 112 externalRefs-with-purl: 112
+SPDX relationships present: True (112 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=112 CDX(pkg: comps)=112 SPDX=112 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_argip_rust ========
+payload: 0 rows, 0 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=0
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=0 payload=0
+PASS  Excel Type renders only declared classes  []
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=0/0 sbom=0/0
+PASS  sbom_summary total == payload rows  total=0 rows=0
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {}
+CDX  purl prefixes: {}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 0 externalRefs-with-purl: 0
+SPDX relationships present: False (0 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=0 CDX(pkg: comps)=0 SPDX=0 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_juiceshop ========
+payload: 166 rows, 166 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=166
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=166 payload=166
+PASS  Excel Type renders only declared classes  ['Direct']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=166/0 sbom=166/0
+PASS  sbom_summary total == payload rows  total=166 rows=166
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 166}
+CDX  purl prefixes: {'?': 466, 'npm': 6}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 166 externalRefs-with-purl: 166
+SPDX relationships present: True (166 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 2, leaks into canonical SBOM: 0
+counts: JSON=166 CDX(pkg: comps)=166 SPDX=166 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_dvap_poetry ========
+payload: 57 rows, 57 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=57
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=57 payload=57
+PASS  Excel Type renders only declared classes  ['Direct']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=57/0 sbom=57/0
+PASS  sbom_summary total == payload rows  total=57 rows=57
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {'npm': 33, 'pypi': 24}
+CDX  purl prefixes: {'?': 229, 'npm': 4, 'pypi': 4}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 57 externalRefs-with-purl: 57
+SPDX relationships present: True (57 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=57 CDX(pkg: comps)=57 SPDX=57 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== w2_scan_maven_trees ========
+payload: 0 rows, 0 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=0
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=0 payload=0
+PASS  Excel Type renders only declared classes  []
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+FAIL  Security_Report PDF present  
+FAIL  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=0/0 sbom=0/0
+PASS  sbom_summary total == payload rows  total=0 rows=0
+
+CROSS-FORMAT RESULT: FAIL (2): ['Security_Report PDF present', 'Executive PDF present']
+JSON ecosystems: {}
+CDX  purl prefixes: {}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 0 externalRefs-with-purl: 0
+SPDX relationships present: False (0 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=0 (candidates on 0), UNRESOLVED=0, join ambiguous_parents=0
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=0 CDX(pkg: comps)=0 SPDX=0 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: REVIEW
+
+======== scan_w1_synthetic_run3 ========
+payload: 35 rows, 35 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX synthetic root never ships as an ordinary component  
+PASS  CycloneDX metadata.component present iff npm root edges exist  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=35
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=35 payload=35
+PASS  Excel Type renders only declared classes  ['Direct', 'Transitive']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+PASS  Security_Report PDF present  
+PASS  Executive PDF present  
+PASS  HTML triage excludes heuristic candidates  
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=3/32 sbom=3/32
+PASS  sbom_summary total == payload rows  total=35 rows=35
+
+CROSS-FORMAT RESULT: PASS
+JSON ecosystems: {'crates.io': 7, 'npm': 14, 'nuget': 1, 'pypi': 9, 'rubygems': 4}
+CDX  purl prefixes: {'cargo': 7, 'gem': 4, 'npm': 14, 'nuget': 1, 'pypi': 9}
+CDX purl-ecosystem mismatches: 0
+SPDX packages: 35 externalRefs-with-purl: 35
+SPDX relationships present: True (35 entries; Task 6 check pins the disclosed payload-only parentage subset)
+CDX dangling refs: 0 | cross-ecosystem parent refs: 0
+JSON disclosures: AMBIGUOUS=3 (candidates on 3), UNRESOLVED=2, join ambiguous_parents=1
+heuristic candidates: 0, leaks into canonical SBOM: 0
+counts: JSON=35 CDX(pkg: comps)=35 SPDX=35 [deltas are format-specific: CDX excludes unknown-version and non-pkg refs; SPDX serialises every payload row incl. subdocuments]
+W3 SWEEP VERDICT: PASS
+
+W3 OVERALL: REVIEW

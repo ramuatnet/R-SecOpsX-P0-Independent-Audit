@@ -1,0 +1,1742 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:aba19ab6-7b9c-42d2-8fe9-03fb059f1938",
+    "created": "2026-11-15T02:08:02.361815+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 38,
+    "status_counts": {
+      "under_investigation": 38
+    },
+    "risk_score": 33.1,
+    "executive_decision": "DO_NOT_RELEASE",
+    "release_decision": "REMEDIATE_BEFORE_RELEASE",
+    "reachability_summary": {
+      "total_packages": 197,
+      "reachable_packages": 0,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 197,
+      "unknown_packages": 0,
+      "direct_reachable": 0,
+      "transitive_reachable": 0
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 38,
+      "known_age_packages": 38,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 38
+      },
+      "age_buckets": {
+        "AGING": 22,
+        "RECENT": 11,
+        "NEWLY_DISCLOSED": 5
+      },
+      "patch_urgency_counts": {
+        "STANDARD": 38
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 38
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 38
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 38,
+      "known_epss_packages": 38,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "VERY_LOW_EXPLOIT_PROBABILITY": 36,
+        "MODERATE_EXPLOIT_PROBABILITY": 1,
+        "LOW_EXPLOIT_PROBABILITY": 1
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 37,
+        "P2_MEDIUM": 1
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 38
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 38
+      },
+      "as_of": "2026-11-14",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 38,
+      "normalized_cve_packages": 38,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 38
+      },
+      "ransomware_use_counts": {
+        "Unknown": 38
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 38
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 38
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2026-33306",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "bcrypt",
+        "version": "3.1.21",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/bcrypt@3.1.21",
+        "purl": "pkg:gem/bcrypt@3.1.21"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360064+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00237,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-f27w-vcwj-c954",
+        "cve": "CVE-2026-33306",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:U",
+        "cvss_preferred_score": 4.5,
+        "fixed_in": "3.1.22",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-47737",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "puma",
+        "version": "6.6.1",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/puma@6.6.1",
+        "purl": "pkg:gem/puma@6.6.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360186+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00177,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-2vqw-3mp8-cgmx",
+        "cve": "CVE-2026-47737",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "7.2.1, 8.0.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0",
+        "purl": "pkg:gem/sqlite3@2.9.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360246+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-aarch64-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-aarch64-linux-gnu",
+        "purl": "pkg:gem/sqlite3@2.9.0-aarch64-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360284+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-aarch64-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-aarch64-linux-musl",
+        "purl": "pkg:gem/sqlite3@2.9.0-aarch64-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360320+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-arm-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-arm-linux-gnu",
+        "purl": "pkg:gem/sqlite3@2.9.0-arm-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360358+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-arm-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-arm-linux-musl",
+        "purl": "pkg:gem/sqlite3@2.9.0-arm-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360393+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-arm64-darwin",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-arm64-darwin",
+        "purl": "pkg:gem/sqlite3@2.9.0-arm64-darwin"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360428+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-x86_64-darwin",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-x86_64-darwin",
+        "purl": "pkg:gem/sqlite3@2.9.0-x86_64-darwin"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360462+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-x86_64-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-x86_64-linux-gnu",
+        "purl": "pkg:gem/sqlite3@2.9.0-x86_64-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360495+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54619",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "sqlite3",
+        "version": "2.9.0-x86_64-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/sqlite3@2.9.0-x86_64-linux-musl",
+        "purl": "pkg:gem/sqlite3@2.9.0-x86_64-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360528+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00142,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-mwm8-39rw-8826",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.3,
+        "fixed_in": "2.9.5, 2.9.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-126068",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "actionmailbox",
+        "version": "8.0.4",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/actionmailbox@8.0.4",
+        "purl": "pkg:gem/actionmailbox@8.0.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360566+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00343,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Low",
+        "cvss": 3.7,
+        "advisory_id": "GHSA-5957-c7qm-m469",
+        "cve": "CVE-2026-126068",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "cvss_preferred_score": 3.7,
+        "fixed_in": "8.0.5.2, 8.1.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-126073",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "actionpack",
+        "version": "8.0.4",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/actionpack@8.0.4",
+        "purl": "pkg:gem/actionpack@8.0.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360603+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00422,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 4.8,
+        "advisory_id": "GHSA-r9jg-fmfx-2gv6",
+        "cve": "CVE-2026-126073",
+        "cvss_version": "3.0",
+        "cvss_vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+        "cvss_preferred_score": 4.8,
+        "fixed_in": "8.0.5.2, 8.1.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-33168",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "actionview",
+        "version": "8.0.4",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/actionview@8.0.4",
+        "purl": "pkg:gem/actionview@8.0.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360638+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00693,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Low",
+        "cvss": null,
+        "advisory_id": "GHSA-v55j-83pf-r9cq",
+        "cve": "CVE-2026-33168",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 2.3,
+        "fixed_in": "7.2.3.1, 8.0.4.1, 8.1.2.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-66066",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "activestorage",
+        "version": "8.0.4",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/activestorage@8.0.4",
+        "purl": "pkg:gem/activestorage@8.0.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360677+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.32901,
+        "epss_bucket": "MODERATE_EXPLOIT_PROBABILITY",
+        "epss_priority": "P2_MEDIUM",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Critical",
+        "cvss": null,
+        "advisory_id": "GHSA-xr9x-r78c-5hrm",
+        "cve": "CVE-2026-66066",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+        "cvss_preferred_score": 9.5,
+        "fixed_in": "7.2.3.1, 7.2.3.2, 8.0.4.1, 8.0.5.1, 8.0.5.2, 8.1.2.1, 8.1.3.1, 8.1.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-126080",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "activesupport",
+        "version": "8.0.4",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/activesupport@8.0.4",
+        "purl": "pkg:gem/activesupport@8.0.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360711+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00829,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-8474-xrp6-wh69",
+        "cve": "CVE-2026-126080",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "7.2.3.1, 8.0.4.1, 8.0.5.2, 8.1.2.1, 8.1.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-35611",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "addressable",
+        "version": "2.8.8",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/addressable@2.8.8",
+        "purl": "pkg:gem/addressable@2.8.8"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360747+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00374,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-h27x-rffw-24p4",
+        "cve": "CVE-2026-35611",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "2.9.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-54904",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "concurrent-ruby",
+        "version": "1.3.6",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/concurrent-ruby@1.3.6",
+        "purl": "pkg:gem/concurrent-ruby@1.3.6"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360789+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00673,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-h8w8-99g7-qmvj",
+        "cve": "CVE-2026-54904",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.2,
+        "fixed_in": "1.3.7",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-61845",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "crass",
+        "version": "1.0.6",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/crass@1.0.6",
+        "purl": "pkg:gem/crass@1.0.6"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360827+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00386,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-6wmf-3r64-vcwv",
+        "cve": "CVE-2026-61845",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+        "cvss_preferred_score": 8.9,
+        "fixed_in": "1.0.7, 1.0.8",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-41316",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "erb",
+        "version": "6.0.1",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/erb@6.0.1",
+        "purl": "pkg:gem/erb@6.0.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360878+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.01131,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 8.1,
+        "advisory_id": "GHSA-q339-8rmv-2mhv",
+        "cve": "CVE-2026-41316",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_preferred_score": 8.1,
+        "fixed_in": "4.0.3.1, 4.0.4.1, 6.0.1.1, 6.0.4",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-33210",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "json",
+        "version": "2.18.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/json@2.18.0",
+        "purl": "pkg:gem/json@2.18.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360932+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00892,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-3m6g-2423-7cp3",
+        "cve": "CVE-2026-33210",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.3,
+        "fixed_in": "2.15.2.1, 2.17.1.2, 2.19.2, 2.19.9",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-73490",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "loofah",
+        "version": "2.25.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/loofah@2.25.0",
+        "purl": "pkg:gem/loofah@2.25.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.360971+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00296,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 4.7,
+        "advisory_id": "GHSA-9wjq-cp2p-hrgf",
+        "cve": "CVE-2026-73490",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "cvss_preferred_score": 4.7,
+        "fixed_in": "2.25.1, 2.25.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-63435",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "mail",
+        "version": "2.9.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/mail@2.9.0",
+        "purl": "pkg:gem/mail@2.9.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361008+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00448,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 5.3,
+        "advisory_id": "GHSA-mvxr-6m87-mv2q",
+        "cve": "CVE-2026-63435",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "cvss_preferred_score": 5.3,
+        "fixed_in": "2.9.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-42246",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "net-imap",
+        "version": "0.6.2",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/net-imap@0.6.2",
+        "purl": "pkg:gem/net-imap@0.6.2"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361051+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00312,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-vcgp-9326-pqcp",
+        "cve": "CVE-2026-42246",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 7.6,
+        "fixed_in": "0.3.10, 0.4.24, 0.5.14, 0.5.15, 0.6.4, 0.6.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0",
+        "purl": "pkg:gem/nokogiri@1.19.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361090+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-aarch64-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-aarch64-linux-gnu",
+        "purl": "pkg:gem/nokogiri@1.19.0-aarch64-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361125+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-aarch64-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-aarch64-linux-musl",
+        "purl": "pkg:gem/nokogiri@1.19.0-aarch64-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361160+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-arm-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-arm-linux-gnu",
+        "purl": "pkg:gem/nokogiri@1.19.0-arm-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361194+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-arm-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-arm-linux-musl",
+        "purl": "pkg:gem/nokogiri@1.19.0-arm-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361227+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-arm64-darwin",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-arm64-darwin",
+        "purl": "pkg:gem/nokogiri@1.19.0-arm64-darwin"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361262+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-x86_64-darwin",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-x86_64-darwin",
+        "purl": "pkg:gem/nokogiri@1.19.0-x86_64-darwin"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361295+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-x86_64-linux-gnu",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-x86_64-linux-gnu",
+        "purl": "pkg:gem/nokogiri@1.19.0-x86_64-linux-gnu"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361329+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-79770",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nokogiri",
+        "version": "1.19.0-x86_64-linux-musl",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/nokogiri@1.19.0-x86_64-linux-musl",
+        "purl": "pkg:gem/nokogiri@1.19.0-x86_64-linux-musl"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361363+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00493,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-c4rq-3m3g-8wgx",
+        "cve": "CVE-2026-79770",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.19.1, 1.19.3, 1.19.4, 1.19.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-125111",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "rack",
+        "version": "3.1.19",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/rack@3.1.19",
+        "purl": "pkg:gem/rack@3.1.19"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361411+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00366,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-5v64-555j-wjxm",
+        "cve": "CVE-2026-125111",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.7,
+        "fixed_in": "2.2.22, 2.2.23, 2.2.25, 3.1.20, 3.1.21, 3.1.23, 3.2.5, 3.2.6, 3.2.8",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-39324",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "rack-session",
+        "version": "2.1.1",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/rack-session@2.1.1",
+        "purl": "pkg:gem/rack-session@2.1.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361447+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00274,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Critical",
+        "cvss": null,
+        "advisory_id": "GHSA-33qg-7wpp-89cq",
+        "cve": "CVE-2026-39324",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 9.1,
+        "fixed_in": "2.1.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-73648",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "rails-html-sanitizer",
+        "version": "1.6.2",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/rails-html-sanitizer@1.6.2",
+        "purl": "pkg:gem/rails-html-sanitizer@1.6.2"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361484+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00547,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-cj75-f6xr-r4g7",
+        "cve": "CVE-2026-73648",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+        "cvss_preferred_score": 5.1,
+        "fixed_in": "1.7.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-85396",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "rubyzip",
+        "version": "3.2.2",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/rubyzip@3.2.2",
+        "purl": "pkg:gem/rubyzip@3.2.2"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361534+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00564,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-47m2-wp7j-p9vc",
+        "cve": "CVE-2026-85396",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.7,
+        "fixed_in": "3.4.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-61666",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "websocket-driver",
+        "version": "0.8.0",
+        "ecosystem": "rubygems",
+        "bom_ref": "pkg:gem/websocket-driver@0.8.0",
+        "purl": "pkg:gem/websocket-driver@0.8.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:08:02.361589+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00445,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-2x63-gw47-w4mm",
+        "cve": "CVE-2026-61666",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+        "cvss_preferred_score": 8.9,
+        "fixed_in": "0.8.1, 0.8.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

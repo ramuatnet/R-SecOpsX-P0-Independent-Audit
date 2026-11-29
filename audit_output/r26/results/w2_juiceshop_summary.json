@@ -1,0 +1,75 @@
+{
+ "benchmark": "juiceshop",
+ "target": "D:\\data\\Code test\\prodtest\\juice-shop-git",
+ "evidence_class": "REAL (project source + committed lockfiles)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\juice-shop-git --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_juiceshop --no-pdf",
+ "exit_code": 0,
+ "seconds": 339.1,
+ "inputs": {
+  "\\package.json": {
+   "sha256": "72c34e954f9c2febdbd0b90c97ad4936438c50cd9ad4fec6a57ae5ee42cb382f",
+   "bytes": 7509
+  },
+  "\\frontend\\package.json": {
+   "sha256": "27a22a62e632e9a4e513a1def87c78c807b3c9d2877a7b914b08e52c332a4fd7",
+   "bytes": 4022
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "NO_VERIFIED_EDGES",
+ "verified_edge_count": 0,
+ "edges_total": 0,
+ "by_evidence_source": {},
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 0,
+  "matched": 0,
+  "parented": 0,
+  "ambiguous_parents": 0,
+  "ambiguous_parent_versions": 0,
+  "root_declared_only": 0,
+  "unmatched": 6,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 160,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 0,
+    "parented": 0,
+    "ambiguous_parents": 0,
+    "ambiguous_parent_versions": 0,
+    "root_declared_only": 0,
+    "unmatched": 6
+   }
+  }
+ },
+ "sbom_total": 166,
+ "sbom_by_ecosystem": {
+  "npm": 166
+ },
+ "sbom_direct_transitive": {
+  "npm/Direct": 166
+ },
+ "vulnerability_count": 15,
+ "heuristic_candidates": 2
+}

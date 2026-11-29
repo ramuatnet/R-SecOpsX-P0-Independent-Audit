@@ -1,0 +1,21 @@
+{
+ "schema": "rsecopsx.protected_fixture_absence_check/v1",
+ "isolated_repo_path": "C:\\Users\\janan\\AppData\\Local\\Temp\\sast_optb_freshclone\\repo",
+ "baseline_commit": "b42316c8fc94773e34f70081a64b42b3448a2881",
+ "groups": {
+  "reports": {
+   "exists": false,
+   "tracked_entries": 0
+  },
+  "quarantine": {
+   "exists": false,
+   "tracked_entries": 0
+  },
+  "backup": {
+   "exists": false,
+   "tracked_entries": 0
+  }
+ },
+ "note": "verified from INSIDE the isolated repository: the three V11-derived local fixture groups do not exist (git clone of tracked content cannot carry gitignored untracked files; re-verified by filesystem checks)",
+ "all_absent": true
+}

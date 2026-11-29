@@ -1,0 +1,30 @@
+=== F-R3 phase-1b calibration probe === 2026-11-15 20:29:15
+python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+
+--- section A: multi-rule 5 MB acceptance shape, quiet vs spinners
+  quiet       : rules=43 total=625.0 worst=NODE_PROTOTYPE_POLLUTION_MERGE=93.8 wall=633 thread=640.6
+  1 spinner(s): rules=43 total=1187.5 (x1.90) worst=NODE_PROTOTYPE_POLLUTION_MERGE=156.2 (x1.67) wall=1204 thread=640.6 spinner_cpu=0.5
+    top3 row inflation: GRAPHQL_INTROSPECTION_ENABLED=31250.0x, SUBPROCESS_SHELL_TRUE=15625.0x, OS_SYSTEM=15625.0x
+    rows over 250 ms budget: []
+  8 spinner(s): rules=43 total=6234.4 (x9.97) worst=NODE_PROTOTYPE_POLLUTION_MERGE=1156.2 (x12.33) wall=6273 thread=734.4 spinner_cpu=7.0
+    top3 row inflation: GRAPHQL_INTROSPECTION_ENABLED=171875.0x, NODE_CHILD_PROCESS_EXEC=78125.0x, NODE_SERIALIZE_UNSERIALIZE=62500.0x
+    rows over 250 ms budget: ['NODE_IMPORTED_CHILD_PROCESS_EXEC', 'NODE_PROTOTYPE_POLLUTION_MERGE', 'NODE_REDOS_REGEX', 'NODE_SQL_TEMPLATE_INTERPOLATION', 'GENERIC_NOSQL_INJECTION', 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'MISSING_RATE_LIMIT_ENDPOINT', 'NODE_DOM_XSS', 'NODE_WEBSOCKET_SINK', 'GENERIC_ZIPSLIP']
+
+--- section B: per-row mapping on 1 MB, 8 spinners (S5 calibration)
+  quiet: rules=43 total=125.0 worst=HARDCODED_CREDENTIAL_COMPARISON=15.6
+  8 spinners: total=984.4 (x7.88) wall=1013 thread=125.0
+  rows outside band 2.5*q+50: 3
+    NODE_IMPORTED_CHILD_PROCESS_EXEC: contended=187.5 quiet=0.0 band=50.0
+    NODE_PROTOTYPE_POLLUTION_MERGE: contended=265.6 quiet=15.6 band=89.1
+    CLIENT_ASSIGNED_AMOUNT: contended=234.4 quiet=0.0 band=50.0
+
+--- section C: thread_time micro-benchmarks (S9 calibration)
+  resolution probe: 1 positive deltas over 20000 calls; min=15.625000 ms
+  sleep exclusion: delta over 200 ms sleep = 0.000 ms
+  busy tracking: delta over ~150 ms busy loop = 156.2 ms
+
+--- section D: single worst-rule 5 MB window, quiet vs 8 spinners
+  quiet: recorded=78.1
+  8 spinners: recorded=1484.4
+
+=== probe complete ===

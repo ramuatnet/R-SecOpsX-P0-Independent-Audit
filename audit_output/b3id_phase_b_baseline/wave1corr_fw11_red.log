@@ -1,0 +1,45 @@
+........F                                                                [100%]
+================================== FAILURES ===================================
+_______________ test_multi_threadflow_codeflow_fully_validated ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002E11BD9BA80>
+
+    def test_multi_threadflow_codeflow_fully_validated(monkeypatch):
+        """F-W1-1 focused regression (corrective closure): the legacy structural
+        test must validate EVERY threadFlow of a codeFlow, not only the last.
+    
+        The initial Wave-1 edit demoted the legacy ``for tfl`` loop out of
+        ``for tf`` (gate finding F-W1-1); under that defective nesting a defect
+        planted in the FIRST threadFlow escapes validation. This test patches
+        the code-flow producer with a TWO-threadFlow fixture carrying
+        distinguishable locations -- the first structurally invalid -- and
+        requires the legacy structural test to REJECT it. It therefore fails
+        against the defective (demoted) validation and passes against the
+        corrected (nested) one."""
+        import reporting.sarif_export as se
+    
+        def _two_threadflows(finding):
+            return [{"threadFlows": [
+                {"locations": [{"location": {
+                    "message": {"text": "flow1-step"},                # distinguishable marker
+                    "physicalLocation": {"artifactLocation": {"uri": ""},
+                                         "region": {"startLine": 0}},  # INVALID: empty uri, zero line
+                }}]},
+                {"locations": [{"location": {
+                    "message": {"text": "flow2-step"},                # distinguishable marker
+                    "physicalLocation": {"artifactLocation": {"uri": "src/flow2.py"},
+                                         "region": {"startLine": 2}},  # valid
+                }}]},
+            ]}]
+    
+        monkeypatch.setattr(se, "_code_flows", _two_threadflows)
+        # Corrected (nested) validation: the flow-1 defect MUST be rejected.
+>       with pytest.raises(AssertionError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'AssertionError'>
+
+tests\test_sarif_codeflows.py:156: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_sarif_codeflows.py::test_multi_threadflow_codeflow_fully_validated
+1 failed, 8 passed in 0.22s
+PYTEST_RC=1

@@ -1,0 +1,131 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:15:02.600515Z"
+  },
+  "project": {
+    "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\rust",
+    "name": "rust"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 6,
+    "by_severity": {
+      "Low": 6
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "8aa0133a-d529-57e7-8ac4-e64aee93eb4e",
+      "rule_id": "RUST_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/engine.rs",
+      "line": 23,
+      "description": "Enterprise static control matched: Rust Hardcoded Credential in String Binding.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2c4344ff-ab46-5789-ac82-f515d5e963fd",
+      "rule_id": "RUST_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/engine.rs",
+      "line": 24,
+      "description": "Enterprise static control matched: Rust Hardcoded Credential in String Binding.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "64b9d3ec-38c6-5556-9616-9325dc3c2355",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "src/config.rs",
+      "line": 105,
+      "description": "eval() executes arbitrary code.",
+      "remediation": [
+        "Never use eval() or exec() on user-controlled input.",
+        "Use ast.literal_eval() for safe data parsing.",
+        "Refactor to use safe alternatives for any dynamic evaluation."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "30c18212-5703-5bfa-b0e8-591717da3d22",
+      "rule_id": "RUST_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/config.rs",
+      "line": 13,
+      "description": "Enterprise static control matched: Rust Hardcoded Credential in String Binding.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eba46f80-acc2-5578-bbc3-3631ca6b28a0",
+      "rule_id": "RUST_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/config.rs",
+      "line": 16,
+      "description": "Enterprise static control matched: Rust Hardcoded Credential in String Binding.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ae325e50-8c43-53e4-aa73-760fd4bfaff0",
+      "rule_id": "RUST_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/spans.rs",
+      "line": 32,
+      "description": "Enterprise static control matched: Rust Hardcoded Credential in String Binding.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

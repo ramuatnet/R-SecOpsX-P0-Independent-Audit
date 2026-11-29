@@ -1,0 +1,401 @@
+{
+ "cwd": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT",
+ "mode": "dedup",
+ "scan_rows": 34,
+ "survivor_count": 23,
+ "survivors": [
+  {
+   "finding_uid": "b3id1-68aaa9b6e01d083affc82d27bf917c6c",
+   "key": [
+    "CPP_HARDCODED_CREDENTIAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+    11
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+     11
+    ]
+   ],
+   "snippet_len": 43,
+   "snippet_sha256": "e3f408da594d8db9e9992270440585a0c9c77923b1d5cabc75c98ad65929cff9"
+  },
+  {
+   "finding_uid": "b3id1-c0248025d455b24613389cb6e2f88d34",
+   "key": [
+    "CPP_SYSTEM_VARIABLE",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+    41
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+     41
+    ]
+   ],
+   "snippet_len": 17,
+   "snippet_sha256": "6a2f6c83e0df532b2f80fa144ecf7bc773661cee7b1b479d76d99d27d41be505"
+  },
+  {
+   "finding_uid": "b3id1-442e32e78dd907e587d2ce34e43c7ec7",
+   "key": [
+    "DOTNET_HARDCODED_CREDENTIAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+    12
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+     12
+    ]
+   ],
+   "snippet_len": 112,
+   "snippet_sha256": "51920af2f4e3f659e91c9e960fe43cdf96fda568e6409638fb11fa5abc06aeca"
+  },
+  {
+   "finding_uid": "b3id1-a8d698af2127be227c41fa2f54a114f3",
+   "key": [
+    "EVAL_CALL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+    31
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+     31
+    ]
+   ],
+   "snippet_len": 5,
+   "snippet_sha256": "a475ee49c7acce90b0c9124fcaaf388999e9ef2c94d490d52a855d24c2d97deb"
+  },
+  {
+   "finding_uid": "b3id1-1c09ad1c11c4acbc46650c8a833ed53f",
+   "key": [
+    "FLASK_DEBUG",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+    45
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+     45
+    ]
+   ],
+   "snippet_len": 46,
+   "snippet_sha256": "fc1951394d0da471a51814d96a751a17cbbad1776949d7d0fc8c4f03f72c1d03"
+  },
+  {
+   "finding_uid": "b3id1-d7da05069040ed7db86c2a04764d4d20",
+   "key": [
+    "GO_EXEC_SH_C",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+    48
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+     48
+    ]
+   ],
+   "snippet_len": 60,
+   "snippet_sha256": "34d1188571b5fbd7fd52f4fcd37badc68e195cb67de05514cce6cef70982885b"
+  },
+  {
+   "finding_uid": "b3id1-136f66601fe7eb22918ccd355819ccb7",
+   "key": [
+    "GO_HARDCODED_CREDENTIAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+    25
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+     25
+    ]
+   ],
+   "snippet_len": 76,
+   "snippet_sha256": "3db8feb98288173c5e1db5c4c4d3fdfd29dfd74a33c910eeaa7d644e4e3adf14"
+  },
+  {
+   "finding_uid": "b3id1-66e6de40be93bf5b33710d924f33b97f",
+   "key": [
+    "GO_SQL_CONCAT_INTERMEDIATE",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+    35
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+     35
+    ]
+   ],
+   "snippet_len": 24,
+   "snippet_sha256": "439a204410ef5757e73cfff9c911ebd77611d74e6db8b90bb498d01041a76590"
+  },
+  {
+   "finding_uid": "b3id1-7f77024d32f47c520ec72c886feb7d93",
+   "key": [
+    "JAVA_JDBC_SQL_INTERMEDIATE_QUERY",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+    23
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+     23
+    ]
+   ],
+   "snippet_len": 40,
+   "snippet_sha256": "01d04e1a1e0eb7643cffb90edf657a7a6923bd9c5ffb12ccacd2106f70ed5f83"
+  },
+  {
+   "finding_uid": "b3id1-90732840229ad1f00ef82229e5267617",
+   "key": [
+    "JAVA_TAINT_COMMAND_INJECTION",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+    32
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+     32
+    ]
+   ],
+   "snippet_len": 43,
+   "snippet_sha256": "77bee3e02b366dc143cb03418f9805df83caf32856e64478c011dfc9219de7ba"
+  },
+  {
+   "finding_uid": "b3id1-36bf1e22c571914efc2cdcb4c957e77d",
+   "key": [
+    "PHP_HARDCODED_CREDENTIAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+    5
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+     5
+    ]
+   ],
+   "snippet_len": 29,
+   "snippet_sha256": "2af641e4598c07673df75e62066d0923aa30a0a518364fc44ee3fe39f89b662f"
+  },
+  {
+   "finding_uid": "b3id1-11a93ff4385ce63f46375a7eb43b939a",
+   "key": [
+    "PHP_PATH_USER_INPUT_VAR",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+    27
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+     27
+    ]
+   ],
+   "snippet_len": 55,
+   "snippet_sha256": "b77b2e46c3afd0bdcf07ac582ab2cc61329ae9abf8ba7459412bf0797e43e514"
+  },
+  {
+   "finding_uid": "b3id1-56f3ed88c8659000531a2edc44937386",
+   "key": [
+    "PHP_XSS_TAINTED_ECHO",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable_xss.php",
+    4
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable_xss.php",
+     4
+    ]
+   ],
+   "snippet_len": 22,
+   "snippet_sha256": "65cd770824716574b41f21936539d2a9f8d35b83eb4a8fa63d3dd8621a4bfc0d"
+  },
+  {
+   "finding_uid": "b3id1-665f25eedc7bbb698bbca1a293ead491",
+   "key": [
+    "PYTHON_PICKLE_LOADS",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+    34
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+     34
+    ]
+   ],
+   "snippet_len": 38,
+   "snippet_sha256": "e8f781b1cbbb21dbe70614b83fc04ab828f780a5b33840a1a7554bf754e0f6ae"
+  },
+  {
+   "finding_uid": "b3id1-63e38cc56e89542f49ef770a421945ba",
+   "key": [
+    "PY_IDOR_OBJECT_FETCH",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_idor.py",
+    9
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_idor.py",
+     9
+    ]
+   ],
+   "snippet_len": 51,
+   "snippet_sha256": "fb2f7c79520bc7aee4815cb00ca6f20e9b7cc81477054961c64b909ae267de28"
+  },
+  {
+   "finding_uid": "b3id1-deeea5fb2d6127bf0adb4e6e92c542ea",
+   "key": [
+    "PY_TLS_CERT_VALIDATION_DISABLED",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_tls.py",
+    9
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_tls.py",
+     9
+    ]
+   ],
+   "snippet_len": 62,
+   "snippet_sha256": "7fedea02aad47a95bf8b14de3328817908f4cdae7403c82966732a39f69dbd07"
+  },
+  {
+   "finding_uid": "b3id1-d0ca8dd43cf94349a3bcd1aac29d63cd",
+   "key": [
+    "RUST_HARDCODED_CREDENTIAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\rust\\vulnerable.rs",
+    9
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\rust\\vulnerable.rs",
+     9
+    ]
+   ],
+   "snippet_len": 39,
+   "snippet_sha256": "580528be28bda051cf51361b4435aa07b661485214047368a7a0275a648d6e21"
+  },
+  {
+   "finding_uid": "b3id1-53ccf56070800dd587ee5be8854029b7",
+   "key": [
+    "TAINT_MULTIPART_TRAVERSAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+    54
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+     54
+    ]
+   ],
+   "snippet_len": 49,
+   "snippet_sha256": "f6518506544261fbd9b1889d11de41d0ce1629fef5485a8717be545b9c5469d3"
+  },
+  {
+   "finding_uid": "b3id1-136edd7905405f1dae08c64e9a94fef6",
+   "key": [
+    "TAINT_MULTIPART_TRAVERSAL",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+    38
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+     38
+    ]
+   ],
+   "snippet_len": 67,
+   "snippet_sha256": "9af6e05fccfb6bd5fdc0c51ac0245eb72923015fd8c948f01394a90bef26c510"
+  },
+  {
+   "finding_uid": "b3id1-6ddb0a42edab1e33bc9022281ef4922a",
+   "key": [
+    "TAINT_PHP_COMMAND_INJECTION",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+    23
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+     23
+    ]
+   ],
+   "snippet_len": 37,
+   "snippet_sha256": "a1ad5a3090567930e30f80b93355dbe1ba79bcab17a08b2ab0c0024a26e23e68"
+  },
+  {
+   "finding_uid": "b3id1-bd29ccc155ca8698e44a3579aeaa6053",
+   "key": [
+    "TAINT_PHP_SQL_INJECTION",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+    16
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+     16
+    ]
+   ],
+   "snippet_len": 31,
+   "snippet_sha256": "e963745e91dbd203bb543151e4572341fc5a99ba585f9e1cf8c4fc16eb6fe25a"
+  },
+  {
+   "finding_uid": "b3id1-6bd8a8c20c97b259b88f219d7ebf94da",
+   "key": [
+    "TAINT_SQL_INJECTION",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+    17
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+     17
+    ]
+   ],
+   "snippet_len": 21,
+   "snippet_sha256": "3e93508137fefaa8d46fa52a9a0623c123f03adeb035387355374b44f27c02cd"
+  },
+  {
+   "finding_uid": "b3id1-d02e871c561adec5bccb98a282ad6013",
+   "key": [
+    "TAINT_SSRF_EXPANDED",
+    "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_ssrf.py",
+    11
+   ],
+   "occurrence_count": 1,
+   "occurrence_locs": [
+    [
+     "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_ssrf.py",
+     11
+    ]
+   ],
+   "snippet_len": 44,
+   "snippet_sha256": "ebde82b3ef22c664204652b45444d4e3c219acb19af767b47732192245c98031"
+  }
+ ],
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast",
+ "workers": 4
+}

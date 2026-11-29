@@ -1,0 +1,25 @@
+== F1 branch/HEAD ==
+feature/r2-multiecosystem-graph
+20542e319e4c102163ecb04cc30ca258cf33bc82
+20542e3
+== F2 git status --short ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== F3 local branch pointers (key) ==
+feature/r2-multiecosystem-graph = 20542e319e4c102163ecb04cc30ca258cf33bc82
+fix/rg1-gradle-conflict-elision = 20542e319e4c102163ecb04cc30ca258cf33bc82
+== F4 remote-ref observation ==
+remote refs containing 20542e3: 0
+== F5 ledger heads ==
+## D-038
+## V-031
+== F6 report present ==
+audit_output/F_RG_1_FAST_FORWARD_INTEGRATION_REPORT.md
+== F7 residual vs pre-integration: tracked diff (expect only cache) ==
+ data/.vuln_cache.json | 22641 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 20494 insertions(+), 2147 deletions(-)

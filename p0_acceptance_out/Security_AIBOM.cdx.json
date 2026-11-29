@@ -1,0 +1,2537 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e7ed40c-3028-4745-9377-aaa24e7ba1b2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-09T11:40:24Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:1:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\config\\default.yml"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "22"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:model_hint",
+          "value": "gemma4:e4b"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "MODEL_HINT"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.5"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_name,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ],
+      "version": "gemma4:e4b"
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:2:HuggingFace Transformers",
+      "name": "HuggingFace Transformers",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "HuggingFace"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\routes\\fileUpload.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "34"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate model provenance, license, unsafe model loading, and dependency trust."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "HuggingFace Transformers model library.",
+      "purl": "pkg:pypi/transformers",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/huggingface/transformers"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:3:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\b2bOrder.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "4"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:4:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\b2bOrder.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "35"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:5:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "62"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:6:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "72"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:7:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "82"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:8:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "92"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:9:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "103"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:10:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "114"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:11:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "124"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:12:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "138"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:13:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\complain.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "151"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:14:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\contact.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "55"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:15:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\dataErasure.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "8"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:16:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\forgedJwt.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "17"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:17:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\noSql.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "11"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:18:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\noSql.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "32"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:19:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\profile.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "20"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:20:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\profile.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "51"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:21:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\register.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "15"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:22:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\restApi.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "10"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:23:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\restApi.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "87"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:24:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\scoreBoard.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "37"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:25:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\scoreBoard.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "40"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:26:CrewAI Agent Framework",
+      "name": "CrewAI Agent Framework",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "CrewAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\cypress\\e2e\\trackOrder.spec.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "5"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate agent permissions, tool access, memory, and autonomous action boundaries."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "CrewAI multi-agent orchestration framework.",
+      "purl": "pkg:pypi/crewai",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crewAIInc/crewAI"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:27:OpenAI SDK / API",
+      "name": "OpenAI SDK / API",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "OpenAI"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "112"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate prompt/data handling, API key storage, logging, and model governance."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Official OpenAI Python SDK for the OpenAI API.",
+      "purl": "pkg:pypi/openai",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/openai/openai-python"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:28:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "96"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:29:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "134"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:30:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "140"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:31:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "146"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:32:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "152"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:33:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "158"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "rsecopsx:aibom:34:Ollama Local LLM",
+      "name": "Ollama Local LLM",
+      "properties": [
+        {
+          "name": "rsecopsx:provider",
+          "value": "Ollama"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\test\\server\\preconditionValidation.unit.test.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "164"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Validate local model provenance, exposed endpoints, and sensitive prompt handling."
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:confidence_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:detection_mode",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:evidence_type",
+          "value": "REGEX"
+        },
+        {
+          "name": "rsecopsx:completeness_score",
+          "value": "0.4"
+        },
+        {
+          "name": "rsecopsx:completeness_elements",
+          "value": "dependencies,deployment_environment,model_type,provider"
+        },
+        {
+          "name": "rsecopsx:missing_elements",
+          "value": "license,model_name,model_version,release_date"
+        },
+        {
+          "name": "rsecopsx:not_computable_from_source",
+          "value": "digital_signature,training_data_provenance"
+        }
+      ],
+      "description": "Ollama local LLM runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ]
+    }
+  ]
+}

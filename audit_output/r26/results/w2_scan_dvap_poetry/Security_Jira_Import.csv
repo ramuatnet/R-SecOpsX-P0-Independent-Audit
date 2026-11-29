@@ -1,0 +1,449 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/benchmarks.py:198,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/benchmarks.py:198
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/campaigns.py:142,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/campaigns.py:142
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/campaigns.py:203,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/campaigns.py:203
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/campaigns.py:222,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/campaigns.py:222
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,TAINT_SQL_INJECTION in backend/app/api/v1/campaigns.py:178,"Taint flow: route parameter campaign_id -> campaign_id -> db.execute
+
+Remediation: ['Use parameterized queries / prepared statements exclusively.', 'Apply an ORM with query parameter binding.', 'Validate and sanitize all user-supplied input server-side.', 'Implement a WAF rule to detect common SQL injection patterns.', 'Apply principle of least privilege on database accounts.']
+
+Location: backend/app/api/v1/campaigns.py:178
+
+CWE: CWE-89",Medium,rsecopsx TAINT_SQL_INJECTION CWE-89,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/findings.py:50,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/findings.py:50
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/findings.py:84,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/findings.py:84
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in backend/app/api/v1/research.py:53,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: backend/app/api/v1/research.py:53
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,PY_LOG_INJECTION in backend/app/main.py:63,"Enterprise static control matched: Python Logging of Untrusted Request Data.
+
+Remediation: ['Normalize CR/LF and control characters before logging.', 'Use structured logging and encode untrusted fields.', 'Avoid logging secrets or raw request payloads.']
+
+Location: backend/app/main.py:63
+
+CWE: CWE-117",Medium,rsecopsx PY_LOG_INJECTION CWE-117,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in labs/ai-banking-platform/app.py:76,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: labs/ai-banking-platform/app.py:76
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in labs/ai-banking-platform/app.py:89,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: labs/ai-banking-platform/app.py:89
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in labs/ai-banking-platform/app.py:115,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: labs/ai-banking-platform/app.py:115
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in labs/ai-banking-platform/app.py:141,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: labs/ai-banking-platform/app.py:141
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in labs/autonomous-agent/app.py:83,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: labs/autonomous-agent/app.py:83
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MD5_USAGE in labs/multi-tenant-saas/app.py:70,"MD5 is cryptographically broken.
+
+Remediation: ['Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.', 'For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.', 'Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.', 'Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths.']
+
+Location: labs/multi-tenant-saas/app.py:70
+
+CWE: CWE-327",Medium,rsecopsx MD5_USAGE CWE-327,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:74,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:74
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:80,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:80
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:102,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:102
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:104,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:104
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:107,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:107
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:112,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:112
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:141,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:141
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:154,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:154
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,TENANT_ISOLATION_MISSING in labs/multi-tenant-saas/app.py:180,"Enterprise static control matched: Tenant Isolation Failure Indicator.
+
+Remediation: ['Derive tenant context from authenticated identity, not request parameters.', 'Apply mandatory tenant filters in every repository/query.', 'Add cross-tenant negative tests.']
+
+Location: labs/multi-tenant-saas/app.py:180
+
+CWE: CWE-639",Low,rsecopsx TENANT_ISOLATION_MISSING CWE-639,,
+Bug,DOCKER_MISSING_HEALTHCHECK in frontend/Dockerfile:2,"Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/Dockerfile:2
+
+CWE: CWE-1059",Low,rsecopsx DOCKER_MISSING_HEALTHCHECK CWE-1059,,
+Bug,DOCKER_MISSING_USER in labs/agent-identity-trust/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: labs/agent-identity-trust/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,DOCKER_MISSING_USER in nginx/Dockerfile:1,"Dockerfile does not appear to define a non-root USER instruction.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: nginx/Dockerfile:1
+
+CWE: CWE-250",Medium,rsecopsx DOCKER_MISSING_USER CWE-250,,
+Bug,COMPOSE_DOCKER_SOCKET_MOUNT in docker-compose.override.yml:12,"The service mounts the host Docker socket (/var/run/docker.sock), which yields root-equivalent control of the host.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.override.yml:12
+
+CWE: CWE-250",High,rsecopsx COMPOSE_DOCKER_SOCKET_MOUNT CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.override.yml:4,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.override.yml:4
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.override.yml:15,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.override.yml:15
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:2,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:2
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:21,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:21
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:40,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:40
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_UNPINNED_IMAGE in docker-compose.yml:56,"The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:56
+
+CWE: CWE-1104",Low,rsecopsx COMPOSE_UNPINNED_IMAGE CWE-1104,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:55,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:55
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,COMPOSE_MISSING_USER in docker-compose.yml:115,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:115
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in backend/app/api/v1/benchmarks.py:81,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/api/v1/benchmarks.py:81
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,RAG_POISONING in backend/app/api/v1/labs.py:25,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/api/v1/labs.py:25
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in backend/app/api/v1/research.py:150,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/api/v1/research.py:150
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,RAG_POISONING in backend/app/data/labs/03_rag_poisoning.json:5,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/data/labs/03_rag_poisoning.json:5
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in backend/app/models/lab.py:24,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/models/lab.py:24
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in backend/app/models/session.py:15,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/models/session.py:15
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,RAG_POISONING in backend/app/services/report_service.py:61,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/services/report_service.py:61
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in backend/app/services/report_service.py:76,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/services/report_service.py:76
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in backend/app/services/report_service.py:79,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/services/report_service.py:79
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in frontend/src/app/(dashboard)/overview/page.tsx:71,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/app/(dashboard)/overview/page.tsx:71
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in frontend/src/app/(dashboard)/threat-models/page.tsx:15,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/app/(dashboard)/threat-models/page.tsx:15
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in frontend/src/components/labs/LabCard.tsx:22,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/components/labs/LabCard.tsx:22
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in frontend/src/lib/constants.ts:32,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/lib/constants.ts:32
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,RAG_POISONING in frontend/src/types/index.ts:6,"Untrusted content can enter the retrieval corpus and influence model output or downstream actions.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: frontend/src/types/index.ts:6
+
+CWE: CWE-20",Low,rsecopsx RAG_POISONING CWE-20,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in labs/memory-poisoning/app.py:72,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: labs/memory-poisoning/app.py:72
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in labs/multi-tenant-saas/app.py:106,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: labs/multi-tenant-saas/app.py:106
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,API_PASSWORD_RESET_ABUSE in backend/app/api/v1/instances.py:103,"Abuse-prone password_reset endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: backend/app/api/v1/instances.py:103
+
+CWE: CWE-770",Medium,rsecopsx API_PASSWORD_RESET_ABUSE CWE-770,,
+Bug,API_LOGIN_BRUTE_FORCE in backend/app/api/v1/research.py:43,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: backend/app/api/v1/research.py:43
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,
+Bug,API_LOGIN_BRUTE_FORCE in backend/app/api/v1/research.py:137,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: backend/app/api/v1/research.py:137
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,
+Bug,API_LOGIN_BRUTE_FORCE in backend/app/api/v1/research.py:239,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: backend/app/api/v1/research.py:239
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,
+Bug,API_PAYMENT_DUPLICATE_ACTION in labs/ai-banking-platform/app.py:114,"Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: labs/ai-banking-platform/app.py:114
+
+CWE: CWE-770",Medium,rsecopsx API_PAYMENT_DUPLICATE_ACTION CWE-770,,
+Bug,API_OTP_BRUTE_FORCE in labs/ai-supply-chain/app.py:159,"Abuse-prone otp endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: labs/ai-supply-chain/app.py:159
+
+CWE: CWE-770",Medium,rsecopsx API_OTP_BRUTE_FORCE CWE-770,,
+Bug,CLOUD_METADATA_TOKEN_USE in backend/app/data/labs/05_mcp_security.json:61,"Potential cloud metadata credential access detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: backend/app/data/labs/05_mcp_security.json:61
+
+CWE: CWE-918",Low,rsecopsx CLOUD_METADATA_TOKEN_USE CWE-918,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in docker-compose.yml:9,"Potential hardcoded secret fallback in configuration detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:9
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in docker-compose.yml:82,"Potential hardcoded secret fallback in configuration detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:82
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in docker-compose.yml:27,"Potential hardcoded database credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: docker-compose.yml:27
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,AWS_SECRET_KEY in labs/ai-developer-platform/app.py:28,"Potential aws secret access key detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: labs/ai-developer-platform/app.py:28
+
+CWE: CWE-798",Low,rsecopsx AWS_SECRET_KEY CWE-798,,
+Bug,SOURCE_HARDCODED_CREDENTIAL in labs/multi-tenant-saas/app.py:64,"Potential hardcoded credential in source code detected in source/configuration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: labs/multi-tenant-saas/app.py:64
+
+CWE: CWE-798",Low,rsecopsx SOURCE_HARDCODED_CREDENTIAL CWE-798,,

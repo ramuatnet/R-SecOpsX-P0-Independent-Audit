@@ -1,0 +1,90 @@
+{
+ "B5a": {
+  "nongraph_content": {
+   "graph_status": "NO_VERIFIED_EDGES",
+   "n_edges": 1,
+   "tallies": {
+    "verified": 0,
+    "ambiguous": 0,
+    "unresolved": 1,
+    "unsupported": 0,
+    "invalid": 0,
+    "duplicate_records_dropped": 0,
+    "invalid_records": 2
+   },
+   "limitations": [
+    "go mod graph lines are instance-to-instance resolved pairs: AMBIGUOUS structurally cannot arise; unparseable lines are counted invalid and versionless identities stay UNRESOLVED.",
+    "module paths are decoded from Go's escaped form (!x -> X) so one canonical identity holds; versions (including +incompatible and pseudo-versions) travel verbatim."
+   ]
+  },
+  "genuinely_empty_file": {
+   "graph_status": "NO_VERIFIED_EDGES",
+   "n_edges": 0,
+   "tallies": {
+    "verified": 0,
+    "ambiguous": 0,
+    "unresolved": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "duplicate_records_dropped": 0,
+    "invalid_records": 0
+   },
+   "limitations": [
+    "go mod graph lines are instance-to-instance resolved pairs: AMBIGUOUS structurally cannot arise; unparseable lines are counted invalid and versionless identities stay UNRESOLVED.",
+    "module paths are decoded from Go's escaped form (!x -> X) so one canonical identity holds; versions (including +incompatible and pseudo-versions) travel verbatim."
+   ]
+  },
+  "valid_graph_unresolved_only": {
+   "graph_status": "VERIFIED_EDGES_AVAILABLE",
+   "n_edges": 1,
+   "tallies": {
+    "verified": 1,
+    "ambiguous": 0,
+    "unresolved": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "duplicate_records_dropped": 0,
+    "invalid_records": 0
+   },
+   "limitations": [
+    "go mod graph lines are instance-to-instance resolved pairs: AMBIGUOUS structurally cannot arise; unparseable lines are counted invalid and versionless identities stay UNRESOLVED.",
+    "module paths are decoded from Go's escaped form (!x -> X) so one canonical identity holds; versions (including +incompatible and pseudo-versions) travel verbatim."
+   ]
+  },
+  "valid_graph_with_edges": {
+   "graph_status": "VERIFIED_EDGES_AVAILABLE",
+   "n_edges": 2,
+   "tallies": {
+    "verified": 2,
+    "ambiguous": 0,
+    "unresolved": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "duplicate_records_dropped": 0,
+    "invalid_records": 0
+   },
+   "limitations": [
+    "go mod graph lines are instance-to-instance resolved pairs: AMBIGUOUS structurally cannot arise; unparseable lines are counted invalid and versionless identities stay UNRESOLVED.",
+    "module paths are decoded from Go's escaped form (!x -> X) so one canonical identity holds; versions (including +incompatible and pseudo-versions) travel verbatim."
+   ]
+  }
+ },
+ "B5b": {
+  "graph_status": "VERIFIED_EDGES_AVAILABLE",
+  "edge_qualifiers": {
+   "source_kind": "registry",
+   "source": "registry+https://github.com/rust-lang/crates.io-index"
+  },
+  "has_parent_source_kind": true,
+  "has_child_source_kind": false,
+  "has_child_source": false
+ },
+ "B5c": {
+  "graph_status": "NO_VERIFIED_EDGES",
+  "ambiguous_candidates": [
+   "d@1.0.0",
+   "d@1.0.0"
+  ],
+  "candidates_have_duplicates": true
+ }
+}

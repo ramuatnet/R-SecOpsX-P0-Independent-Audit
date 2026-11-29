@@ -1,0 +1,473 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:399fac55-80f8-4e34-b7ff-361d245e4e39",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T02:04:38Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "crAPI",
+      "bom-ref": "rsecopsx:application:crAPI"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:1:MD5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Weak Hashing"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\gateway-service\\main.go"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "102"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Replace MD5 with SHA-256 or stronger approved hashing."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "hashing"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "c GetOwners(w http.ResponseWriter, r *http.Request) {\n\tuser, pass, ok := r.BasicAuth()\n\tif !ok {\n\t\thttp.Error(w, \"Bad Request. Invalid Auth.\", 400)\n\t\treturn\n\t}\n\tif !checkCreds(user, pass) {\n\t\thttp.Error(w, \"Unauthorized.\", 401)\n\t\treturn\n\t}\n\tvin := r.URL.Query().Get(\"vin\")\n\tif vin == \"\" {\n\t\thttp.Error(w, \"vin param is required\", http.StatusBadRequest)\n\t\treturn\n\t}\n\th := fnv.New32a()\n\th.Write([]byte(vin))\n\tseed := int64(h.Sum32())\n\tsrc := rand.NewSource(seed)\n\tfake := faker.NewWithSeed(src)\n\tfmt.Pr"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\gateway-service\\main.go",
+            "line": 102,
+            "additionalContext": "c GetOwners(w http.ResponseWriter, r *http.Request) {\n\tuser, pass, ok := r.BasicAuth()\n\tif !ok {\n\t\thttp.Error(w, \"Bad Request. Invalid Auth.\", 400)\n\t\treturn\n\t}\n\tif !checkCreds(user, pass) {\n\t\thttp.Error(w, \"Unauthorized.\", 401)\n\t\treturn\n\t}\n\tvin := r.URL.Query().Get(\"vin\")\n\tif vin == \"\" {\n\t\thttp.Error(w, \"vin param is required\", http.StatusBadRequest)\n\t\treturn\n\t}\n\th := fnv.New32a()\n\th.Write([]byte(vin))\n\tseed := int64(h.Sum32())\n\tsrc := rand.NewSource(seed)\n\tfake := faker.NewWithSeed(src)\n\tfmt.Pr"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:2:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "26"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "/*\n * Licensed under the Apache License, Version 2.0 (the “License”);\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *         http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an “AS IS” BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific languag"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java",
+            "line": 26,
+            "additionalContext": "/*\n * Licensed under the Apache License, Version 2.0 (the “License”);\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *         http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an “AS IS” BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific languag"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:3:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "71"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "tory;\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\n@Slf4j\npublic class VehicleOwnershipServiceImpl implements VehicleOwnershipService {\n\n  @Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autow"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java",
+            "line": 71,
+            "additionalContext": "tory;\nimport org.springframework.stereotype.Service;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\n@Slf4j\npublic class VehicleOwnershipServiceImpl implements VehicleOwnershipService {\n\n  @Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autow"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:4:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "72"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "e;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\n@Slf4j\npublic class VehicleOwnershipServiceImpl implements VehicleOwnershipService {\n\n  @Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${a"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java",
+            "line": 72,
+            "additionalContext": "e;\nimport org.springframework.web.client.RestTemplate;\n\n@Service\n@Slf4j\npublic class VehicleOwnershipServiceImpl implements VehicleOwnershipService {\n\n  @Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${a"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:5:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "74"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "@Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${api.gateway.url}\")\n  private String apiGatewayURL;\n\n  @Value(\"${api.gateway.username}\")\n  private String apiGatewayUsername;\n\n  @Value(\"${api.gateway.pass"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java",
+            "line": 74,
+            "additionalContext": "@Autowired VehicleModelRepository vehicleModelRepository;\n\n  @Autowired VehicleLocationRepository vehicleLocationRepository;\n\n  @Autowired VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${api.gateway.url}\")\n  private String apiGatewayURL;\n\n  @Value(\"${api.gateway.username}\")\n  private String apiGatewayUsername;\n\n  @Value(\"${api.gateway.pass"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:6:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "76"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "red VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${api.gateway.url}\")\n  private String apiGatewayURL;\n\n  @Value(\"${api.gateway.username}\")\n  private String apiGatewayUsername;\n\n  @Value(\"${api.gateway.password}\")\n  private String apiGatewayPassword;\n\n  public RestTemplate restTemplate()\n      throws KeyStoreException, NoSuchAlgorithmExcep"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\identity\\src\\main\\java\\com\\crapi\\service\\Impl\\VehicleOwnershipServiceImpl.java",
+            "line": 76,
+            "additionalContext": "red VehicleDetailsRepository vehicleDetailsRepository;\n\n  @Autowired UserDetailsRepository userDetailsRepository;\n\n  @Autowired UserService userService;\n\n  @Autowired SMTPMailServer smtpMailServer;\n\n  @Value(\"${api.gateway.url}\")\n  private String apiGatewayURL;\n\n  @Value(\"${api.gateway.username}\")\n  private String apiGatewayUsername;\n\n  @Value(\"${api.gateway.password}\")\n  private String apiGatewayPassword;\n\n  public RestTemplate restTemplate()\n      throws KeyStoreException, NoSuchAlgorithmExcep"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:7:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\core\\management\\commands\\seed_database.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "220"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "s e:\n            print(sys.exc_info()[0])\n            logger.error(\"Failed to create report: \" + str(e))\n\n\ndef create_orders():\n    import uuid\n    from crapi.user.models import User, UserDetails\n    from crapi.shop.models import Product\n    from crapi.shop.models import Order\n\n    if Order.objects.all().count() >= 1:\n        return\n    users = User.objects.all().order_by(\"id\")\n    users_seed = users[:5]\n    for user in users_seed:\n        product = Product.objects.filter(name=\"Seat\").first()\n  "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\core\\management\\commands\\seed_database.py",
+            "line": 220,
+            "additionalContext": "s e:\n            print(sys.exc_info()[0])\n            logger.error(\"Failed to create report: \" + str(e))\n\n\ndef create_orders():\n    import uuid\n    from crapi.user.models import User, UserDetails\n    from crapi.shop.models import Product\n    from crapi.shop.models import Order\n\n    if Order.objects.all().count() >= 1:\n        return\n    users = User.objects.all().order_by(\"id\")\n    users_seed = users[:5]\n    for user in users_seed:\n        product = Product.objects.filter(name=\"Seat\").first()\n  "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:8:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\crapi\\shop\\views.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "141"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "order = Order.objects.get(id=order_id)\n        order_serializer = OrderSerializer(order)\n        user = order.user\n        # email user.email, number user.number\n        payment = {}\n        try:\n            user_dict = UserSerializer(user).data\n            user_details = UserDetails.objects.get(user=user)\n            user_dict[\"name\"] = user_details.name\n            gateway_endpoint = settings.API_GATEWAY_URL + \"/v1/payment\"\n            gateway_credential = basic_auth(\n                settings."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\crapi\\shop\\views.py",
+            "line": 141,
+            "additionalContext": "order = Order.objects.get(id=order_id)\n        order_serializer = OrderSerializer(order)\n        user = order.user\n        # email user.email, number user.number\n        payment = {}\n        try:\n            user_dict = UserSerializer(user).data\n            user_details = UserDetails.objects.get(user=user)\n            user_dict[\"name\"] = user_details.name\n            gateway_endpoint = settings.API_GATEWAY_URL + \"/v1/payment\"\n            gateway_credential = basic_auth(\n                settings."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:9:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\utils\\jwt.py"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "53"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "port User\nimport urllib3\nimport logging\n\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\nlogger = logging.getLogger()\n\n\ndef jwt_auth_required(func):\n    \"\"\"\n    decorator for authorizing http requests\n    :param func: view function of the api\n    :return: a new view function which\n        calls the actual view function if authorized\n        returns error message if not authorized\n    \"\"\"\n\n    @wraps(func)\n    def new_func(*args, **kwargs):\n        try:\n            request = "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\crAPI\\services\\workshop\\utils\\jwt.py",
+            "line": 53,
+            "additionalContext": "port User\nimport urllib3\nimport logging\n\nurllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n\nlogger = logging.getLogger()\n\n\ndef jwt_auth_required(func):\n    \"\"\"\n    decorator for authorizing http requests\n    :param func: view function of the api\n    :return: a new view function which\n        calls the actual view function if authorized\n        returns error message if not authorized\n    \"\"\"\n\n    @wraps(func)\n    def new_func(*args, **kwargs):\n        try:\n            request = "
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "rsecopsx:application:crAPI",
+      "dependsOn": [
+        "rsecopsx:cbom:1:MD5",
+        "rsecopsx:cbom:2:TLS / SSL",
+        "rsecopsx:cbom:3:TLS / SSL",
+        "rsecopsx:cbom:4:TLS / SSL",
+        "rsecopsx:cbom:5:TLS / SSL",
+        "rsecopsx:cbom:6:TLS / SSL",
+        "rsecopsx:cbom:7:TLS / SSL",
+        "rsecopsx:cbom:8:TLS / SSL",
+        "rsecopsx:cbom:9:TLS / SSL"
+      ]
+    }
+  ]
+}

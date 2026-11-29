@@ -1,0 +1,15 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,NPM_SUPPLY_CHAIN_SCRIPT in NodeGoat-master/package.json:7,"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.
+
+Remediation: ['Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.', 'Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.', 'Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.', 'Review package provenance and regenerate the SBOM after dependency changes.']
+
+Location: NodeGoat-master/package.json:7
+
+CWE: CWE-829",Medium,rsecopsx NPM_SUPPLY_CHAIN_SCRIPT CWE-829,,
+Bug,NPM_SUPPLY_CHAIN_SCRIPT in package.json:7,"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.
+
+Remediation: ['Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.', 'Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.', 'Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.', 'Review package provenance and regenerate the SBOM after dependency changes.']
+
+Location: package.json:7
+
+CWE: CWE-829",Medium,rsecopsx NPM_SUPPLY_CHAIN_SCRIPT CWE-829,,

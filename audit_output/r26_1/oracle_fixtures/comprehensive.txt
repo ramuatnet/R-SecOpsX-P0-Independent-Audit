@@ -1,0 +1,15 @@
+> Task :app:dependencies
+
+runtimeClasspath
++--- org.gradle.test:gd-a:1.0.0
+|    \--- org.gradle.test:gd-c:3.0.0 (n)
+|         \--- org.gradle.test:gd-d:4.0.0
++--- org.gradle.test:gd-conf:1.5.0
+|    \--- org.gradle.test:gd-selected:2.0.0 -> 3.0.0
+|    \--- org.gradle.test:gd-lost:1.0 ->
+\--- org.gradle.test:gd-b:2.0.0
+|    \--- org.gradle.test:gd-constrained:2.0.0 (c)
+|    \--- org.gradle.test:gd-elided:6.0.0
+testClasspath
++--- org.gradle.test:gd-a:1.0.0
+|    \--- org.gradle.test:gd-d:4.0.0

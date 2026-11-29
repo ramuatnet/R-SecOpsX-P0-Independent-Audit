@@ -1,0 +1,38 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________ test_wrong_schema_id_is_rejected_by_loader __________________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-290/test_wrong_schema_id_is_reject0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000275E6634E90>
+
+    def test_wrong_schema_id_is_rejected_by_loader(tmp_path, monkeypatch):
+        """F-CDX16-R3: the production loader must reject a schema whose $id is
+        not the pinned identity -- explicit ``schema identity failure``, no
+        fallback, no silent acceptance or substitution.  The tampered copy's
+        manifest hash is updated so the SHA-256 gate passes and the $id check
+        is the rejecting authority.  Fails if the loader accepts the
+        incorrect $id."""
+        import hashlib
+        import shutil
+        target = tmp_path / "1.6"
+        shutil.copytree(VENDORED, target)
+        schema_path = target / "schema.json"
+        raw = schema_path.read_bytes()
+        tampered = raw.replace(
+            b"http://cyclonedx.org/schema/bom-1.6.schema.json",
+            b"http://evil.example/schema/bom-1.6.json", 1)
+        assert tampered != raw, "expected $id not found in schema"
+        schema_path.write_bytes(tampered)
+        mpath = target / "MANIFEST.json"
+        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+        manifest["files"]["schema.json"]["sha256"] = \
+            hashlib.sha256(tampered).hexdigest()
+        mpath.write_text(json.dumps(manifest), encoding="utf-8")
+>       with pytest.raises(RuntimeError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests\test_cyclonedx16_offline_schema.py:373: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_cyclonedx16_offline_schema.py::test_wrong_schema_id_is_rejected_by_loader
+1 failed in 0.37s

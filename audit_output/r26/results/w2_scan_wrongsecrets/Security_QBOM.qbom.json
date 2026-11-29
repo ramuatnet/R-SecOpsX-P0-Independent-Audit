@@ -1,0 +1,4305 @@
+{
+  "bom_type": "QBOM",
+  "bom_type_expansion": "Quantum Bill of Materials",
+  "specification": {
+    "document": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM",
+    "version": "v2.0",
+    "date": "2025-07-09",
+    "table": "Table 8: Minimum Elements of QBOM & CBOM",
+    "minimum_elements": 11,
+    "pdf_sha256": "28AA48F329114D665F8E4F8C4D2F33BAF4981E29168A318E6E719C11A5FF5151",
+    "pdf_pages": 66,
+    "source_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
+    "license": "Government of India, Ministry of Electronics and Information Technology. Not a licence grant; cited by reference.",
+    "dataset_label": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 (Table 8)"
+  },
+  "definition": "CERT-In v2.0 Chapter 8.1, quoted from the pinned primary source: 'A Quantum Bill of Materials (QBOM) and a Cryptographic Bill of Materials (CBOM) are structured inventories that provide comprehensive visibility into an organization's cryptographic and quantum-related components. The QBOM focuses on components related to quantum computing and quantum-safe cryptography. It includes quantum algorithms, security frameworks, and related technologies, enabling organizations to maintain integrity, compliance, and resilience as they adopt post-quantum cryptographic (PQC) solutions.'",
+  "scope": "This QBOM is produced by a static source-code analyser. It covers the Table 8 elements that a source inventory can state and marks the rest as NOT_OBSERVABLE_FROM_SOURCE with a reason. Elements describing a physical quantum device -- model, vendor, communication protocol, hardware, energy -- cannot be observed from source and are emitted as null by design, not by omission. A consumer should treat this as PARTIAL coverage of Table 8 and complete it from a device or procurement inventory.",
+  "status": "CERT-In v2.0 Table 8 implementation, partial by construction: 5 of 11 minimum elements are observable from source and 6 describe physical quantum hardware that source analysis cannot see.",
+  "quantum_components_detected": false,
+  "quantum_components": [],
+  "post_quantum_references": [
+    {
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+    }
+  ],
+  "element_coverage": {
+    "minimum_elements": 11,
+    "observable_from_source": 5,
+    "not_observable_from_source": 6,
+    "observable_elements": [
+      "attestations",
+      "cryptographic_asset",
+      "license_information",
+      "software_dependencies",
+      "vulnerabilities_information"
+    ],
+    "not_observable_elements": [
+      "communication_protocol",
+      "environmental_impact",
+      "hardware",
+      "model_name",
+      "vendor_origin",
+      "version"
+    ],
+    "note": "Coverage is a property of the analyser, not of the scanned system. It does not improve when the codebase has more quantum code."
+  },
+  "minimum_elements": {
+    "model_name": {
+      "element": "Model Name",
+      "table": "Table 8",
+      "description": "Provides a unique identifier for the quantum device or system, ensuring easy reference and distinction.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Identifies a physical quantum device or system. A source scan observes code, not installed hardware, so no model name can be asserted.",
+      "value": null
+    },
+    "version": {
+      "element": "Version",
+      "table": "Table 8",
+      "description": "Tracks version numbers and updates, including new features, security patches, and system enhancements.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "The version of a quantum DEVICE. Component versions are recorded under software_dependencies, which is a different element and must not be conflated with the device version.",
+      "value": null
+    },
+    "vendor_origin": {
+      "element": "Vendor & Origin Information",
+      "table": "Table 8",
+      "description": "Records the manufacturer and origin of the quantum device, ensuring clarity in vendor communication, support, and maintenance.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Manufacturer and origin of physical quantum hardware, obtainable only from a device inventory or procurement record.",
+      "value": null
+    },
+    "license_information": {
+      "element": "License Information",
+      "table": "Table 8",
+      "description": "Documents the licensing terms and conditions for the quantum device, ensuring compliance with legal, regulatory, and contractual obligations.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Populated from the licences already resolved for inventoried software components. This covers the SOFTWARE side of the element; a hardware licence would need the device record.",
+      "value": [
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BlueOak-1.0.0",
+        "CC-BY-4.0",
+        "ISC",
+        "MIT",
+        "Python-2.0",
+        "UNKNOWN"
+      ]
+    },
+    "cryptographic_asset": {
+      "element": "Cryptographic Asset",
+      "table": "Table 8 -> Table 9",
+      "description": "For a cryptographic asset, the minimum elements are those of Table 9, depending on the cryptographic asset type.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Cross-referenced from the Cryptographic Bill of Materials this tool already emits. The per-asset fields of Table 9 live there, not here, so this element points at that artifact rather than duplicating it.",
+      "value": {
+        "total_assets_in_cbom": 15,
+        "total_usage_sites": 14,
+        "distinct_assets": 2,
+        "assets_listed": 2,
+        "assets_truncated": 0,
+        "aggregation_note": "14 CBOM usage sites resolve to 2 distinct cryptographic assets. Each asset carries its occurrence_count.",
+        "classification_coverage": {
+          "classified": 2,
+          "unclassified": 0,
+          "note": "all 2 assets were classified"
+        },
+        "by_quantum_status": {
+          "QUANTUM_IMPACT_ASSESSED": 1,
+          "QUANTUM_VULNERABLE": 1
+        },
+        "migration_queue": [
+          {
+            "qbom_id": "QBOM-980a830c7f280ae4",
+            "algorithm": "RSA",
+            "key_size": null,
+            "application": null,
+            "migration_priority": "MEDIUM",
+            "algorithm_provenance": "EXPLICIT",
+            "classification_note": null
+          }
+        ],
+        "assets": [
+          {
+            "qbom_id": "QBOM-980a830c7f280ae4",
+            "algorithm": "RSA",
+            "normalized_algorithm": "rsa",
+            "algorithm_provenance": "EXPLICIT",
+            "key_size": null,
+            "library": null,
+            "occurrence_count": 1,
+            "quantum_status": "QUANTUM_VULNERABLE",
+            "quantum_risk": "HIGH",
+            "migration_priority": "MEDIUM",
+            "classification_note": null,
+            "confidence": 1.0
+          },
+          {
+            "qbom_id": "QBOM-7c347d3c02eeea0a",
+            "algorithm": "AES",
+            "normalized_algorithm": "aes",
+            "algorithm_provenance": "EXPLICIT",
+            "key_size": null,
+            "library": null,
+            "occurrence_count": 13,
+            "quantum_status": "QUANTUM_IMPACT_ASSESSED",
+            "quantum_risk": "LOW",
+            "migration_priority": "NONE",
+            "classification_note": "Grover's algorithm halves the effective key length. The primitive is not broken, but no key size was recorded, so the residual margin cannot be quantified.",
+            "confidence": 1.0
+          }
+        ],
+        "table_9_fields": "Per-asset CERT-In Table 9 minimum elements remain in the CBOM artifact; this element is the quantum-facing view.",
+        "source": "Classified from this scan's own CBOM by scanner/crypto_quantum_analyzer. No external database consulted."
+      }
+    },
+    "communication_protocol": {
+      "element": "Communication Protocol",
+      "table": "Table 8",
+      "description": "Specifies the communication protocols used by the quantum device, ensuring seamless integration and compatibility with other systems.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Wire protocols between a quantum device and control infrastructure. Not present in source code.",
+      "value": null
+    },
+    "hardware": {
+      "element": "Hardware",
+      "table": "Table 8",
+      "description": "Describes the hardware components that make up the quantum device, including the processor, simulators, networking components, and sensors required for quantum operations.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Processor, simulator, networking and sensor inventory of a physical device. Explicitly a Hardware Bill of Materials subject, which is tracked separately as NOT_IMPLEMENTED.",
+      "value": null
+    },
+    "software_dependencies": {
+      "element": "Software Dependencies",
+      "table": "Table 8",
+      "description": "Describes the software elements interacting with the quantum hardware, including libraries, APIs, SDKs, and firmware updates.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the SBOM already produced for this scan.",
+      "value": [
+        {
+          "name": "@babel/eslint-parser",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/preset-env",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@commitlint/config-conventional",
+          "version": "20.5.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@commitlint/config-conventional",
+          "version": "19.8.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/eslintrc",
+          "version": "3.3.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/eslintrc",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "com.azure.spring:spring-cloud-azure-dependencies",
+          "version": "7.4.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.azure.spring:spring-cloud-azure-starter-keyvault-secrets",
+          "version": "7.4.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.azure:azure-core-http-jdk-httpclient",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.github.spotbugs:spotbugs",
+          "version": "4.10.4",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.github.spotbugs:spotbugs-annotations",
+          "version": "4.10.4",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.google.cloud:google-cloud-secretmanager",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.google.cloud:libraries-bom",
+          "version": "26.87.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.puppycrawl.tools:checkstyle",
+          "version": "13.11.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "com.tngtech.archunit:archunit-junit5",
+          "version": "1.5.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "cypress",
+          "version": "15.17.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cypress-multi-reporters",
+          "version": "1.6.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eslint",
+          "version": "9.39.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint",
+          "version": "9.31.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-chai-friendly",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-chai-friendly",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-cypress",
+          "version": "5.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-cypress",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-mocha",
+          "version": "11.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-plugin-mocha",
+          "version": "10.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "github.com/agext/levenshtein",
+          "version": "v1.2.3",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/apparentlymart/go-textseg/v15",
+          "version": "v15.0.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/apparentlymart/go-textseg/v17",
+          "version": "v17.0.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/bgentry/go-netrc",
+          "version": "v0.0.0-20140422174119-9fd32a8b3d3d",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/davecgh/go-spew",
+          "version": "v1.1.2-0.20180830191138-d8f796af33cc",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/gruntwork-io/terratest",
+          "version": "v0.56.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/gruntwork-io/terratest",
+          "version": "v0.51.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/hashicorp/errwrap",
+          "version": "v1.1.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-cleanhttp",
+          "version": "v0.5.2",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-getter/v2",
+          "version": "v2.2.3",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-multierror",
+          "version": "v1.1.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-safetemp",
+          "version": "v1.0.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-version",
+          "version": "v1.9.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/go-version",
+          "version": "v1.7.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/hashicorp/go-version",
+          "version": "v1.8.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/hashicorp/hcl/v2",
+          "version": "v2.24.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/terraform-json",
+          "version": "v0.28.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/hashicorp/terraform-json",
+          "version": "v0.27.2",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/jinzhu/copier",
+          "version": "v0.4.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/klauspost/compress",
+          "version": "v1.19.2",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/klauspost/compress",
+          "version": "v1.18.6",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/klauspost/compress",
+          "version": "v1.18.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/klauspost/compress",
+          "version": "v1.18.4",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/kr/pretty",
+          "version": "v0.3.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/mattn/go-zglob",
+          "version": "v0.0.6",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/mitchellh/go-homedir",
+          "version": "v1.1.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/mitchellh/go-testing-interface",
+          "version": "v1.14.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/mitchellh/go-wordwrap",
+          "version": "v1.0.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/pmezard/go-difflib",
+          "version": "v1.0.1-0.20181226105442-5d4384ee4fb2",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/rogpeppe/go-internal",
+          "version": "v1.16.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/rogpeppe/go-internal",
+          "version": "v1.14.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/stretchr/testify",
+          "version": "v1.11.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/tmccombs/hcl2json",
+          "version": "v0.6.9",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/tmccombs/hcl2json",
+          "version": "v0.6.8",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/ulikunitz/xz",
+          "version": "v0.5.16",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/ulikunitz/xz",
+          "version": "v0.5.15",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/zclconf/go-cty",
+          "version": "v1.19.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "github.com/zclconf/go-cty",
+          "version": "v1.18.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/zclconf/go-cty",
+          "version": "v1.17.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "github.com/zclconf/go-cty",
+          "version": "v1.18.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "globals",
+          "version": "14.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "16.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "15.15.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "17.12.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "13.24.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "golang.org/x/crypto",
+          "version": "v0.55.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/crypto",
+          "version": "v0.52.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/crypto",
+          "version": "v0.45.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/crypto",
+          "version": "v0.48.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/crypto",
+          "version": "v0.51.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/mod",
+          "version": "v0.40.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/mod",
+          "version": "v0.36.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/mod",
+          "version": "v0.29.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/mod",
+          "version": "v0.33.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/net",
+          "version": "v0.58.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.mod"
+        },
+        {
+          "name": "golang.org/x/net",
+          "version": "v0.47.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sync",
+          "version": "v0.22.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/sync",
+          "version": "v0.20.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sync",
+          "version": "v0.18.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sync",
+          "version": "v0.19.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sys",
+          "version": "v0.47.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/sys",
+          "version": "v0.45.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sys",
+          "version": "v0.38.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sys",
+          "version": "v0.41.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/sys",
+          "version": "v0.44.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/text",
+          "version": "v0.41.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/text",
+          "version": "v0.37.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/text",
+          "version": "v0.31.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/text",
+          "version": "v0.34.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/tools",
+          "version": "v0.49.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "golang.org/x/tools",
+          "version": "v0.45.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/tools",
+          "version": "v0.38.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "golang.org/x/tools",
+          "version": "v0.42.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "gopkg.in/check.v1",
+          "version": "v1.0.0-20201130134442-10cb98267c6c",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "gopkg.in/yaml.v3",
+          "version": "v3.0.1",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.mod"
+        },
+        {
+          "name": "io.gatling.highcharts:gatling-charts-highcharts",
+          "version": "3.15.1",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "io.github.wimdeblauwe:testcontainers-cypress",
+          "version": "1.10.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "javascript-obfuscator",
+          "version": "4.2.2",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "minimatch",
+          "version": "10.2.6",
+          "ecosystem": "npm",
+          "license": "BlueOak-1.0.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "minimatch",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "minimatch",
+          "version": "3.1.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "minimatch",
+          "version": "5.1.9",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "mocha",
+          "version": "10.8.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "mochawesome",
+          "version": "7.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "mochawesome",
+          "version": "8.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\e2e\\package-lock.json"
+        },
+        {
+          "name": "mochawesome-report-generator",
+          "version": "6.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "mochawesome-report-generator",
+          "version": "6.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\e2e\\package-lock.json"
+        },
+        {
+          "name": "nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect",
+          "version": "3.4.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.asciidoctor:asciidoctorj",
+          "version": "3.0.1",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.asciidoctor:asciidoctorj-api",
+          "version": "3.0.1",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.cyclonedx:cyclonedx-core-java",
+          "version": "12.2.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.jruby:jruby",
+          "version": "10.1.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.jruby:jruby-base",
+          "version": "10.1.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.jruby:jruby-complete",
+          "version": "10.1.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.jruby:jruby-stdlib",
+          "version": "10.1.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.linguafranca.pwdb:KeePassJava2",
+          "version": "2.2.4",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.owasp:dependency-check-maven",
+          "version": "12.2.2",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.projectlombok:lombok",
+          "version": "1.18.48",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+          "version": "3.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-actuator",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-test",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-thymeleaf",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-web",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-webmvc-test",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.cloud:spring-cloud-dependencies",
+          "version": "2025.1.3",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.cloud:spring-cloud-starter-vault-config",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.cloud:spring-cloud-vault-config",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.security:spring-security-config",
+          "version": "7.0.6",
+          "ecosystem": "Maven",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.security:spring-security-test",
+          "version": "7.0.6",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.security:spring-security-web",
+          "version": "7.0.6",
+          "ecosystem": "Maven",
+          "license": "Apache-2.0",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.springframework.vault:spring-vault-core",
+          "version": "4.1.0",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.testcontainers:junit-jupiter",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.testcontainers:testcontainers",
+          "version": "1.21.4",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.testcontainers:testcontainers-bom",
+          "version": "1.21.4",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.testcontainers:vault",
+          "version": "unknown",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.thymeleaf.extras:thymeleaf-extras-springsecurity6",
+          "version": "3.1.5.RELEASE",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.webjars.npm:github-buttons",
+          "version": "2.14.1",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.webjars:bootstrap",
+          "version": "5.3.8",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.webjars:datatables",
+          "version": "2.3.8",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "org.webjars:jquery",
+          "version": "3.7.1",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "software.amazon.awssdk:ssm",
+          "version": "2.54.11",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "software.amazon.awssdk:sts",
+          "version": "2.54.11",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "test",
+          "version": "3.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "uk.org.webcompere:system-stubs-jupiter",
+          "version": "2.1.8",
+          "ecosystem": "Maven",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\pom.xml"
+        },
+        {
+          "name": "@babel/code-frame",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/compat-data",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/core",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/generator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-annotate-as-pure",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-compilation-targets",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-create-class-features-plugin",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-create-regexp-features-plugin",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-define-polyfill-provider",
+          "version": "0.6.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-globals",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-member-expression-to-functions",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-module-imports",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-module-transforms",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-optimise-call-expression",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-plugin-utils",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-remap-async-to-generator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-replace-supers",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-skip-transparent-expression-wrappers",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-string-parser",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-validator-identifier",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-validator-option",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helper-wrap-function",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/helpers",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/parser",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-firefox-class-in-computed-class-key",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-safari-class-field-initializer-scope",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-safari-rest-destructuring-rhs-array",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-proposal-private-property-in-object",
+          "version": "7.21.0-placeholder-for-preset-env.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-syntax-import-assertions",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-syntax-import-attributes",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-syntax-unicode-sets-regex",
+          "version": "7.18.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-arrow-functions",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-async-generator-functions",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-async-to-generator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-block-scoped-functions",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-block-scoping",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-class-properties",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-class-static-block",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-classes",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-computed-properties",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-destructuring",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-dotall-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-duplicate-keys",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-duplicate-named-capturing-groups-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-dynamic-import",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-explicit-resource-management",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-exponentiation-operator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-export-namespace-from",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-for-of",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-function-name",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-json-strings",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-literals",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-logical-assignment-operators",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-member-expression-literals",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-modules-amd",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-modules-commonjs",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-modules-systemjs",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-modules-umd",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-named-capturing-groups-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-new-target",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-nullish-coalescing-operator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-numeric-separator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-object-rest-spread",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-object-super",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-optional-catch-binding",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-optional-chaining",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-parameters",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-private-methods",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-private-property-in-object",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-property-literals",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-regenerator",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-regexp-modifiers",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-reserved-words",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-shorthand-properties",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-spread",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-sticky-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-template-literals",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-typeof-symbol",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-unicode-escapes",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-unicode-property-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-unicode-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/plugin-transform-unicode-sets-regex",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/preset-modules",
+          "version": "0.1.6-no-external-plugins",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/template",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/traverse",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@babel/types",
+          "version": "7.29.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@commitlint/types",
+          "version": "20.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@commitlint/types",
+          "version": "19.8.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@cypress/request",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@cypress/xvfb",
+          "version": "1.2.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint-community/eslint-utils",
+          "version": "4.9.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint-community/eslint-utils",
+          "version": "4.7.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint-community/regexpp",
+          "version": "4.12.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-array",
+          "version": "0.21.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-array",
+          "version": "0.21.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-helpers",
+          "version": "0.4.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/config-helpers",
+          "version": "0.3.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.17.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/core",
+          "version": "0.15.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/js",
+          "version": "9.39.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/js",
+          "version": "9.31.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/object-schema",
+          "version": "2.1.7",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/object-schema",
+          "version": "2.1.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@eslint/plugin-kit",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@eslint/plugin-kit",
+          "version": "0.3.4",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/core",
+          "version": "0.19.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/core",
+          "version": "0.19.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/node",
+          "version": "0.16.8",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/node",
+          "version": "0.16.6",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@humanfs/types",
+          "version": "0.15.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/module-importer",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.4.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@humanwhocodes/retry",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@inversifyjs/common",
+          "version": "1.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@inversifyjs/core",
+          "version": "1.3.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@inversifyjs/reflect-metadata-utils",
+          "version": "0.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@javascript-obfuscator/escodegen",
+          "version": "2.3.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@javascript-obfuscator/estraverse",
+          "version": "5.4.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@jridgewell/gen-mapping",
+          "version": "0.3.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@jridgewell/remapping",
+          "version": "2.3.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@jridgewell/resolve-uri",
+          "version": "3.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@jridgewell/sourcemap-codec",
+          "version": "1.5.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@jridgewell/trace-mapping",
+          "version": "0.3.29",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@nicolo-ribaudo/eslint-scope-5-internals",
+          "version": "5.1.1-v1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@simple-libs/stream-utils",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@types/conventional-commits-parser",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@types/estree",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@types/json-schema",
+          "version": "7.0.15",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "@types/minimatch",
+          "version": "3.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "@types/node",
+          "version": "24.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@types/sinonjs__fake-timers",
+          "version": "8.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@types/sizzle",
+          "version": "2.3.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@types/tmp",
+          "version": "0.2.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "@types/validator",
+          "version": "13.15.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "abort-controller",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "acorn",
+          "version": "8.15.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "acorn-jsx",
+          "version": "5.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "ajv",
+          "version": "8.17.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "ajv",
+          "version": "6.14.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "ajv",
+          "version": "6.12.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ajv-formats",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "ansi-colors",
+          "version": "4.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ansi-escapes",
+          "version": "7.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ansi-regex",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ansi-regex",
+          "version": "6.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "6.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "anymatch",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "arch",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "argparse",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "Python-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "array-buffer-byte-length",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "array-differ",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "array-ify",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "array-union",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "arraybuffer.prototype.slice",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "arrify",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "asn1",
+          "version": "0.2.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "assert",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "assert-plus",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "async-function",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "asynckit",
+          "version": "0.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "at-least-node",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "atomically",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "available-typed-arrays",
+          "version": "1.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "aws-sign2",
+          "version": "0.7.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "aws4",
+          "version": "1.13.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "babel-plugin-polyfill-corejs2",
+          "version": "0.4.15",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "babel-plugin-polyfill-corejs3",
+          "version": "0.14.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "babel-plugin-polyfill-regenerator",
+          "version": "0.6.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "balanced-match",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "balanced-match",
+          "version": "4.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "base64-js",
+          "version": "1.5.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "baseline-browser-mapping",
+          "version": "2.11.20",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "bcrypt-pbkdf",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "binary-extensions",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "blob-util",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "bluebird",
+          "version": "3.7.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.18",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "5.0.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "2.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "braces",
+          "version": "3.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "browser-stdout",
+          "version": "1.3.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "browserslist",
+          "version": "4.28.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "buffer",
+          "version": "5.7.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "buffer",
+          "version": "6.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "buffer-from",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "cachedir",
+          "version": "2.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "call-bind",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "call-bind-apply-helpers",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "call-bound",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "callsites",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "camelcase",
+          "version": "6.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "caniuse-lite",
+          "version": "1.0.30001810",
+          "ecosystem": "npm",
+          "license": "CC-BY-4.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "caseless",
+          "version": "0.12.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "4.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "5.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "chance",
+          "version": "1.1.13",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "char-regex",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "charenc",
+          "version": "0.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "chokidar",
+          "version": "3.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ci-info",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "class-validator",
+          "version": "0.14.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "cli-cursor",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cli-table3",
+          "version": "0.6.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cli-truncate",
+          "version": "5.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cliui",
+          "version": "7.0.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cliui",
+          "version": "8.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "color-convert",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "colorette",
+          "version": "2.0.20",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "colors",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "combined-stream",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "12.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "6.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "common-tags",
+          "version": "1.8.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "compare-func",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "concat-map",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "conf",
+          "version": "15.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "conventional-changelog-conventionalcommits",
+          "version": "9.3.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "conventional-changelog-conventionalcommits",
+          "version": "7.0.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "conventional-commits-parser",
+          "version": "6.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "convert-source-map",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "core-js-compat",
+          "version": "3.48.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "core-util-is",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "7.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "crypt",
+          "version": "0.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "dashdash",
+          "version": "1.14.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "data-view-buffer",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "data-view-byte-length",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "data-view-byte-offset",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "dateformat",
+          "version": "4.6.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "dayjs",
+          "version": "1.11.13",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "debounce-fn",
+          "version": "6.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "3.2.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "4.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "decamelize",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "deep-is",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "define-data-property",
+          "version": "1.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "define-properties",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "delayed-stream",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "diff",
+          "version": "5.2.2",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "dot-prop",
+          "version": "10.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "dot-prop",
+          "version": "5.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "dunder-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "ecc-jsbn",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "electron-to-chromium",
+          "version": "1.5.420",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "emoji-regex",
+          "version": "8.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "emoji-regex",
+          "version": "10.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "end-of-stream",
+          "version": "1.4.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "env-paths",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "environment",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "es-abstract",
+          "version": "1.24.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "es-define-property",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "es-errors",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "es-object-atoms",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "es-set-tostringtag",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "es-to-primitive",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "escalade",
+          "version": "3.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "escape-html",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "escape-string-regexp",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-scope",
+          "version": "8.4.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "eslint-scope",
+          "version": "5.1.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-utils",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "4.2.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "3.4.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "eslint-visitor-keys",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "espree",
+          "version": "10.4.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "esprima",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "esquery",
+          "version": "1.6.0",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "esrecurse",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "estraverse",
+          "version": "5.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "estraverse",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "esutils",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "event-target-shim",
+          "version": "5.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eventemitter2",
+          "version": "6.4.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "eventemitter3",
+          "version": "5.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "events",
+          "version": "3.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "execa",
+          "version": "4.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "executable",
+          "version": "4.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "extsprintf",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "fast-json-stable-stringify",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "fast-levenshtein",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "fast-uri",
+          "version": "3.1.5",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "file-entry-cache",
+          "version": "8.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "fill-range",
+          "version": "7.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "find-up",
+          "version": "5.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "flat",
+          "version": "5.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "flat-cache",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "flatted",
+          "version": "3.4.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "for-each",
+          "version": "0.3.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "forever-agent",
+          "version": "0.6.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "4.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fs-extra",
+          "version": "9.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fs-extra",
+          "version": "10.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fs.realpath",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fsevents",
+          "version": "2.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "fsu",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "function-bind",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "function.prototype.name",
+          "version": "1.1.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "functions-have-names",
+          "version": "1.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "gensync",
+          "version": "1.0.0-beta.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "get-caller-file",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "get-east-asian-width",
+          "version": "1.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "get-intrinsic",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "get-proto",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "get-stream",
+          "version": "5.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "get-symbol-description",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "getpass",
+          "version": "0.1.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "github.com/go-test/deep",
+          "version": "v1.0.7",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/google/go-cmp",
+          "version": "v0.7.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/kr/text",
+          "version": "v0.2.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "github.com/zclconf/go-cty-debug",
+          "version": "v0.0.0-20240509010212-0d6042c53940",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "glob",
+          "version": "8.1.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "6.0.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "5.1.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "global-dirs",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "globalthis",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "golang.org/x/term",
+          "version": "v0.43.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\aws\\go.sum"
+        },
+        {
+          "name": "golang.org/x/term",
+          "version": "v0.37.0",
+          "ecosystem": "Go",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\gcp\\go.sum"
+        },
+        {
+          "name": "gopd",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "graceful-fs",
+          "version": "4.2.11",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "has-bigints",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "has-flag",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "has-property-descriptors",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "has-proto",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "has-symbols",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "has-tostringtag",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "hasha",
+          "version": "5.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "hasown",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "hasown",
+          "version": "2.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "he",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "http-signature",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "human-signals",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ieee754",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "ignore",
+          "version": "5.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "import-fresh",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "imurmurhash",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\package-lock.json"
+        },
+        {
+          "name": "inflight",
+          "version": "1.0.6",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "inherits",
+          "version": "2.0.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "ini",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "internal-slot",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\test\\K8s-tests\\package-lock.json"
+        },
+        {
+          "name": "inversify",
+          "version": "6.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        },
+        {
+          "name": "is-arguments",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\js\\package-lock.json"
+        }
+      ]
+    },
+    "environmental_impact": {
+      "element": "Environmental Impact",
+      "table": "Table 8",
+      "description": "Tracks the environmental impact of the quantum system, including energy consumption and other sustainability factors.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Energy consumption and sustainability of quantum hardware. Requires operational measurement, not source analysis.",
+      "value": null
+    },
+    "vulnerabilities_information": {
+      "element": "Vulnerabilities Information",
+      "table": "Table 8",
+      "description": "Information about known security vulnerabilities or weaknesses associated with the components, including severity ratings and references to security advisories or CVE identifiers.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the advisories and findings of this scan, for the components this scan actually inventoried.",
+      "value": {
+        "findings_total": 154,
+        "by_severity": {
+          "Medium": 51,
+          "Low": 71,
+          "High": 22,
+          "Critical": 10
+        },
+        "rules_observed": [
+          "CONFIG_CONTEXTUAL_CREDENTIAL",
+          "DOCKER_HARDCODED_CREDENTIAL",
+          "DOCKER_MISSING_HEALTHCHECK",
+          "DOCKER_MISSING_USER",
+          "DOCKER_SECRETS_IN_ARG",
+          "DOCKER_SECRETS_IN_ENV",
+          "GENERIC_API_KEY_PASSWORD",
+          "GO_SHARED_MAP_RACE",
+          "HARDCODED_CREDENTIAL_COMPARISON",
+          "JAVA_CIPHER_CBC_STATIC_IV",
+          "JAVA_J2_WEAK_CRYPTO",
+          "JAVA_J2_WEAK_HASH",
+          "JDBC_URL_CREDENTIALS",
+          "K8S_IMAGE_PULL_ALWAYS",
+          "K8S_LATEST_IMAGE_TAG",
+          "K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION",
+          "K8S_MISSING_NET_RAW_DROP",
+          "K8S_MISSING_READ_ONLY_ROOT_FS",
+          "K8S_MISSING_RESOURCE_LIMITS",
+          "K8S_MISSING_RUN_AS_NON_ROOT",
+          "K8S_SECRET_MATERIAL",
+          "MD5_USAGE",
+          "MISSING_RATE_LIMIT_ENDPOINT",
+          "PEM_PRIVATE_KEY",
+          "SPRING_MISSING_VALIDATION",
+          "TAINT_MULTIPART_TRAVERSAL",
+          "TF_AWS_IAM_ADMIN_WILDCARD",
+          "TF_AWS_IAM_PARTIAL_WILDCARD_ACTION",
+          "TF_AWS_IAM_WILDCARD_ACTION_SERVICE",
+          "TF_AWS_S3_ACCESS_LOGGING_ABSENT",
+          "TF_AWS_S3_PUBLIC_ACCESS_ABSENT",
+          "TF_AWS_S3_REPLICATION_ABSENT",
+          "TF_AWS_S3_VERSIONING_ABSENT",
+          "TF_AWS_SECRETS_KMS",
+          "TF_AZURE_AKS_DISK_ENCRYPTION",
+          "TF_AZURE_AKS_MONITORING",
+          "TF_AZURE_AKS_NETWORK_POLICY",
+          "TF_AZURE_AKS_POLICY_ADDON",
+          "TF_AZURE_AKS_PRIVATE",
+          "TF_AZURE_KV_NETWORK_ACL",
+          "TF_AZURE_KV_PURGE_PROTECTION",
+          "TF_AZURE_KV_SECRET_CONTENT_TYPE",
+          "TF_AZURE_KV_SECRET_EXPIRATION",
+          "TF_AZURE_STORAGE_BLOB_LOGGING",
+          "TF_AZURE_STORAGE_BYPASS",
+          "TF_AZURE_STORAGE_CMK",
+          "TF_AZURE_STORAGE_DEFAULT_DENY",
+          "TF_AZURE_STORAGE_HTTPS",
+          "TF_AZURE_STORAGE_PUBLIC_ACCESS",
+          "TF_AZURE_STORAGE_QUEUE_LOGGING",
+          "TF_AZURE_STORAGE_TLS",
+          "TF_GCP_IAM_DIRECT_MEMBER",
+          "TF_GCP_STORAGE_LOGGING",
+          "TF_GCP_SUBNET_FLOW_LOGS",
+          "TF_GKE_ALIAS_IP",
+          "TF_GKE_CLIENT_CERT",
+          "TF_GKE_INTEGRITY_MONITORING",
+          "TF_GKE_INTRANODE_VISIBILITY",
+          "TF_GKE_METADATA_SERVER",
+          "TF_GKE_NETWORK_POLICY",
+          "TF_GKE_PRIVATE_CONTROL_PLANE",
+          "TF_GKE_PRIVATE_NODES",
+          "TF_GKE_SECURE_BOOT",
+          "TF_GKE_SHIELDED_NODES",
+          "TF_IAM_WILDCARD_ACTION",
+          "TF_IAM_WILDCARD_RESOURCE"
+        ],
+        "source": "Findings of this scan only. No external vulnerability database was consulted for this element."
+      }
+    },
+    "attestations": {
+      "element": "Attestations",
+      "table": "Table 8",
+      "description": "Digital signature for the QBOM to ensure authenticity and integrity.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "A SHA-256 content digest over the canonicalised inventory is computable and is emitted. It is a content digest, NOT a digital signature: no signing key is held, so no signature is claimed. The element's authenticity guarantee is therefore only partially satisfied, and that limit is recorded in the artifact.",
+      "value": {
+        "type": "content-digest",
+        "algorithm": "SHA-256",
+        "digest": "bdb904db0e1642d9347294772d55de976163433e5e41366301d668e8feec7cee",
+        "covers": "every field of this document except this attestations element: the specification block, scope, status, quantum_components, post_quantum_references, element_coverage, limits, and the complete value of all 10 other minimum elements",
+        "excluded": [
+          "minimum_elements.attestations.value"
+        ],
+        "is_digital_signature": false,
+        "note": "This is a content digest, not a signature. It establishes that the document has not changed since it was produced, including the inventory it records. It does NOT establish authenticity, because no signing key is held and no party vouches for the contents."
+      }
+    }
+  },
+  "limits": [
+    "Partial coverage of Table 8 by construction: 6 of 11 elements describe physical quantum hardware and cannot be observed from source.",
+    "The Attestations element is a SHA-256 content digest, NOT a digital signature. No signing key is held.",
+    "No external vulnerability database was consulted for the Vulnerabilities Information element; it reflects this scan only.",
+    "A Hardware Bill of Materials (Table 11) is a separate artifact and is NOT implemented. The Hardware element of Table 8 is correspondingly null.",
+    "A Quantum BOM that lists no quantum components is the correct output for a codebase with no quantum dependency. No component is ever synthesised."
+  ]
+}

@@ -1,0 +1,9 @@
+oracle expected VERIFIED edges: 1 (direct declarations counted: 3)
+oracle expected (n)-class UNRESOLVED edges: 1
+extractor VERIFIED edges: 2 | (n)-class UNRESOLVED: 0 | other UNRESOLVED (project-parent): 0
+WRONG (VERIFIED):   1  [('org.gradle.test:gd-c', '3.0.0', 'org.gradle.test:gd-d', '4.0.0')]
+MISSING (VERIFIED): 0  []
+WRONG ((n) UNRESOLVED):   0  []
+MISSING ((n) UNRESOLVED): 1  [('org.gradle.test:gd-c', '', 'org.gradle.test:gd-d', '4.0.0')]
+CONFIDENCE MISMATCHES ((n) identity emitted VERIFIED): 0
+ORACLE RESULT: FAIL

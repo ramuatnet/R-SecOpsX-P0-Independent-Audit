@@ -1,0 +1,42 @@
+=== S2 v4 calibration === 2026-11-16 12:59:34
+python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]; N=12 per implementation; boundaries: sast import OUTSIDE windows; spinner checkpointed; envelope tight around the pure scan loop
+
+   1 pre  recorded= 1109.4 external=  593.8 excess= +515.6 sp_in_win=  515.6 sp_total=  531.2 gap0= 0.00 worst= 125.0 FAIL
+   1 post recorded=  890.6 external=  890.6 excess=   +0.0 sp_in_win=  937.5 sp_total=  968.8 gap0= 0.00 worst= 109.4 PASS
+   2 pre  recorded= 2546.9 external= 1312.5 excess=+1234.4 sp_in_win= 1234.4 sp_total= 1265.6 gap0= 0.00 worst= 312.5 FAIL
+   2 post recorded= 1125.0 external= 1125.0 excess=   +0.0 sp_in_win= 1031.2 sp_total= 1046.9 gap0= 0.00 worst= 171.9 PASS
+   3 pre  recorded= 1937.5 external= 1000.0 excess= +937.5 sp_in_win=  953.1 sp_total=  968.8 gap0= 0.00 worst= 218.8 FAIL
+   3 post recorded=  921.9 external=  921.9 excess=   +0.0 sp_in_win=  921.9 sp_total=  921.9 gap0= 0.00 worst= 171.9 PASS
+   4 pre  recorded= 2000.0 external= 1046.9 excess= +953.1 sp_in_win=  984.4 sp_total= 1000.0 gap0= 0.00 worst= 328.1 FAIL
+   4 post recorded= 1093.8 external= 1093.8 excess=   +0.0 sp_in_win=  953.1 sp_total=  953.1 gap0= 0.00 worst= 187.5 PASS
+   5 pre  recorded= 1656.2 external=  890.6 excess= +765.6 sp_in_win=  796.9 sp_total=  812.5 gap0= 0.00 worst= 343.8 FAIL
+   5 post recorded=  734.4 external=  734.4 excess=   +0.0 sp_in_win=  703.1 sp_total=  718.8 gap0= 0.00 worst= 109.4 PASS
+   6 pre  recorded= 1562.5 external=  828.1 excess= +734.4 sp_in_win=  750.0 sp_total=  765.6 gap0= 0.00 worst= 187.5 FAIL
+   6 post recorded= 1046.9 external= 1062.5 excess=  -15.6 sp_in_win= 1031.2 sp_total= 1046.9 gap0= 0.00 worst= 187.5 PASS
+   7 pre  recorded= 1203.1 external=  687.5 excess= +515.6 sp_in_win=  593.8 sp_total=  593.8 gap0= 0.00 worst= 140.6 FAIL
+   7 post recorded=  703.1 external=  703.1 excess=   +0.0 sp_in_win=  531.2 sp_total=  546.9 gap0= 0.00 worst=  93.8 PASS
+   8 pre  recorded= 1218.8 external=  703.1 excess= +515.6 sp_in_win=  531.2 sp_total=  546.9 gap0= 0.00 worst= 140.6 FAIL
+   8 post recorded=  968.8 external=  968.8 excess=   +0.0 sp_in_win=  968.8 sp_total=  968.8 gap0= 0.00 worst= 140.6 PASS
+   9 pre  recorded= 2218.8 external= 1109.4 excess=+1109.4 sp_in_win= 1109.4 sp_total= 1125.0 gap0= 0.00 worst= 281.2 FAIL
+   9 post recorded= 1359.4 external= 1375.0 excess=  -15.6 sp_in_win= 1062.5 sp_total= 1078.1 gap0= 0.00 worst= 187.5 PASS
+  10 pre  recorded= 1968.8 external= 1015.6 excess= +953.1 sp_in_win=  953.1 sp_total=  984.4 gap0= 0.00 worst= 250.0 FAIL
+  10 post recorded= 1093.8 external= 1109.4 excess=  -15.6 sp_in_win= 1000.0 sp_total= 1015.6 gap0= 0.00 worst= 140.6 PASS
+  11 pre  recorded= 2125.0 external= 1109.4 excess=+1015.6 sp_in_win= 1031.2 sp_total= 1046.9 gap0= 0.00 worst= 296.9 FAIL
+  11 post recorded= 1062.5 external= 1062.5 excess=   +0.0 sp_in_win=  968.8 sp_total=  984.4 gap0= 0.00 worst= 171.9 PASS
+  12 pre  recorded= 2093.8 external= 1078.1 excess=+1015.6 sp_in_win= 1031.2 sp_total= 1046.9 gap0= 0.00 worst= 250.0 FAIL
+  12 post recorded=  718.8 external=  718.8 excess=   +0.0 sp_in_win=  546.9 sp_total=  562.5 gap0= 0.00 worst=  78.1 PASS
+
+--- PRE-FIX (process_time, 3d1ec9c) ---
+  excess         : min=+515.6 med=+953.1 max=+1234.4
+  spinner_in_win : min=+515.6 med=+953.1 max=+1234.4
+  spinner_total  : min=+531.2 med=+984.4 max=+1265.6
+  gap tt0->first : min=+0.0 med=+0.0 max=+0.0
+  worst row      : min=+125.0 med=+250.0 max=+343.8
+  envelope<=300 would-pass: 0/12
+--- POST-FIX (thread_time, 3563a0e core) ---
+  excess         : min=-15.6 med=+0.0 max=+0.0
+  spinner_in_win : min=+531.2 med=+968.8 max=+1062.5
+  spinner_total  : min=+546.9 med=+968.8 max=+1078.1
+  gap tt0->first : min=+0.0 med=+0.0 max=+0.0
+  worst row      : min=+78.1 med=+171.9 max=+187.5
+  envelope<=300 would-pass: 12/12

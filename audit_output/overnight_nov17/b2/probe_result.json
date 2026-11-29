@@ -1,0 +1,27 @@
+{
+  "platform_n_parent_with_child": {
+    "description": "2-part platform parent selected to (n), child beneath",
+    "n_edges": 1,
+    "parent_requested_version_hits": [
+      {
+        "parent": "com.example:platform",
+        "child": null,
+        "parent_requested_version": "''",
+        "resolution_status": "GRADLE_VERSION_NOT_RESOLVED"
+      }
+    ],
+    "empty_string_qualifier_present": true
+  },
+  "platform_selected_parent_with_child": {
+    "description": "2-part platform parent selected to a real version, child beneath",
+    "n_edges": 1,
+    "parent_requested_version_hits": [],
+    "empty_string_qualifier_present": false
+  },
+  "ordinary_conflict_parent_with_child": {
+    "description": "3-part ordinary conflict parent (left version present), child beneath",
+    "n_edges": 1,
+    "parent_requested_version_hits": [],
+    "empty_string_qualifier_present": false
+  }
+}

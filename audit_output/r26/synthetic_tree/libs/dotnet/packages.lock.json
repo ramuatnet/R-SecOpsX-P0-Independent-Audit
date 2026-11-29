@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net6.0": {
+      "NDirect": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0"
+      }
+    }
+  },
+  "targets": {
+    "net6.0": {
+      "NDirect/1.0.0": {
+        "type": "package",
+        "dependencies": {
+          "NTransA/2.0.0": {},
+          "NTransB/2.0.0": {}
+        }
+      },
+      "NTransA/2.0.0": {
+        "type": "package",
+        "dependencies": {
+          "NTransB/2.0.0": {}
+        }
+      },
+      "NTransB/2.0.0": {
+        "type": "package"
+      }
+    }
+  }
+}

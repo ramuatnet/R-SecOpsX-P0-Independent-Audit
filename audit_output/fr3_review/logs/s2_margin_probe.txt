@@ -1,0 +1,11 @@
+pass | quiet_total | contended_total | ratio | band(1.4q+100) | verdict
+  1  |    578.1   |    562.5        | 0.97x  |    909.4       | PASS
+     worst contended row: NODE_PROTOTYPE_POLLUTION_MERGE=78.1 ms
+  2  |    921.9   |   1359.4        | 1.47x  |   1390.6       | PASS
+     worst contended row: NODE_PROTOTYPE_POLLUTION_MERGE=218.8 ms
+  3  |    718.8   |   1375.0        | 1.91x  |   1106.2       | FAIL
+     worst contended row: NODE_PROTOTYPE_POLLUTION_MERGE=171.9 ms
+  4  |    781.2   |   1234.4        | 1.58x  |   1193.8       | FAIL
+     worst contended row: NODE_PROTOTYPE_POLLUTION_MERGE=140.6 ms
+  5  |    718.8   |   1281.2        | 1.78x  |   1106.2       | FAIL
+     worst contended row: NODE_PROTOTYPE_POLLUTION_MERGE=171.9 ms

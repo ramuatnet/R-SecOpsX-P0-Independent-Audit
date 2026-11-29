@@ -1,0 +1,45 @@
+[[package]]
+name = "papp"
+version = "1.0.0"
+description = "SYNTHETIC fixture root package"
+optional = false
+python-versions = ">=3.9,<4.0"
+
+[package.dependencies]
+pchain = ">=1.0"
+pver = "^2.0"
+
+[[package]]
+name = "pchain"
+version = "1.1.0"
+
+[[package]]
+name = "pchain"
+version = "1.2.0"
+
+[[package]]
+name = "pver"
+version = "2.5.0"
+
+[[package]]
+name = "pmulti"
+version = "3.0.0"
+
+[package.dependencies]
+pmulti-dep = "*"
+
+[[package]]
+name = "pmulti-dep"
+version = "0.5.0"
+
+[[package]]
+name = "pghost"
+version = "4.0.0"
+
+[package.dependencies]
+pmissing = ">=1.0"
+
+[metadata]
+lock-version = "2.0"
+python-versions = ">=3.9,<4.0"
+content-hash = "0000000000000000000000000000000000000000000000000000000000000000"

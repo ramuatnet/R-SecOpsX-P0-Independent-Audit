@@ -1,0 +1,20 @@
+payload: 166 rows, 166 canonical identities
+PASS  CycloneDX covers canonical SBOM identities  missing=[]
+PASS  CycloneDX zero dangling refs  []
+PASS  CycloneDX root is metadata.component, not a component  
+PASS  CycloneDX excludes heuristic candidates  
+PASS  SPDX covers canonical SBOM names  missing=[]
+PASS  SPDX excludes heuristic candidates  
+PASS  SPDX relationship section absent (known P3-3 gap, payload-only parentage)  relationships=166
+PASS  Excel disclosed note rows (Legend/EPSS) present  notes=2
+PASS  Excel SBOM row count == payload rows  excel=166 payload=166
+PASS  Excel Type renders only declared classes  ['Direct']
+PASS  Excel Parent: definitive rows render their parent, none fabricated  mismatched=0
+PASS  Excel Parent: ambiguous rows never render a parent as fact  violations=0
+PASS  Security_Report PDF present  
+PASS  Executive PDF present  
+SKIP  HTML triage not produced (flag off)
+PASS  dependency_summary == sbom_summary (direct/transitive)  dep=166/0 sbom=166/0
+PASS  sbom_summary total == payload rows  total=166 rows=166
+
+CROSS-FORMAT RESULT: PASS

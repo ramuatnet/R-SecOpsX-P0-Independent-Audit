@@ -1,0 +1,16 @@
+FAIL-PREFIX S1 constraint-only UNRESOLVED+status+qualifier
+FAIL-PREFIX S1b version-not-promoted
+FAIL-PREFIX S1c no fingerprint
+FAIL-PREFIX S2 constraint+matching-resolved dual classes
+FAIL-PREFIX S3 unrelated same-name isolated
+FAIL-PREFIX S4 different-resolved-version kept
+FAIL-PREFIX S5 multiple candidates
+FAIL-PREFIX S6 parent-side constraint
+FAIL-PREFIX S7 child-side constraint
+FAIL-PREFIX S8 config dedupe + tally
+FAIL-PREFIX S9 (c)+(n) precedence
+PASS S10 malformed disclosed
+FAIL-PREFIX S11 repeated entries tallied
+FAIL-PREFIX S11b depth-1 not direct-declared
+FAIL-PREFIX S12 resolved-edges-preserved set
+PRE-FIX PER-TEST REPRODUCTION: 14 of 15 scenario checks fail on the 6dc5566 module (red confirmed)

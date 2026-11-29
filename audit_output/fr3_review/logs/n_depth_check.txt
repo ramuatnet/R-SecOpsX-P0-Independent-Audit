@@ -1,0 +1,31 @@
+== mockito ==
+  (n) header/other lines (non-tree): counted separately
+  (n) depth-1 tree nodes (direct declarations): 15
+  (n) project references: 2
+  (n) tree nodes at depth>=2 (edge positions): 21
+    depth 0: api - API dependencies for the 'main' feature. (n)
+    depth 0: apiElements - API elements for the 'main' feature. (n)
+    depth 0: compileOnly - Compile-only dependencies for the 'main' feature. (n)
+    depth 0: compileOnlyApi - Compile-only API dependencies for the 'main' feature. (n)
+    depth 0: default - Configuration for default artifacts. (n)
+    depth 0: errorprone - Error Prone dependencies, will be extended by all source sets' annotationProc
+    depth 0: implementation - Implementation dependencies for the 'main' feature. (n)
+    depth 0: mainSourceElements - List of source directories contained in the Main SourceSet. (n)
+== micrometer ==
+  (n) header/other lines (non-tree): counted separately
+  (n) depth-1 tree nodes (direct declarations): 78
+  (n) project references: 4
+  (n) tree nodes at depth>=2 (edge positions): 27
+    depth 0: api - API dependencies for 'main'. (n)
+    depth 0: apiElements - API elements for the 'main' feature. (n)
+    depth 0: apiElements-published (n)
+    depth 0: compileOnly - Compile only dependencies for 'main'. (n)
+    depth 0: compileOnlyApi - Compile-only API dependencies for the 'main' feature. (n)
+    depth 0: default - Configuration for default artifacts. (n)
+    depth 0: errorprone - Error Prone dependencies, will be extended by all source sets' annotationProc
+    depth 0: implementation - Implementation only dependencies for 'main'. (n)
+
+union of depth>=2 (n)-marked identities across both samples: 0
+mockito VERIFIED edges touching a depth>=2 (n) identity: 0 (must be 0 for no-promotion)
+
+mockito depth-1 (n) identities: 11; sample: [('com.google.errorprone:error_prone_core', '2.42.0'), ('junit:junit', '4.13.2'), ('net.bytebuddy:byte-buddy', '1.17.7'), ('net.bytebuddy:byte-buddy-agent', '1.17.7')]

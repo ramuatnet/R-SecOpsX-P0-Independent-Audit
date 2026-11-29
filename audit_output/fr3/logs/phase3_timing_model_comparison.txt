@@ -1,0 +1,10 @@
+python: 3.14.3 | platform: win32
+thread_time available: True
+thread_time during 200ms sleep: 0.000 ms (excludes sleep: True)
+thread_time for ~141 ms busy work: 140.6 ms (tracks CPU: True)
+thread_time resolution probe (back-to-back): 0.0000 ms
+
+QUIET: worst rule GENERIC_API_KEY_PASSWORD cpu_ms=31.25 wall_ms=20.571
+CONTENDED (8 spinner threads) whole-scan totals: process_cpu=1218.8 ms | thread_cpu=78.1 ms | wall=1242.2 ms
+  -> process_cpu inflates with spinner CPU (contaminated); thread_cpu stays ~true regex CPU
+second contended pass thread_cpu total: 109.4 ms (deterministic per-thread measurement)

@@ -1,0 +1,449 @@
+2026-11-16 18:58:57,326 INFO    rsx:   Tool root : D:\Data\Code test\R-SecOpsX_P0_AUDIT
+2026-11-16 18:58:57,326 INFO    rsx:   Project   : scan_input
+2026-11-16 18:58:57,326 INFO    rsx:   Target    : D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\real_gradle\mockito\scan_input
+2026-11-16 18:58:57,326 INFO    rsx:   Output    : D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan
+2026-11-16 18:58:57,326 INFO    rsx:   Workers   : 2
+2026-11-16 18:58:57,326 INFO    rsx: 
+2026-11-16 18:58:57,329 INFO    rsx:        [PHASE START] Scanning codebase | START=2026-11-16 18:58:57.329 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,330 INFO    rsx:   >>  Scanning codebase  (regex + AST taint, 2 workers)
+2026-11-16 18:58:57,359 INFO    rsx:        => 0 raw findings in 0.0s
+2026-11-16 18:58:57,359 INFO    rsx:        [PHASE END] Scanning codebase | END=2026-11-16 18:58:57.359 | ELAPSED=00:00.03 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,362 INFO    rsx:        [PHASE START] Generating SBOM & dependency analysis | START=2026-11-16 18:58:57.359 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,363 INFO    rsx:   >>  Generating SBOM & dependency analysis
+2026-11-16 18:58:57,680 INFO    rsx:        => Dependency graph: 106 verified edges
+2026-11-16 18:58:57,680 INFO    rsx:        => 0 packages, 0 with known CVEs
+2026-11-16 18:58:57,681 INFO    rsx:        [PHASE END] Generating SBOM & dependency analysis | END=2026-11-16 18:58:57.680 | ELAPSED=00:00.32 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,681 INFO    rsx:        [PHASE START] Generating CBOM crypto inventory | START=2026-11-16 18:58:57.681 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,681 INFO    rsx:   >>  Generating CBOM crypto inventory
+2026-11-16 18:58:57,682 INFO    rsx:        => 0 crypto assets identified
+2026-11-16 18:58:57,682 INFO    rsx:        [PHASE END] Generating CBOM crypto inventory | END=2026-11-16 18:58:57.682 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,682 INFO    rsx:        [PHASE START] Generating AI-BOM model/provider inventory | START=2026-11-16 18:58:57.682 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,683 INFO    rsx:   >>  Generating AI-BOM model/provider inventory
+2026-11-16 18:58:57,683 INFO    rsx:        => 0 AI assets identified
+2026-11-16 18:58:57,684 INFO    rsx:        [PHASE END] Generating AI-BOM model/provider inventory | END=2026-11-16 18:58:57.684 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,684 INFO    rsx:        [PHASE START] Generating ML-BOM framework/model inventory | START=2026-11-16 18:58:57.684 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,684 INFO    rsx:   >>  Generating ML-BOM framework/model inventory
+2026-11-16 18:58:57,732 INFO    rsx:        => 0 ML assets identified
+2026-11-16 18:58:57,733 INFO    rsx:        [PHASE END] Generating ML-BOM framework/model inventory | END=2026-11-16 18:58:57.732 | ELAPSED=00:00.05 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,733 INFO    rsx:        [PHASE START] Generating API-BOM route inventory | START=2026-11-16 18:58:57.733 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,733 INFO    rsx:   >>  Generating API-BOM route inventory
+2026-11-16 18:58:57,734 INFO    rsx:        => 0 API routes identified
+2026-11-16 18:58:57,734 INFO    rsx:        [PHASE END] Generating API-BOM route inventory | END=2026-11-16 18:58:57.734 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,735 INFO    rsx:        [PHASE START] Scanning API abuse controls | START=2026-11-16 18:58:57.735 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,735 INFO    rsx:   >>  Scanning API abuse controls
+2026-11-16 18:58:57,735 INFO    rsx:        => 0 API abuse findings
+2026-11-16 18:58:57,736 INFO    rsx:        [PHASE END] Scanning API abuse controls | END=2026-11-16 18:58:57.735 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,736 INFO    rsx:        [PHASE START] Generating ABOM agent inventory | START=2026-11-16 18:58:57.736 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,736 INFO    rsx:   >>  Generating ABOM agent inventory
+2026-11-16 18:58:57,737 INFO    rsx:        => 0 AI agents identified
+2026-11-16 18:58:57,738 INFO    rsx:        [PHASE END] Generating ABOM agent inventory | END=2026-11-16 18:58:57.737 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,738 INFO    rsx:        [PHASE START] Scanning OWASP LLM security rules | START=2026-11-16 18:58:57.738 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:57,738 INFO    rsx:   >>  Scanning OWASP LLM security rules
+2026-11-16 18:58:58,145 INFO    rsx:        => 0 raw OWASP LLM findings
+2026-11-16 18:58:58,145 INFO    rsx:        => LLM Context Precision: 0 actionable | 0 contextual/non-actionable
+2026-11-16 18:58:58,145 INFO    rsx:        [PHASE END] Scanning OWASP LLM security rules | END=2026-11-16 18:58:58.145 | ELAPSED=00:00.41 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,146 INFO    rsx:        [PHASE START] Scanning Advanced AI security rules | START=2026-11-16 18:58:58.146 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,146 INFO    rsx:   >>  Scanning Advanced AI security rules
+2026-11-16 18:58:58,190 INFO    rsx:        => 0 Advanced AI findings
+2026-11-16 18:58:58,190 INFO    rsx:        [PHASE END] Scanning Advanced AI security rules | END=2026-11-16 18:58:58.190 | ELAPSED=00:00.04 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,191 INFO    rsx:        [PHASE START] Scanning Kubernetes IaC | START=2026-11-16 18:58:58.191 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,191 INFO    rsx:   >>  Scanning Kubernetes IaC
+2026-11-16 18:58:58,191 INFO    rsx:        => 0 Kubernetes findings
+2026-11-16 18:58:58,192 INFO    rsx:        [PHASE END] Scanning Kubernetes IaC | END=2026-11-16 18:58:58.192 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,192 INFO    rsx:        [PHASE START] Scanning Terraform IaC | START=2026-11-16 18:58:58.192 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,192 INFO    rsx:   >>  Scanning Terraform IaC
+2026-11-16 18:58:58,193 INFO    rsx:        => 0 Terraform findings
+2026-11-16 18:58:58,193 INFO    rsx:        [PHASE END] Scanning Terraform IaC | END=2026-11-16 18:58:58.193 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,193 INFO    rsx:        [PHASE START] Scanning Dockerfile IaC | START=2026-11-16 18:58:58.193 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,194 INFO    rsx:   >>  Scanning Dockerfile IaC
+2026-11-16 18:58:58,194 INFO    rsx:        => 0 Dockerfile findings
+2026-11-16 18:58:58,195 INFO    rsx:        => 0 docker-compose findings
+2026-11-16 18:58:58,195 INFO    rsx:        [PHASE END] Scanning Dockerfile IaC | END=2026-11-16 18:58:58.195 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,195 INFO    rsx:        [PHASE START] Scanning Secret Intelligence | START=2026-11-16 18:58:58.195 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,195 INFO    rsx:   >>  Scanning Secret Intelligence
+2026-11-16 18:58:58,196 INFO    rsx:        => 0 Secret Intelligence findings
+2026-11-16 18:58:58,197 INFO    rsx:        [PHASE END] Scanning Secret Intelligence | END=2026-11-16 18:58:58.196 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,197 INFO    rsx:        [PHASE START] Scanning Git History for Removed Secrets | START=2026-11-16 18:58:58.197 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 18:58:58,197 INFO    rsx:   >>  Scanning Git History for Removed Secrets
+2026-11-16 19:00:06,892 INFO    rsx:        => 0 history-only secret findings (122 commits) [TRUNCATED]
+2026-11-16 19:00:06,893 INFO    rsx:        [PHASE END] Scanning Git History for Removed Secrets | END=2026-11-16 19:00:06.893 | ELAPSED=01:08.70 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,893 INFO    rsx:        [PHASE START] Deduplicating, scoring, correlating attack paths | START=2026-11-16 19:00:06.893 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,894 INFO    rsx:   >>  Deduplicating, scoring, correlating attack paths
+2026-11-16 19:00:06,909 INFO    rsx:        => Analysis Context (raw, pre-dedup): 0 of 0 findings are benchmark-synthetic | 0 suppressed from primary count
+2026-11-16 19:00:06,912 INFO    rsx:        => Verified edge join: 0 parented, 0 ambiguous, 0 version-ambiguous, 0 unmatched, 0 non-npm
+2026-11-16 19:00:06,913 INFO    rsx:        [PHASE END] Deduplicating, scoring, correlating attack paths | END=2026-11-16 19:00:06.912 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,913 INFO    rsx:        [PHASE START] UFIB finding intelligence | START=2026-11-16 19:00:06.913 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,913 INFO    rsx:   >>  UFIB finding intelligence
+2026-11-16 19:00:06,919 INFO    rsx:        => UFIB: 0 released / 0 held (policy 1.0.0, status INCOMPLETE)
+2026-11-16 19:00:06,920 INFO    rsx:        [PHASE END] UFIB finding intelligence | END=2026-11-16 19:00:06.920 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,920 INFO    rsx:        [PHASE START] Accuracy layer | START=2026-11-16 19:00:06.920 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,921 INFO    rsx:   >>  Accuracy layer
+2026-11-16 19:00:06,931 INFO    rsx:        => accuracy: 0 filtered / 0 audited ()
+2026-11-16 19:00:06,934 INFO    rsx:        [PHASE END] Accuracy layer | END=2026-11-16 19:00:06.934 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,934 INFO    rsx:        [PHASE START] Compliance enrichment | START=2026-11-16 19:00:06.934 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,935 INFO    rsx:   >>  Compliance enrichment
+2026-11-16 19:00:06,935 INFO    rsx:        [PHASE END] Compliance enrichment | END=2026-11-16 19:00:06.935 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,935 INFO    rsx:        [PHASE START] Secret Intelligence enrichment | START=2026-11-16 19:00:06.935 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,936 INFO    rsx:   >>  Secret Intelligence enrichment
+2026-11-16 19:00:06,937 INFO    rsx:        => Secret Live Validation: 0 validated | 0 live | 0 revoked/invalid | 0 unsupported | 0 no-value | 0 inconclusive | 0 errors | SECRET_LIVE_VALIDATION_DISABLED
+2026-11-16 19:00:06,938 INFO    rsx:        [PHASE END] Secret Intelligence enrichment | END=2026-11-16 19:00:06.937 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,938 INFO    rsx:        [PHASE START] Secret blast-radius correlation | START=2026-11-16 19:00:06.938 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,938 INFO    rsx:   >>  Secret blast-radius correlation
+2026-11-16 19:00:06,938 INFO    rsx:        [PHASE END] Secret blast-radius correlation | END=2026-11-16 19:00:06.938 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,938 INFO    rsx:        [PHASE START] Framework mapping enrichment | START=2026-11-16 19:00:06.938 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,939 INFO    rsx:   >>  Framework mapping enrichment
+2026-11-16 19:00:06,944 INFO    rsx:        [PHASE END] Framework mapping enrichment | END=2026-11-16 19:00:06.943 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,944 INFO    rsx:        [PHASE START] AI-BOM <-> ABOM correlation | START=2026-11-16 19:00:06.944 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,944 INFO    rsx:   >>  AI-BOM <-> ABOM correlation
+2026-11-16 19:00:06,944 INFO    rsx:        => BOM correlation: 0 relationship(s) | status: CORRELATED
+2026-11-16 19:00:06,945 INFO    rsx:        [PHASE END] AI-BOM <-> ABOM correlation | END=2026-11-16 19:00:06.945 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,946 INFO    rsx:        [PHASE START] Dependency intelligence | START=2026-11-16 19:00:06.945 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,946 INFO    rsx:   >>  Dependency intelligence
+2026-11-16 19:00:06,946 INFO    rsx:        [PHASE END] Dependency intelligence | END=2026-11-16 19:00:06.946 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,946 INFO    rsx:        [PHASE START] Undeclared dependency intelligence | START=2026-11-16 19:00:06.946 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,947 INFO    rsx:   >>  Undeclared dependency intelligence
+2026-11-16 19:00:06,948 INFO    rsx:        [PHASE END] Undeclared dependency intelligence | END=2026-11-16 19:00:06.947 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,948 INFO    rsx:        [PHASE START] Reachability analysis | START=2026-11-16 19:00:06.948 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,948 INFO    rsx:   >>  Reachability analysis
+2026-11-16 19:00:06,949 INFO    rsx:        [PHASE END] Reachability analysis | END=2026-11-16 19:00:06.949 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,949 INFO    rsx:        [PHASE START] KEV intelligence | START=2026-11-16 19:00:06.949 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,949 INFO    rsx:   >>  KEV intelligence
+2026-11-16 19:00:06,957 INFO    rsx:        [PHASE END] KEV intelligence | END=2026-11-16 19:00:06.957 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,958 INFO    rsx:        [PHASE START] Vulnerability age intelligence | START=2026-11-16 19:00:06.958 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,958 INFO    rsx:   >>  Vulnerability age intelligence
+2026-11-16 19:00:06,959 INFO    rsx:        [PHASE END] Vulnerability age intelligence | END=2026-11-16 19:00:06.958 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,959 INFO    rsx:        [PHASE START] Legacy protocol intelligence | START=2026-11-16 19:00:06.959 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,960 INFO    rsx:   >>  Legacy protocol intelligence
+2026-11-16 19:00:06,962 INFO    rsx:        [PHASE END] Legacy protocol intelligence | END=2026-11-16 19:00:06.961 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,962 INFO    rsx:        [PHASE START] Exposure surface intelligence | START=2026-11-16 19:00:06.962 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,962 INFO    rsx:   >>  Exposure surface intelligence
+2026-11-16 19:00:06,964 INFO    rsx:        [PHASE END] Exposure surface intelligence | END=2026-11-16 19:00:06.964 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,965 INFO    rsx:        [PHASE START] EPSS intelligence | START=2026-11-16 19:00:06.964 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,965 INFO    rsx:   >>  EPSS intelligence
+2026-11-16 19:00:06,965 INFO    rsx:        => Live intel feeds: unavailable or disabled - using compiled-in seed tables (provenance stays STATIC_REFERENCE)
+2026-11-16 19:00:06,965 INFO    rsx:        [PHASE END] EPSS intelligence | END=2026-11-16 19:00:06.965 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,965 INFO    rsx:        [PHASE START] Exploitability decision | START=2026-11-16 19:00:06.965 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,966 INFO    rsx:   >>  Exploitability decision
+2026-11-16 19:00:06,966 INFO    rsx:        [PHASE END] Exploitability decision | END=2026-11-16 19:00:06.966 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,966 INFO    rsx:        [PHASE START] License evidence integration | START=2026-11-16 19:00:06.966 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,966 INFO    rsx:   >>  License evidence integration
+2026-11-16 19:00:06,967 INFO    rsx:        [PHASE END] License evidence integration | END=2026-11-16 19:00:06.967 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,967 INFO    rsx:        [PHASE START] License policy | START=2026-11-16 19:00:06.967 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,967 INFO    rsx:   >>  License policy
+2026-11-16 19:00:06,968 INFO    rsx:        [PHASE END] License policy | END=2026-11-16 19:00:06.967 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,968 INFO    rsx:        [PHASE START] Copyright / IP compliance | START=2026-11-16 19:00:06.968 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,968 INFO    rsx:   >>  Copyright / IP compliance
+2026-11-16 19:00:06,984 INFO    rsx:        [PHASE END] Copyright / IP compliance | END=2026-11-16 19:00:06.984 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,985 INFO    rsx:        [PHASE START] Supply-chain trust | START=2026-11-16 19:00:06.984 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,985 INFO    rsx:   >>  Supply-chain trust
+2026-11-16 19:00:06,985 INFO    rsx:        [PHASE END] Supply-chain trust | END=2026-11-16 19:00:06.985 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,985 INFO    rsx:        [PHASE START] Runtime artifact integrity | START=2026-11-16 19:00:06.985 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,986 INFO    rsx:   >>  Runtime artifact integrity
+2026-11-16 19:00:06,991 INFO    rsx:        => SBOM quality: 0.0/100 (grade F, 0 components)
+2026-11-16 19:00:06,991 INFO    rsx:        [PHASE END] Runtime artifact integrity | END=2026-11-16 19:00:06.991 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,992 INFO    rsx:        [PHASE START] Data-flow sensitivity | START=2026-11-16 19:00:06.992 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:06,992 INFO    rsx:   >>  Data-flow sensitivity
+2026-11-16 19:00:07,005 INFO    rsx:        [PHASE END] Data-flow sensitivity | END=2026-11-16 19:00:07.005 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,005 INFO    rsx:        [PHASE START] Data-flow correlation | START=2026-11-16 19:00:07.005 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,005 INFO    rsx:   >>  Data-flow correlation
+2026-11-16 19:00:07,006 INFO    rsx:        [PHASE END] Data-flow correlation | END=2026-11-16 19:00:07.005 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,006 INFO    rsx:        [PHASE START] Privacy data exposure | START=2026-11-16 19:00:07.006 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,006 INFO    rsx:   >>  Privacy data exposure
+2026-11-16 19:00:07,026 INFO    rsx:        [PHASE END] Privacy data exposure | END=2026-11-16 19:00:07.026 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,026 INFO    rsx:        [PHASE START] IOC / malware intelligence | START=2026-11-16 19:00:07.026 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,027 INFO    rsx:   >>  IOC / malware intelligence
+2026-11-16 19:00:07,074 INFO    rsx:        => Privacy Data Exposure: 0 indicators | 0 critical | 0 high | third-party 0 | NO_PRIVACY_DATA_EXPOSURE_INDICATORS_IDENTIFIED
+2026-11-16 19:00:07,074 INFO    rsx:        => IOC / Backdoor Intelligence: 0 indicators | 0 critical | 0 high | behavior 0 | NO_IOC_OR_BACKDOOR_INDICATORS_IDENTIFIED
+2026-11-16 19:00:07,074 INFO    rsx:        [PHASE END] IOC / malware intelligence | END=2026-11-16 19:00:07.074 | ELAPSED=00:00.05 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,075 INFO    rsx:        [PHASE START] Identity / access risk | START=2026-11-16 19:00:07.075 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,075 INFO    rsx:   >>  Identity / access risk
+2026-11-16 19:00:07,078 INFO    rsx:        [PHASE END] Identity / access risk | END=2026-11-16 19:00:07.078 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,078 INFO    rsx:        [PHASE START] Identity / access correlation | START=2026-11-16 19:00:07.078 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,079 INFO    rsx:   >>  Identity / access correlation
+2026-11-16 19:00:07,079 INFO    rsx:        [PHASE END] Identity / access correlation | END=2026-11-16 19:00:07.079 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,079 INFO    rsx:        [PHASE START] Authentication hardening risk | START=2026-11-16 19:00:07.079 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,079 INFO    rsx:   >>  Authentication hardening risk
+2026-11-16 19:00:07,088 INFO    rsx:        [PHASE END] Authentication hardening risk | END=2026-11-16 19:00:07.088 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,088 INFO    rsx:        [PHASE START] Authentication hardening correlation | START=2026-11-16 19:00:07.088 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,088 INFO    rsx:   >>  Authentication hardening correlation
+2026-11-16 19:00:07,089 INFO    rsx:        [PHASE END] Authentication hardening correlation | END=2026-11-16 19:00:07.089 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,089 INFO    rsx:        [PHASE START] AI model risk | START=2026-11-16 19:00:07.089 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,089 INFO    rsx:   >>  AI model risk
+2026-11-16 19:00:07,089 INFO    rsx:        [PHASE END] AI model risk | END=2026-11-16 19:00:07.089 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,090 INFO    rsx:        [PHASE START] Business-logic risk | START=2026-11-16 19:00:07.090 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,090 INFO    rsx:   >>  Business-logic risk
+2026-11-16 19:00:07,090 INFO    rsx:        [PHASE END] Business-logic risk | END=2026-11-16 19:00:07.090 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,090 INFO    rsx:        [PHASE START] API abuse risk | START=2026-11-16 19:00:07.090 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,091 INFO    rsx:   >>  API abuse risk
+2026-11-16 19:00:07,091 INFO    rsx:        [PHASE END] API abuse risk | END=2026-11-16 19:00:07.091 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,091 INFO    rsx:        [PHASE START] Business-logic correlation | START=2026-11-16 19:00:07.091 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,091 INFO    rsx:   >>  Business-logic correlation
+2026-11-16 19:00:07,092 INFO    rsx:        [PHASE END] Business-logic correlation | END=2026-11-16 19:00:07.092 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,092 INFO    rsx:        [PHASE START] Security control coverage | START=2026-11-16 19:00:07.092 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,092 INFO    rsx:   >>  Security control coverage
+2026-11-16 19:00:07,092 INFO    rsx: [SC-ENGINE] END control_findings=10 domains_observed=0
+2026-11-16 19:00:07,093 INFO    rsx:        [PHASE END] Security control coverage | END=2026-11-16 19:00:07.092 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,093 INFO    rsx:        [PHASE START] Crypto misuse analysis | START=2026-11-16 19:00:07.093 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,093 INFO    rsx:   >>  Crypto misuse analysis
+2026-11-16 19:00:07,093 INFO    rsx:        => KEV Intelligence: 0 KEV | 0 reachable KEV | 0 ransomware-linked
+2026-11-16 19:00:07,093 INFO    rsx:        => Reachability Vulnerability Priority: 0 reachable vulnerable | 0 not observed vulnerable | 0 unknown
+2026-11-16 19:00:07,093 INFO    rsx:        => Vulnerability Age Intelligence: 0 KEV | 0 reachable KEV | 0 legacy high risk
+2026-11-16 19:00:07,093 INFO    rsx:        => Legacy Protocol Intelligence: 0 component indicators | 0 global indicators | NO_LEGACY_PROTOCOL_RISK_IDENTIFIED
+2026-11-16 19:00:07,093 INFO    rsx:        => Exposure Surface Intelligence: 0 component indicators | 0 global indicators | NO_EXPOSURE_SURFACE_RISK_IDENTIFIED
+2026-11-16 19:00:07,093 INFO    rsx:        => EPSS Intelligence: 0 known EPSS | 0 very high | 0 P0 immediate
+2026-11-16 19:00:07,093 INFO    rsx:        => Exploitability Decision: 0 immediate | 0 priority patch | RUNTIME_RISK_FUSION_V1
+2026-11-16 19:00:07,093 INFO    rsx:        => SBOM License Policy: 0 legal review | 0 unknown | 0 notice required
+2026-11-16 19:00:07,093 INFO    rsx:        => Source/IP Compliance Scan: 0 findings | 0 critical | 0 high | NO_COPYRIGHT_SIGNAL
+2026-11-16 19:00:07,093 INFO    rsx:        => Supply Chain Trust Intelligence: 0 indicators | 0 high affected | NO_SUPPLY_CHAIN_TRUST_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Runtime Artifact Integrity: 0 component integrity | 0 component presence | 0 global integrity | 0 global presence | NO_ARTIFACT_INTEGRITY_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Data Flow Sensitivity: 0 indicators | 0 executive relevant | NO_DATA_FLOW_SENSITIVITY_INDICATORS_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Data Flow Correlation: 0 correlated | 0 critical | 0 high | file 0 | function 0 | confirmed 0 | fallback_candidates 0 | MIXED_OR_CONTEXTUAL | STATIC_CONTEXT_SOURCE_SINK_CORRELATION_V2_WITH_FILE_FALLBACK
+2026-11-16 19:00:07,094 INFO    rsx:        => Identity Access Risk: 0 indicators | 0 critical | 0 high | NO_IDENTITY_ACCESS_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Identity Access Correlation: 0 correlations | 0 critical | 0 high | privileged_routes 0 | unauth_privileged 0 | NO_IDENTITY_ACCESS_CORRELATION_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Auth Hardening Risk: 0 indicators | 0 critical | 0 high | NO_AUTH_HARDENING_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Auth Hardening Correlation: 0 correlations | 0 critical | 0 high | NO_AUTH_HARDENING_CORRELATION_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => AI Model Risk: 0 indicators | 0 critical | 0 high | NO_AI_MODEL_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Business Logic Risk: 0 indicators | 0 critical | 0 high | file 0 | function 0 | NO_BUSINESS_LOGIC_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Business Logic Correlation: 0 correlations | 0 critical | 0 high | NO_BUSINESS_LOGIC_CORRELATION_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => API Abuse Risk: 0 indicators | 0 unique | 0 critical | 0 high | api 0 | NO_API_ABUSE_RISK_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Security Control Coverage: NOT_OBSERVED | 0.0 coverage | 0 domains observed | 10 gaps | CONTROL_COVERAGE_GAPS_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Crypto Misuse: 0 indicators | 0 critical | 0 high | NO_CRYPTO_MISUSE_IDENTIFIED
+2026-11-16 19:00:07,094 INFO    rsx:        => Secret Intelligence: 0 secrets classified | 0 critical blast radius | 0 high blast radius | OFFLINE_ONLY_NOT_VALIDATED
+2026-11-16 19:00:07,095 INFO    rsx:        => Secret Blast Radius Correlation: 0 correlations | 0 unique | 0 critical unique | NO_SECRET_BLAST_RADIUS_CORRELATION_IDENTIFIED
+2026-11-16 19:00:07,095 INFO    rsx:        => Framework Enrichment: 0 findings mapped | RULE_BASED_FRAMEWORK_ENRICHMENT_V1
+2026-11-16 19:00:07,095 INFO    rsx:        => Reachability-Aware Reporting: 0 reachable vulnerable listed | 0 not observed vulnerable listed
+2026-11-16 19:00:07,095 INFO    rsx:        => Governance Signals: 0 total | 0 high | 0 medium
+2026-11-16 19:00:07,095 INFO    rsx:        => Release Readiness: SECURITY_REVIEW_REQUIRED | P2 | 0 blocking gates | 1 review gates | confidence 0.8
+2026-11-16 19:00:07,095 INFO    rsx:        => Executive Decision: SECURITY_REVIEW_REQUIRED | P3 | confidence 0.8
+2026-11-16 19:00:07,095 INFO    rsx:        [PHASE END] Crypto misuse analysis | END=2026-11-16 19:00:07.095 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,096 INFO    rsx:        [PHASE START] Final benchmark metadata enrichment | START=2026-11-16 19:00:07.095 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,096 INFO    rsx:   >>  Final benchmark metadata enrichment
+2026-11-16 19:00:07,096 INFO    rsx:        [PHASE END] Final benchmark metadata enrichment | END=2026-11-16 19:00:07.096 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,096 INFO    rsx:        [PHASE START] Final mapping normalization | START=2026-11-16 19:00:07.096 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,097 INFO    rsx:   >>  Final mapping normalization
+2026-11-16 19:00:07,097 INFO    rsx:        [PHASE END] Final mapping normalization | END=2026-11-16 19:00:07.097 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,097 INFO    rsx:        [PHASE START] Final report integrity pass | START=2026-11-16 19:00:07.097 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,097 INFO    rsx:   >>  Final report integrity pass
+2026-11-16 19:00:07,126 INFO    rsx:        [PHASE END] Final report integrity pass | END=2026-11-16 19:00:07.126 | ELAPSED=00:00.03 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,127 INFO    rsx:        [PHASE START] Final report safety pass | START=2026-11-16 19:00:07.127 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,127 INFO    rsx:   >>  Final report safety pass
+2026-11-16 19:00:07,148 INFO    rsx:        [PHASE END] Final report safety pass | END=2026-11-16 19:00:07.147 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,148 INFO    rsx:        [PHASE START] Writing JSON report | START=2026-11-16 19:00:07.148 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:07,148 INFO    rsx:   >>  Writing JSON report
+2026-11-16 19:00:07,155 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\clean_report.json
+2026-11-16 19:00:08,718 INFO    rsx:        [PHASE END] Writing JSON report | END=2026-11-16 19:00:08.717 | ELAPSED=00:01.57 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,718 INFO    rsx:        [PHASE START] Changed-line security findings | START=2026-11-16 19:00:08.718 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,718 INFO    rsx:   >>  Changed-line security findings
+2026-11-16 19:00:08,721 INFO    rsx:        [PHASE END] Changed-line security findings | END=2026-11-16 19:00:08.721 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,721 INFO    rsx:        [PHASE START] Change-impact analysis | START=2026-11-16 19:00:08.721 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,721 INFO    rsx:   >>  Change-impact analysis
+2026-11-16 19:00:08,722 INFO    rsx:        [PHASE END] Change-impact analysis | END=2026-11-16 19:00:08.722 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,722 INFO    rsx:        [PHASE START] Security change graph | START=2026-11-16 19:00:08.722 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,722 INFO    rsx:   >>  Security change graph
+2026-11-16 19:00:08,731 INFO    rsx:        [PHASE END] Security change graph | END=2026-11-16 19:00:08.731 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,732 INFO    rsx:        [PHASE START] Security test coverage | START=2026-11-16 19:00:08.732 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,732 INFO    rsx:   >>  Security test coverage
+2026-11-16 19:00:08,751 INFO    rsx:        [PHASE END] Security test coverage | END=2026-11-16 19:00:08.750 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,751 INFO    rsx:        [PHASE START] PR security summary | START=2026-11-16 19:00:08.751 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,751 INFO    rsx:   >>  PR security summary
+2026-11-16 19:00:08,752 INFO    rsx:        [PHASE END] PR security summary | END=2026-11-16 19:00:08.751 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,752 INFO    rsx:        [PHASE START] Security test generation | START=2026-11-16 19:00:08.752 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,752 INFO    rsx:   >>  Security test generation
+2026-11-16 19:00:08,776 INFO    rsx:        [PHASE END] Security test generation | END=2026-11-16 19:00:08.775 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,776 INFO    rsx:        [PHASE START] Historical finding intelligence | START=2026-11-16 19:00:08.776 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,777 INFO    rsx:   >>  Historical finding intelligence
+2026-11-16 19:00:08,791 INFO    rsx:        [PHASE END] Historical finding intelligence | END=2026-11-16 19:00:08.791 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,791 INFO    rsx:        [PHASE START] Malicious package intelligence | START=2026-11-16 19:00:08.791 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,791 INFO    rsx:   >>  Malicious package intelligence
+2026-11-16 19:00:08,792 INFO    rsx:        [PHASE END] Malicious package intelligence | END=2026-11-16 19:00:08.792 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,792 INFO    rsx:        [PHASE START] Fix / patch intelligence | START=2026-11-16 19:00:08.792 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,792 INFO    rsx:   >>  Fix / patch intelligence
+2026-11-16 19:00:08,802 INFO    rsx:        [PHASE END] Fix / patch intelligence | END=2026-11-16 19:00:08.802 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,802 INFO    rsx:        [PHASE START] Python function reachability | START=2026-11-16 19:00:08.802 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,802 INFO    rsx:   >>  Python function reachability
+2026-11-16 19:00:08,818 INFO    rsx:        [PHASE END] Python function reachability | END=2026-11-16 19:00:08.817 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,818 INFO    rsx:        [PHASE START] PR review integration | START=2026-11-16 19:00:08.818 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,819 INFO    rsx:   >>  PR review integration
+2026-11-16 19:00:08,819 INFO    rsx:        [PHASE END] PR review integration | END=2026-11-16 19:00:08.819 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,819 INFO    rsx:        [PHASE START] Finding lifecycle intelligence | START=2026-11-16 19:00:08.819 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,820 INFO    rsx:   >>  Finding lifecycle intelligence
+2026-11-16 19:00:08,823 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_QBOM.qbom.json  (5/11 Table 8 elements observable from source; quantum components detected: False)
+2026-11-16 19:00:08,824 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_QBOM.pq.json  (0 usage sites -> 0 assets; 0 need migration; 0 unclassified)
+2026-11-16 19:00:08,825 INFO    rsx:        [PHASE END] Finding lifecycle intelligence | END=2026-11-16 19:00:08.824 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,825 INFO    rsx:        [PHASE START] Generating SARIF report | START=2026-11-16 19:00:08.825 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,825 INFO    rsx:   >>  Generating SARIF report
+2026-11-16 19:00:08,829 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_Report.sarif
+2026-11-16 19:00:08,829 INFO    rsx:        [PHASE END] Generating SARIF report | END=2026-11-16 19:00:08.829 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,830 INFO    rsx:        [PHASE START] Generating VEX report | START=2026-11-16 19:00:08.830 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,830 INFO    rsx:   >>  Generating VEX report
+2026-11-16 19:00:08,832 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_Report.vex.json
+2026-11-16 19:00:08,833 INFO    rsx:        [PHASE END] Generating VEX report | END=2026-11-16 19:00:08.832 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,833 INFO    rsx:        [PHASE START] Generating CycloneDX report | START=2026-11-16 19:00:08.833 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,834 INFO    rsx:   >>  Generating CycloneDX report
+2026-11-16 19:00:08,837 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_CycloneDX.json
+2026-11-16 19:00:08,837 INFO    rsx:        [PHASE END] Generating CycloneDX report | END=2026-11-16 19:00:08.837 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,837 INFO    rsx:        [PHASE START] Generating SPDX report | START=2026-11-16 19:00:08.837 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,837 INFO    rsx:   >>  Generating SPDX report
+2026-11-16 19:00:08,840 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_SPDX.spdx.json
+2026-11-16 19:00:08,840 INFO    rsx:        [PHASE END] Generating SPDX report | END=2026-11-16 19:00:08.840 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,840 INFO    rsx:        [PHASE START] Generating Jira import CSV | START=2026-11-16 19:00:08.840 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,840 INFO    rsx:   >>  Generating Jira import CSV
+2026-11-16 19:00:08,843 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_Jira_Import.csv
+2026-11-16 19:00:08,843 INFO    rsx:        [PHASE END] Generating Jira import CSV | END=2026-11-16 19:00:08.843 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,843 INFO    rsx:        [PHASE START] Generating webhook / DefectDojo import JSON | START=2026-11-16 19:00:08.843 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,843 INFO    rsx:   >>  Generating webhook / DefectDojo import JSON
+2026-11-16 19:00:08,846 INFO    rsx:        => Security_Findings_Webhook.json
+2026-11-16 19:00:08,846 INFO    rsx:        => Security_DefectDojo_Import.json
+2026-11-16 19:00:08,846 INFO    rsx:        [PHASE END] Generating webhook / DefectDojo import JSON | END=2026-11-16 19:00:08.846 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,846 INFO    rsx:        [PHASE START] Generating PR decoration comment | START=2026-11-16 19:00:08.846 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,846 INFO    rsx:   >>  Generating PR decoration comment
+2026-11-16 19:00:08,848 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_PR_Comment.md
+2026-11-16 19:00:08,849 INFO    rsx:        [PHASE END] Generating PR decoration comment | END=2026-11-16 19:00:08.848 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,849 INFO    rsx:        [PHASE START] Generating CycloneDX CBOM report | START=2026-11-16 19:00:08.849 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,850 INFO    rsx:   >>  Generating CycloneDX CBOM report
+2026-11-16 19:00:08,853 INFO    rsx.reporting.cyclonedx_bom_export: CBOM written: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_CBOM.cdx.json (0 cryptographic assets)
+2026-11-16 19:00:08,853 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_CBOM.cdx.json
+2026-11-16 19:00:08,854 INFO    rsx:        [PHASE END] Generating CycloneDX CBOM report | END=2026-11-16 19:00:08.853 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,854 INFO    rsx:        [PHASE START] Generating CycloneDX AI-BOM report | START=2026-11-16 19:00:08.854 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,854 INFO    rsx:   >>  Generating CycloneDX AI-BOM report
+2026-11-16 19:00:08,855 INFO    rsx.reporting.cyclonedx_bom_export: AI-BOM written: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_AIBOM.cdx.json (0 AI components)
+2026-11-16 19:00:08,855 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Security_AIBOM.cdx.json
+2026-11-16 19:00:08,856 INFO    rsx:        [PHASE END] Generating CycloneDX AI-BOM report | END=2026-11-16 19:00:08.855 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+2026-11-16 19:00:08,856 INFO    rsx: 
+2026-11-16 19:00:08,856 INFO    rsx: ======================================================================================================================
+2026-11-16 19:00:08,856 INFO    rsx: R-SecOpsX SCAN PERFORMANCE DATE/TIME + PHASE GAP
+2026-11-16 19:00:08,856 INFO    rsx: ======================================================================================================================
+2026-11-16 19:00:08,856 INFO    rsx: SCAN START : 2026-11-16 18:58:57.326
+2026-11-16 19:00:08,856 INFO    rsx: 
+2026-11-16 19:00:08,856 INFO    rsx:   PHASE                                            START                   END                         ELAPSED   GAP PREV END
+2026-11-16 19:00:08,856 INFO    rsx: ----------------------------------------------------------------------------------------------------------------------
+2026-11-16 19:00:08,856 INFO    rsx:   Scanning codebase                                2026-11-16 18:58:57.329 2026-11-16 18:58:57.359    00:00.03       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating SBOM & dependency analysis            2026-11-16 18:58:57.359 2026-11-16 18:58:57.680    00:00.32       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating CBOM crypto inventory                 2026-11-16 18:58:57.681 2026-11-16 18:58:57.682    00:00.00       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating AI-BOM model/provider inventory       2026-11-16 18:58:57.682 2026-11-16 18:58:57.684    00:00.00       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating ML-BOM framework/model inventory      2026-11-16 18:58:57.684 2026-11-16 18:58:57.732    00:00.05       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating API-BOM route inventory               2026-11-16 18:58:57.733 2026-11-16 18:58:57.734    00:00.00       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Scanning API abuse controls                      2026-11-16 18:58:57.735 2026-11-16 18:58:57.735    00:00.00       00:00.00
+2026-11-16 19:00:08,856 INFO    rsx:   Generating ABOM agent inventory                  2026-11-16 18:58:57.736 2026-11-16 18:58:57.737    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning OWASP LLM security rules                2026-11-16 18:58:57.738 2026-11-16 18:58:58.145    00:00.41       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Advanced AI security rules              2026-11-16 18:58:58.146 2026-11-16 18:58:58.190    00:00.04       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Kubernetes IaC                          2026-11-16 18:58:58.191 2026-11-16 18:58:58.192    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Terraform IaC                           2026-11-16 18:58:58.192 2026-11-16 18:58:58.193    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Dockerfile IaC                          2026-11-16 18:58:58.193 2026-11-16 18:58:58.195    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Secret Intelligence                     2026-11-16 18:58:58.195 2026-11-16 18:58:58.196    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Scanning Git History for Removed Secrets         2026-11-16 18:58:58.197 2026-11-16 19:00:06.893    01:08.70       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Deduplicating, scoring, correlating attack paths 2026-11-16 19:00:06.893 2026-11-16 19:00:06.912    00:00.02       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   UFIB finding intelligence                        2026-11-16 19:00:06.913 2026-11-16 19:00:06.920    00:00.01       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Accuracy layer                                   2026-11-16 19:00:06.920 2026-11-16 19:00:06.934    00:00.01       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Compliance enrichment                            2026-11-16 19:00:06.934 2026-11-16 19:00:06.935    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Secret Intelligence enrichment                   2026-11-16 19:00:06.935 2026-11-16 19:00:06.937    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Secret blast-radius correlation                  2026-11-16 19:00:06.938 2026-11-16 19:00:06.938    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Framework mapping enrichment                     2026-11-16 19:00:06.938 2026-11-16 19:00:06.943    00:00.01       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   AI-BOM <-> ABOM correlation                      2026-11-16 19:00:06.944 2026-11-16 19:00:06.945    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Dependency intelligence                          2026-11-16 19:00:06.945 2026-11-16 19:00:06.946    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Undeclared dependency intelligence               2026-11-16 19:00:06.946 2026-11-16 19:00:06.947    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Reachability analysis                            2026-11-16 19:00:06.948 2026-11-16 19:00:06.949    00:00.00       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   KEV intelligence                                 2026-11-16 19:00:06.949 2026-11-16 19:00:06.957    00:00.01       00:00.00
+2026-11-16 19:00:08,857 INFO    rsx:   Vulnerability age intelligence                   2026-11-16 19:00:06.958 2026-11-16 19:00:06.958    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Legacy protocol intelligence                     2026-11-16 19:00:06.959 2026-11-16 19:00:06.961    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Exposure surface intelligence                    2026-11-16 19:00:06.962 2026-11-16 19:00:06.964    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   EPSS intelligence                                2026-11-16 19:00:06.964 2026-11-16 19:00:06.965    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Exploitability decision                          2026-11-16 19:00:06.965 2026-11-16 19:00:06.966    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   License evidence integration                     2026-11-16 19:00:06.966 2026-11-16 19:00:06.967    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   License policy                                   2026-11-16 19:00:06.967 2026-11-16 19:00:06.967    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Copyright / IP compliance                        2026-11-16 19:00:06.968 2026-11-16 19:00:06.984    00:00.02       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Supply-chain trust                               2026-11-16 19:00:06.984 2026-11-16 19:00:06.985    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Runtime artifact integrity                       2026-11-16 19:00:06.985 2026-11-16 19:00:06.991    00:00.01       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Data-flow sensitivity                            2026-11-16 19:00:06.992 2026-11-16 19:00:07.005    00:00.01       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Data-flow correlation                            2026-11-16 19:00:07.005 2026-11-16 19:00:07.005    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Privacy data exposure                            2026-11-16 19:00:07.006 2026-11-16 19:00:07.026    00:00.02       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   IOC / malware intelligence                       2026-11-16 19:00:07.026 2026-11-16 19:00:07.074    00:00.05       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Identity / access risk                           2026-11-16 19:00:07.075 2026-11-16 19:00:07.078    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Identity / access correlation                    2026-11-16 19:00:07.078 2026-11-16 19:00:07.079    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Authentication hardening risk                    2026-11-16 19:00:07.079 2026-11-16 19:00:07.088    00:00.01       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Authentication hardening correlation             2026-11-16 19:00:07.088 2026-11-16 19:00:07.089    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   AI model risk                                    2026-11-16 19:00:07.089 2026-11-16 19:00:07.089    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   Business-logic risk                              2026-11-16 19:00:07.090 2026-11-16 19:00:07.090    00:00.00       00:00.00
+2026-11-16 19:00:08,858 INFO    rsx:   API abuse risk                                   2026-11-16 19:00:07.090 2026-11-16 19:00:07.091    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Business-logic correlation                       2026-11-16 19:00:07.091 2026-11-16 19:00:07.092    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Security control coverage                        2026-11-16 19:00:07.092 2026-11-16 19:00:07.092    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Crypto misuse analysis                           2026-11-16 19:00:07.093 2026-11-16 19:00:07.095    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Final benchmark metadata enrichment              2026-11-16 19:00:07.095 2026-11-16 19:00:07.096    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Final mapping normalization                      2026-11-16 19:00:07.096 2026-11-16 19:00:07.097    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Final report integrity pass                      2026-11-16 19:00:07.097 2026-11-16 19:00:07.126    00:00.03       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Final report safety pass                         2026-11-16 19:00:07.127 2026-11-16 19:00:07.147    00:00.02       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Writing JSON report                              2026-11-16 19:00:07.148 2026-11-16 19:00:08.717    00:01.57       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Changed-line security findings                   2026-11-16 19:00:08.718 2026-11-16 19:00:08.721    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Change-impact analysis                           2026-11-16 19:00:08.721 2026-11-16 19:00:08.722    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Security change graph                            2026-11-16 19:00:08.722 2026-11-16 19:00:08.731    00:00.01       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Security test coverage                           2026-11-16 19:00:08.732 2026-11-16 19:00:08.750    00:00.02       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   PR security summary                              2026-11-16 19:00:08.751 2026-11-16 19:00:08.751    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Security test generation                         2026-11-16 19:00:08.752 2026-11-16 19:00:08.775    00:00.02       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Historical finding intelligence                  2026-11-16 19:00:08.776 2026-11-16 19:00:08.791    00:00.01       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Malicious package intelligence                   2026-11-16 19:00:08.791 2026-11-16 19:00:08.792    00:00.00       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Fix / patch intelligence                         2026-11-16 19:00:08.792 2026-11-16 19:00:08.802    00:00.01       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   Python function reachability                     2026-11-16 19:00:08.802 2026-11-16 19:00:08.817    00:00.02       00:00.00
+2026-11-16 19:00:08,859 INFO    rsx:   PR review integration                            2026-11-16 19:00:08.818 2026-11-16 19:00:08.819    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Finding lifecycle intelligence                   2026-11-16 19:00:08.819 2026-11-16 19:00:08.824    00:00.01       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating SARIF report                          2026-11-16 19:00:08.825 2026-11-16 19:00:08.829    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating VEX report                            2026-11-16 19:00:08.830 2026-11-16 19:00:08.832    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating CycloneDX report                      2026-11-16 19:00:08.833 2026-11-16 19:00:08.837    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating SPDX report                           2026-11-16 19:00:08.837 2026-11-16 19:00:08.840    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating Jira import CSV                       2026-11-16 19:00:08.840 2026-11-16 19:00:08.843    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating webhook / DefectDojo import JSON      2026-11-16 19:00:08.843 2026-11-16 19:00:08.846    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating PR decoration comment                 2026-11-16 19:00:08.846 2026-11-16 19:00:08.848    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating CycloneDX CBOM report                 2026-11-16 19:00:08.849 2026-11-16 19:00:08.853    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx:   Generating CycloneDX AI-BOM report               2026-11-16 19:00:08.854 2026-11-16 19:00:08.855    00:00.00       00:00.00
+2026-11-16 19:00:08,860 INFO    rsx: ----------------------------------------------------------------------------------------------------------------------
+2026-11-16 19:00:08,860 INFO    rsx:   TOTAL SCAN TIME                                     01:11.53
+2026-11-16 19:00:08,860 INFO    rsx: SCAN END   : 2026-11-16 19:00:08.856
+2026-11-16 19:00:08,860 INFO    rsx: ======================================================================================================================
+2026-11-16 19:00:08,955 INFO    rsx:        => scan_timing persisted to D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\clean_report.json
+2026-11-16 19:00:09,036 INFO    rsx:        => security gate persisted to D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\clean_report.json
+2026-11-16 19:00:09,039 INFO    rsx:        => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\Scan_Performance.json
+2026-11-16 19:00:09,039 INFO    rsx:        [PHASE START] Packaging security assessment reports | START=2026-11-16 19:00:09.039 | GAP_FROM_PREVIOUS_END=00:00.18
+2026-11-16 19:00:09,040 INFO    rsx:   >>  Packaging security assessment reports
+2026-11-16 19:00:09,096 INFO    rsx:        => Security report ZIP: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\scan_input Security_Report 16112026 1900.zip
+2026-11-16 19:00:09,096 INFO    rsx: 
+  [DONE]  Scan complete in 71.5s
+
+2026-11-16 19:00:09,096 INFO    rsx:   Output files:
+2026-11-16 19:00:09,097 INFO    rsx:        clean_report.json                   (1411.2 KB)
+2026-11-16 19:00:09,097 INFO    rsx:        Security_QBOM.qbom.json             (10.4 KB)
+2026-11-16 19:00:09,097 INFO    rsx:        Security_QBOM.pq.json               (18.4 KB)
+2026-11-16 19:00:09,098 INFO    rsx:        Security_Report.sarif               (25.3 KB)
+2026-11-16 19:00:09,098 INFO    rsx:        Security_Report.vex.json            (2.3 KB)
+2026-11-16 19:00:09,098 INFO    rsx:        Security_CycloneDX.json             (37.7 KB)
+2026-11-16 19:00:09,098 INFO    rsx:        Security_SPDX.spdx.json             (1.3 KB)
+2026-11-16 19:00:09,099 INFO    rsx:        Security_Jira_Import.csv            (0.1 KB)
+2026-11-16 19:00:09,099 INFO    rsx:        Security_Findings_Webhook.json      (0.8 KB)
+2026-11-16 19:00:09,099 INFO    rsx:        Security_DefectDojo_Import.json     (35.6 KB)
+2026-11-16 19:00:09,099 INFO    rsx:        Security_PR_Comment.md              (0.6 KB)
+2026-11-16 19:00:09,100 INFO    rsx:        Security_CBOM.cdx.json              (0.4 KB)
+2026-11-16 19:00:09,100 INFO    rsx:        Security_AIBOM.cdx.json             (0.4 KB)
+2026-11-16 19:00:09,100 INFO    rsx:        Scan_Performance.json               (21.3 KB)
+2026-11-16 19:00:09,100 INFO    rsx: 
+  INTELLIGENCE INSIGHTS:
+2026-11-16 19:00:09,100 INFO    rsx:     * No critical or high severity vulnerabilities detected. Continue monitoring.
+2026-11-16 19:00:09,100 INFO    rsx: 
+2026-11-16 19:00:09,100 INFO    rsx: ==========================================================================
+2026-11-16 19:00:09,100 INFO    rsx:   FINAL RESULTS
+2026-11-16 19:00:09,100 INFO    rsx: ==========================================================================
+2026-11-16 19:00:09,100 INFO    rsx:        => 0 unique findings | Risk: 0.0/100 | Attack Paths: 0
+2026-11-16 19:00:09,100 INFO    rsx: 
+2026-11-16 19:00:09,100 INFO    rsx:   +--------------------------------------+
+2026-11-16 19:00:09,100 INFO    rsx:   |   SEVERITY DISTRIBUTION              |
+2026-11-16 19:00:09,100 INFO    rsx:   +--------------------------------------+
+2026-11-16 19:00:09,101 INFO    rsx:   | [CRIT] Critical      0    0.0%                       |
+2026-11-16 19:00:09,101 INFO    rsx:   | [HIGH] High          0    0.0%                       |
+2026-11-16 19:00:09,101 INFO    rsx:   | [MED]  Medium        0    0.0%                       |
+2026-11-16 19:00:09,101 INFO    rsx:   | [LOW]  Low           0    0.0%                       |
+2026-11-16 19:00:09,101 INFO    rsx:   | [INFO] Info          0    0.0%                       |
+2026-11-16 19:00:09,101 INFO    rsx:   +--------------------------------------+
+2026-11-16 19:00:09,101 INFO    rsx: 
+2026-11-16 19:00:09,101 INFO    rsx:        => Analysis Context (final report): 0 of 0 findings are benchmark-synthetic | 0 suppressed from primary count | 0 preserved for evaluation
+2026-11-16 19:00:09,101 INFO    rsx:        => Report: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\frg2_review\results\mockito_scan\clean_report.json
+2026-11-16 19:00:09,101 INFO    rsx: ==========================================================================
+2026-11-16 19:00:09,101 INFO    rsx: 
+2026-11-16 19:00:09,101 INFO    rsx:   SECURITY GATE: not requested -- pass --fail-on critical|high|medium to fail the run on findings at or above a severity
+2026-11-16 19:00:09,101 INFO    rsx: 

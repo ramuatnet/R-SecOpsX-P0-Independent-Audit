@@ -1,0 +1,17 @@
+D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\cyclonedx16_r2_r3_test_remediation\shape_probe.py:77: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+  print("== wrong \$id (schema tampered, manifest hash updated) ==")
+== positive spdx (license id) ==
+(True, [])
+== negative spdx (bogus id) ==
+(False, ["[{'license': {'id': 'NOT-A-REAL-SPDX-ID'}}] is not valid under any of the given schemas"])
+== positive jsf (URI algorithm) ==
+(True, [])
+== negative jsf (missing value) ==
+(False, ["{'algorithm': 'not-a-real-jsf-algorithm'} is not valid under any of the given schemas"])
+== negative jsf (HS256 quirk) ==
+(False, ["{'algorithm': 'HS256', 'value': 'c2ln'} is not valid under any of the given schemas"])
+== sabotage: empty resources (simulated unresolved refs) ==
+exercising doc under sabotage: (False, ['Unresolvable: spdx.schema.json'])
+old-R2 doc under sabotage: (False, ['Unresolvable: jsf-0.82.schema.json#/definitions/signature'])
+== wrong \$id (schema tampered, manifest hash updated) ==
+RuntimeError -> schema identity failure: $id 'http://evil.example/schema/bom-1.6.json     ' != 'http://cyclonedx.org/schema/bom-1.6.schema.json'

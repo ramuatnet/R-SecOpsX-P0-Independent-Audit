@@ -1,0 +1,40 @@
+== F-CDX16-R1..R9 DISPOSITION REVIEW — POST-REVIEW VALIDATION (2026-11-17) ==
+
+1. Exactly nine findings reviewed: report sections R1..R9 = 9; matrix rows = 9. PASS.
+2. Every finding has exactly one primary disposition (2 ACCEPT_WITH_DISCLOSED_LIMITATION,
+   3 DOCUMENTATION_ONLY, 2 NO_ACTION_REQUIRED, 2 REMEDIATE_AFTER_INTEGRATION = 9). PASS.
+3. Every finding carries an evidence reference or an explicit evidence gap (R1/R4 gaps
+   listed in report section 10). PASS.
+4. Collective readiness (INTEGRATION_READY_WITH_OPEN_LIMITATIONS) follows from the
+   individual dispositions (no blocking item; R2/R3 scheduled post-integration). PASS.
+5. No remediation performed. PASS.
+6. No source/test/schema/manifest/historical report modified — hashes byte-identical
+   to preflight:
+   - implementation report c514d9c75691e213… (unchanged)
+   - independent review a288595c70eed8e7… (unchanged)
+   - handover 5fafa8fd6d1fbb18… (unchanged)
+   - tests/test_cyclonedx16_offline_schema.py d73fc166260e2f65… (unchanged)
+   - analysis/validation/sbom_conformance.py 53dfe242c594c134… (unchanged)
+   - MANIFEST.json 7a91675bc176a1f2… (unchanged)
+   PASS.
+7. D-040 / V-033 unchanged — PROJECT_DECISION_LOG.md 3678caec28a082a3… and
+   PROJECT_VALIDATION_LEDGER.md d944dfe89a00c045… byte-identical to the
+   post-sync values; each header count 1. PASS.
+8. Implementation branch @ 34b07ed8dd15f4b66296636fc8943f773b96735d and
+   feature branch @ f100e3e493719a79d0901117cf089732475badf8 — unchanged. PASS.
+9. V11 untouched @ 889170ad9dcd89253664699e68453f071fa68646. PASS.
+10. Cache hash unchanged: dab348e44c8484c1 (sha256[:16], == preflight). PASS.
+11. Pre-existing dirty/untracked state preserved: status hash
+    98fadb83a053b2d8 == preflight (1 M cache + 6 untracked); the only
+    tracked delta vs commit 34b07ed is the pre-existing cache
+    modification itself. PASS.
+12. No remote refs changed by this task (24 refs/remotes = 3 origin + 21
+    audit tracking refs, all created by the separately authorized push
+    task before this review; no push performed here). PASS.
+13. No Git commit created (HEAD still 34b07ed). PASS.
+14. stash@{0} present (1 entry), untouched — contents never inspected. PASS.
+
+Deliverables created (new, nothing overwritten):
+- audit_output/CYCLONEDX16_FINDINGS_DISPOSITION_REVIEW.md
+- audit_output/cyclonedx16_disposition/preflight_snapshot.txt
+- audit_output/cyclonedx16_disposition/post_validation.txt

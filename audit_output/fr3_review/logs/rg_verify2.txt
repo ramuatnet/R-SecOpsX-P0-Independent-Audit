@@ -1,0 +1,32 @@
+=== 4. (n) cross-check: any depth>=2 non-project (n) node in either sample? ===
+  mockito: (n)-marked tree nodes at depth>=2 (non-project): 15
+    +--- net.bytebuddy:byte-buddy:1.17.7 (n)
+    \--- net.bytebuddy:byte-buddy-agent:1.17.7 (n)
+    +--- junit:junit:4.13.2 (n)
+    +--- org.hamcrest:hamcrest-core:3.0 (n)
+    +--- org.opentest4j:opentest4j:1.3.0 (n)
+    \--- org.jspecify:jspecify:1.0.0 (n)
+  micrometer: (n)-marked tree nodes at depth>=2 (non-project): 78
+    +--- org.jspecify:jspecify:1.0.1 (n)
+    \--- org.latencyutils:LatencyUtils:2.0.3 (n)
+    +--- com.google.errorprone:error_prone_core:2.52.0 (n)
+    \--- com.uber.nullaway:nullaway:0.14.3 (n)
+    \--- org.hdrhistogram:HdrHistogram:2.2.2 (n)
+    +--- org.aspectj:aspectjrt:1.9.27 (n)
+
+=== 4b. mockito VERIFIED edges vs (n)-marked identities ===
+  VERIFIED edges touching an (n)-marked (name, version) identity: 26
+    com.google.errorprone:error_prone_check_api -> org.jspecify:jspecify 1.0.0
+    com.google.errorprone:error_prone_core -> com.google.auto.service:auto-service-annotations 1.0.1
+    com.google.errorprone:error_prone_core -> com.google.auto.value:auto-value-annotations 1.9
+    com.google.errorprone:error_prone_core -> com.google.auto:auto-common 1.2.2
+    com.google.errorprone:error_prone_core -> com.google.errorprone:error_prone_annotation 2.42.0
+    com.google.errorprone:error_prone_core -> com.google.errorprone:error_prone_annotations 2.42.0
+
+=== 5. oracle skip-orphan misattribution (micrometer) ===
+  oracle-model walk: depth>=2 nodes with NO parent (skip-orphans): 54
+  oracle-model parented edges (excluding skip-orphan reattribution): 1127
+
+=== 6. CDX/SPDX/join re-verification (preserved payloads) ===
+  mockito: CDX components=0 gradle-string=0 | SPDX rels=0 gradle-string=0 | graph_status=VERIFIED_EDGES_AVAILABLE | join edges_seen=101 matched=0 parented=0
+  micrometer: CDX components=0 gradle-string=0 | SPDX rels=0 gradle-string=0 | graph_status=NO_VERIFIED_EDGES | join edges_seen=0 matched=0 parented=0

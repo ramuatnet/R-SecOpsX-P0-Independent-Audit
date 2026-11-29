@@ -1,0 +1,10 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] --- maven-dependency-plugin:3.6.0:tree (default-cli) @ module-a ---
+[INFO] com.example:module-a:jar:1.0
+[INFO] +- com.example:dep-one:jar:2.0:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] --- maven-dependency-plugin:3.6.0:tree (default-cli) @ module-b ---
+[INFO] com.example:module-b:jar:1.0
+[INFO] \- com.example:dep-two:jar:3.0:runtime
+[INFO] BUILD SUCCESS

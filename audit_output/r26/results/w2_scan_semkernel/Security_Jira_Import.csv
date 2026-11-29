@@ -1,0 +1,484 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,GENERIC_API_KEY_PASSWORD in samples/Concepts/Filtering/RetryWithFilters.cs:26,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: samples/Concepts/Filtering/RetryWithFilters.cs:26
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in samples/Concepts/Filtering/RetryWithFilters.cs:57,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: samples/Concepts/Filtering/RetryWithFilters.cs:57
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in samples/Concepts/Memory/VectorStoreFixtures/VectorStorePostgresContainerFixture.cs:30,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: samples/Concepts/Memory/VectorStoreFixtures/VectorStorePostgresContainerFixture.cs:30
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/AzureAISearchConfig.cs:18,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/AzureAISearchConfig.cs:18
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/HostConfig.cs:26,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/HostConfig.cs:26
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,TAINT_MULTIPART_TRAVERSAL in samples/Demos/OpenAIRealtime/Program.cs:386,"Source-to-sink indicator: fileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: samples/Demos/OpenAIRealtime/Program.cs:386
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs:26,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs:26
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs:71,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs:71
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Core/AzureClientCoreTests.cs:35,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Core/AzureClientCoreTests.cs:35
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:21,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:21
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:44,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:44
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:84,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs:84
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:22,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:22
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:45,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:45
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:85,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:85
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:106,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs:106
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs:17,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs:17
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs:19,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs:19
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs:20,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs:20
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs:70,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs:70
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingChatCompletionTests.cs:208,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingChatCompletionTests.cs:208
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingTextGenerationTests.cs:201,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingTextGenerationTests.cs:201
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:20,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:20
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:42,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:42
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:79,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs:79
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:21,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:21
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:43,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:43
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:80,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:80
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_HARDCODED_CREDENTIAL in src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:97,"Enterprise static control matched: .NET Hardcoded Credential in String Declaration.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs:97
+
+CWE: CWE-798",Low,rsecopsx DOTNET_HARDCODED_CREDENTIAL CWE-798,,
+Bug,DOTNET_PROCESS_START_INFO in src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs:54,"Enterprise static control matched: .NET ProcessStartInfo with User-Controlled Arguments.
+
+Remediation: ['Never pass user input directly to shell commands.', 'Use subprocess with list arguments and shell=False.', 'Apply allow-list validation for any OS-level parameters.', 'Run application processes with minimal OS privileges (least privilege).', 'Consider sandboxing execution environments.']
+
+Location: src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs:54
+
+CWE: CWE-78",Medium,rsecopsx DOTNET_PROCESS_START_INFO CWE-78,,
+Bug,DOTNET_PROCESS_START_INFO in src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs:80,"Enterprise static control matched: .NET ProcessStartInfo with User-Controlled Arguments.
+
+Remediation: ['Never pass user input directly to shell commands.', 'Use subprocess with list arguments and shell=False.', 'Apply allow-list validation for any OS-level parameters.', 'Run application processes with minimal OS privileges (least privilege).', 'Consider sandboxing execution environments.']
+
+Location: src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs:80
+
+CWE: CWE-78",Medium,rsecopsx DOTNET_PROCESS_START_INFO CWE-78,,
+Bug,GENERIC_API_KEY_PASSWORD in src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatClientTests.cs:83,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatClientTests.cs:83
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatCompletionTests.cs:84,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatCompletionTests.cs:84
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs:81,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs:81
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,GENERIC_API_KEY_PASSWORD in src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs:156,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs:156
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/InternalUtilities/samples/AgentUtilities/BaseAgentsTest.cs:192,"Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/InternalUtilities/samples/AgentUtilities/BaseAgentsTest.cs:192
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/InternalUtilities/samples/AgentUtilities/BaseAssistantTest.cs:69,"Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/InternalUtilities/samples/AgentUtilities/BaseAssistantTest.cs:69
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/InternalUtilities/samples/AgentUtilities/BaseAzureAgentTest.cs:128,"Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/InternalUtilities/samples/AgentUtilities/BaseAzureAgentTest.cs:128
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/InternalUtilities/samples/AgentUtilities/BaseAzureTest.cs:54,"Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/InternalUtilities/samples/AgentUtilities/BaseAzureTest.cs:54
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,DOTNET_XXE_DTD_PROCESSING in src/SemanticKernel.Abstractions/AI/XmlPromptParser.cs:44,"Enterprise static control matched: .NET XML DTD Processing / XXE.
+
+Remediation: ['Disable DTD and external entity resolution in XML parsers.', 'Use safe parser factories with secure processing enabled.', 'Reject untrusted XML or convert to JSON where possible.']
+
+Location: src/SemanticKernel.Abstractions/AI/XmlPromptParser.cs:44
+
+CWE: CWE-611",Low,rsecopsx DOTNET_XXE_DTD_PROCESSING CWE-611,,
+Bug,TAINT_MULTIPART_TRAVERSAL in src/SemanticKernel.UnitTests/Text/TextChunkerInternationalTests.cs:105,"Source-to-sink indicator: fileName reaches Path.Combine near the same function/block.
+
+Remediation: ['Canonicalize file paths using os.path.realpath() before use.', 'Validate that resolved paths reside within an allowed base directory.', 'Avoid user-controlled input in file system paths entirely.', 'Implement strict access controls on sensitive directories.']
+
+Location: src/SemanticKernel.UnitTests/Text/TextChunkerInternationalTests.cs:105
+
+CWE: CWE-22",Medium,rsecopsx TAINT_MULTIPART_TRAVERSAL CWE-22,,
+Bug,DOTNET_LOG_INJECTION in src/VectorData/Chroma/ChromaClient.cs:188,"Enterprise static control matched: ILogger Raw User Input Log Injection.
+
+Remediation: ['Normalize CR/LF and control characters before logging.', 'Use structured logging and encode untrusted fields.', 'Avoid logging secrets or raw request payloads.']
+
+Location: src/VectorData/Chroma/ChromaClient.cs:188
+
+CWE: CWE-117",Low,rsecopsx DOTNET_LOG_INJECTION CWE-117,,
+Bug,COMPOSE_MISSING_USER in samples/Demos/QualityCheck/python-server/docker-compose.yml:4,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Demos/QualityCheck/python-server/docker-compose.yml:4
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in notebooks/config/Settings.cs:111,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: notebooks/config/Settings.cs:111
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in samples/Concepts/Filtering/RetryWithFilters.cs:26,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Concepts/Filtering/RetryWithFilters.cs:26
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in samples/Demos/HomeAutomation/Program.cs:58,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Demos/HomeAutomation/Program.cs:58
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in samples/Demos/ModelContextProtocolClientServer/MCPServer/Program.cs:81,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Demos/ModelContextProtocolClientServer/MCPServer/Program.cs:81
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,PROMPT_TEMPLATE_SECRET_EXPOSURE in samples/Demos/ModelContextProtocolClientServer/MCPServer/Prompts/PromptDefinition.cs:87,"Prompt templates may contain secrets, credentials, tokens, or sensitive configuration values.
+
+Remediation: ['Do not concatenate user input into template names or template expressions.', 'Render user data only through escaped variables.', 'Disable dangerous template features where possible.', 'Allow-list template names and fragments.']
+
+Location: samples/Demos/ModelContextProtocolClientServer/MCPServer/Prompts/PromptDefinition.cs:87
+
+CWE: CWE-798",Low,rsecopsx PROMPT_TEMPLATE_SECRET_EXPOSURE CWE-798,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in samples/Demos/OpenAIRealtime/Program.cs:412,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Demos/OpenAIRealtime/Program.cs:412
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM10_MODEL_THEFT in samples/Demos/QualityCheck/python-server/app/main.py:8,"Model weights, checkpoints, embeddings, or proprietary artifacts may be exported or copied without sufficient controls.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: samples/Demos/QualityCheck/python-server/app/main.py:8
+
+CWE: CWE-200",Low,rsecopsx LLM10_MODEL_THEFT CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Agents/OpenAI/Extensions/AgentDefinitionExtensions.cs:142,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Agents/OpenAI/Extensions/AgentDefinitionExtensions.cs:142
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Agents/OpenAI/Extensions/ModelConnectionExtensions.cs:36,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Agents/OpenAI/Extensions/ModelConnectionExtensions.cs:36
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatClientFunctionCallingTests.cs:171,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatClientFunctionCallingTests.cs:171
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatGenerationFunctionCallingTests.cs:723,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatGenerationFunctionCallingTests.cs:723
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatStreamingFunctionCallingTests.cs:494,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatStreamingFunctionCallingTests.cs:494
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Core/GoogleAI/GoogleAIClientEmbeddingsGenerationTests.cs:259,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Core/GoogleAI/GoogleAIClientEmbeddingsGenerationTests.cs:259
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs:17,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs:17
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs:19,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs:19
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/Connectors/Connectors.OpenAI.UnitTests/Core/AutoFunctionInvocationFilterTests.cs:189,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Connectors/Connectors.OpenAI.UnitTests/Core/AutoFunctionInvocationFilterTests.cs:189
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs:81,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs:81
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs:156,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs:156
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM06_SENSITIVE_INFORMATION_DISCLOSURE in src/IntegrationTests/CrossLanguage/KernelRequestTracer.cs:54,"Sensitive information may be exposed through prompts, responses, logs, memory, or model context.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/IntegrationTests/CrossLanguage/KernelRequestTracer.cs:54
+
+CWE: CWE-200",Low,rsecopsx LLM06_SENSITIVE_INFORMATION_DISCLOSURE CWE-200,,
+Bug,LLM07_INSECURE_PLUGIN_DESIGN in src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs:115,"Plugin or tool interface can execute sensitive operations without strong authorization, parameter validation, or sandboxing.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs:115
+
+CWE: CWE-749",Low,rsecopsx LLM07_INSECURE_PLUGIN_DESIGN CWE-749,,
+Bug,LLM04_MODEL_DENIAL_OF_SERVICE in src/Plugins/Plugins.UnitTests/TestData/tavily_what_is_the_semantic_kernel.json:54,"AI workflow may allow excessive token usage, unbounded execution, or resource exhaustion.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Plugins/Plugins.UnitTests/TestData/tavily_what_is_the_semantic_kernel.json:54
+
+CWE: CWE-400",Low,rsecopsx LLM04_MODEL_DENIAL_OF_SERVICE CWE-400,,
+Bug,CLOUD_METADATA_TOKEN_USE in src/Functions/Functions.UnitTests/OpenApi/RestApiOperationRunnerTests.cs:2065,"Potential cloud metadata credential access detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Functions/Functions.UnitTests/OpenApi/RestApiOperationRunnerTests.cs:2065
+
+CWE: CWE-918",Low,rsecopsx CLOUD_METADATA_TOKEN_USE CWE-918,,
+Bug,CLOUD_METADATA_TOKEN_USE in src/Functions/Functions.UnitTests/OpenApi/ServerUrlValidatorTests.cs:24,"Potential cloud metadata credential access detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Functions/Functions.UnitTests/OpenApi/ServerUrlValidatorTests.cs:24
+
+CWE: CWE-918",Low,rsecopsx CLOUD_METADATA_TOKEN_USE CWE-918,,
+Bug,CONFIG_CONTEXTUAL_CREDENTIAL in src/Functions/Functions.UnitTests/OpenApi/TestPlugins/no-securityV3_0.json:54,"Potential hardcoded configuration credential detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Functions/Functions.UnitTests/OpenApi/TestPlugins/no-securityV3_0.json:54
+
+CWE: CWE-798",Low,rsecopsx CONFIG_CONTEXTUAL_CREDENTIAL CWE-798,,
+Bug,CLOUD_METADATA_TOKEN_USE in src/Plugins/Plugins.UnitTests/Core/HttpPluginTests.cs:162,"Potential cloud metadata credential access detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Plugins/Plugins.UnitTests/Core/HttpPluginTests.cs:162
+
+CWE: CWE-918",Low,rsecopsx CLOUD_METADATA_TOKEN_USE CWE-918,,
+Bug,CLOUD_METADATA_TOKEN_USE in src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs:373,"Potential cloud metadata credential access detected in source/configuration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs:373
+
+CWE: CWE-918",Low,rsecopsx CLOUD_METADATA_TOKEN_USE CWE-918,,

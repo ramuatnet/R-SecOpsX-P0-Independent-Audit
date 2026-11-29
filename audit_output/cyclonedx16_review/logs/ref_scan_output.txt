@@ -1,0 +1,44 @@
+== MANIFEST ==
+schema_version: 1.6
+canonical_id: http://cyclonedx.org/schema/bom-1.6.schema.json
+dialect: http://json-schema.org/draft-07/schema#
+license: Apache-2.0
+
+== schema.json ==
+$id: http://cyclonedx.org/schema/bom-1.6.schema.json
+$schema: http://json-schema.org/draft-07/schema#
+title: CycloneDX Bill of Materials Standard
+manifest sha256 match: True
+manifest bytes match: True
+manifest id match: True
+total $refs: 303 ; external: 2
+  EXT REF at #/definitions/license/properties/id -> spdx.schema.json
+  EXT REF at #/definitions/signature -> jsf-0.82.schema.json#/definitions/signature
+  URL-form $refs (should be 0): 0
+
+== spdx.schema.json ==
+$id: http://cyclonedx.org/schema/spdx.schema.json
+$schema: http://json-schema.org/draft-07/schema#
+title: None
+manifest sha256 match: True
+manifest bytes match: True
+manifest id match: True
+total $refs: 0 ; external: 0
+  URL-form $refs (should be 0): 0
+
+== jsf-0.82.schema.json ==
+$id: http://cyclonedx.org/schema/jsf-0.82.schema.json
+$schema: http://json-schema.org/draft-07/schema#
+title: JSON Signature Format (JSF) standard
+manifest sha256 match: True
+manifest bytes match: True
+manifest id match: True
+total $refs: 8 ; external: 0
+  URL-form $refs (should be 0): 0
+
+== EXTERNAL REF RESOLUTION ==
+ref 'spdx.schema.json' -> file 'spdx.schema.json' exists=True
+   transitive external refs in spdx.schema.json: 0
+ref 'jsf-0.82.schema.json#/definitions/signature' -> file 'jsf-0.82.schema.json' exists=True
+   fragment '/definitions/signature' resolves: True
+   transitive external refs in jsf-0.82.schema.json: 0

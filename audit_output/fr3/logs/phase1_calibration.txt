@@ -1,0 +1,49 @@
+=== F-R3 phase-1 calibration probe === 2026-11-15 20:23:49
+python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+thread_time available: True
+GIL switch interval: 0.005 s
+
+--- section 1: per-rule quiet cpu on 1 MB bundle (all JS-relevant rules)
+  GENERIC_API_KEY_PASSWORD                 cpu=    15.6 ms
+  NODE_IMPORTED_CHILD_PROCESS_EXEC         cpu=    15.6 ms
+  NODE_PROTOTYPE_POLLUTION_MERGE           cpu=    15.6 ms
+  NODE_SQL_TEMPLATE_INTERPOLATION          cpu=    15.6 ms
+  GENERIC_NOSQL_INJECTION                  cpu=    15.6 ms
+  WORKFLOW_APPROVAL_BYPASS                 cpu=    15.6 ms
+  EXPRESS_REFLECTED_XSS                    cpu=    15.6 ms
+  GENERIC_ZIPSLIP                          cpu=    15.6 ms
+  JS-relevant rules measured: 42; total cpu=125 ms
+
+--- section 2: single-rule contamination profiles (pre-fix = process_time)
+  [GENERIC_API_KEY_PASSWORD @256KB] quiet: recorded=0.0 (thread=0.0, wall=1.4, matches=0)
+  [GENERIC_API_KEY_PASSWORD @256KB] 1 spinner: recorded=0.0 (thread=0.0, wall=1.3) inflation=0.00x
+            spinner cpu consumed: 0.0 ms
+  [GENERIC_API_KEY_PASSWORD @256KB] 8 spinner: recorded=0.0 (thread=0.0, wall=1.3) inflation=0.00x
+            spinner cpu consumed: 0.8 ms
+  [GENERIC_API_KEY_PASSWORD @512KB] quiet: recorded=0.0 (thread=0.0, wall=2.3, matches=0)
+  [GENERIC_API_KEY_PASSWORD @512KB] 1 spinner: recorded=0.0 (thread=0.0, wall=2.3) inflation=0.00x
+            spinner cpu consumed: 0.0 ms
+  [GENERIC_API_KEY_PASSWORD @512KB] 8 spinner: recorded=0.0 (thread=0.0, wall=2.5) inflation=0.00x
+            spinner cpu consumed: 0.8 ms
+  [GENERIC_API_KEY_PASSWORD @1024KB] quiet: recorded=0.0 (thread=0.0, wall=5.9, matches=0)
+  [GENERIC_API_KEY_PASSWORD @1024KB] 1 spinner: recorded=0.0 (thread=0.0, wall=5.3) inflation=0.00x
+            spinner cpu consumed: 0.0 ms
+  [GENERIC_API_KEY_PASSWORD @1024KB] 8 spinner: recorded=15.6 (thread=15.6, wall=6.0) inflation=1.00x
+            spinner cpu consumed: 1.7 ms
+
+--- section 3: match-dense identifier pattern, 512 KB
+  quiet: recorded=15.6 (thread=15.6, wall=15.3, matches=43500)
+  1 spinner: recorded=0.0 (thread=15.6, wall=12.1) inflation=0.00x
+            spinner cpu consumed: 0.0 ms
+  8 spinner: recorded=15.6 (thread=15.6, wall=118.0) inflation=1.00x
+            spinner cpu consumed: 1.2 ms
+
+--- section 4: multi-rule totals on 256 KB, quiet vs 8 spinners
+  quiet      : rules=43 total_recorded_cpu=31 ms (thread=31, wall=30) worst=GENERIC_API_KEY_PASSWORD=15.6 ms
+  8 spinners : rules=43 total_recorded_cpu=172 ms (thread=16, wall=184) worst=CLIENT_ASSIGNED_PRIVILEGE=140.6 ms
+  total inflation: 5.50x
+
+--- section 5: full 5 MB quiet acceptance scan (existing gate reference)
+  rules=43 wall=0.6 s worst5=NODE_PROTOTYPE_POLLUTION_MERGE=78, GENERIC_NOSQL_INJECTION=47, KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION=47, NODE_REDOS_REGEX=31, MISSING_RATE_LIMIT_ENDPOINT=31
+
+=== probe complete ===

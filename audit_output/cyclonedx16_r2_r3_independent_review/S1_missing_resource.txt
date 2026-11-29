@@ -1,0 +1,25 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+______________ test_external_ref_inventory_and_local_resolution _______________
+
+    def test_external_ref_inventory_and_local_resolution():
+        """F-CDX16-R2: the bom schema's external $ref entries must be exactly
+        the two vendored targets, each mapped to its intended local resource,
+        and both must resolve through the real loader/validator path.  The
+        positive verdicts below are only reachable when the referenced
+        resources are dereferenced: an unresolvable or silently-skipped ref
+        yields valid=False (see test_unresolved_external_ref_fails_explicitly
+        and the red-first sabotage evidence)."""
+        loaded = sc._load_vendored_schema_16()
+        assert _external_refs(loaded["schema"]) == EXTERNAL_REFS
+>       assert set(loaded["resources"]) == RESOURCE_IDS
+E       AssertionError: assert {'http://cycl....schema.json'} == {'http://cycl....schema.json'}
+E         
+E         Extra items in the right set:
+E         'http://cyclonedx.org/schema/spdx.schema.json'
+E         Use -v to get more diff
+
+tests\test_cyclonedx16_offline_schema.py:303: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cyclonedx16_offline_schema.py::test_external_ref_inventory_and_local_resolution
+1 failed, 1 passed in 0.71s

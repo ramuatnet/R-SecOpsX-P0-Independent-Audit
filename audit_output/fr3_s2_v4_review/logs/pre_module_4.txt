@@ -1,0 +1,32 @@
+..............
+[v4r] core=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\core\regex_budget.py clock=process_time sast=D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\scanner\sast.py scanner_preimported_at_setup=True
+F[v4r] recorded=1187.5 external=593.8 excess=+593.8 sp_in_win=578.1 sp_total=609.4 scan_wall=1218 gap_wall=0.007ms rows=43 worst=140.6 env=X floor=OK budget=OK -> FAIL
+F.F.F.....
+================================== FAILURES ===================================
+E   AssertionError: recorded cpu total 1187.5 ms exceeds the calling thread's own CPU envelope (593.8 ms + 300 ms allowance) by 593.8 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 578.1 ms INSIDE those windows)
+    assert 1187.5 <= (593.75 + 300.0)
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:544: AssertionError: recorded cpu total 1187.5 ms exceeds the calling thread's own CPU envelope (593.8 ms + 300 ms allowance) by 593.8 ms -- the budget metric charged CPU the calling thread did not consume in the measured rule windows (process-wide contamination; spinner burned 578.1 ms INSIDE those windows)
+E   AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 868.076, 'cpu_ms': 828.125, 'matches': 0}, {'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 727.556, 'cpu_ms': 718.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 679.826, 'cpu_ms': 687.5, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 454.251, 'cpu_ms': 437.5, 'matches': 0}, {'rule_id': 'NODE_IMPORTED_CHILD_PROCESS_EXEC', 'file': 'bundle.min.js', 'wall_ms': 310.636, 'cpu_ms': 359.375, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 344.552, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'GRAPHQL_QUERY_DEPTH_MISSING', 'file': 'bundle.min.js', 'wall_ms': 297.922, 'cpu_ms': 296.875, 'matches': 0}]
+    assert not [{'cpu_ms': 359.375, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_IMPORTED_CHILD_PROCESS_EXEC', ...}, {'cpu...{'cpu_ms': 687.5, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', ...}, ...]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:576: AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'GENERIC_NOSQL_INJECTION', 'file': 'bundle.min.js', 'wall_ms': 868.076, 'cpu_ms': 828.125, 'matches': 0}, {'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 727.556, 'cpu_ms': 718.75, 'matches': 0}, {'rule_id': 'KAFKA_RABBITMQ_UNSAFE_DESERIALIZATION', 'file': 'bundle.min.js', 'wall_ms': 679.826, 'cpu_ms': 687.5, 'matches': 0}, {'rule_id': 'NODE_IDOR_OBJECT_FETCH', 'file': 'bundle.min.js', 'wall_ms': 454.251, 'cpu_ms': 437.5, 'matches': 0}, {'rule_id': 'NODE_IMPORTED_CHILD_PROCESS_EXEC', 'file': 'bundle.min.js', 'wall_ms': 310.636, 'cpu_ms': 359.375, 'matches': 0}, {'rule_id': 'NODE_SQL_TEMPLATE_INTERPOLATION', 'file': 'bundle.min.js', 'wall_ms': 344.552, 'cpu_ms': 312.5, 'matches': 0}, {'rule_id': 'GRAPHQL_QUERY_DEPTH_MISSING', 'file': 'bundle.min.js', 'wall_ms': 297.922, 'cpu_ms': 296.875, 'matches': 0}]
+E   AssertionError: rows outside band under concurrent load: [('GRAPHQL_INTROSPECTION_ENABLED', 156.25, 75.0)]
+    assert not [('GRAPHQL_INTROSPECTION_ENABLED', 156.25, 75.0)]
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:635: AssertionError: rows outside band under concurrent load: [('GRAPHQL_INTROSPECTION_ENABLED', 156.25, 75.0)]
+E   AssertionError: process-wide CPU measurement still present -- F-R3 regression
+    assert 'time.process_time()' not in '"""T-0.5: p...argv[1:]))\n'
+      
+      'time.process_time()' is contained here:
+        
+            c0 = time.process_time()
+        
+            def _finish(matches: list[re.Match]) -> iter:
+                wall = (time.perf_counter() - t0) * 1000...
+      
+      ...Full output truncated (317 lines hidden), use '-vv' to show
+D:\Data\Code test\R-SecOpsX_S2V4R_PRE_WT\tests\test_redos_budget.py:667: AssertionError: process-wide CPU measurement still present -- F-R3 regression
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+FAILED tests/test_redos_budget.py::test_fr3_s3_eight_spinner_isolation - Asse...
+FAILED tests/test_redos_budget.py::test_fr3_s5_below_budget_under_concurrent_load
+FAILED tests/test_redos_budget.py::test_fr3_s7_measurement_is_per_thread_by_construction
+4 failed, 21 passed in 36.30s

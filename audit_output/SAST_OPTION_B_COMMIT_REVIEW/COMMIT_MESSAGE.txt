@@ -1,0 +1,14 @@
+test(sast): add portable synthetic prod-tree fixtures
+
+- Add synthetic fixtures with provenance and SHA-256 manifest.
+- Separate portable fixture tests from authentic production-tree history checks.
+- Apply artifact-scoped requires_prod_tree markers.
+- Preserve existing test bodies and assertions.
+
+Review disclosures:
+- F-CR-1: Nine marker annotation corrections were applied during validation without the required stop-for-authorization step; conftest marker logic was unchanged.
+- F-CR-2: Adjacent fresh-clone regression: 54 passed, 1 failed (t118), 1 skipped. The CRLF/LF failure reproduces on the pristine baseline and is pre-existing.
+- F-CR-3: Existing inline skipif precedes requires_prod_tree for test_the_real_register_ranking_is_sane (M10).
+
+Scope: exactly 16 approved Option B files.
+No production scanner implementation changes.

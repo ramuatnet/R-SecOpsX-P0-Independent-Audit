@@ -1,0 +1,466 @@
+
++--------------------------------------------------------------+
+|    R-SecOpsX SAST v2.1  --  Security Scanner                   |
+|    SAST + SCA + Attack Path Correlation + Risk Scoring      |
++--------------------------------------------------------------+
+
+       [LIMITS] memory<=8192MB cpu<=7200s enforcement=watchdog
+  Tool root : D:\Data\Code test\R-SecOpsX_P0_AUDIT
+  Project   : pnpm_probe
+  Target    : D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\evidence\r23\pnpm_probe
+  Output    : D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe
+  Workers   : 2
+
+       [PHASE START] Scanning codebase | START=2026-11-15 07:11:06.978 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning codebase  (regex + AST taint, 2 workers)
+       => 2 raw findings in 0.1s
+       [PHASE END] Scanning codebase | END=2026-11-15 07:11:07.096 | ELAPSED=00:00.12 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating SBOM & dependency analysis | START=2026-11-15 07:11:07.097 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating SBOM & dependency analysis
+       => Dependency graph: 5221 verified edges
+       => 1091 packages, 127 with known CVEs
+       [PHASE END] Generating SBOM & dependency analysis | END=2026-11-15 07:11:10.549 | ELAPSED=00:03.45 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating CBOM crypto inventory | START=2026-11-15 07:11:10.551 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating CBOM crypto inventory
+       => 0 crypto assets identified
+       [PHASE END] Generating CBOM crypto inventory | END=2026-11-15 07:11:10.697 | ELAPSED=00:00.15 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating AI-BOM model/provider inventory | START=2026-11-15 07:11:10.698 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating AI-BOM model/provider inventory
+       => 0 AI assets identified
+       [PHASE END] Generating AI-BOM model/provider inventory | END=2026-11-15 07:11:13.690 | ELAPSED=00:02.99 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating ML-BOM framework/model inventory | START=2026-11-15 07:11:13.691 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating ML-BOM framework/model inventory
+       => 0 ML assets identified
+       [PHASE END] Generating ML-BOM framework/model inventory | END=2026-11-15 07:11:16.778 | ELAPSED=00:03.09 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating API-BOM route inventory | START=2026-11-15 07:11:16.779 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating API-BOM route inventory
+       => 0 API routes identified
+       [PHASE END] Generating API-BOM route inventory | END=2026-11-15 07:11:16.781 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning API abuse controls | START=2026-11-15 07:11:16.782 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning API abuse controls
+       => 0 API abuse findings
+       [PHASE END] Scanning API abuse controls | END=2026-11-15 07:11:16.929 | ELAPSED=00:00.15 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating ABOM agent inventory | START=2026-11-15 07:11:16.930 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating ABOM agent inventory
+       => 0 AI agents identified
+       [PHASE END] Generating ABOM agent inventory | END=2026-11-15 07:11:16.932 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning OWASP LLM security rules | START=2026-11-15 07:11:16.932 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning OWASP LLM security rules
+       => 0 raw OWASP LLM findings
+       => LLM Context Precision: 0 actionable | 0 contextual/non-actionable
+       [PHASE END] Scanning OWASP LLM security rules | END=2026-11-15 07:11:33.005 | ELAPSED=00:16.07 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Advanced AI security rules | START=2026-11-15 07:11:33.005 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Advanced AI security rules
+       => 0 Advanced AI findings
+       [PHASE END] Scanning Advanced AI security rules | END=2026-11-15 07:11:36.699 | ELAPSED=00:03.69 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Kubernetes IaC | START=2026-11-15 07:11:36.700 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Kubernetes IaC
+       => 0 Kubernetes findings
+       [PHASE END] Scanning Kubernetes IaC | END=2026-11-15 07:11:36.722 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Terraform IaC | START=2026-11-15 07:11:36.723 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Terraform IaC
+       => 0 Terraform findings
+       [PHASE END] Scanning Terraform IaC | END=2026-11-15 07:11:36.724 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Dockerfile IaC | START=2026-11-15 07:11:36.724 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Dockerfile IaC
+       => 0 Dockerfile findings
+       => 0 docker-compose findings
+       [PHASE END] Scanning Dockerfile IaC | END=2026-11-15 07:11:36.725 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Secret Intelligence | START=2026-11-15 07:11:36.725 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Secret Intelligence
+       => 0 Secret Intelligence findings
+       [PHASE END] Scanning Secret Intelligence | END=2026-11-15 07:11:38.818 | ELAPSED=00:02.09 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Scanning Git History for Removed Secrets | START=2026-11-15 07:11:38.819 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Scanning Git History for Removed Secrets
+       => 0 history-only secret findings (122 commits) [TRUNCATED]
+       [PHASE END] Scanning Git History for Removed Secrets | END=2026-11-15 07:12:48.841 | ELAPSED=01:10.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Deduplicating, scoring, correlating attack paths | START=2026-11-15 07:12:48.842 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Deduplicating, scoring, correlating attack paths
+       => Analysis Context (raw, pre-dedup): 0 of 2 findings are benchmark-synthetic | 0 suppressed from primary count
+       => Verified edge join: 678 parented, 286 ambiguous, 77 version-ambiguous, 21 unmatched, 0 non-npm
+       [PHASE END] Deduplicating, scoring, correlating attack paths | END=2026-11-15 07:12:48.909 | ELAPSED=00:00.07 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] UFIB finding intelligence | START=2026-11-15 07:12:48.909 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  UFIB finding intelligence
+       => UFIB: 0 released / 2 held (policy 1.0.0, status COMPLETE)
+       [PHASE END] UFIB finding intelligence | END=2026-11-15 07:12:49.146 | ELAPSED=00:00.24 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Accuracy layer | START=2026-11-15 07:12:49.147 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Accuracy layer
+       => accuracy: 0 filtered / 2 audited (LIKELY_FALSE_POSITIVE=2)
+       [PHASE END] Accuracy layer | END=2026-11-15 07:12:49.168 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Compliance enrichment | START=2026-11-15 07:12:49.169 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Compliance enrichment
+       [PHASE END] Compliance enrichment | END=2026-11-15 07:12:49.170 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Secret Intelligence enrichment | START=2026-11-15 07:12:49.171 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Secret Intelligence enrichment
+       => Secret Live Validation: 0 validated | 0 live | 0 revoked/invalid | 0 unsupported | 0 no-value | 0 inconclusive | 0 errors | SECRET_LIVE_VALIDATION_DISABLED
+       [PHASE END] Secret Intelligence enrichment | END=2026-11-15 07:12:49.177 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Secret blast-radius correlation | START=2026-11-15 07:12:49.178 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Secret blast-radius correlation
+       [PHASE END] Secret blast-radius correlation | END=2026-11-15 07:12:49.186 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Framework mapping enrichment | START=2026-11-15 07:12:49.187 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Framework mapping enrichment
+       [PHASE END] Framework mapping enrichment | END=2026-11-15 07:12:49.204 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] AI-BOM <-> ABOM correlation | START=2026-11-15 07:12:49.204 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  AI-BOM <-> ABOM correlation
+       => BOM correlation: 0 relationship(s) | status: CORRELATED
+       [PHASE END] AI-BOM <-> ABOM correlation | END=2026-11-15 07:12:49.577 | ELAPSED=00:00.37 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Dependency intelligence | START=2026-11-15 07:12:49.577 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Dependency intelligence
+       [PHASE END] Dependency intelligence | END=2026-11-15 07:12:49.653 | ELAPSED=00:00.08 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Undeclared dependency intelligence | START=2026-11-15 07:12:49.654 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Undeclared dependency intelligence
+       [PHASE END] Undeclared dependency intelligence | END=2026-11-15 07:12:49.712 | ELAPSED=00:00.06 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Reachability analysis | START=2026-11-15 07:12:49.713 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Reachability analysis
+       [PHASE END] Reachability analysis | END=2026-11-15 07:12:49.783 | ELAPSED=00:00.07 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] KEV intelligence | START=2026-11-15 07:12:49.784 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  KEV intelligence
+       [PHASE END] KEV intelligence | END=2026-11-15 07:12:49.796 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Vulnerability age intelligence | START=2026-11-15 07:12:49.796 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Vulnerability age intelligence
+       [PHASE END] Vulnerability age intelligence | END=2026-11-15 07:12:49.809 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Legacy protocol intelligence | START=2026-11-15 07:12:49.809 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Legacy protocol intelligence
+       [PHASE END] Legacy protocol intelligence | END=2026-11-15 07:12:51.616 | ELAPSED=00:01.81 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Exposure surface intelligence | START=2026-11-15 07:12:51.617 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Exposure surface intelligence
+       [PHASE END] Exposure surface intelligence | END=2026-11-15 07:12:51.654 | ELAPSED=00:00.04 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] EPSS intelligence | START=2026-11-15 07:12:51.655 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  EPSS intelligence
+       => Live intel feeds: EPSS LIVE, KEV LIVE (catalog 2026.11.13)
+       [PHASE END] EPSS intelligence | END=2026-11-15 07:12:51.669 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Exploitability decision | START=2026-11-15 07:12:51.669 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Exploitability decision
+       [PHASE END] Exploitability decision | END=2026-11-15 07:12:51.673 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] License evidence integration | START=2026-11-15 07:12:51.673 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  License evidence integration
+       [PHASE END] License evidence integration | END=2026-11-15 07:12:51.680 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] License policy | START=2026-11-15 07:12:51.681 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  License policy
+       [PHASE END] License policy | END=2026-11-15 07:12:51.704 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Copyright / IP compliance | START=2026-11-15 07:12:51.705 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Copyright / IP compliance
+       [PHASE END] Copyright / IP compliance | END=2026-11-15 07:12:52.692 | ELAPSED=00:00.99 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Supply-chain trust | START=2026-11-15 07:12:52.693 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Supply-chain trust
+       [PHASE END] Supply-chain trust | END=2026-11-15 07:12:52.717 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Runtime artifact integrity | START=2026-11-15 07:12:52.718 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Runtime artifact integrity
+       => SBOM quality: 64.3/100 (grade D, 1091 components)
+       [PHASE END] Runtime artifact integrity | END=2026-11-15 07:12:55.599 | ELAPSED=00:02.88 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Data-flow sensitivity | START=2026-11-15 07:12:55.600 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Data-flow sensitivity
+       [PHASE END] Data-flow sensitivity | END=2026-11-15 07:12:55.635 | ELAPSED=00:00.04 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Data-flow correlation | START=2026-11-15 07:12:55.636 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Data-flow correlation
+       [PHASE END] Data-flow correlation | END=2026-11-15 07:12:55.642 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Privacy data exposure | START=2026-11-15 07:12:55.642 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Privacy data exposure
+       [PHASE END] Privacy data exposure | END=2026-11-15 07:12:56.540 | ELAPSED=00:00.90 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] IOC / malware intelligence | START=2026-11-15 07:12:56.541 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  IOC / malware intelligence
+       => Privacy Data Exposure: 2 indicators | 0 critical | 0 high | third-party 0 | PRIVACY_DATA_ELEMENTS_OBSERVED_REVIEW_REQUIRED
+       => IOC / Backdoor Intelligence: 0 indicators | 0 critical | 0 high | behavior 0 | NO_IOC_OR_BACKDOOR_INDICATORS_IDENTIFIED
+       [PHASE END] IOC / malware intelligence | END=2026-11-15 07:12:58.936 | ELAPSED=00:02.40 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Identity / access risk | START=2026-11-15 07:12:58.936 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Identity / access risk
+       [PHASE END] Identity / access risk | END=2026-11-15 07:12:58.962 | ELAPSED=00:00.03 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Identity / access correlation | START=2026-11-15 07:12:58.962 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Identity / access correlation
+       [PHASE END] Identity / access correlation | END=2026-11-15 07:12:58.963 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Authentication hardening risk | START=2026-11-15 07:12:58.963 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Authentication hardening risk
+       [PHASE END] Authentication hardening risk | END=2026-11-15 07:12:59.176 | ELAPSED=00:00.21 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Authentication hardening correlation | START=2026-11-15 07:12:59.177 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Authentication hardening correlation
+       [PHASE END] Authentication hardening correlation | END=2026-11-15 07:12:59.178 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] AI model risk | START=2026-11-15 07:12:59.178 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  AI model risk
+       [PHASE END] AI model risk | END=2026-11-15 07:12:59.209 | ELAPSED=00:00.03 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Business-logic risk | START=2026-11-15 07:12:59.210 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Business-logic risk
+       [PHASE END] Business-logic risk | END=2026-11-15 07:12:59.226 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] API abuse risk | START=2026-11-15 07:12:59.227 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  API abuse risk
+       [PHASE END] API abuse risk | END=2026-11-15 07:12:59.228 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Business-logic correlation | START=2026-11-15 07:12:59.228 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Business-logic correlation
+       [PHASE END] Business-logic correlation | END=2026-11-15 07:12:59.228 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Security control coverage | START=2026-11-15 07:12:59.229 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Security control coverage
+[SC-ENGINE] END control_findings=10 domains_observed=0
+       [PHASE END] Security control coverage | END=2026-11-15 07:12:59.235 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Crypto misuse analysis | START=2026-11-15 07:12:59.235 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Crypto misuse analysis
+       => KEV Intelligence: 0 KEV | 0 reachable KEV | 0 ransomware-linked
+       => Reachability Vulnerability Priority: 0 reachable vulnerable | 124 not observed vulnerable | 7 unknown
+       => Vulnerability Age Intelligence: 0 KEV | 0 reachable KEV | 102 legacy high risk
+       => Legacy Protocol Intelligence: 3 component indicators | 0 global indicators | LEGACY_PROTOCOL_RISK_IDENTIFIED
+       => Exposure Surface Intelligence: 0 component indicators | 0 global indicators | NO_EXPOSURE_SURFACE_RISK_IDENTIFIED
+       => EPSS Intelligence: 128 known EPSS | 0 very high | 0 P0 immediate
+       => Exploitability Decision: 0 immediate | 0 priority patch | RUNTIME_RISK_FUSION_V1
+       => SBOM License Policy: 0 legal review | 462 unknown | 622 notice required
+       => Source/IP Compliance Scan: 0 findings | 0 critical | 0 high | NO_COPYRIGHT_SIGNAL
+       => Supply Chain Trust Intelligence: 1 indicators | 0 high affected | SUPPLY_CHAIN_TRUST_RISK_IDENTIFIED
+       => Runtime Artifact Integrity: 14 component integrity | 0 component presence | 0 global integrity | 0 global presence | ARTIFACT_INTEGRITY_RISK_IDENTIFIED
+       => Data Flow Sensitivity: 1 indicators | 1 executive relevant | DATA_FLOW_SENSITIVITY_INDICATORS_IDENTIFIED
+       => Data Flow Correlation: 0 correlated | 0 critical | 0 high | file 0 | function 0 | confirmed 0 | fallback_candidates 0 | MIXED_OR_CONTEXTUAL | STATIC_CONTEXT_SOURCE_SINK_CORRELATION_V2_WITH_FILE_FALLBACK
+       => Identity Access Risk: 0 indicators | 0 critical | 0 high | NO_IDENTITY_ACCESS_RISK_IDENTIFIED
+       => Identity Access Correlation: 0 correlations | 0 critical | 0 high | privileged_routes 0 | unauth_privileged 0 | NO_IDENTITY_ACCESS_CORRELATION_RISK_IDENTIFIED
+       => Auth Hardening Risk: 0 indicators | 0 critical | 0 high | NO_AUTH_HARDENING_RISK_IDENTIFIED
+       => Auth Hardening Correlation: 0 correlations | 0 critical | 0 high | NO_AUTH_HARDENING_CORRELATION_RISK_IDENTIFIED
+       => AI Model Risk: 0 indicators | 0 critical | 0 high | NO_AI_MODEL_RISK_IDENTIFIED
+       => Business Logic Risk: 0 indicators | 0 critical | 0 high | file 0 | function 0 | NO_BUSINESS_LOGIC_RISK_IDENTIFIED
+       => Business Logic Correlation: 0 correlations | 0 critical | 0 high | NO_BUSINESS_LOGIC_CORRELATION_RISK_IDENTIFIED
+       => API Abuse Risk: 0 indicators | 0 unique | 0 critical | 0 high | api 0 | NO_API_ABUSE_RISK_IDENTIFIED
+       => Security Control Coverage: NOT_OBSERVED | 0.0 coverage | 0 domains observed | 10 gaps | CONTROL_COVERAGE_GAPS_IDENTIFIED
+       => Crypto Misuse: 0 indicators | 0 critical | 0 high | NO_CRYPTO_MISUSE_IDENTIFIED
+       => Secret Intelligence: 0 secrets classified | 0 critical blast radius | 0 high blast radius | OFFLINE_ONLY_NOT_VALIDATED
+       => Secret Blast Radius Correlation: 0 correlations | 0 unique | 0 critical unique | NO_SECRET_BLAST_RADIUS_CORRELATION_IDENTIFIED
+       => Framework Enrichment: 2 findings mapped | RULE_BASED_FRAMEWORK_ENRICHMENT_V1
+       => Reachability-Aware Reporting: 0 reachable vulnerable listed | 124 not observed vulnerable listed
+       => Governance Signals: 2 total | 2 high | 0 medium
+       => Release Readiness: SECURITY_REVIEW_REQUIRED | P2 | 0 blocking gates | 3 review gates | confidence 0.8
+       => Executive Decision: SECURITY_REVIEW_REQUIRED | P3 | confidence 0.8
+       [PHASE END] Crypto misuse analysis | END=2026-11-15 07:12:59.337 | ELAPSED=00:00.10 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Final benchmark metadata enrichment | START=2026-11-15 07:12:59.338 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Final benchmark metadata enrichment
+       [PHASE END] Final benchmark metadata enrichment | END=2026-11-15 07:12:59.340 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Final mapping normalization | START=2026-11-15 07:12:59.340 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Final mapping normalization
+       [PHASE END] Final mapping normalization | END=2026-11-15 07:12:59.342 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Final report integrity pass | START=2026-11-15 07:12:59.342 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Final report integrity pass
+       [PHASE END] Final report integrity pass | END=2026-11-15 07:12:59.582 | ELAPSED=00:00.24 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Final report safety pass | START=2026-11-15 07:12:59.582 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Final report safety pass
+       [PHASE END] Final report safety pass | END=2026-11-15 07:13:00.902 | ELAPSED=00:01.32 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Writing JSON report | START=2026-11-15 07:13:00.902 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Writing JSON report
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\clean_report.json
+       [PHASE END] Writing JSON report | END=2026-11-15 07:13:03.058 | ELAPSED=00:02.16 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Changed-line security findings | START=2026-11-15 07:13:03.059 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Changed-line security findings
+       [PHASE END] Changed-line security findings | END=2026-11-15 07:13:03.061 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Change-impact analysis | START=2026-11-15 07:13:03.061 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Change-impact analysis
+       [PHASE END] Change-impact analysis | END=2026-11-15 07:13:03.062 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Security change graph | START=2026-11-15 07:13:03.062 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Security change graph
+       [PHASE END] Security change graph | END=2026-11-15 07:13:03.268 | ELAPSED=00:00.21 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Security test coverage | START=2026-11-15 07:13:03.268 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Security test coverage
+       [PHASE END] Security test coverage | END=2026-11-15 07:13:03.486 | ELAPSED=00:00.22 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] PR security summary | START=2026-11-15 07:13:03.487 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  PR security summary
+       [PHASE END] PR security summary | END=2026-11-15 07:13:03.487 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Security test generation | START=2026-11-15 07:13:03.487 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Security test generation
+       [PHASE END] Security test generation | END=2026-11-15 07:13:03.668 | ELAPSED=00:00.18 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Historical finding intelligence | START=2026-11-15 07:13:03.669 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Historical finding intelligence
+       [PHASE END] Historical finding intelligence | END=2026-11-15 07:13:03.917 | ELAPSED=00:00.25 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Malicious package intelligence | START=2026-11-15 07:13:03.918 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Malicious package intelligence
+       [PHASE END] Malicious package intelligence | END=2026-11-15 07:13:03.920 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Fix / patch intelligence | START=2026-11-15 07:13:03.921 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Fix / patch intelligence
+       [PHASE END] Fix / patch intelligence | END=2026-11-15 07:13:04.132 | ELAPSED=00:00.21 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Python function reachability | START=2026-11-15 07:13:04.133 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Python function reachability
+       [PHASE END] Python function reachability | END=2026-11-15 07:13:04.428 | ELAPSED=00:00.30 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] PR review integration | START=2026-11-15 07:13:04.428 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  PR review integration
+       [PHASE END] PR review integration | END=2026-11-15 07:13:04.429 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Finding lifecycle intelligence | START=2026-11-15 07:13:04.430 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Finding lifecycle intelligence
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_QBOM.qbom.json  (5/11 Table 8 elements observable from source; quantum components detected: False)
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_QBOM.pq.json  (0 usage sites -> 0 assets; 0 need migration; 0 unclassified)
+       [PHASE END] Finding lifecycle intelligence | END=2026-11-15 07:13:04.436 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating Excel reports | START=2026-11-15 07:13:04.436 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating Excel reports
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Report.xlsx
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Executive_Report.xlsx
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Technical_Report.xlsx
+       [PHASE END] Generating Excel reports | END=2026-11-15 07:13:35.539 | ELAPSED=00:31.10 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating SARIF report | START=2026-11-15 07:13:35.540 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating SARIF report
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Report.sarif
+       [PHASE END] Generating SARIF report | END=2026-11-15 07:13:35.547 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating VEX report | START=2026-11-15 07:13:35.547 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating VEX report
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Report.vex.json
+       [PHASE END] Generating VEX report | END=2026-11-15 07:13:35.563 | ELAPSED=00:00.02 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating CycloneDX report | START=2026-11-15 07:13:35.564 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating CycloneDX report
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_CycloneDX.json
+       [PHASE END] Generating CycloneDX report | END=2026-11-15 07:13:35.782 | ELAPSED=00:00.22 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating SPDX report | START=2026-11-15 07:13:35.783 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating SPDX report
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_SPDX.spdx.json
+       [PHASE END] Generating SPDX report | END=2026-11-15 07:13:35.882 | ELAPSED=00:00.10 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating Jira import CSV | START=2026-11-15 07:13:35.883 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating Jira import CSV
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_Jira_Import.csv
+       [PHASE END] Generating Jira import CSV | END=2026-11-15 07:13:35.889 | ELAPSED=00:00.01 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating webhook / DefectDojo import JSON | START=2026-11-15 07:13:35.890 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating webhook / DefectDojo import JSON
+       => Security_Findings_Webhook.json
+       => Security_DefectDojo_Import.json
+       [PHASE END] Generating webhook / DefectDojo import JSON | END=2026-11-15 07:13:35.893 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating PR decoration comment | START=2026-11-15 07:13:35.893 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating PR decoration comment
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_PR_Comment.md
+       [PHASE END] Generating PR decoration comment | END=2026-11-15 07:13:35.896 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating CycloneDX CBOM report | START=2026-11-15 07:13:35.897 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating CycloneDX CBOM report
+CBOM written: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_CBOM.cdx.json (0 cryptographic assets)
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_CBOM.cdx.json
+       [PHASE END] Generating CycloneDX CBOM report | END=2026-11-15 07:13:35.900 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+       [PHASE START] Generating CycloneDX AI-BOM report | START=2026-11-15 07:13:35.900 | GAP_FROM_PREVIOUS_END=00:00.00
+  >>  Generating CycloneDX AI-BOM report
+AI-BOM written: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_AIBOM.cdx.json (0 AI components)
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Security_AIBOM.cdx.json
+       [PHASE END] Generating CycloneDX AI-BOM report | END=2026-11-15 07:13:35.901 | ELAPSED=00:00.00 | GAP_FROM_PREVIOUS_END=00:00.00
+
+======================================================================================================================
+R-SecOpsX SCAN PERFORMANCE DATE/TIME + PHASE GAP
+======================================================================================================================
+SCAN START : 2026-11-15 07:11:06.974
+
+  PHASE                                            START                   END                         ELAPSED   GAP PREV END
+----------------------------------------------------------------------------------------------------------------------
+  Scanning codebase                                2026-11-15 07:11:06.978 2026-11-15 07:11:07.096    00:00.12       00:00.00
+  Generating SBOM & dependency analysis            2026-11-15 07:11:07.097 2026-11-15 07:11:10.549    00:03.45       00:00.00
+  Generating CBOM crypto inventory                 2026-11-15 07:11:10.551 2026-11-15 07:11:10.697    00:00.15       00:00.00
+  Generating AI-BOM model/provider inventory       2026-11-15 07:11:10.698 2026-11-15 07:11:13.690    00:02.99       00:00.00
+  Generating ML-BOM framework/model inventory      2026-11-15 07:11:13.691 2026-11-15 07:11:16.778    00:03.09       00:00.00
+  Generating API-BOM route inventory               2026-11-15 07:11:16.779 2026-11-15 07:11:16.781    00:00.00       00:00.00
+  Scanning API abuse controls                      2026-11-15 07:11:16.782 2026-11-15 07:11:16.929    00:00.15       00:00.00
+  Generating ABOM agent inventory                  2026-11-15 07:11:16.930 2026-11-15 07:11:16.932    00:00.00       00:00.00
+  Scanning OWASP LLM security rules                2026-11-15 07:11:16.932 2026-11-15 07:11:33.005    00:16.07       00:00.00
+  Scanning Advanced AI security rules              2026-11-15 07:11:33.005 2026-11-15 07:11:36.699    00:03.69       00:00.00
+  Scanning Kubernetes IaC                          2026-11-15 07:11:36.700 2026-11-15 07:11:36.722    00:00.02       00:00.00
+  Scanning Terraform IaC                           2026-11-15 07:11:36.723 2026-11-15 07:11:36.724    00:00.00       00:00.00
+  Scanning Dockerfile IaC                          2026-11-15 07:11:36.724 2026-11-15 07:11:36.725    00:00.00       00:00.00
+  Scanning Secret Intelligence                     2026-11-15 07:11:36.725 2026-11-15 07:11:38.818    00:02.09       00:00.00
+  Scanning Git History for Removed Secrets         2026-11-15 07:11:38.819 2026-11-15 07:12:48.841    01:10.02       00:00.00
+  Deduplicating, scoring, correlating attack paths 2026-11-15 07:12:48.842 2026-11-15 07:12:48.909    00:00.07       00:00.00
+  UFIB finding intelligence                        2026-11-15 07:12:48.909 2026-11-15 07:12:49.146    00:00.24       00:00.00
+  Accuracy layer                                   2026-11-15 07:12:49.147 2026-11-15 07:12:49.168    00:00.02       00:00.00
+  Compliance enrichment                            2026-11-15 07:12:49.169 2026-11-15 07:12:49.170    00:00.00       00:00.00
+  Secret Intelligence enrichment                   2026-11-15 07:12:49.171 2026-11-15 07:12:49.177    00:00.01       00:00.00
+  Secret blast-radius correlation                  2026-11-15 07:12:49.178 2026-11-15 07:12:49.186    00:00.01       00:00.00
+  Framework mapping enrichment                     2026-11-15 07:12:49.187 2026-11-15 07:12:49.204    00:00.02       00:00.00
+  AI-BOM <-> ABOM correlation                      2026-11-15 07:12:49.204 2026-11-15 07:12:49.577    00:00.37       00:00.00
+  Dependency intelligence                          2026-11-15 07:12:49.577 2026-11-15 07:12:49.653    00:00.08       00:00.00
+  Undeclared dependency intelligence               2026-11-15 07:12:49.654 2026-11-15 07:12:49.712    00:00.06       00:00.00
+  Reachability analysis                            2026-11-15 07:12:49.713 2026-11-15 07:12:49.783    00:00.07       00:00.00
+  KEV intelligence                                 2026-11-15 07:12:49.784 2026-11-15 07:12:49.796    00:00.01       00:00.00
+  Vulnerability age intelligence                   2026-11-15 07:12:49.796 2026-11-15 07:12:49.809    00:00.01       00:00.00
+  Legacy protocol intelligence                     2026-11-15 07:12:49.809 2026-11-15 07:12:51.616    00:01.81       00:00.00
+  Exposure surface intelligence                    2026-11-15 07:12:51.617 2026-11-15 07:12:51.654    00:00.04       00:00.00
+  EPSS intelligence                                2026-11-15 07:12:51.655 2026-11-15 07:12:51.669    00:00.01       00:00.00
+  Exploitability decision                          2026-11-15 07:12:51.669 2026-11-15 07:12:51.673    00:00.00       00:00.00
+  License evidence integration                     2026-11-15 07:12:51.673 2026-11-15 07:12:51.680    00:00.01       00:00.00
+  License policy                                   2026-11-15 07:12:51.681 2026-11-15 07:12:51.704    00:00.02       00:00.00
+  Copyright / IP compliance                        2026-11-15 07:12:51.705 2026-11-15 07:12:52.692    00:00.99       00:00.00
+  Supply-chain trust                               2026-11-15 07:12:52.693 2026-11-15 07:12:52.717    00:00.02       00:00.00
+  Runtime artifact integrity                       2026-11-15 07:12:52.718 2026-11-15 07:12:55.599    00:02.88       00:00.00
+  Data-flow sensitivity                            2026-11-15 07:12:55.600 2026-11-15 07:12:55.635    00:00.04       00:00.00
+  Data-flow correlation                            2026-11-15 07:12:55.636 2026-11-15 07:12:55.642    00:00.01       00:00.00
+  Privacy data exposure                            2026-11-15 07:12:55.642 2026-11-15 07:12:56.540    00:00.90       00:00.00
+  IOC / malware intelligence                       2026-11-15 07:12:56.541 2026-11-15 07:12:58.936    00:02.40       00:00.00
+  Identity / access risk                           2026-11-15 07:12:58.936 2026-11-15 07:12:58.962    00:00.03       00:00.00
+  Identity / access correlation                    2026-11-15 07:12:58.962 2026-11-15 07:12:58.963    00:00.00       00:00.00
+  Authentication hardening risk                    2026-11-15 07:12:58.963 2026-11-15 07:12:59.176    00:00.21       00:00.00
+  Authentication hardening correlation             2026-11-15 07:12:59.177 2026-11-15 07:12:59.178    00:00.00       00:00.00
+  AI model risk                                    2026-11-15 07:12:59.178 2026-11-15 07:12:59.209    00:00.03       00:00.00
+  Business-logic risk                              2026-11-15 07:12:59.210 2026-11-15 07:12:59.226    00:00.02       00:00.00
+  API abuse risk                                   2026-11-15 07:12:59.227 2026-11-15 07:12:59.228    00:00.00       00:00.00
+  Business-logic correlation                       2026-11-15 07:12:59.228 2026-11-15 07:12:59.228    00:00.00       00:00.00
+  Security control coverage                        2026-11-15 07:12:59.229 2026-11-15 07:12:59.235    00:00.01       00:00.00
+  Crypto misuse analysis                           2026-11-15 07:12:59.235 2026-11-15 07:12:59.337    00:00.10       00:00.00
+  Final benchmark metadata enrichment              2026-11-15 07:12:59.338 2026-11-15 07:12:59.340    00:00.00       00:00.00
+  Final mapping normalization                      2026-11-15 07:12:59.340 2026-11-15 07:12:59.342    00:00.00       00:00.00
+  Final report integrity pass                      2026-11-15 07:12:59.342 2026-11-15 07:12:59.582    00:00.24       00:00.00
+  Final report safety pass                         2026-11-15 07:12:59.582 2026-11-15 07:13:00.902    00:01.32       00:00.00
+  Writing JSON report                              2026-11-15 07:13:00.902 2026-11-15 07:13:03.058    00:02.16       00:00.00
+  Changed-line security findings                   2026-11-15 07:13:03.059 2026-11-15 07:13:03.061    00:00.00       00:00.00
+  Change-impact analysis                           2026-11-15 07:13:03.061 2026-11-15 07:13:03.062    00:00.00       00:00.00
+  Security change graph                            2026-11-15 07:13:03.062 2026-11-15 07:13:03.268    00:00.21       00:00.00
+  Security test coverage                           2026-11-15 07:13:03.268 2026-11-15 07:13:03.486    00:00.22       00:00.00
+  PR security summary                              2026-11-15 07:13:03.487 2026-11-15 07:13:03.487    00:00.00       00:00.00
+  Security test generation                         2026-11-15 07:13:03.487 2026-11-15 07:13:03.668    00:00.18       00:00.00
+  Historical finding intelligence                  2026-11-15 07:13:03.669 2026-11-15 07:13:03.917    00:00.25       00:00.00
+  Malicious package intelligence                   2026-11-15 07:13:03.918 2026-11-15 07:13:03.920    00:00.00       00:00.00
+  Fix / patch intelligence                         2026-11-15 07:13:03.921 2026-11-15 07:13:04.132    00:00.21       00:00.00
+  Python function reachability                     2026-11-15 07:13:04.133 2026-11-15 07:13:04.428    00:00.29       00:00.00
+  PR review integration                            2026-11-15 07:13:04.428 2026-11-15 07:13:04.429    00:00.00       00:00.00
+  Finding lifecycle intelligence                   2026-11-15 07:13:04.430 2026-11-15 07:13:04.436    00:00.01       00:00.00
+  Generating Excel reports                         2026-11-15 07:13:04.436 2026-11-15 07:13:35.539    00:31.10       00:00.00
+  Generating SARIF report                          2026-11-15 07:13:35.540 2026-11-15 07:13:35.547    00:00.01       00:00.00
+  Generating VEX report                            2026-11-15 07:13:35.547 2026-11-15 07:13:35.563    00:00.02       00:00.00
+  Generating CycloneDX report                      2026-11-15 07:13:35.564 2026-11-15 07:13:35.782    00:00.22       00:00.00
+  Generating SPDX report                           2026-11-15 07:13:35.783 2026-11-15 07:13:35.882    00:00.10       00:00.00
+  Generating Jira import CSV                       2026-11-15 07:13:35.883 2026-11-15 07:13:35.889    00:00.01       00:00.00
+  Generating webhook / DefectDojo import JSON      2026-11-15 07:13:35.890 2026-11-15 07:13:35.893    00:00.00       00:00.00
+  Generating PR decoration comment                 2026-11-15 07:13:35.893 2026-11-15 07:13:35.896    00:00.00       00:00.00
+  Generating CycloneDX CBOM report                 2026-11-15 07:13:35.897 2026-11-15 07:13:35.900    00:00.00       00:00.00
+  Generating CycloneDX AI-BOM report               2026-11-15 07:13:35.900 2026-11-15 07:13:35.901    00:00.00       00:00.00
+----------------------------------------------------------------------------------------------------------------------
+  TOTAL SCAN TIME                                     02:28.93
+SCAN END   : 2026-11-15 07:13:35.902
+======================================================================================================================
+       => scan_timing persisted to D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\clean_report.json
+       => security gate persisted to D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\clean_report.json
+       => D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\Scan_Performance.json
+       [PHASE START] Packaging security assessment reports | START=2026-11-15 07:13:37.321 | GAP_FROM_PREVIOUS_END=00:01.42
+  >>  Packaging security assessment reports
+       => Security report ZIP: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\pnpm_probe Security_Report 15112026 0713.zip
+
+  [DONE]  Scan complete in 148.9s
+
+  Output files:
+       clean_report.json                   (19696.9 KB)
+       Security_QBOM.qbom.json             (170.9 KB)
+       Security_QBOM.pq.json               (18.4 KB)
+       Security_Report.xlsx                (233.0 KB)
+       Security_Executive_Report.xlsx      (124.1 KB)
+       Security_Technical_Report.xlsx      (228.4 KB)
+       Security_Report.sarif               (34.2 KB)
+       Security_Report.vex.json            (223.4 KB)
+       Security_CycloneDX.json             (2398.8 KB)
+       Security_SPDX.spdx.json             (1695.6 KB)
+       Security_Jira_Import.csv            (1.5 KB)
+       Security_Findings_Webhook.json      (2.6 KB)
+       Security_DefectDojo_Import.json     (47.5 KB)
+       Security_PR_Comment.md              (1.0 KB)
+       Security_CBOM.cdx.json              (0.4 KB)
+       Security_AIBOM.cdx.json             (0.4 KB)
+       Scan_Performance.json               (21.6 KB)
+
+  INTELLIGENCE INSIGHTS:
+    * SUPPLY CHAIN: 84 dependency packages with CVSS >= 7.0 detected. 0 vulnerable dependency packages have statically observed reachability evidence. This does not by itself prove runtime execution. Upgrade affected packages to patched versions before release.
+
+==========================================================================
+  FINAL RESULTS
+==========================================================================
+       => 133 unique findings | Risk: 65.0/100 | Attack Paths: 0
+
+  +--------------------------------------+
+  |   SEVERITY DISTRIBUTION              |
+  +--------------------------------------+
+  | [CRIT] Critical     28   21.1%  #################### |
+  | [HIGH] High         65   48.9%  #################### |
+  | [MED]  Medium       32   24.1%  #################### |
+  | [LOW]  Low           8    6.0%  ########             |
+  | [INFO] Info          0    0.0%                       |
+  +--------------------------------------+
+
+       => Analysis Context (final report): 0 of 2 findings are benchmark-synthetic | 0 suppressed from primary count | 2 preserved for evaluation
+       => Report: D:\Data\Code test\R-SecOpsX_P0_AUDIT\audit_output\r26\results\w2_scan_pnpm_probe\clean_report.json
+==========================================================================
+
+  SECURITY GATE: not requested -- pass --fail-on critical|high|medium to fail the run on findings at or above a severity
+

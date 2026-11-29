@@ -1,0 +1,28 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    racc (7.0.4)
+      rrack (>= 2.2.4)
+      rrack-session (~> 2.0)
+      runknown (>= 1.0)
+    rrack (2.2.8)
+    rrack (3.0.8)
+    rrack-session (2.0.1)
+      rrack (>= 3.0.0)
+
+PATH
+  remote: vendor/gems
+  specs:
+    rpathgem (1.0.0)
+      rgemdep (>= 1.2.0)
+    rgemdep (1.2.0)
+
+PLATFORMS
+  x86_64-linux
+
+DEPENDENCIES
+  racc
+  rpathgem
+
+BUNDLED WITH
+   2.4.10

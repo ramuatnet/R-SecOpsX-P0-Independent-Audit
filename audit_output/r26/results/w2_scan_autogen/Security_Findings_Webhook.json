@@ -1,0 +1,174 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:13:45.872491Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\AI Benchmarks\\autogen-main\\autogen-main\\dotnet",
+    "name": "dotnet"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 9,
+    "by_severity": {
+      "Medium": 4,
+      "Low": 5
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "fe3ab9a4-de90-5eb4-8a41-77610abfc225",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "samples/dev-team/seed-memory/Program.cs",
+      "line": 42,
+      "description": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "18bd5dc8-aed6-5187-86fe-56d111fffddd",
+      "rule_id": "TAINT_SSRF_EXPANDED",
+      "vuln_type": "ssrf",
+      "severity": "Medium",
+      "cwe": "CWE-918",
+      "file": "src/AutoGen.Gemini/GoogleGeminiClient.cs",
+      "line": 39,
+      "description": "Source-to-sink indicator: request. reaches httpClient near the same function/block.",
+      "remediation": [
+        "Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.",
+        "Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.",
+        "Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.",
+        "Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.",
+        "Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4f0e598d-7771-5804-92ab-d01aa43d561b",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/AutoGen.SourceGenerator/FunctionCallGenerator.cs",
+      "line": 110,
+      "description": "Source-to-sink indicator: filename reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9d830fa9-5675-562d-818c-9e97f618befb",
+      "rule_id": "DOTNET_LOG_INJECTION",
+      "vuln_type": "log_injection",
+      "severity": "Low",
+      "cwe": "CWE-117",
+      "file": "src/Microsoft.AutoGen/RuntimeGateway.Grpc/Services/Grpc/GrpcGateway.cs",
+      "line": 365,
+      "description": "Enterprise static control matched: ILogger Raw User Input Log Injection.",
+      "remediation": [
+        "Normalize CR/LF and control characters before logging.",
+        "Use structured logging and encode untrusted fields.",
+        "Avoid logging secrets or raw request payloads."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "501e0349-a2d3-53ac-9b95-482c1dc10c27",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "samples/dev-team/seed-memory/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5849f0a1-4b73-51e1-837f-745415152910",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "samples/dev-team/seed-memory/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ff31b14b-f7f2-5edc-aceb-cd0c4bbc97ad",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "src/Microsoft.AutoGen/AgentHost/Dockerfile",
+      "line": 4,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "71cf1b3b-eafa-50cf-b2ae-b4ad00b16b22",
+      "rule_id": "LLM05_SUPPLY_CHAIN_VULNERABILITY",
+      "vuln_type": "llm_supply_chain",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "samples/AgentChat/AutoGen.Basic.Sample/Example04_Dynamic_GroupChat_Coding_Task.cs",
+      "line": 94,
+      "description": "AI dependency, model, plugin, or framework supply chain controls are insufficient.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3fc45b91-adcd-59aa-9447-e43660fc0eaa",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Microsoft.AutoGen/Extensions/MEAI/ServiceCollectionChatCompletionExtensions.cs",
+      "line": 76,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

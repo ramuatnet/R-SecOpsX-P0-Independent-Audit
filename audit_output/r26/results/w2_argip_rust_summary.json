@@ -1,0 +1,70 @@
+{
+ "benchmark": "argip_rust",
+ "target": "D:\\data\\Code test\\prodtest\\argip-platform\\rust",
+ "evidence_class": "REAL (Cargo.toml manifest envelopes; R2.4 tallies)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\argip-platform\\rust --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_argip_rust --no-pdf",
+ "exit_code": 0,
+ "seconds": 4.1,
+ "inputs": {
+  "\\argip_cdp_client\\Cargo.toml": {
+   "sha256": "2381eba1f2ad5069625c6a963e0ce9f0f36056ada7b1f6217c11e9df6016a8e9",
+   "bytes": 283
+  },
+  "\\argip_collector\\Cargo.toml": {
+   "sha256": "5d9d5e52ac2ecc808b117116d1554ca2418b94945058051173b66cdbfea06258",
+   "bytes": 878
+  },
+  "\\argip_entropy\\Cargo.toml": {
+   "sha256": "bc8b096ef28115d1b4a17e65f143563f5b3cbf79012e8cafaab30897043c7aef",
+   "bytes": 280
+  },
+  "\\argip_hooks\\Cargo.toml": {
+   "sha256": "e69e25fcb88e89f2e473e441054467e2aaabc053937ba95f3f993ba98d5871db",
+   "bytes": 278
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "NO_VERIFIED_EDGES",
+ "verified_edge_count": 0,
+ "edges_total": 0,
+ "by_evidence_source": {},
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 0,
+  "matched": 0,
+  "parented": 0,
+  "ambiguous_parents": 0,
+  "ambiguous_parent_versions": 0,
+  "root_declared_only": 0,
+  "unmatched": 0,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {}
+ },
+ "sbom_total": 0,
+ "sbom_by_ecosystem": {},
+ "sbom_direct_transitive": {},
+ "vulnerability_count": 0,
+ "heuristic_candidates": 0
+}

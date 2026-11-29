@@ -1,0 +1,13 @@
+item,claim,verified_value,source,result
+run_baseline_counts,"27 failed / 5,089 passed / 66 skipped / 5,182 collected","27 / 5,089 / 66 / 5,182",audit_output/overnight_nov17/regression/full_run.log,VERIFIED
+run_final_counts,"3 failed / 5,127 passed / 74 skipped / 5,204 collected","3 / 5,127 / 74 / 5,204",sast_overnight_2026-11-17T22-26-46/final_regression2.log,VERIFIED
+failure_identity_1,test_corpus_replay.py::test_emitter_check_passes_on_committed_artifacts unchanged,FAILED in baseline AND final logs (1 line each),both regression logs,VERIFIED
+failure_identity_2,test_supply_chain_trust_signals.py::test_package_release_date_still_counts_as_freshness unchanged,FAILED in baseline AND final logs,both regression logs,VERIFIED
+failure_identity_3,test_supply_chain_trust_signals.py::test_looks_recent_ignores_missing_and_advisory_dates unchanged,FAILED in baseline AND final logs,both regression logs,VERIFIED
+zero_new_failures,final FAILED list == the 3 SCA-class identities only,"grep FAILED final = exactly 3 lines, all SCA-class",final_regression2.log,VERIFIED
+new_tests_claimed,23 new tests,"22 (exact added def-test count; collected delta 5,204-5,182=22)",git numstat 6a07066..b42316c -- tests/,DISCREPANCY (claim off by one)
+skip_added_rust_relocations,+10 Rust-conditional relocations,6 fuzz (requires_rust_ext) + 4 span (_load_core); modules now 12 passed/21 skipped/0 failed,conftest.py + module -rs runs,VERIFIED
+skip_resumed_1,one resumed test identified (gap_register-conditional),tests/test_v11_report_validation_fixes.py::test_ship_gap_register_default_source_is_the_repo_register (skip :461) now runs and passes,"skip site + module run (0 skips, 35 passed across both modules)",VERIFIED (identity confirmed)
+skip_resumed_2,second resumed test unattributed in the campaign report,tests/test_v11_root_cause_priority.py::test_the_real_register_ranking_is_sane (skipif :238 gap register absent) now runs and passes,skip site + module run,RESOLVED (reconciliation now complete)
+rust_conditional_execution,marked tests run when the extension is available,central hook skips only when _rust_core_available() is False (False on this host); source-verified,conftest.py: pytest_runtest_setup,VERIFIED (execution-when-built by construction; host execution NOT_VERIFIED)
+skip_weakening,no skip weakens a test unexpectedly,all skips conditional on genuine artifact/extension absence with mandatory reasons; enforcement fails collection on unregistered requires_* markers,conftest probe + source,VERIFIED

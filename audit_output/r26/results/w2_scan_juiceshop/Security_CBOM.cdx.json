@@ -1,0 +1,133 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6526136e-c5a7-4316-ad24-7611a465e29b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T01:41:04Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "juice-shop-git",
+      "bom-ref": "rsecopsx:application:juice-shop-git"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:1:MD5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Weak Hashing"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\lib\\insecurity.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "41"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Replace MD5 with SHA-256 or stronger approved hashing."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "hashing"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "3U2dAu77MzFJvibANUNHE4HPLZxjGNXN+a6m0K6TD4kDdh5HfUYLWWRBYQJBANK3carmulBwqzcDBjsJ0YrIONBpCAsXxk8idXb8jL9aNIg15Wumm2enqqObahDHB5jnGOLmbasizvSVqypfM9UCQCQl8xIqy+YgURXzXCN+kwUgHinrutZms87Jyi+D8Br8NY0+Nlf+zHvXAomD2W5CsEK7C+8SLBr3k/TsnRWHJuECQHFE9RA2OP8WoaLPuGCyFXaxzICThSRZYluVnWkZtxsBhW2W8z1b8PvWUE7kMy7TnkzeJS2LSnaNHoyxi7IaPQUCQCwWU4U+v4lD7uYBw00Ga/xt+7+UqFPlPVdz1yyr4q24Zxaw0LgmuEvgU5dycq8N7JxjTubX0MIRR+G9fmDBBl8=\\r\\n-----END RSA PRIVATE KEY-----'\n\ninterface ResponseWithUser {\n  status?: string\n  dat"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\lib\\insecurity.ts",
+            "line": 41,
+            "additionalContext": "3U2dAu77MzFJvibANUNHE4HPLZxjGNXN+a6m0K6TD4kDdh5HfUYLWWRBYQJBANK3carmulBwqzcDBjsJ0YrIONBpCAsXxk8idXb8jL9aNIg15Wumm2enqqObahDHB5jnGOLmbasizvSVqypfM9UCQCQl8xIqy+YgURXzXCN+kwUgHinrutZms87Jyi+D8Br8NY0+Nlf+zHvXAomD2W5CsEK7C+8SLBr3k/TsnRWHJuECQHFE9RA2OP8WoaLPuGCyFXaxzICThSRZYluVnWkZtxsBhW2W8z1b8PvWUE7kMy7TnkzeJS2LSnaNHoyxi7IaPQUCQCwWU4U+v4lD7uYBw00Ga/xt+7+UqFPlPVdz1yyr4q24Zxaw0LgmuEvgU5dycq8N7JxjTubX0MIRR+G9fmDBBl8=\\r\\n-----END RSA PRIVATE KEY-----'\n\ninterface ResponseWithUser {\n  status?: string\n  dat"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:2:Hardcoded Private Key",
+      "name": "Hardcoded Private Key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM",
+          "state": "compromised"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Key Material"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\juice-shop-git\\lib\\insecurity.ts"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "21"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Remove private key from source and rotate exposed key material."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "rsecopsx:application:juice-shop-git",
+      "dependsOn": [
+        "rsecopsx:cbom:1:MD5",
+        "rsecopsx:cbom:2:Hardcoded Private Key"
+      ]
+    }
+  ]
+}

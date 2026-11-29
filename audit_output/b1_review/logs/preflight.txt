@@ -1,0 +1,57 @@
+== A1 root ==
+/d/Data/Code test/R-SecOpsX_P0_AUDIT
+== A2 branch/HEAD ==
+fix/b1-diagnostic-truncation
+f100e3e493719a79d0901117cf089732475badf8
+== A3 status --short ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== A4 pointers ==
+feature=20542e319e4c102163ecb04cc30ca258cf33bc82
+fix_b1=f100e3e493719a79d0901117cf089732475badf8
+remote-refs=3 contains-HEAD=0
+== A5 commit metadata ==
+full=f100e3e493719a79d0901117cf089732475badf8
+parent=20542e319e4c102163ecb04cc30ca258cf33bc82
+author=R-SecOpsX <noreply@local>
+date=2026-11-17 10:56:20 +0530
+subject=fix(oracle): preserve complete diagnostic evidence output
+== A6 commit stat ==
+ tests/test_oracle_diagnostics.py | 247 +++++++++++++++++++++++++++++++++++++++
+ tools/oracle_cargo.py            |   8 +-
+ tools/oracle_go.py               |   6 +-
+ tools/oracle_gradle.py           |  12 +-
+ tools/oracle_maven.py            |   4 +-
+ tools/oracle_nodegoat.py         |   4 +-
+ tools/oracle_nuget.py            |   4 +-
+ tools/oracle_pnpm.py             |   8 +-
+ tools/oracle_poetry.py           |   4 +-
+ tools/oracle_rubygems.py         |   4 +-
+ tools/oracle_uv.py               |   4 +-
+ tools/oracle_yarn.py             |   8 +-
+ 12 files changed, 280 insertions(+), 33 deletions(-)
+== A7 parent exact ==
+YES
+== A8 dirty-state hashes (pre-review) ==
+3c14fdda3bd5bb7c
+98fadb83a053b2d8
+== A9 oracle file count (count-discrepancy resolution) ==
+11
+oracle_cargo.py
+oracle_go.py
+oracle_gradle.py
+oracle_maven.py
+oracle_nodegoat.py
+oracle_nuget.py
+oracle_pnpm.py
+oracle_poetry.py
+oracle_rubygems.py
+oracle_uv.py
+oracle_yarn.py
+== A10 evidence dirs ==
+2

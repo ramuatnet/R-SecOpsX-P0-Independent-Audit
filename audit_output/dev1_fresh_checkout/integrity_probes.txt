@@ -1,0 +1,3 @@
+wrong-canonical-id: RuntimeError -> schema identity failure: $id 'http://cyclonedx.org/schema/bom-1.6.schema.json' != 'http://evil.example/schema.json'
+wrong-manifest-version: RuntimeError -> schema identity failure: manifest declares '1.5', expected '1.6'
+manifest-hash-lie: RuntimeError -> schema integrity failure: schema.json sha256 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d != pinned 0000000000000000000000000000000000000000000000000000000000000000

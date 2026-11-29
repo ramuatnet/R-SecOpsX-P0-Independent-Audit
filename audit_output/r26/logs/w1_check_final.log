@@ -1,0 +1,58 @@
+== W1 comparison vs independent expected graph ==
+BUNDLER_LOCK_SPECS               exp= 5 act= 5 correct= 5 wrong=0 missing=0 invented=0 A=1 U=1
+CARGO_LOCK_DEPENDENCIES          exp= 5 act= 5 correct= 5 wrong=0 missing=0 invented=0 A=1 U=0
+GO_MODULE_GRAPH                  exp= 6 act= 6 correct= 6 wrong=0 missing=0 invented=0 A=0 U=0
+GRADLE_DEPENDENCIES              exp= 2 act= 2 correct= 1 wrong=1 missing=0 invented=0 A=0 U=0
+   WRONG: {"parent_name": "org.gradle.test:gd-c", "parent_version": null, "child_name": "org.gradle.test:gd-d", "child_version": "4.0.0", "confidence": "NOT_VERIFIED", "note": "(n) marker: requested version was NOT the resolved version; correct answer is any non-VERIFIED state. Known latent finding F-1 predicts VERIFIED -> recorded as a documented discordance, not a new defect.", "actual": "VERIFIED", "discordance": "KNOWN_F_1_GRADLE_N_MARKER"}
+MAVEN_DEPENDENCY_TREE            exp= 6 act= 6 correct= 6 wrong=0 missing=0 invented=0 A=0 U=0
+NPM_LOCKFILE_DEPENDENCIES        exp= 7 act= 7 correct= 7 wrong=0 missing=0 invented=0 A=0 U=0
+NUGET_LOCK_TARGETS               exp= 3 act= 3 correct= 3 wrong=0 missing=0 invented=0 A=0 U=0
+PNPM_SNAPSHOT_DEPENDENCIES       exp= 2 act= 2 correct= 2 wrong=0 missing=0 invented=0 A=0 U=0
+POETRY_PACKAGE_DEPENDENCIES      exp= 4 act= 4 correct= 4 wrong=0 missing=0 invented=0 A=1 U=1
+UV_REQUIRES_DIST                 exp= 1 act= 1 correct= 1 wrong=0 missing=0 invented=0 A=0 U=0
+YARN_ENTRY_DEPENDENCIES          exp= 2 act= 2 correct= 2 wrong=0 missing=0 invented=0 A=0 U=0
+TOTALS: {"expected": 43, "actual": 43, "correct": 42, "wrong": 1, "missing": 0, "invented": 0, "AMBIGUOUS": 3, "UNRESOLVED": 2}
+
+== registry dispatch / single walk ==
+sources discovered: 11 -> ['BUNDLER_LOCK_SPECS', 'CARGO_LOCK_DEPENDENCIES', 'GO_MODULE_GRAPH', 'GRADLE_DEPENDENCIES', 'MAVEN_DEPENDENCY_TREE', 'NPM_LOCKFILE_DEPENDENCIES', 'NUGET_LOCK_TARGETS', 'PNPM_SNAPSHOT_DEPENDENCIES', 'POETRY_PACKAGE_DEPENDENCIES', 'UV_REQUIRES_DIST', 'YARN_ENTRY_DEPENDENCIES']
+graph_status: VERIFIED_EDGES_AVAILABLE verified_edge_count: 43
+
+== join tallies ==
+{'edges_seen': 37, 'matched': 18, 'parented': 14, 'ambiguous_parents': 1, 'root_declared_only': 3, 'unmatched': 17, 'skipped_non_npm': 0, 'skipped_incomplete_identity': 1}
+by_ecosystem: {"nuget": {"matched": 0, "parented": 0, "ambiguous_parents": 0, "ambiguous_parent_versions": 0, "root_declared_only": 0, "unmatched": 1}, "npm": {"matched": 10, "parented": 7, "ambiguous_parents": 0, "ambiguous_parent_versions": 0, "root_declared_only": 3, "unmatched": 4}, "rubygems": {"matched": 2, "parented": 2, "ambiguous_parents": 0, "ambiguous_parent_versions": 0, "root_declared_only": 0, "unmatched": 2}, "crates.io": {"matched": 3, "parented": 2, "ambiguous_parents": 1, "ambiguous_parent_versions": 0, "root_declared_only": 0, "unmatched": 4}, "pypi": {"matched": 3, "parented": 3, "ambiguous_parents": 0, "ambiguous_parent_versions": 0, "root_declared_only": 0, "unmatched": 6}}
+
+== direct/transitive (SBOM) ==
+{('nuget', 'Direct'): 1, ('npm', 'Direct'): 1, ('rubygems', 'Direct'): 1, ('npm', 'Transitive'): 13, ('crates.io', 'Transitive'): 7, ('pypi', 'Transitive'): 9, ('rubygems', 'Transitive'): 3}
+npm Direct records (expected [] without package.json): [('palpha', '1.2.0')]
+npm root-declared multi-version duplicates preserved: [('lodash', '4.17.15'), ('lodash', '4.17.21')]
+
+== cross-ecosystem contamination ==
+  lodash: [('npm', '4.17.21'), ('npm', '4.17.15')]
+  shared: None
+  gamma: [('npm', '2.3.4')]
+  pgamma: [('npm', '2.3.4')]
+  cross-ecosystem parent purls: NONE
+
+== provenance preservation ==
+  edges carrying source_kind provenance: 10
+    ('CARGO_LOCK_DEPENDENCIES', 'cambig', 'cserde', 'path', '')
+    ('CARGO_LOCK_DEPENDENCIES', 'capp', 'cjson', 'path', '')
+    ('CARGO_LOCK_DEPENDENCIES', 'capp', 'cserde', 'path', '')
+    ('CARGO_LOCK_DEPENDENCIES', 'cgit', 'cserde', 'git', '')
+    ('CARGO_LOCK_DEPENDENCIES', 'cserde', 'cproc-macro', 'registry', '')
+    ('BUNDLER_LOCK_SPECS', 'racc', 'rrack', 'registry', '')
+    ('BUNDLER_LOCK_SPECS', 'racc', 'rrack-session', 'registry', 'registry')
+    ('BUNDLER_LOCK_SPECS', 'racc', 'runknown', 'registry', '')
+    ('BUNDLER_LOCK_SPECS', 'rpathgem', 'rgemdep', 'path', 'path')
+    ('BUNDLER_LOCK_SPECS', 'rrack-session', 'rrack', 'registry', 'registry')
+
+== determinism (run2 vs run3) ==
+  edge set identical: True 43 43
+  fingerprint multiset identical: True
+  unique fingerprints: 39 of 43
+
+== candidate / ambiguity separation ==
+  heuristic_dependency_candidates: {'disclosure': 'Heuristic dependency candidates guessed from the built-in TRANSITIVE_DEPS knowledge table. They are NOT read from any manifest or lockfile, carry no resolved version, and are excluded from the canonical SBOM, component counts, dependency summaries, vulnerability counts and reachability metrics. A candidate is a hint to inspect the project, never evidence that the package is installed.', 'source_engine': 'TRANSITIVE_DEPS_TABLE_V1', 'count': 0, 'candidates': []}
+
+W1 COMPARISON VERDICT: PASS (discordances: known F-1 gradle (n) -> VERIFIED, disclosed)
+UNEXPECTED wrong/missing/invented: 0

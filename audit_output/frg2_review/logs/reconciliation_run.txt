@@ -1,0 +1,83 @@
+=== A. mockito: pre vs post extraction (conflict-path isolation) ===
+  pre: status=VERIFIED_EDGES_AVAILABLE edges=106
+  post: status=VERIFIED_EDGES_AVAILABLE edges=106
+  FULL edge payload identical: True
+  tallies pre : {"verified": 101, "ambiguous": 0, "unresolved": 5, "unsupported": 8, "invalid": 0, "duplicate_records_dropped": 90, "direct_declarations": 65, "not_resolved_markers": 0, "constraint_entries": 8}
+  tallies post: {"verified": 101, "ambiguous": 0, "unresolved": 5, "unsupported": 8, "invalid": 0, "duplicate_records_dropped": 90, "direct_declarations": 65, "not_resolved_markers": 0, "constraint_entries": 8, "invalid_nodes": 0}
+
+=== B. micrometer: pre vs post extraction ===
+  pre : status=EXTRACTION_ERROR edges=0 limitations=["unparseable gradle node: 'io.netty:netty-transport -> 4.2.20.Final'"]
+  post: status=VERIFIED_EDGES_AVAILABLE edges=547
+  post tallies: {"verified": 493, "ambiguous": 0, "unresolved": 54, "unsupported": 20, "invalid": 0, "duplicate_records_dropped": 649, "direct_declarations": 305, "not_resolved_markers": 0, "constraint_entries": 87, "invalid_nodes": 9}
+
+=== C. FULL line accounting of micrometer (no matching-total handwaving) ===
+  classes: {"blank": 65, "task_banner": 1, "header_depth0": 102, "project_ref": 20, "platform_2part": 25, "conflict_3part_plain": 161, "conflict_3part_combo_FRG1": 48, "plain_3part": 1279, "n_leaf_2part": 9, "unparseable_other": 0}
+  total classified = 1710 == source lines 1710: True
+
+=== D. the 25 previously-skipped no-left-version lines (all accounted) ===
+  platform-shape lines parsed post-fix: 25
+    line 223 depth=1 'io.netty:netty-transport -> 4.2.20.Final' -> io.netty:netty-transport@'4.2.20.Final' RESOLVED
+    line 313 depth=1 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21' -> org.jetbrains.kotlin:kotlin-bom@'2.4.21' RESOLVED
+    line 319 depth=1 'org.jetbrains.kotlin:kotlin-reflect -> 2.4.21' -> org.jetbrains.kotlin:kotlin-reflect@'2.4.21' RESOLVED
+    line 321 depth=1 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)' -> org.jetbrains.kotlin:kotlin-stdlib-jdk8@'2.4.21' RESOLVED
+    line 683 depth=1 'io.netty:netty-transport -> 4.2.20.Final' -> io.netty:netty-transport@'4.2.20.Final' RESOLVED
+    line 759 depth=1 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21' -> org.jetbrains.kotlin:kotlin-bom@'2.4.21' RESOLVED
+    line 765 depth=1 'org.jetbrains.kotlin:kotlin-reflect -> 2.4.21' -> org.jetbrains.kotlin:kotlin-reflect@'2.4.21' RESOLVED
+    line 767 depth=1 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)' -> org.jetbrains.kotlin:kotlin-stdlib-jdk8@'2.4.21' RESOLVED
+    line 928 depth=1 'io.netty:netty-transport -> 4.2.20.Final' -> io.netty:netty-transport@'4.2.20.Final' RESOLVED
+    line 1018 depth=1 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21' -> org.jetbrains.kotlin:kotlin-bom@'2.4.21' RESOLVED
+    line 1024 depth=1 'org.jetbrains.kotlin:kotlin-reflect -> 2.4.21' -> org.jetbrains.kotlin:kotlin-reflect@'2.4.21' RESOLVED
+    line 1026 depth=1 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)' -> org.jetbrains.kotlin:kotlin-stdlib-jdk8@'2.4.21' RESOLVED
+    line 1044 depth=1 'org.junit.jupiter:junit-jupiter -> 5.14.4' -> org.junit.jupiter:junit-jupiter@'5.14.4' RESOLVED
+    line 1061 depth=1 'io.projectreactor:reactor-test -> 3.5.20' -> io.projectreactor:reactor-test@'3.5.20' RESOLVED
+    line 1142 depth=1 'org.junit.platform:junit-platform-engine -> 1.14.4' -> org.junit.platform:junit-platform-engine@'1.14.4' RESOLVED
+    line 1147 depth=1 'org.junit.platform:junit-platform-launcher -> 1.14.4' -> org.junit.platform:junit-platform-launcher@'1.14.4' RESOLVED
+    line 1376 depth=1 'io.netty:netty-transport -> 4.2.20.Final' -> io.netty:netty-transport@'4.2.20.Final' RESOLVED
+    line 1452 depth=1 'org.jetbrains.kotlin:kotlin-bom -> 2.4.21' -> org.jetbrains.kotlin:kotlin-bom@'2.4.21' RESOLVED
+    line 1458 depth=1 'org.jetbrains.kotlin:kotlin-reflect -> 2.4.21' -> org.jetbrains.kotlin:kotlin-reflect@'2.4.21' RESOLVED
+    line 1460 depth=1 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)' -> org.jetbrains.kotlin:kotlin-stdlib-jdk8@'2.4.21' RESOLVED
+    line 1474 depth=1 'org.junit.jupiter:junit-jupiter -> 5.14.4' -> org.junit.jupiter:junit-jupiter@'5.14.4' RESOLVED
+    line 1495 depth=1 'io.projectreactor:reactor-test -> 3.5.20' -> io.projectreactor:reactor-test@'3.5.20' RESOLVED
+    line 1504 depth=2 'org.junit.jupiter:junit-jupiter -> 5.14.4 (*)' -> org.junit.jupiter:junit-jupiter@'5.14.4' RESOLVED
+    line 1588 depth=1 'org.junit.platform:junit-platform-engine -> 1.14.4 (*)' -> org.junit.platform:junit-platform-engine@'1.14.4' RESOLVED
+    line 1589 depth=1 'org.junit.platform:junit-platform-launcher -> 1.14.4' -> org.junit.platform:junit-platform-launcher@'1.14.4' RESOLVED
+  raw-regex recount of no-left-version lines: 25
+
+=== E. skip-orphan reconciliation: old vs new oracle walk ===
+  OLD oracle (true stale-slot model): None-parent depth>=2 = 0 (parented incl. stale-wrong=1181 direct=307)
+  OLD oracle (review rg_verify2 None-on-skip model): 54 -- reproduces the reported 54: True
+  NEW oracle (sentinel): unknown-parent depth>=2 = 0 (parented=1181 direct=332)
+  previously-orphaned now parented (review model): 54
+
+=== F. 48 F-RG-1 combo lines -> 23 unique MISSING attribution ===
+  combo lines classified: 48 -> unique (name, version) = 17
+  expected=516 got=493 WRONG=0 MISSING=23
+  F-RG-1-attributable=23 unexplained=0
+  MISSING tuples touching a combo identity (either side): 23/23
+
+=== G. the 9 (n)-without-arrow leaves ===
+  classified: 9
+    line 543 depth=1 'io.netty:netty-transport (n)'
+    line 557 depth=1 'org.jetbrains.kotlin:kotlin-bom (n)'
+    line 558 depth=1 'org.jetbrains.kotlin:kotlin-reflect (n)'
+    line 559 depth=1 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 (n)'
+    line 1222 depth=1 'org.junit.jupiter:junit-jupiter (n)'
+    line 1224 depth=1 'io.projectreactor:reactor-test (n)'
+    line 1250 depth=1 'org.junit.platform:junit-platform-engine (n)'
+    line 1251 depth=1 'org.junit.platform:junit-platform-launcher (n)'
+    line 1689 depth=1 'org.junit.platform:junit-platform-launcher (n)'
+  limitations recorded: 9
+  every leaf named in limitations: True
+  tallies invalid_nodes == classified leaves: True
+  leaf identities appearing in oracle expectations (should be 0): 7
+
+=== H. oracle diagnostic truncation vs underlying accounting ===
+  subprocess printed MISSING count=23 printed tuples=5 ([:5] truncation)
+  underlying set size (module API): 23 -- count matches printed: True
+
+=== I. requested_version fabrication check on real payload ===
+  platform edges WITH a requested_version qualifier (must be 0): 0
+  empty-string requested_version qualifiers anywhere (cosmetic note): 0
+  mockito platform edges (expect 0 -- no platform lines there): 0
+
+=== reconciliation complete ===

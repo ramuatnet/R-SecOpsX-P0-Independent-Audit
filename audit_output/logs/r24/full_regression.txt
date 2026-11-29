@@ -1,0 +1,807 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+......................................................F................. [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+.....................................................................F.. [ 34%]
+........................................................................ [ 35%]
+.......sssss.ss.s....................................................... [ 37%]
+.............................................F.F.....FFFF.F..F.......... [ 38%]
+........................................................................ [ 39%]
+.................................F....................s..........s...... [ 41%]
+........................................F....................sssssssssF. [ 42%]
+.F..F.F..ss............................................................. [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+.......................................ss............................... [ 74%]
+.........................s..sss........F...F............................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+....FFFF................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+.....................FFFFF.............................................. [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+...........................................s................s........... [ 91%]
+........................................................................ [ 92%]
+.............................................................sssssssssss [ 93%]
+s.ssss...sssssss.s.sss.ssssssss....s.....................ss............. [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+...................                                                      [100%]
+================================== FAILURES ===================================
+______________ test_emitter_check_passes_on_committed_artifacts _______________
+
+    def test_emitter_check_passes_on_committed_artifacts():
+        """Rebuilding the manifest in memory must reproduce the committed bytes.
+    
+        This is the freshness gate: a label or fixture edited without
+        re-running the emitter fails here rather than letting the replay
+        compare against an index that no longer describes the corpus. Run
+        through the CLI so the --check code path itself is what CI will use.
+        """
+        import subprocess
+        tools = REPO / "tools" / "emit_corpus_manifest.py"
+        assert tools.is_file(), "emitter missing: %s" % tools
+        proc = subprocess.run(
+            [sys.executable, str(tools), "--check"],
+            capture_output=True, text=True, timeout=120)
+>       assert proc.returncode == 0, (
+            "emitter --check failed:\n%s\n%s"
+            % (proc.stdout, proc.stderr))
+E       AssertionError: emitter --check failed:
+E         
+E         STALE: D:\Data\Code test\R-SecOpsX_P0_AUDIT\tests\replay\vuln_cache_pinned.json is stale (2 bytes differ from a fresh build) -- the corpus SCA questions no longer match the pinned store
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', 'D:\\Data\\Code tes...nned.json is stale (2 bytes differ from a fresh build) -- the corpus SCA questions no longer match the pinned store\n').returncode
+
+tests\test_corpus_replay.py:95: AssertionError
+_______________________ test_backup_copies_are_excluded _______________________
+
+    def test_backup_copies_are_excluded():
+        """The 33 untracked legacy backup/ copies must not trip the guard."""
+        backup = REPO / "backup"
+        if not backup.is_dir():
+            return  # nothing to prove on a tree without backup/
+        backup_defs = [p for p in backup.rglob("*.py")
+                       if _DEF_RE.search(_safe_read(p))]
+        # sanity: they exist (so the exclusion is doing real work) ...
+>       assert backup_defs, "expected legacy backup copies to exist"
+E       AssertionError: expected legacy backup copies to exist
+E       assert []
+
+tests\test_privacy_single_engine.py:104: AssertionError
+_____________ test_package_release_date_still_counts_as_freshness _____________
+
+    def test_package_release_date_still_counts_as_freshness():
+        pkg = {"name": "e", "version": "1.0.0",
+               "release_date": "2026-10-10T00:00:00Z"}
+        enriched, summary = enrich_supply_chain_trust([pkg])
+    
+        names = {i["indicator"] for i in
+                 enriched[0]["supply_chain_trust_intelligence"]["indicators"]}
+>       assert "RECENTLY_PUBLISHED_PACKAGE" in names
+E       AssertionError: assert 'RECENTLY_PUBLISHED_PACKAGE' in set()
+
+tests\test_supply_chain_trust_signals.py:153: AssertionError
+____________ test_looks_recent_ignores_missing_and_advisory_dates _____________
+
+    def test_looks_recent_ignores_missing_and_advisory_dates():
+        assert _looks_recent({}) is False
+        assert _looks_recent({"published_date": "2026-10-10T00:00:00Z"}) is False
+>       assert _looks_recent({"release_date": "2026-10-10T00:00:00Z"}) is True
+E       AssertionError: assert False is True
+E        +  where False = _looks_recent({'release_date': '2026-10-10T00:00:00Z'})
+
+tests\test_supply_chain_trust_signals.py:170: AssertionError
+___________________ test_rule_compiler_fuzz_contract_small ____________________
+
+    def test_rule_compiler_fuzz_contract_small():
+        from analysis.validation.fuzz_targets import fuzz_rule_compiler
+    
+        result = fuzz_rule_compiler(iterations=120, seed=9111)
+>       assert result["failures"] == [], result["failures"][:2]
+E       AssertionError: [{'detail': 'Rust engine extension not built. Build it with:
+E             cd rust && cargo build --release
+E         then re-run with -...sx_core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'rule_compiler#1'}]
+E       assert [{'detail': '..._compiler#4'}] == []
+E         
+E         Left contains 5 more items, first extra item: {'detail': 'Rust engine extension not built. Build it with:\n    cd rust && cargo build --release\nthen re-run with --...psx_core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'rule_compiler#0'}
+E         Use -v to get more diff
+
+tests\test_t111_fuzz_targets.py:49: AssertionError
+___________________ test_program_parser_fuzz_contract_small ___________________
+
+    def test_program_parser_fuzz_contract_small():
+        from analysis.validation.fuzz_targets import fuzz_program_parser
+    
+>       result = fuzz_program_parser(iterations=80, seed=9112)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_t111_fuzz_targets.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analysis\validation\fuzz_targets.py:231: in fuzz_program_parser
+    program = _base_program(cfg)
+              ^^^^^^^^^^^^^^^^^^
+analysis\validation\fuzz_targets.py:161: in _base_program
+    return rust_engine._compile_program(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scanner\rust_engine.py:276: in _compile_program
+    core = load_extension()
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def load_extension() -> Any:
+        """Import rsecopsx_core, materialising a .pyd from a fresh .dll build."""
+        global _CORE, _LOAD_ERROR
+        if _CORE is not None:
+            return _CORE
+        # Already importable (installed or previously loaded)?
+        try:
+            import rsecopsx_core as core  # type: ignore
+    
+            _CORE = core
+            return _CORE
+        except ImportError:
+            pass
+    
+        for cand in _build_candidates():
+            if not cand.is_file():
+                continue
+            if cand.suffix == ".dll":
+                # Windows only loads extensions named .pyd; mirror the build
+                # beside it (refreshed whenever the dll is newer).
+                pyd = cand.with_suffix(".pyd")
+                if (not pyd.exists()) or cand.stat().st_mtime > pyd.stat().st_mtime:
+                    pyd.write_bytes(cand.read_bytes())
+                mod_path = pyd
+            else:
+                # Candidates list the .pyd before its sibling .dll, so a stale
+                # .pyd would be imported as-is and the refresh above never
+                # runs. Compare against the sibling .dll here too, or an old
+                # copy silently wins and the engine reports pre-fix behaviour.
+                dll = cand.with_suffix(".dll")
+                if dll.is_file() and dll.stat().st_mtime > cand.stat().st_mtime:
+                    cand.write_bytes(dll.read_bytes())
+                mod_path = cand
+            sys.path.insert(0, str(mod_path.parent))
+            try:
+                import rsecopsx_core as core  # type: ignore
+    
+                _CORE = core
+                return _CORE
+            except ImportError as e:
+                _LOAD_ERROR = f"{mod_path}: {e}"
+                sys.path.pop(0)
+                continue
+    
+        detail = f" (last import error: {_LOAD_ERROR})" if _LOAD_ERROR else ""
+>       raise RuntimeError(_build_help() + detail)
+E       RuntimeError: Rust engine extension not built. Build it with:
+E           cd rust && cargo build --release
+E       then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+
+scanner\rust_engine.py:115: RuntimeError
+____________________ test_source_parse_fuzz_contract_small ____________________
+
+    def test_source_parse_fuzz_contract_small():
+        from analysis.validation.fuzz_targets import fuzz_source_parse
+    
+        result = fuzz_source_parse(files=12, seed=9113)
+>       assert result["failures"] == [], result["failures"][:2]
+E       AssertionError: [{'detail': 'Rust engine extension not built. Build it with:
+E             cd rust && cargo build --release
+E         then re-run with -..._core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'source_parse#scan'}]
+E       assert [{'detail': '..._parse#scan'}] == []
+E         
+E         Left contains one more item: {'detail': 'Rust engine extension not built. Build it with:\n    cd rust && cargo build --release\nthen re-run with --...x_core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'source_parse#scan'}
+E         Use -v to get more diff
+
+tests\test_t111_fuzz_targets.py:71: AssertionError
+____________________ test_walker_fuzz_deterministic_small _____________________
+
+    def test_walker_fuzz_deterministic_small():
+        from analysis.validation.fuzz_targets import fuzz_walker
+    
+        result = fuzz_walker(trees=6, seed=9114)
+>       assert result["failures"] == [], result["failures"][:2]
+E       AssertionError: [{'detail': 'Rust engine extension not built. Build it with:
+E             cd rust && cargo build --release
+E         then re-run with -.../rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'walker#1'}]
+E       assert [{'detail': '...: 'walker#4'}] == []
+E         
+E         Left contains 5 more items, first extra item: {'detail': 'Rust engine extension not built. Build it with:\n    cd rust && cargo build --release\nthen re-run with --...o/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)'], 'where': 'walker#0'}
+E         Use -v to get more diff
+
+tests\test_t111_fuzz_targets.py:79: AssertionError
+____________________ test_run_all_same_seed_deterministic _____________________
+
+    def test_run_all_same_seed_deterministic():
+        from analysis.validation.fuzz_targets import run_all
+    
+>       first = run_all(iterations=12, seed=9200)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_t111_fuzz_targets.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analysis\validation\fuzz_targets.py:514: in run_all
+    results.append(fn(**kw))
+                   ^^^^^^^^
+analysis\validation\fuzz_targets.py:231: in fuzz_program_parser
+    program = _base_program(cfg)
+              ^^^^^^^^^^^^^^^^^^
+analysis\validation\fuzz_targets.py:161: in _base_program
+    return rust_engine._compile_program(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scanner\rust_engine.py:276: in _compile_program
+    core = load_extension()
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def load_extension() -> Any:
+        """Import rsecopsx_core, materialising a .pyd from a fresh .dll build."""
+        global _CORE, _LOAD_ERROR
+        if _CORE is not None:
+            return _CORE
+        # Already importable (installed or previously loaded)?
+        try:
+            import rsecopsx_core as core  # type: ignore
+    
+            _CORE = core
+            return _CORE
+        except ImportError:
+            pass
+    
+        for cand in _build_candidates():
+            if not cand.is_file():
+                continue
+            if cand.suffix == ".dll":
+                # Windows only loads extensions named .pyd; mirror the build
+                # beside it (refreshed whenever the dll is newer).
+                pyd = cand.with_suffix(".pyd")
+                if (not pyd.exists()) or cand.stat().st_mtime > pyd.stat().st_mtime:
+                    pyd.write_bytes(cand.read_bytes())
+                mod_path = pyd
+            else:
+                # Candidates list the .pyd before its sibling .dll, so a stale
+                # .pyd would be imported as-is and the refresh above never
+                # runs. Compare against the sibling .dll here too, or an old
+                # copy silently wins and the engine reports pre-fix behaviour.
+                dll = cand.with_suffix(".dll")
+                if dll.is_file() and dll.stat().st_mtime > cand.stat().st_mtime:
+                    cand.write_bytes(dll.read_bytes())
+                mod_path = cand
+            sys.path.insert(0, str(mod_path.parent))
+            try:
+                import rsecopsx_core as core  # type: ignore
+    
+                _CORE = core
+                return _CORE
+            except ImportError as e:
+                _LOAD_ERROR = f"{mod_path}: {e}"
+                sys.path.pop(0)
+                continue
+    
+        detail = f" (last import error: {_LOAD_ERROR})" if _LOAD_ERROR else ""
+>       raise RuntimeError(_build_help() + detail)
+E       RuntimeError: Rust engine extension not built. Build it with:
+E           cd rust && cargo build --release
+E       then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+
+scanner\rust_engine.py:115: RuntimeError
+__________________________ test_main_cli_exit_codes ___________________________
+
+    def test_main_cli_exit_codes():
+        from analysis.validation import fuzz_targets
+    
+        rc = fuzz_targets.main(["--iterations", "8", "--seed", "9300"])
+>       assert rc in (0, 1), rc
+E       AssertionError: 2
+E       assert 2 in (0, 1)
+
+tests\test_t111_fuzz_targets.py:142: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\analysis\validation\fuzz_targets.py", line 535, in main
+    report = run_all(args.iterations, args.seed)
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\analysis\validation\fuzz_targets.py", line 514, in run_all
+    results.append(fn(**kw))
+                   ~~^^^^^^
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\analysis\validation\fuzz_targets.py", line 231, in fuzz_program_parser
+    program = _base_program(cfg)
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\analysis\validation\fuzz_targets.py", line 161, in _base_program
+    return rust_engine._compile_program(config)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\scanner\rust_engine.py", line 276, in _compile_program
+    core = load_extension()
+  File "D:\Data\Code test\R-SecOpsX_P0_AUDIT\scanner\rust_engine.py", line 115, in load_extension
+    raise RuntimeError(_build_help() + detail)
+RuntimeError: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+___________________________ test_check_passes_fresh ___________________________
+
+    def test_check_passes_fresh():
+        proc = subprocess.run(
+            [sys.executable, str(TOOL_SRC), "--check"],
+            cwd=str(REPO), capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=60)
+>       assert proc.returncode == 0, (proc.stdout[-1500:], proc.stderr[-1500:])
+E       AssertionError: ('', 'self-sbom drift: D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\supplychain\\rsecopsx_sbom.json differs from a fresh generation -- run tools/emit_self_sbom.py
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', 'D:\\Data\\Code tes...\R-SecOpsX_P0_AUDIT\\supplychain\\rsecopsx_sbom.json differs from a fresh generation -- run tools/emit_self_sbom.py\n').returncode
+
+tests\test_t118_self_sbom.py:202: AssertionError
+________________________ test_audit_script_runs_clean _________________________
+
+    def test_audit_script_runs_clean():
+        """Collect-smoke for the gated script: it executes, exits 0 and the
+        invariant it exists for holds (zero dead modules). `dead == []` is
+        the G-060 reachability invariant, not a pinned count of anything
+        that legitimately grows."""
+        proc = subprocess.run(
+            [sys.executable, str(AUDIT), "--json"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", cwd=str(REPO), timeout=60)
+>       assert proc.returncode == 0, proc.stdout[-500:] + proc.stderr[-500:]
+E       AssertionError: ": 748,
+E           "roots": 429,
+E           "reachable": 740,
+E           "unreachable_protected": [],
+E           "dead": [
+E             "audit_output/r22_review/diff_nodegoat.py",
+E             "audit_output/r22_review/gen_edges.py",
+E             "audit_output/r22_review/probes.py",
+E             "audit_output/staging/oracle_nodegoat.py",
+E             "audit_output/staging/tests/test_cyclonedx_ref_resolution.py",
+E             "audit_output/staging/tests/test_field_provenance_extension.py",
+E             "audit_output/staging/tests/test_gemfile_lock_classification.py",
+E             "scanner/cli.py"
+E           ]
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', 'D:\\Data\\Code tes...y",\n    "audit_output/staging/tests/test_gemfile_lock_classification.py",\n    "scanner/cli.py"\n  ]\n}\n', stderr='').returncode
+
+tests\test_t1402_dead_code_ci.py:137: AssertionError
+__________________ test_span_layer_delegates_to_native_core ___________________
+
+    def test_span_layer_delegates_to_native_core():
+        from scanner import span_layer
+        t = span_layer.span_table(PY_SRC, "python")
+>       assert t["grammar"] is True and t["schema"] == span_layer.SCHEMA
+E       assert (False is True)
+
+tests\test_t14_span_layer.py:185: AssertionError
+_____________ test_enclosing_symbol_innermost_method_beats_class ______________
+
+    def test_enclosing_symbol_innermost_method_beats_class():
+        from scanner import span_layer
+        src = ("class C:\n"
+               "    def m(self):\n"
+               "        x = 1\n"      # line 3: inside m, inside C
+               "y = 2\n")            # line 4: top-level
+        inner = span_layer.enclosing_symbol(src, "python", 3)
+>       assert inner is not None
+E       assert None is not None
+
+tests\test_t14_span_layer.py:218: AssertionError
+_________________ test_enclosing_symbol_for_file_reads_source _________________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-137/test_enclosing_symbol_for_file0')
+
+    def test_enclosing_symbol_for_file_reads_source(tmp_path):
+        from scanner import span_layer
+        f = tmp_path / "mod.py"
+        f.write_text("def fn():\n    return 1\n", encoding="utf-8")
+        sym = span_layer.enclosing_symbol_for_file(f, 2)
+>       assert sym is not None and sym["name"] == "fn"
+E       assert (None is not None)
+
+tests\test_t14_span_layer.py:250: AssertionError
+________________ test_fix_validation_code_context_is_additive _________________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-137/test_fix_validation_code_conte0')
+
+    def test_fix_validation_code_context_is_additive(tmp_path):
+        from analysis.repro import fix_validation as fv
+        tgt = tmp_path / "target"
+        tgt.mkdir()
+        (tgt / "app.py").write_text(
+            "class Handler:\n    def serve(self):\n        q = 1\n", encoding="utf-8")
+        finding = {"rule_id": "T14_DEMO", "file": "app.py", "line": 3,
+                   "language": "python"}
+        ctx = fv._code_context(tgt, finding)
+        assert ctx is not None
+        assert ctx["line"] == 3 and ctx["language"] == "python"
+        sym = ctx["enclosing_symbol"]
+>       assert sym is not None and sym["name"] == "serve"
+E       assert (None is not None)
+
+tests\test_t14_span_layer.py:286: AssertionError
+_________________ test_no_unreachable_module_in_the_live_tree _________________
+
+    def test_no_unreachable_module_in_the_live_tree():
+        res = audit(REPO)
+>       assert res["dead"] == [], (
+            "these files are unreachable from main.py/tests/dump/tooling roots - "
+            "either import them, or move them to quarantine/:\n  "
+            + "\n  ".join(res["dead"])
+        )
+E       AssertionError: these files are unreachable from main.py/tests/dump/tooling roots - either import them, or move them to quarantine/:
+E           audit_output/r22_review/diff_nodegoat.py
+E           audit_output/r22_review/gen_edges.py
+E           audit_output/r22_review/probes.py
+E           audit_output/staging/oracle_nodegoat.py
+E           audit_output/staging/tests/test_cyclonedx_ref_resolution.py
+E           audit_output/staging/tests/test_field_provenance_extension.py
+E           audit_output/staging/tests/test_gemfile_lock_classification.py
+E           scanner/cli.py
+E       assert ['audit_outpu...sion.py', ...] == []
+E         
+E         Left contains 8 more items, first extra item: 'audit_output/r22_review/diff_nodegoat.py'
+E         Use -v to get more diff
+
+tests\test_v11_dead_code_guard.py:30: AssertionError
+_________________ test_quarantine_manifest_records_every_move _________________
+
+    def test_quarantine_manifest_records_every_move():
+        manifest = REPO / "quarantine" / "MANIFEST.txt"
+>       assert manifest.exists(), "quarantine/MANIFEST.txt must document every move"
+E       AssertionError: quarantine/MANIFEST.txt must document every move
+E       assert False
+E        +  where False = exists()
+E        +    where exists = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/quarantine/MANIFEST.txt').exists
+
+tests\test_v11_dead_code_guard.py:104: AssertionError
+_______ test_g035_is_recorded_as_measured_closed_with_before_and_after ________
+
+    def test_g035_is_recorded_as_measured_closed_with_before_and_after():
+>       by_id = {g["id"]: g for g in _reg()["gaps"]}
+                                     ^^^^^^
+
+tests\test_v11_g035_framework_taint.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_g035_framework_taint.py:410: in _reg
+    (_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_______ test_g035_closure_ledger_entry_names_every_root_cause_involved ________
+
+    def test_g035_closure_ledger_entry_names_every_root_cause_involved():
+>       reg = _reg()
+              ^^^^^^
+
+tests\test_v11_g035_framework_taint.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_g035_framework_taint.py:410: in _reg
+    (_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_________ test_g035_scoping_decision_is_recorded_not_silently_dropped _________
+
+    def test_g035_scoping_decision_is_recorded_not_silently_dropped():
+        """The withheld half of this phase must be visible in the register."""
+>       hits = [n for n in _reg()["not_proposed"] if "os.getenv" in n.get("item", "")]
+                           ^^^^^^
+
+tests\test_v11_g035_framework_taint.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_g035_framework_taint.py:410: in _reg
+    (_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+______ test_new_rows_added_alongside_this_phase_keep_the_register_schema ______
+
+    def test_new_rows_added_alongside_this_phase_keep_the_register_schema():
+>       reg = _reg()
+              ^^^^^^
+
+tests\test_v11_g035_framework_taint.py:457: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_g035_framework_taint.py:410: in _reg
+    (_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+_______ test_37_register_rows_share_one_schema_and_a_closed_vocabulary ________
+
+    def test_37_register_rows_share_one_schema_and_a_closed_vocabulary():
+>       reg = _register()
+              ^^^^^^^^^^^
+
+tests\test_v11_p0_owasp_aibom_conformance.py:506: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_p0_owasp_aibom_conformance.py:501: in _register
+    (PROJECT_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+__________________ test_38_renderer_emits_every_register_row __________________
+
+    def test_38_renderer_emits_every_register_row():
+>       reg = _register()
+              ^^^^^^^^^^^
+
+tests\test_v11_p0_owasp_aibom_conformance.py:532: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_p0_owasp_aibom_conformance.py:501: in _register
+    (PROJECT_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+____________ test_39_closure_ledger_only_cites_defined_root_causes ____________
+
+    def test_39_closure_ledger_only_cites_defined_root_causes():
+>       reg = _register()
+              ^^^^^^^^^^^
+
+tests\test_v11_p0_owasp_aibom_conformance.py:544: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_p0_owasp_aibom_conformance.py:501: in _register
+    (PROJECT_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+______________ test_40_every_new_closure_is_backed_by_a_detector ______________
+
+    def test_40_every_new_closure_is_backed_by_a_detector():
+>       by_id = {g["id"]: g for g in _register()["gaps"]}
+                                     ^^^^^^^^^^^
+
+tests\test_v11_p0_owasp_aibom_conformance.py:562: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_p0_owasp_aibom_conformance.py:501: in _register
+    (PROJECT_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+____ test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure _____
+
+    def test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure():
+>       by_id = {g["id"]: g for g in _register()["gaps"]}
+                                     ^^^^^^^^^^^
+
+tests\test_v11_p0_owasp_aibom_conformance.py:572: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_v11_p0_owasp_aibom_conformance.py:501: in _register
+    (PROJECT_ROOT / "reports" / "gap_register.json").read_text(encoding="utf-8")
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/Data/Code test/R-SecOpsX_P0_AUDIT/reports/gap_register.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\reports\\gap_register.json'
+
+C:\Users\janan\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py:771: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_corpus_replay.py::test_emitter_check_passes_on_committed_artifacts
+FAILED tests/test_privacy_single_engine.py::test_backup_copies_are_excluded
+FAILED tests/test_supply_chain_trust_signals.py::test_package_release_date_still_counts_as_freshness
+FAILED tests/test_supply_chain_trust_signals.py::test_looks_recent_ignores_missing_and_advisory_dates
+FAILED tests/test_t111_fuzz_targets.py::test_rule_compiler_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_program_parser_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_source_parse_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_walker_fuzz_deterministic_small
+FAILED tests/test_t111_fuzz_targets.py::test_run_all_same_seed_deterministic
+FAILED tests/test_t111_fuzz_targets.py::test_main_cli_exit_codes - AssertionE...
+FAILED tests/test_t118_self_sbom.py::test_check_passes_fresh - AssertionError...
+FAILED tests/test_t1402_dead_code_ci.py::test_audit_script_runs_clean - Asser...
+FAILED tests/test_t14_span_layer.py::test_span_layer_delegates_to_native_core
+FAILED tests/test_t14_span_layer.py::test_enclosing_symbol_innermost_method_beats_class
+FAILED tests/test_t14_span_layer.py::test_enclosing_symbol_for_file_reads_source
+FAILED tests/test_t14_span_layer.py::test_fix_validation_code_context_is_additive
+FAILED tests/test_v11_dead_code_guard.py::test_no_unreachable_module_in_the_live_tree
+FAILED tests/test_v11_dead_code_guard.py::test_quarantine_manifest_records_every_move
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_is_recorded_as_measured_closed_with_before_and_after
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_closure_ledger_entry_names_every_root_cause_involved
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_scoping_decision_is_recorded_not_silently_dropped
+FAILED tests/test_v11_g035_framework_taint.py::test_new_rows_added_alongside_this_phase_keep_the_register_schema
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_37_register_rows_share_one_schema_and_a_closed_vocabulary
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_38_renderer_emits_every_register_row
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_39_closure_ledger_only_cites_defined_root_causes
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_40_every_new_closure_is_backed_by_a_detector
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure
+27 failed, 4965 passed, 67 skipped in 1403.63s (0:23:23)

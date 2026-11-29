@@ -1,0 +1,31 @@
+== F-RG-2 FF operation ==
+Mon Nov 16 20:59:08 IST 2026
+== pre: branch ==
+fix/rg2-platform-selected-version
+== pre: HEAD ==
+3fbc317dfbef917ca7205059f81bbbe33936a744
+== checkout feature/r2-multiecosystem-graph ==
+Switched to branch 'feature/r2-multiecosystem-graph'
+M	data/.vuln_cache.json
+== merge --ff-only fix/rg2-platform-selected-version ==
+Updating 5f32431..3fbc317
+Fast-forward
+ analysis/lock_graph/gradle.py   |  86 ++++++++--
+ tests/test_lock_graph_gradle.py | 341 +++++++++++++++++++++++++++++++++++++++-
+ tools/oracle_gradle.py          |  39 ++++-
+ 3 files changed, 451 insertions(+), 15 deletions(-)
+== post: branch/HEAD ==
+feature/r2-multiecosystem-graph
+3fbc317dfbef917ca7205059f81bbbe33936a744
+== tree-identity diff vs 3fbc317 (non-empty output would be a deviation) ==
+diff-lines=0
+== rev-list 5f32431..HEAD count ==
+1
+== status after ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/

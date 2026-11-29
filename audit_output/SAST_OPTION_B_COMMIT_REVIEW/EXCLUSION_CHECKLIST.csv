@@ -1,0 +1,28 @@
+item,path,category,in_commit_scope,exclusion_rationale,verdict
+C01,conftest.py,MODIFIED marker policy,INCLUDE,"Option B marker-policy enforcement (requires_prod_tree artifact= kwarg, collection validation, skip hook). Core to the change.",IN_SCOPE
+C02,tests/test_privacy_single_engine.py,MODIFIED annotation,INCLUDE,"Adds 1 requires_prod_tree marker (backup/) + import pytest. Annotation-only; 0 body changes.",IN_SCOPE
+C03,tests/test_v11_dead_code_guard.py,MODIFIED annotation,INCLUDE,"Adds 1 requires_prod_tree marker (quarantine/MANIFEST.txt) + import pytest. Annotation-only.",IN_SCOPE
+C04,tests/test_v11_g035_framework_taint.py,MODIFIED annotation,INCLUDE,"Adds 4 requires_prod_tree markers (reports/gap_register.json) + import pytest. Annotation-only.",IN_SCOPE
+C05,tests/test_v11_p0_owasp_aibom_conformance.py,MODIFIED annotation,INCLUDE,"Adds 5 requires_prod_tree markers (reports/gap_register.json). Annotation-only (test_37/test_38 marker additions + 3 corrections).",IN_SCOPE
+C06,tests/test_v11_report_validation_fixes.py,MODIFIED annotation,INCLUDE,"Adds 1 requires_prod_tree marker (reports/gap_register.json). Annotation-only.",IN_SCOPE
+C07,tests/test_v11_root_cause_priority.py,MODIFIED annotation,INCLUDE,"Adds 1 belt-and-braces requires_prod_tree marker (reports/gap_register.json) behind existing inline skipif. Annotation-only.",IN_SCOPE
+C08,tests/fixtures/prod_tree/FIXTURE_PROVENANCE.md,NEW provenance doc,INCLUDE,"Provenance/non-derivation statement for synthetic fixtures. Required deliverable.",IN_SCOPE
+C09,tests/fixtures/prod_tree/fixture_manifest.json,NEW manifest,INCLUDE,"Synthetic fixture manifest (schema, per-fixture sha256, consumers). Required deliverable.",IN_SCOPE
+C10,tests/fixtures/prod_tree/gap_register/synthetic_gap_register.json,NEW synthetic fixture,INCLUDE,"Synthetic gap-register fixture (schema/renderer contract). Independently authored.",IN_SCOPE
+C11,tests/fixtures/prod_tree/quarantine/MANIFEST-SYNTHETIC.txt,NEW synthetic fixture,INCLUDE,"Synthetic quarantine manifest record. Independently authored.",IN_SCOPE
+C12,tests/fixtures/prod_tree/quarantine/synthetic_moved_module_a.py,NEW synthetic fixture,INCLUDE,"Synthetic moved module placeholder (quarantine contract). Independently authored.",IN_SCOPE
+C13,tests/fixtures/prod_tree/quarantine/synthetic_moved_module_b.py,NEW synthetic fixture,INCLUDE,"Synthetic moved module placeholder (quarantine contract). Independently authored.",IN_SCOPE
+C14,tests/fixtures/prod_tree/backup/synthetic_legacy_copy_a.py,NEW synthetic fixture,INCLUDE,"Synthetic legacy backup copy (backup-discovery/exclusion contract). Independently authored.",IN_SCOPE
+C15,tests/fixtures/prod_tree/backup/synthetic_legacy_copy_b.py,NEW synthetic fixture,INCLUDE,"Synthetic legacy backup copy (backup-discovery/exclusion contract). Independently authored.",IN_SCOPE
+C16,tests/test_prod_tree_fixture_contract.py,NEW portable contract test,INCLUDE,"Portable contract tests consuming only synthetic fixtures (8 positive + 6 negative). Core deliverable.",IN_SCOPE
+X01,data/.vuln_cache.json,MODIFIED cache,EXCLUDE,"Vulnerability cache (22k-line churn). Runtime cache state, not Option B. Must NOT be committed with the fixture work.",EXCLUDED
+X02,audit_output/SAST_OVERNIGHT_EXECUTION_REPORT.md,MODIFIED evidence doc,EXCLUDE,"Overnight task report (11 added lines). Belongs to the SAST overnight workstream, not Option B fixture governance.",EXCLUDED
+X03,audit_output/SAST_OPTION_B_FIXTURE_IMPLEMENTATION/,NEW evidence dir (untracked),EXCLUDE,"Implementation-report evidence artifacts. Retained as working evidence, NOT part of the 16-file code/fixture commit (reviewed separately).",EXCLUDED_EVIDENCE
+X04,audit_output/SAST_OPTION_B_FRESH_CLONE_VALIDATION/,NEW evidence dir (untracked),EXCLUDE,"Fresh-clone validation evidence artifacts. Working evidence, NOT part of the code/fixture commit.",EXCLUDED_EVIDENCE
+X05,audit_output/SAST_OPTION_B_COMMIT_REVIEW/,NEW review output (untracked),EXCLUDE,"This review's own output. Meta-deliverable, never part of the reviewed commit.",EXCLUDED_EVIDENCE
+X06,reports/gap_register.json (repo-root),GITIGNORED authentic artifact,EXCLUDE,"Authentic V11-derived register. Gitignored; must never enter the commit. Consumed at runtime only.",EXCLUDED_AUTHENTIC
+X07,quarantine/MANIFEST.txt (repo-root),GITIGNORED authentic artifact,EXCLUDE,"Authentic quarantine history. Gitignored; must never enter the commit.",EXCLUDED_AUTHENTIC
+X08,backup/ (repo-root legacy copies),GITIGNORED authentic artifact,EXCLUDE,"Authentic legacy backup tree. Gitignored; must never enter the commit.",EXCLUDED_AUTHENTIC
+X09,R-SecOpsX_V11/ (protected source),PROTECTED external tree,EXCLUDE,"Protected V11 tree. Never accessed this task (boundary). Must remain untouched and uncommitted.",EXCLUDED_AUTHENTIC
+X10,"tests/fixtures/abom_*, baseline/, count_parity/, finding_identity_integration/, reports/ (other fixtures)",PRE-EXISTING fixtures (untracked/ignored),EXCLUDE,"Pre-existing fixture groups unrelated to Option B prod_tree. Not part of this change.",EXCLUDED
+X11,audit_output/*.md (30+ prior evidence docs),UNTRACKED prior evidence,EXCLUDE,"Prior phase evidence (R1/R2/FR3/B1/CycloneDX etc). Untracked working docs; not part of this commit.",EXCLUDED_EVIDENCE

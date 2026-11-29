@@ -1,0 +1,52 @@
+COMMIT|b42316c|docs: SAST overnight closure -- execution report + test summary + reconciled inventory/matrix/roadmap (SAST_overnight_tasks.md complete)
+
+A	audit_output/SAST_ARCHITECTURE_REUSE.md
+A	audit_output/SAST_FEATURE_INVENTORY.md
+A	audit_output/SAST_GAP_MATRIX.csv
+A	audit_output/SAST_OVERNIGHT_EXECUTION_REPORT.md
+A	audit_output/SAST_OVERNIGHT_TEST_SUMMARY.json
+A	audit_output/SAST_ROADMAP.md
+COMMIT|2603e58|fix(self-scan): explain_scores.json also joins the taint-engine ARTIFACT_FILE_NAMES union (set-agreement invariant)
+
+M	scanner/taint_engine.py
+COMMIT|f1f0805|fix(self-scan): explain_scores.json joins EXCLUDED_FILES (self-scan hazard guard)
+
+M	core/file_index.py
+COMMIT|5476f3b|feat(audit-gate): B8 -- SAST invariants in the fail-closed report audit + full-suite fixture tests
+
+A	tests/test_report_audit_gate.py
+M	tools/report_audit.py
+COMMIT|fe33c6b|feat(accuracy): B5 -- ground-truth coverage invariants + named matcher windows + NOT_MEASURED code-detectable disclosure
+
+M	analysis/juice_shop_ground_truth.py
+A	tests/test_ground_truth_invariants.py
+COMMIT|12a17d8|feat(scoring): B6/E7 -- wire the existing scoring service into payload['scoring'] + --explain-score (real contributors, no third model)
+
+M	analysis/scoring/connect.py
+M	main.py
+A	tests/test_scoring_payload_wire.py
+COMMIT|bc830c7|feat(sarif): E1 -- emit codeFlows/threadFlowLocations for supported taint paths (no invented locations)
+
+M	reporting/sarif_export.py
+A	tests/test_sarif_codeflows.py
+COMMIT|6e18771|refactor(rules): G2.1/C1 -- migrate the nine PHP webshell rules into declarative YAML (pack de-registered, kill switch preserved)
+
+M	scanner/rules/enterprise_v1.yaml
+M	scanner/sast.py
+M	tests/test_report_parity.py
+M	tools/emit_rule_yaml.py
+COMMIT|9293b1b|chore(self-sbom): P0-6 regenerate tracked self-SBOM after test-extra declaration
+
+M	supplychain/rsecopsx_sbom.json
+COMMIT|a8a9b52|fix(dead-code-gate): P0-5 evidence-tree exclusion + entry-root registration (R2 prescribed fix)
+
+M	analysis/audit_dead_code.py
+M	tests/test_v11_dead_code_guard.py
+COMMIT|6bec6ed|test(policy): A2 registered-marker infrastructure + Rust-conditional skips (10 baseline failures root-caused)
+
+A	conftest.py
+M	tests/test_t111_fuzz_targets.py
+M	tests/test_t14_span_layer.py
+COMMIT|3ff8c20|fix(test-infra): A1 collection config -- evidence trees excluded from unscoped collection + pymupdf test extra declared
+
+M	pyproject.toml

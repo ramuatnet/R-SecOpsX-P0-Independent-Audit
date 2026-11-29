@@ -1,0 +1,76 @@
+{
+  "schema": "rsecopsx.option_b_validation/v1",
+  "date": "2026-11-18",
+  "head_verified": "b42316c8fc94773e34f70081a64b42b3448a2881",
+  "checks": [
+    {
+      "check": "head_matches_expected",
+      "result": "VERIFIED",
+      "evidence": "git rev-parse == b42316c8fc94773e34f70081a64b42b3448a2881 (initial_snapshot.txt)"
+    },
+    {
+      "check": "original_local_fixtures_byte_preserved",
+      "result": "VERIFIED",
+      "evidence": "ORIGINAL vs FINAL fixture hash manifests: 1 + 56 + 293 files all byte-identical (HASH_COMPARISON.json: all_preserved=true)",
+      "detail": "reports 1 file; quarantine 56 files; backup 293 files (127 .py)"
+    },
+    {
+      "check": "synthetic_fixtures_independently_authored",
+      "result": "VERIFIED",
+      "evidence": "fixtures authored from the consuming tests' ASSERTIONS; audit-hook validation records 0 interceptions of committed synthetic fixtures and 0 reads of the local fixtures by the authoring path; no V11 access at any point",
+      "detail": "self-identification asserted by test_synthetic_register_exists_and_is_labelled + FIXTURE_PROVENANCE.md mandated statement"
+    },
+    {
+      "check": "portable_tests_pass_without_local_fixtures",
+      "result": "VERIFIED",
+      "evidence": "tests/test_prod_tree_fixture_contract.py: 14/14 passed under the fresh-clone audit hook with 0 interceptions (any local-fixture read would have raised and failed the run)",
+      "detail": "FIXTURE_PORTABILITY_TEST_REPORT.md"
+    },
+    {
+      "check": "negative_tests_reject_invalid_fixture_data",
+      "result": "VERIFIED",
+      "evidence": "6 negative tests: duplicate ids, undefined root-cause class, missing required key, MEASURED-without-evidence, out-of-vocabulary priority, closure citing undefined cause, manifest recording a missing file"
+    },
+    {
+      "check": "authentic_dependency_map_complete_and_honest",
+      "result": "VERIFIED",
+      "evidence": "under the probe, exactly the 13 mapped authentic tests fail at the intercepted read; the other 113 affected-module tests pass with zero fixture-path interceptions",
+      "detail": "FIXTURE_DEPENDENCY_MATRIX.csv (15 rows); freshclone_validation_run.txt"
+    },
+    {
+      "check": "requires_prod_tree_conditional_mechanics",
+      "result": "VERIFIED",
+      "evidence": "collection enforcement (artifact kwarg mandatory; unregistered requires_* rejected) + unit proof: exists()->False raises pytest.skip with the exact artifact reason; artifact present -> no skip (tests run locally); live: 128/128 affected-module tests green with artifacts present",
+      "detail": "conftest.py pytest_runtest_setup + pytest_collection_modifyitems"
+    },
+    {
+      "check": "no_production_behavior_changed",
+      "result": "VERIFIED",
+      "evidence": "diff scope = conftest.py (policy layer), 6 test files (markers only; one portable module), tests/fixtures/prod_tree/* (new fixtures); zero scanner/analysis/reporting production modules touched; kill-switch and renderer contracts re-verified via focused suites",
+      "detail": "git status/diff scope review; adjacent regressions 56 passed (t118, dead-code gate, rule format, report parity)"
+    },
+    {
+      "check": "self_sbom_undisturbed",
+      "result": "VERIFIED",
+      "evidence": "tests/test_t118_self_sbom.py passed in the adjacent run (no drift from the new fixture files); emitter not manually re-run (boundary 13)",
+      "detail": "56-test adjacent batch"
+    },
+    {
+      "check": "worktree_preservation",
+      "result": "VERIFIED",
+      "evidence": "stash 1 untouched; pre-existing cache slot modified state preserved; pre-existing erratum addendum on the overnight report preserved; no deletions or moves anywhere",
+      "detail": "initial_snapshot.txt vs end-state check"
+    },
+    {
+      "check": "commit_not_created",
+      "result": "VERIFIED",
+      "evidence": "git log unchanged at b42316c; all Option B artifacts untracked pending explicit authorization (commit policy section 11)"
+    }
+  ],
+  "overall": "ALL_CHECKS_VERIFIED",
+  "not_verified": [
+    "official SARIF 2.1.0 schema validation (pre-existing limitation, unchanged)",
+    "Rust-conditional test bodies on this host (parked extension absent; conditional mechanics verified)",
+    "full-suite fresh-clone execution (boundary 12: no full-suite runs; the audit-hook simulation + unit proofs substitute)"
+  ]
+}

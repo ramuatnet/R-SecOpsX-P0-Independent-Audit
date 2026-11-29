@@ -1,0 +1,13 @@
+== W4 payload capability: nodegoat_audit ==
+payload: 1091 SBOM records, 3856 graph edges
+[1] direct/transitive: {'Direct': 46, 'Transitive': 1045} | vuln-bearing: {'Direct': 9, 'Transitive': 122} | is_direct/is_transitive flags on 1091/1091
+[2] dependency_depth populated: 1091/1091 distinct=['0', '1', '2']
+[3] introduced_by multi-path records: 727 (example keys: ['actively_exploited', 'advisory_count', 'advisory_id', 'advisory_ids', 'age_as_of', 'component'])
+[4] multi-parent identities: 1063 (join ambiguous_parents=277, ambiguous_parent_versions=77)
+[5] same-name multi-version identities: 198 (examples: [('npm', 'async'), ('npm', 'grunt-cli'), ('npm', 'grunt-contrib-jshint')])
+[6] AMBIGUOUS edges: 0 with candidate disclosure 0/0
+[7] reachability fields populated: {'reachability_status': 1091, 'reachability_method': 1091, 'reachability_confidence': 1091, 'reachability_evidence_type': 1091, 'reachability_evidence': 26, 'reachability_priority': 1091} (capability only - NOT an accuracy claim)
+[8] vuln-bearing packages: 131; total vuln associations: 312; vuln entry keys: ['advisory_id', 'aliases', 'cve', 'cvss', 'cvss_alternate_assessments', 'cvss_preferred_score', 'cvss_vector', 'cvss_version']
+[9] field_provenance on 1091/1091 records; manifest_file on 1091
+[10] edge confidence vocabulary: {'VERIFIED': 3856}; heuristic candidates count=0 excluded from canonical SBOM by disclosure
+W4 capability matrix recorded (capability, not accuracy).

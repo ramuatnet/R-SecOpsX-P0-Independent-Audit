@@ -1,0 +1,145 @@
+[
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-a",
+  "parent_version": "1.0.0",
+  "child_name": "org.gradle.test:gd-c",
+  "child_version": "",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-a@1.0.0",
+  "child_purl": "",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "requested_version": "3.0.0"
+  },
+  "kind": "",
+  "resolution_status": "GRADLE_VERSION_NOT_RESOLVED",
+  "confidence": "UNRESOLVED"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-a",
+  "parent_version": "1.0.0",
+  "child_name": "org.gradle.test:gd-d",
+  "child_version": "4.0.0",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-a@1.0.0",
+  "child_purl": "pkg:maven/org.gradle.test/gd-d@4.0.0",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "testClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "test",
+  "qualifiers": {
+   "configuration": "testClasspath"
+  },
+  "kind": "",
+  "resolution_status": "",
+  "confidence": "VERIFIED",
+  "fingerprint": "sha256:477f254ee33d8c329f315594e804ca19730cba96692e99eb685f7f18b9272e01"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-b",
+  "parent_version": "2.0.0",
+  "child_name": "org.gradle.test:gd-constrained",
+  "child_version": "2.0.0",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-b@2.0.0",
+  "child_purl": "pkg:maven/org.gradle.test/gd-constrained@2.0.0",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "constraint_selected": "true"
+  },
+  "kind": "",
+  "resolution_status": "",
+  "confidence": "VERIFIED",
+  "fingerprint": "sha256:6ade3a0269c5813c4c6cd124005b39484a3e5f5c67eaabaee7e855f032bb6f51"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-b",
+  "parent_version": "2.0.0",
+  "child_name": "org.gradle.test:gd-elided",
+  "child_version": "6.0.0",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-b@2.0.0",
+  "child_purl": "pkg:maven/org.gradle.test/gd-elided@6.0.0",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath"
+  },
+  "kind": "",
+  "resolution_status": "",
+  "confidence": "VERIFIED",
+  "fingerprint": "sha256:df49931fafcb1aed973ace29281794dd1b45229ff1471243e83fb756e0838753"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-c",
+  "parent_version": "",
+  "child_name": "org.gradle.test:gd-d",
+  "child_version": "4.0.0",
+  "parent_purl": "",
+  "child_purl": "pkg:maven/org.gradle.test/gd-d@4.0.0",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 3",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "parent_requested_version": "3.0.0"
+  },
+  "kind": "",
+  "resolution_status": "GRADLE_VERSION_NOT_RESOLVED",
+  "confidence": "UNRESOLVED"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-conf",
+  "parent_version": "1.5.0",
+  "child_name": "org.gradle.test:gd-lost",
+  "child_version": "",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-conf@1.5.0",
+  "child_purl": "",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "requested_version": "1.0"
+  },
+  "kind": "",
+  "resolution_status": "GRADLE_VERSION_NOT_RESOLVED",
+  "confidence": "UNRESOLVED"
+ },
+ {
+  "ecosystem": "maven",
+  "parent_name": "org.gradle.test:gd-conf",
+  "parent_version": "1.5.0",
+  "child_name": "org.gradle.test:gd-selected",
+  "child_version": "3.0.0",
+  "parent_purl": "pkg:maven/org.gradle.test/gd-conf@1.5.0",
+  "child_purl": "pkg:maven/org.gradle.test/gd-selected@3.0.0",
+  "source": "audit_output/r26_1/oracle_fixtures/comprehensive.txt",
+  "source_location": "runtimeClasspath depth 2",
+  "evidence_source": "GRADLE_DEPENDENCIES",
+  "scope": "runtime",
+  "qualifiers": {
+   "configuration": "runtimeClasspath",
+   "requested_version": "2.0.0",
+   "conflict_resolved": "true"
+  },
+  "kind": "",
+  "resolution_status": "",
+  "confidence": "VERIFIED",
+  "fingerprint": "sha256:0c083e5daf7447816b5231f9ee4312357132f4f3270723dc63a2ecabfac691ce"
+ }
+]

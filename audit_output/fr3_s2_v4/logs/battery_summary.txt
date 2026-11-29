@@ -1,0 +1,49 @@
+S2 v4 battery summary (generated from pre_*/post_* logs)
+
+pre_standalone (3d1ec9c, corrected file, pytest ...::test_fr3_s2...):
+  run1: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=593.8 spinner_in_win=562.5
+  run2: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=593.8 spinner_in_win=546.9
+  run3: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1093.8 external=562.5 spinner_in_win=531.2
+  run4: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1171.9 external=671.9 spinner_in_win=500.0
+  run5: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=625.0 spinner_in_win=515.6
+  run6: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1156.2 external=609.4 spinner_in_win=546.9
+  run7: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1093.8 external=593.8 spinner_in_win=500.0
+  run8: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=609.4 spinner_in_win=546.9
+  run9: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=593.8 spinner_in_win=531.2
+  run10: FAIL assert=[contamination] core=D:\Data\Code clock=process_time recorded=1125.0 external=609.4 spinner_in_win=515.6
+
+post_standalone (3563a0e, corrected file):
+  run1: PASS core=D:\Data\Code clock=thread_time
+  run2: PASS core=D:\Data\Code clock=thread_time
+  run3: PASS core=D:\Data\Code clock=thread_time
+  run4: PASS core=D:\Data\Code clock=thread_time
+  run5: PASS core=D:\Data\Code clock=thread_time
+  run6: PASS core=D:\Data\Code clock=thread_time
+  run7: PASS core=D:\Data\Code clock=thread_time
+  run8: PASS core=D:\Data\Code clock=thread_time
+  run9: PASS core=D:\Data\Code clock=thread_time
+  run10: PASS core=D:\Data\Code clock=thread_time
+
+pre_module (full test_redos_budget.py at 3d1ec9c):
+  run1: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run2: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run3: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run4: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run5: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run6: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run7: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run8: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run9: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+  run10: [4 failed, 21 passed] S2_failed=True contamination_assertion=True
+
+post_module (full test_redos_budget.py at 3563a0e):
+  run1: 25 passed thread_time_bindings=25
+  run2: 25 passed thread_time_bindings=25
+  run3: 25 passed thread_time_bindings=25
+  run4: 25 passed thread_time_bindings=25
+  run5: 25 passed thread_time_bindings=25
+  run6: 25 passed thread_time_bindings=25
+  run7: 25 passed thread_time_bindings=25
+  run8: 25 passed thread_time_bindings=25
+  run9: 25 passed thread_time_bindings=25
+  run10: 25 passed thread_time_bindings=25

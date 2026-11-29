@@ -1,0 +1,13 @@
+oracle: lockfileVersion 9.0, 822 packages, 1365 expected identities
+extractor edges: 1365  identities: 1365
+CORRECT:   1365
+WRONG:     0  []
+MISSING:   0  []
+INVENTED:  0  []
+UNRESOLVED: expected 5 / extractor 5
+AMBIGUOUS:  expected 0 / extractor 0
+STATUS variance (non-gating): 0  []
+cross-format: npm unique 1912 (root-declared 16, not edges), pnpm unique 1360; npm-only 609, pnpm-only 57
+cross-format classes: A parent-absent-from-pnpm-file 558; B same-relation-different-child-version 50; C import-dropped 1; pnpm-only total 57
+cross-format gates: invented 0 []; missed 0 []
+ORACLE RESULT: PASS

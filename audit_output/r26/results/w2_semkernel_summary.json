@@ -1,0 +1,134 @@
+{
+ "benchmark": "semkernel",
+ "target": "D:\\data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet",
+ "evidence_class": "REAL (Directory.Packages.props CPM)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_semkernel --no-pdf",
+ "exit_code": 0,
+ "seconds": 320.1,
+ "inputs": {
+  "\\Directory.Packages.props": {
+   "sha256": "761f94650f21a045ae10c34540ac0d16401be85038383dc1803eac6217faf279",
+   "bytes": 17855
+  },
+  "\\samples\\Demos\\ProcessFrameworkWithSignalR\\package-lock.json": {
+   "sha256": "8af93c0e3cba7a70fc6c7609154aeef6f729ac5611840953b545bc23ece6c41b",
+   "bytes": 11847
+  },
+  "\\samples\\Demos\\ProcessFrameworkWithSignalR\\package.json": {
+   "sha256": "7da9fc13405bcc62eea7b29fd36f3b3ccb50d921e655ce920ca9d1cac3bc9231",
+   "bytes": 51
+  },
+  "\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package-lock.json": {
+   "sha256": "3a5110b07208aba380a2d2299eb926c18723fabe1128021c88182f79e801f786",
+   "bytes": 209855
+  },
+  "\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\package.json": {
+   "sha256": "57082033db10bb8cb4516ac024ec1667880de0041885f9427a11a7a9203a9001",
+   "bytes": 1014
+  },
+  "\\samples\\Demos\\ProcessWithCloudEvents\\ProcessWithCloudEvents.Client\\yarn.lock": {
+   "sha256": "4f52bdd442ac2f35c9c515eef9f95696cbb7c8449f88f1df62b2cf1161da2d94",
+   "bytes": 118566
+  },
+  "\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package-lock.json": {
+   "sha256": "399a557b826dab171209d52a52220d620b9795206be74cc0b777d8f1e79f7866",
+   "bytes": 228195
+  },
+  "\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\package.json": {
+   "sha256": "b5b8d001093fc50ece243eefca89fa5409cf052fa5cbb820fa432bdf1d766a77",
+   "bytes": 1073
+  },
+  "\\samples\\Demos\\ProcessFrameworkWithSignalR\\src\\ProcessFramework.Aspire.SignalR.ReactFrontend\\yarn.lock": {
+   "sha256": "2dc59168f087b6db4673eda44de0e1277caeb326dcb35b269ddef6e2b1865d79",
+   "bytes": 130306
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 4340,
+ "edges_total": 4340,
+ "by_evidence_source": {
+  "NPM_LOCKFILE_DEPENDENCIES": {
+   "total": 2181,
+   "VERIFIED": 2181,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 0,
+   "OTHER": 0,
+   "provenance_edges": 0
+  },
+  "YARN_ENTRY_DEPENDENCIES": {
+   "total": 2159,
+   "VERIFIED": 2102,
+   "AMBIGUOUS": 4,
+   "UNRESOLVED": 53,
+   "OTHER": 0,
+   "provenance_edges": 2159
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 4283,
+  "matched": 385,
+  "parented": 212,
+  "ambiguous_parents": 110,
+  "ambiguous_parent_versions": 44,
+  "root_declared_only": 14,
+  "unmatched": 290,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 14,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 385,
+    "parented": 212,
+    "ambiguous_parents": 110,
+    "ambiguous_parent_versions": 44,
+    "root_declared_only": 14,
+    "unmatched": 96
+   },
+   "nuget": {
+    "matched": 0,
+    "parented": 0,
+    "ambiguous_parents": 0,
+    "ambiguous_parent_versions": 0,
+    "root_declared_only": 0,
+    "unmatched": 194
+   }
+  }
+ },
+ "sbom_total": 689,
+ "sbom_by_ecosystem": {
+  "npm": 481,
+  "nuget": 200,
+  "pypi": 8
+ },
+ "sbom_direct_transitive": {
+  "npm/Direct": 32,
+  "npm/Transitive": 449,
+  "nuget/Direct": 159,
+  "nuget/Unknown": 41,
+  "pypi/Direct": 8
+ },
+ "vulnerability_count": 64,
+ "heuristic_candidates": 0
+}

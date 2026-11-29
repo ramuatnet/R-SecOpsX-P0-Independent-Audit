@@ -1,0 +1,81 @@
+{
+ "benchmark": "corpus_ruby",
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sca\\rubygems\\vulnerable",
+ "evidence_class": "REAL (committed test-corpus Gemfile.lock)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sca\\rubygems\\vulnerable --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_corpus_ruby --no-pdf",
+ "exit_code": 0,
+ "seconds": 67.2,
+ "inputs": {
+  "\\Gemfile.lock": {
+   "sha256": "ccc7a5ec2606632f399e011d0746e85c8da6fa354cb6856dbfc6c7b4c7844c06",
+   "bytes": 229
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 2,
+ "edges_total": 2,
+ "by_evidence_source": {
+  "BUNDLER_LOCK_SPECS": {
+   "total": 2,
+   "VERIFIED": 2,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 0,
+   "OTHER": 0,
+   "provenance_edges": 2
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 2,
+  "matched": 2,
+  "parented": 2,
+  "ambiguous_parents": 0,
+  "ambiguous_parent_versions": 0,
+  "root_declared_only": 0,
+  "unmatched": 1,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {
+   "rubygems": {
+    "matched": 2,
+    "parented": 2,
+    "ambiguous_parents": 0,
+    "ambiguous_parent_versions": 0,
+    "root_declared_only": 0,
+    "unmatched": 1
+   }
+  }
+ },
+ "sbom_total": 3,
+ "sbom_by_ecosystem": {
+  "rubygems": 3
+ },
+ "sbom_direct_transitive": {
+  "rubygems/Direct": 1,
+  "rubygems/Transitive": 2
+ },
+ "vulnerability_count": 10,
+ "heuristic_candidates": 0
+}

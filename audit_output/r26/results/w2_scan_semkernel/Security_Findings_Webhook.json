@@ -1,0 +1,1205 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:12:11.626264Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\AI Benchmarks\\semantic-kernel-main\\dotnet",
+    "name": "dotnet"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 69,
+    "by_severity": {
+      "Medium": 15,
+      "Low": 54
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "f9afaf1e-f6f7-52de-abd3-a516b18ca69f",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "samples/Concepts/Filtering/RetryWithFilters.cs",
+      "line": 26,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c3ebb4cd-8c05-5bd8-a7cf-e5d4f2268ebe",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "samples/Concepts/Filtering/RetryWithFilters.cs",
+      "line": 57,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d37fcf44-959e-533b-9830-3ae01c5fc325",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "samples/Concepts/Memory/VectorStoreFixtures/VectorStorePostgresContainerFixture.cs",
+      "line": 30,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5b8e80ed-7318-501a-a08c-85031376cf36",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/AzureAISearchConfig.cs",
+      "line": 18,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a011cf88-9132-5db2-929a-1c272148af51",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "samples/Demos/AgentFrameworkWithAspire/ChatWithAgent.Configuration/HostConfig.cs",
+      "line": 26,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a1ae82c4-bfba-516c-9c05-d0742ab1d139",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "samples/Demos/OpenAIRealtime/Program.cs",
+      "line": 386,
+      "description": "Source-to-sink indicator: fileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "21505c70-718b-558b-96f1-53a753262088",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs",
+      "line": 26,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2171a02a-a317-5a85-be29-eadeb0a95d01",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Agents/UnitTests/CopilotStudio/CopilotStudioConnectionSettingsTests.cs",
+      "line": 71,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7dc44219-a6db-5aeb-9bf9-62dd9b0e30d9",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Core/AzureClientCoreTests.cs",
+      "line": 35,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d196a26f-5b43-5ca9-8f26-8f761cab766c",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 21,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "33ecac93-1ff1-5ab6-ae2a-bc8f2035878e",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 44,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1e32364d-c943-5aff-9a61-ed5de47226de",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 84,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f449d288-1bc4-5516-b871-6f552f9b2f9b",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 22,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ee174f80-5f43-5cdf-a82f-41782db32fe8",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 45,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ed435db1-e670-5bb0-99cf-4afeb0126c4d",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 85,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c000a3d5-16a4-5498-a825-9c7c0511307b",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.AzureOpenAI.UnitTests/Extensions/AzureOpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 106,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "39088b43-03a6-57bc-984d-1ccc96f2dd26",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs",
+      "line": 17,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4b7cb07c-0f5a-5a9b-b43f-c87772016886",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs",
+      "line": 19,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1a2db307-6ef8-5eea-bcac-e91dedb18748",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs",
+      "line": 20,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "47a31df3-b8c3-50d5-9a34-95c4d2b109ef",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleGeminiChatClientTests.cs",
+      "line": 70,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "300b91ff-1073-5911-934f-6719a50a85e5",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingChatCompletionTests.cs",
+      "line": 208,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "136de4f0-d2df-5d17-aeac-0f3d2af6e7d8",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.HuggingFace.UnitTests/Services/HuggingFaceStreamingTextGenerationTests.cs",
+      "line": 201,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ea816ae7-cad0-5b81-b101-a8d482a5dc9b",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 20,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "76c06fe7-92a1-5bd6-9c41-0d808352e73c",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 42,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d91be333-ea5e-5cb2-a67a-3e954a08faa7",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIKernelBuilderExtensionsChatClientTests.cs",
+      "line": 79,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6860cc16-27c9-5add-a849-eb4d6a373aa3",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 21,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "e04c187e-da22-5261-928e-2aba6e4361a7",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 43,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "41756b8a-12d9-5c0e-abe6-0f8092ae6b98",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 80,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6ce995fe-4ce9-588c-a14e-c287dfa70aca",
+      "rule_id": "DOTNET_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Extensions/OpenAIServiceCollectionExtensionsChatClientTests.cs",
+      "line": 97,
+      "description": "Enterprise static control matched: .NET Hardcoded Credential in String Declaration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0328a382-153c-5325-9db1-20a87d9d59d4",
+      "rule_id": "DOTNET_PROCESS_START_INFO",
+      "vuln_type": "command_injection",
+      "severity": "Medium",
+      "cwe": "CWE-78",
+      "file": "src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs",
+      "line": 54,
+      "description": "Enterprise static control matched: .NET ProcessStartInfo with User-Controlled Arguments.",
+      "remediation": [
+        "Never pass user input directly to shell commands.",
+        "Use subprocess with list arguments and shell=False.",
+        "Apply allow-list validation for any OS-level parameters.",
+        "Run application processes with minimal OS privileges (least privilege).",
+        "Consider sandboxing execution environments."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a0cd5ad3-761e-5834-afd9-d66923224d47",
+      "rule_id": "DOTNET_PROCESS_START_INFO",
+      "vuln_type": "command_injection",
+      "severity": "Medium",
+      "cwe": "CWE-78",
+      "file": "src/Experimental/Process.IntegrationTestRunner.Dapr/ProcessTestFixture.cs",
+      "line": 80,
+      "description": "Enterprise static control matched: .NET ProcessStartInfo with User-Controlled Arguments.",
+      "remediation": [
+        "Never pass user input directly to shell commands.",
+        "Use subprocess with list arguments and shell=False.",
+        "Apply allow-list validation for any OS-level parameters.",
+        "Run application processes with minimal OS privileges (least privilege).",
+        "Consider sandboxing execution environments."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1df2bada-9199-544a-b9b1-337f67970226",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatClientTests.cs",
+      "line": 83,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fc6231da-853a-526f-97f9-9b0162737522",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/IntegrationTests/Connectors/AzureOpenAI/AzureOpenAIChatCompletionTests.cs",
+      "line": 84,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1ffc90d0-2bec-5df7-aebe-385e116e8942",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs",
+      "line": 81,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cf5161b1-ccfc-5e12-b482-643e443b538b",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs",
+      "line": 156,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cb834fd8-db4a-506a-86ad-32c03bf3ab7b",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/InternalUtilities/samples/AgentUtilities/BaseAgentsTest.cs",
+      "line": 192,
+      "description": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f89259a9-0d29-5728-b9ec-e369f689cf8c",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/InternalUtilities/samples/AgentUtilities/BaseAssistantTest.cs",
+      "line": 69,
+      "description": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b1848f91-591e-5305-b1d7-ca9ebd4df545",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/InternalUtilities/samples/AgentUtilities/BaseAzureAgentTest.cs",
+      "line": 128,
+      "description": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2d737a89-05af-5558-8d47-d637d866996c",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/InternalUtilities/samples/AgentUtilities/BaseAzureTest.cs",
+      "line": 54,
+      "description": "Source-to-sink indicator: FileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d3dc03e1-f88f-5e3d-8c15-e39d32ada13e",
+      "rule_id": "DOTNET_XXE_DTD_PROCESSING",
+      "vuln_type": "xxe",
+      "severity": "Low",
+      "cwe": "CWE-611",
+      "file": "src/SemanticKernel.Abstractions/AI/XmlPromptParser.cs",
+      "line": 44,
+      "description": "Enterprise static control matched: .NET XML DTD Processing / XXE.",
+      "remediation": [
+        "Disable DTD and external entity resolution in XML parsers.",
+        "Use safe parser factories with secure processing enabled.",
+        "Reject untrusted XML or convert to JSON where possible."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "45386572-3624-54b1-81b5-39133affc0ea",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/SemanticKernel.UnitTests/Text/TextChunkerInternationalTests.cs",
+      "line": 105,
+      "description": "Source-to-sink indicator: fileName reaches Path.Combine near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c21d7908-ef0e-5564-baf4-c2d505f1588a",
+      "rule_id": "DOTNET_LOG_INJECTION",
+      "vuln_type": "log_injection",
+      "severity": "Low",
+      "cwe": "CWE-117",
+      "file": "src/VectorData/Chroma/ChromaClient.cs",
+      "line": 188,
+      "description": "Enterprise static control matched: ILogger Raw User Input Log Injection.",
+      "remediation": [
+        "Normalize CR/LF and control characters before logging.",
+        "Use structured logging and encode untrusted fields.",
+        "Avoid logging secrets or raw request payloads."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "74448203-e89c-5814-a937-a6f09a0f5350",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "samples/Demos/QualityCheck/python-server/docker-compose.yml",
+      "line": 4,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "63657f49-f587-55c2-bcb7-6c883e10ddfb",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "notebooks/config/Settings.cs",
+      "line": 111,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f2cc13ca-daef-5b6e-ac68-93a7f0572562",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "samples/Concepts/Filtering/RetryWithFilters.cs",
+      "line": 26,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "de6a8cf8-1470-587f-8b83-d7b2679fc3fb",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "samples/Demos/HomeAutomation/Program.cs",
+      "line": 58,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4f03a847-6560-5f93-8d76-e5da5b987d78",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "samples/Demos/ModelContextProtocolClientServer/MCPServer/Program.cs",
+      "line": 81,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cfcf6947-6cb6-539d-923d-b2bd17c015fb",
+      "rule_id": "PROMPT_TEMPLATE_SECRET_EXPOSURE",
+      "vuln_type": "prompt_template_secret_exposure",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "samples/Demos/ModelContextProtocolClientServer/MCPServer/Prompts/PromptDefinition.cs",
+      "line": 87,
+      "description": "Prompt templates may contain secrets, credentials, tokens, or sensitive configuration values.",
+      "remediation": [
+        "Do not concatenate user input into template names or template expressions.",
+        "Render user data only through escaped variables.",
+        "Disable dangerous template features where possible.",
+        "Allow-list template names and fragments."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c83db7c0-609b-5603-a55b-c75747856265",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "samples/Demos/OpenAIRealtime/Program.cs",
+      "line": 412,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "90e68d52-62ab-526f-98a4-cd054a4af237",
+      "rule_id": "LLM10_MODEL_THEFT",
+      "vuln_type": "llm_model_theft",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "samples/Demos/QualityCheck/python-server/app/main.py",
+      "line": 8,
+      "description": "Model weights, checkpoints, embeddings, or proprietary artifacts may be exported or copied without sufficient controls.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "54d107b0-7b2f-5ce5-81d7-e8c5843c8fdc",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Agents/OpenAI/Extensions/AgentDefinitionExtensions.cs",
+      "line": 142,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "411fd2ce-fc8b-5ded-a232-2cb16cf55e23",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Agents/OpenAI/Extensions/ModelConnectionExtensions.cs",
+      "line": 36,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cc080b57-726b-5260-9f53-212b60051bb8",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatClientFunctionCallingTests.cs",
+      "line": 171,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7a910571-8f6e-5736-b4b0-175677288d5a",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatGenerationFunctionCallingTests.cs",
+      "line": 723,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "58c6f5ca-7bbf-52a0-865b-f1f99a9dfd73",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Core/Gemini/Clients/GeminiChatStreamingFunctionCallingTests.cs",
+      "line": 494,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "780a5540-ea0e-5439-8adf-cbefac4f2a0b",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Core/GoogleAI/GoogleAIClientEmbeddingsGenerationTests.cs",
+      "line": 259,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "529e53f3-0de8-5b4d-811c-38a075488078",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleAIEmbeddingGeneratorTests.cs",
+      "line": 17,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ea00a9d2-3ae5-5bdd-a2ab-9ca2d1d63a23",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.Google.UnitTests/Services/GoogleAITextEmbeddingGenerationServiceTests.cs",
+      "line": 19,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "bf181c90-1c95-5719-a869-dfb4bbb7e4ba",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/Connectors/Connectors.OpenAI.UnitTests/Core/AutoFunctionInvocationFilterTests.cs",
+      "line": 189,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ee65b224-210d-5839-9a1c-5d445cb799ab",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/IntegrationTests/Connectors/OpenAI/OpenAIChatClientTests.cs",
+      "line": 81,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c7a40052-4e1b-5026-9f71-dbc056d2c5d1",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/IntegrationTests/Connectors/OpenAI/OpenAIChatCompletionTests.cs",
+      "line": 156,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3a715545-986b-51eb-9c61-c3f1a46ad31b",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "src/IntegrationTests/CrossLanguage/KernelRequestTracer.cs",
+      "line": 54,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d07475dd-bc3b-5f9e-8ad9-3f00d01cfd52",
+      "rule_id": "LLM07_INSECURE_PLUGIN_DESIGN",
+      "vuln_type": "llm_insecure_plugin",
+      "severity": "Low",
+      "cwe": "CWE-749",
+      "file": "src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs",
+      "line": 115,
+      "description": "Plugin or tool interface can execute sensitive operations without strong authorization, parameter validation, or sandboxing.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "LOW"
+    },
+    {
+      "finding_id": "c3c3f250-1866-57ee-9620-7d1c6df82487",
+      "rule_id": "LLM04_MODEL_DENIAL_OF_SERVICE",
+      "vuln_type": "llm_model_dos",
+      "severity": "Low",
+      "cwe": "CWE-400",
+      "file": "src/Plugins/Plugins.UnitTests/TestData/tavily_what_is_the_semantic_kernel.json",
+      "line": 54,
+      "description": "AI workflow may allow excessive token usage, unbounded execution, or resource exhaustion.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "32a75327-4386-5406-a031-dc028ca52481",
+      "rule_id": "CLOUD_METADATA_TOKEN_USE",
+      "vuln_type": "cloud_metadata_credential",
+      "severity": "Low",
+      "cwe": "CWE-918",
+      "file": "src/Functions/Functions.UnitTests/OpenApi/RestApiOperationRunnerTests.cs",
+      "line": 2065,
+      "description": "Potential cloud metadata credential access detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "750bf932-80e5-5e4a-b832-b65cceb03bff",
+      "rule_id": "CLOUD_METADATA_TOKEN_USE",
+      "vuln_type": "cloud_metadata_credential",
+      "severity": "Low",
+      "cwe": "CWE-918",
+      "file": "src/Functions/Functions.UnitTests/OpenApi/ServerUrlValidatorTests.cs",
+      "line": 24,
+      "description": "Potential cloud metadata credential access detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6d81fc20-8876-53a1-8236-bd2bf1cf2e8d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/Functions/Functions.UnitTests/OpenApi/TestPlugins/no-securityV3_0.json",
+      "line": 54,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7efadecb-50e6-5852-9da3-86de5ffea20f",
+      "rule_id": "CLOUD_METADATA_TOKEN_USE",
+      "vuln_type": "cloud_metadata_credential",
+      "severity": "Low",
+      "cwe": "CWE-918",
+      "file": "src/Plugins/Plugins.UnitTests/Core/HttpPluginTests.cs",
+      "line": 162,
+      "description": "Potential cloud metadata credential access detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4b0eeef7-ea30-5a11-bd6d-eea77bfed365",
+      "rule_id": "CLOUD_METADATA_TOKEN_USE",
+      "vuln_type": "cloud_metadata_credential",
+      "severity": "Low",
+      "cwe": "CWE-918",
+      "file": "src/Plugins/Plugins.UnitTests/Core/SessionsPythonPluginTests.cs",
+      "line": 373,
+      "description": "Potential cloud metadata credential access detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

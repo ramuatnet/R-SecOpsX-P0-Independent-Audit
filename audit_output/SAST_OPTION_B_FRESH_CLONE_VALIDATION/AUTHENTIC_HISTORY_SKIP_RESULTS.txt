@@ -1,0 +1,29 @@
+=== PER-TEST SKIP-REASON BINDING (isolated repo: /tmp/sast_optb_freshclone/repo) ===
+Each skipped test executed individually to bind identity -> exact skip reason 1:1.
+
+tests/test_v11_g035_framework_taint.py::test_g035_is_recorded_as_measured_closed_with_before_and_after
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_g035_framework_taint.py::test_g035_closure_ledger_entry_names_every_root_cause_involved
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_g035_framework_taint.py::test_g035_scoping_decision_is_recorded_not_silently_dropped
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_g035_framework_taint.py::test_new_rows_added_alongside_this_phase_keep_the_register_schema
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_p0_owasp_aibom_conformance.py::test_37_register_rows_share_one_schema_and_a_closed_vocabulary
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_p0_owasp_aibom_conformance.py::test_38_renderer_emits_every_register_row
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_p0_owasp_aibom_conformance.py::test_39_closure_ledger_only_cites_defined_root_causes
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_p0_owasp_aibom_conformance.py::test_40_every_new_closure_is_backed_by_a_detector
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_p0_owasp_aibom_conformance.py::test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_root_cause_priority.py::test_the_real_register_ranking_is_sane
+    => SKIPPED [1] tests\test_v11_root_cause_priority.py:238: gap register absent 
+tests/test_v11_report_validation_fixes.py::test_ship_gap_register_default_source_is_the_repo_register
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'reports/gap_register.json', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_v11_dead_code_guard.py::test_quarantine_manifest_records_every_move
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'quarantine/MANIFEST.txt', absent from this checkout (synthetic fixtures are separate and do not replace it) 
+tests/test_privacy_single_engine.py::test_backup_copies_are_excluded
+    => SKIPPED [1] conftest.py:105: requires the authentic production-tree artifact 'backup/', absent from this checkout (synthetic fixtures are separate and do not replace it) 

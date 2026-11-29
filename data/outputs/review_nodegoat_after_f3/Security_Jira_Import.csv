@@ -1,0 +1,162 @@
+﻿Issue Type,Summary,Description,Priority,Labels,Affects Version/s,Fix Version/s
+Bug,TAINT_NOSQL_INJECTION in NodeGoat-master/app/data/allocations-dao.js:73,"Source-to-sink indicator: query reaches $where near the same function/block.
+
+Remediation: ['If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.', 'Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.', 'Do not pass request objects directly into database filters; construct the filter explicitly after validation.', 'Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.']
+
+Location: NodeGoat-master/app/data/allocations-dao.js:73
+
+CWE: CWE-943",Medium,rsecopsx TAINT_NOSQL_INJECTION CWE-943,,
+Bug,EVAL_CALL in NodeGoat-master/app/routes/contributions.js:32,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: NodeGoat-master/app/routes/contributions.js:32
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EVAL_CALL in NodeGoat-master/app/routes/contributions.js:33,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: NodeGoat-master/app/routes/contributions.js:33
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EVAL_CALL in NodeGoat-master/app/routes/contributions.js:34,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: NodeGoat-master/app/routes/contributions.js:34
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EXPRESS_OPEN_REDIRECT in NodeGoat-master/app/routes/index.js:72,"Enterprise static control matched: Express Open Redirect from Request Input.
+
+Remediation: ['Validate redirect URLs against an allow-list of trusted domains.', 'Use relative URLs for internal redirects.', 'Never trust user-supplied next/redirect URL parameters without validation.']
+
+Location: NodeGoat-master/app/routes/index.js:72
+
+CWE: CWE-601",Low,rsecopsx EXPRESS_OPEN_REDIRECT CWE-601,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in NodeGoat-master/app/routes/index.js:33,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: NodeGoat-master/app/routes/index.js:33
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in NodeGoat-master/app/routes/index.js:34,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: NodeGoat-master/app/routes/index.js:34
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,NPM_SUPPLY_CHAIN_SCRIPT in NodeGoat-master/package.json:7,"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.
+
+Remediation: ['Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.', 'Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.', 'Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.', 'Review package provenance and regenerate the SBOM after dependency changes.']
+
+Location: NodeGoat-master/package.json:7
+
+CWE: CWE-829",Medium,rsecopsx NPM_SUPPLY_CHAIN_SCRIPT CWE-829,,
+Bug,EXPRESS_SESSION_COOKIE_NO_EXPIRY in NodeGoat-master/server.js:78,"Enterprise static control matched: Session Cookie Without Expiration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: NodeGoat-master/server.js:78
+
+CWE: CWE-613",Medium,rsecopsx EXPRESS_SESSION_COOKIE_NO_EXPIRY CWE-613,,
+Bug,GENERIC_API_KEY_PASSWORD in NodeGoat-master/test/security/profile-test.js:37,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: NodeGoat-master/test/security/profile-test.js:37
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,TAINT_NOSQL_INJECTION in app/data/allocations-dao.js:73,"Source-to-sink indicator: query reaches $where near the same function/block.
+
+Remediation: ['If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.', 'Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.', 'Do not pass request objects directly into database filters; construct the filter explicitly after validation.', 'Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields.']
+
+Location: app/data/allocations-dao.js:73
+
+CWE: CWE-943",Medium,rsecopsx TAINT_NOSQL_INJECTION CWE-943,,
+Bug,EVAL_CALL in app/routes/contributions.js:32,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/routes/contributions.js:32
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EVAL_CALL in app/routes/contributions.js:33,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/routes/contributions.js:33
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EVAL_CALL in app/routes/contributions.js:34,"Enterprise static control matched: Node Unsafe eval/vm/new Function.
+
+Remediation: ['Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.', 'Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.', 'If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.', 'Add regression tests proving crafted expressions are rejected and cannot execute code.']
+
+Location: app/routes/contributions.js:34
+
+CWE: CWE-94",Low,rsecopsx EVAL_CALL CWE-94,,
+Bug,EXPRESS_OPEN_REDIRECT in app/routes/index.js:72,"Enterprise static control matched: Express Open Redirect from Request Input.
+
+Remediation: ['Validate redirect URLs against an allow-list of trusted domains.', 'Use relative URLs for internal redirects.', 'Never trust user-supplied next/redirect URL parameters without validation.']
+
+Location: app/routes/index.js:72
+
+CWE: CWE-601",Low,rsecopsx EXPRESS_OPEN_REDIRECT CWE-601,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in app/routes/index.js:33,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: app/routes/index.js:33
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,MISSING_RATE_LIMIT_ENDPOINT in app/routes/index.js:34,"Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.
+
+Remediation: ['Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.', 'Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.', 'Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests.']
+
+Location: app/routes/index.js:34
+
+CWE: CWE-770",Medium,rsecopsx MISSING_RATE_LIMIT_ENDPOINT CWE-770,,
+Bug,NPM_SUPPLY_CHAIN_SCRIPT in package.json:7,"Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.
+
+Remediation: ['Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.', 'Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.', 'Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.', 'Review package provenance and regenerate the SBOM after dependency changes.']
+
+Location: package.json:7
+
+CWE: CWE-829",Medium,rsecopsx NPM_SUPPLY_CHAIN_SCRIPT CWE-829,,
+Bug,EXPRESS_SESSION_COOKIE_NO_EXPIRY in server.js:78,"Enterprise static control matched: Session Cookie Without Expiration.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: server.js:78
+
+CWE: CWE-613",Medium,rsecopsx EXPRESS_SESSION_COOKIE_NO_EXPIRY CWE-613,,
+Bug,GENERIC_API_KEY_PASSWORD in test/security/profile-test.js:37,"Possible hardcoded credential or API key.
+
+Remediation: ['Remove all hardcoded credentials immediately.', 'Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).', 'Rotate any exposed credentials immediately.', 'Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.', 'Add pre-commit hooks (detect-secrets) to prevent future leakage.']
+
+Location: test/security/profile-test.js:37
+
+CWE: CWE-798",Medium,rsecopsx GENERIC_API_KEY_PASSWORD CWE-798,,
+Bug,COMPOSE_MISSING_USER in NodeGoat-master/docker-compose.yml:4,"The service defines no user: directive, so the container process may run as root.
+
+Remediation: ['Validate all user-controlled input at trust boundaries.', 'Use safe framework APIs and least privilege.', 'Add unit tests and security regression tests for this pattern.']
+
+Location: NodeGoat-master/docker-compose.yml:4
+
+CWE: CWE-250",Medium,rsecopsx COMPOSE_MISSING_USER CWE-250,,
+Bug,API_LOGIN_BRUTE_FORCE in NodeGoat-master/app/routes/index.js:34,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: NodeGoat-master/app/routes/index.js:34
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,
+Bug,API_LOGIN_BRUTE_FORCE in app/routes/index.js:34,"Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.
+
+Remediation: ['Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.', 'For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.', 'For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.', 'Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.', 'Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior.']
+
+Location: app/routes/index.js:34
+
+CWE: CWE-770",Medium,rsecopsx API_LOGIN_BRUTE_FORCE CWE-770,,

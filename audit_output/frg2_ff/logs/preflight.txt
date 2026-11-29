@@ -1,0 +1,26 @@
+== P1 repo root: D:/Data/Code test/R-SecOpsX_P0_AUDIT
+== P2 current branch/HEAD: fix/rg2-platform-selected-version 3fbc317dfbef917ca7205059f81bbbe33936a744
+== P3 source: 3fbc317dfbef917ca7205059f81bbbe33936a744 | target: 5f3243104aff76c4688b98db6182642dfb12f5ee
+== P4 source HEAD == 3fbc317: 1
+== P5 ancestry 5f32431..source:
+3fbc317 F-RG-2: Gradle platform/BOM-selected version shape (g:a -> selected) -- extractor resolves at selected version with version_selected_by_platform disclosure, paired oracle parsing + skip-orphan fix, (5)-hardening leaf tally (11 red / 3 green matrix; mockito identity-identical; micrometer first extraction 547 edges, agreement modulo F-RG-1)
+== P5 count: 1
+== P6/P7 review deliverable + verdict:
+FRG_2_INDEPENDENT_REVIEW.md
+## Verdict: **ACCEPTED**
+== P8 commit diffs:
+-- 3fbc317: analysis/lock_graph/gradle.py|86+++++++--
+tests/test_lock_graph_gradle.py|341+++++++++++++++++++++++++++++++++++++++++++++-
+tools/oracle_gradle.py|39+++++++--
+(3 files changed, 451 insertions(+), 15 deletions(-)) [per FRG_2_INDEPENDENT_REVIEW.md section 2]
+== P9 dirty state (BEFORE):
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== P10 FF feasibility: merge-base(5f32431, 3fbc317) == 5f32431 (direct parent); rev-list 5f32431..3fbc317 = 1 -> FAST-FORWARD POSSIBLE
+== P11 R1 tag: r1-validated-20261112 -> c350b0711c277bf4a08f81c3081234d13f48cbae (unchanged)
+== P12 authorization: user approval 2026-11-16 (this session): F-RG-2 local FF integration + ledger synchronization only

@@ -1,0 +1,4256 @@
+{
+  "bom_type": "QBOM",
+  "bom_type_expansion": "Quantum Bill of Materials",
+  "specification": {
+    "document": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM",
+    "version": "v2.0",
+    "date": "2025-07-09",
+    "table": "Table 8: Minimum Elements of QBOM & CBOM",
+    "minimum_elements": 11,
+    "pdf_sha256": "28AA48F329114D665F8E4F8C4D2F33BAF4981E29168A318E6E719C11A5FF5151",
+    "pdf_pages": 66,
+    "source_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
+    "license": "Government of India, Ministry of Electronics and Information Technology. Not a licence grant; cited by reference.",
+    "dataset_label": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 (Table 8)"
+  },
+  "definition": "CERT-In v2.0 Chapter 8.1, quoted from the pinned primary source: 'A Quantum Bill of Materials (QBOM) and a Cryptographic Bill of Materials (CBOM) are structured inventories that provide comprehensive visibility into an organization's cryptographic and quantum-related components. The QBOM focuses on components related to quantum computing and quantum-safe cryptography. It includes quantum algorithms, security frameworks, and related technologies, enabling organizations to maintain integrity, compliance, and resilience as they adopt post-quantum cryptographic (PQC) solutions.'",
+  "scope": "This QBOM is produced by a static source-code analyser. It covers the Table 8 elements that a source inventory can state and marks the rest as NOT_OBSERVABLE_FROM_SOURCE with a reason. Elements describing a physical quantum device -- model, vendor, communication protocol, hardware, energy -- cannot be observed from source and are emitted as null by design, not by omission. A consumer should treat this as PARTIAL coverage of Table 8 and complete it from a device or procurement inventory.",
+  "status": "CERT-In v2.0 Table 8 implementation, partial by construction: 5 of 11 minimum elements are observable from source and 6 describe physical quantum hardware that source analysis cannot see.",
+  "quantum_components_detected": false,
+  "quantum_components": [],
+  "post_quantum_references": [
+    {
+      "name": "cross-env",
+      "version": "7.0.2",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.0.3",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "4.0.2",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "6.0.5",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "5.1.0",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "4.0.0",
+      "ecosystem": "npm",
+      "evidence": "name matches a post-quantum cryptography term",
+      "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+    }
+  ],
+  "element_coverage": {
+    "minimum_elements": 11,
+    "observable_from_source": 5,
+    "not_observable_from_source": 6,
+    "observable_elements": [
+      "attestations",
+      "cryptographic_asset",
+      "license_information",
+      "software_dependencies",
+      "vulnerabilities_information"
+    ],
+    "not_observable_elements": [
+      "communication_protocol",
+      "environmental_impact",
+      "hardware",
+      "model_name",
+      "vendor_origin",
+      "version"
+    ],
+    "note": "Coverage is a property of the analyser, not of the scanned system. It does not improve when the codebase has more quantum code."
+  },
+  "minimum_elements": {
+    "model_name": {
+      "element": "Model Name",
+      "table": "Table 8",
+      "description": "Provides a unique identifier for the quantum device or system, ensuring easy reference and distinction.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Identifies a physical quantum device or system. A source scan observes code, not installed hardware, so no model name can be asserted.",
+      "value": null
+    },
+    "version": {
+      "element": "Version",
+      "table": "Table 8",
+      "description": "Tracks version numbers and updates, including new features, security patches, and system enhancements.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "The version of a quantum DEVICE. Component versions are recorded under software_dependencies, which is a different element and must not be conflated with the device version.",
+      "value": null
+    },
+    "vendor_origin": {
+      "element": "Vendor & Origin Information",
+      "table": "Table 8",
+      "description": "Records the manufacturer and origin of the quantum device, ensuring clarity in vendor communication, support, and maintenance.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Manufacturer and origin of physical quantum hardware, obtainable only from a device inventory or procurement record.",
+      "value": null
+    },
+    "license_information": {
+      "element": "License Information",
+      "table": "Table 8",
+      "description": "Documents the licensing terms and conditions for the quantum device, ensuring compliance with legal, regulatory, and contractual obligations.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Populated from the licences already resolved for inventoried software components. This covers the SOFTWARE side of the element; a hardware licence would need the device record.",
+      "value": [
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-3-Clause AND MIT",
+        "BSD-4-Clause",
+        "ISC",
+        "MIT",
+        "Python-2.0",
+        "UNKNOWN"
+      ]
+    },
+    "cryptographic_asset": {
+      "element": "Cryptographic Asset",
+      "table": "Table 8 -> Table 9",
+      "description": "For a cryptographic asset, the minimum elements are those of Table 9, depending on the cryptographic asset type.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Cross-referenced from the Cryptographic Bill of Materials this tool already emits. The per-asset fields of Table 9 live there, not here, so this element points at that artifact rather than duplicating it.",
+      "value": {
+        "total_assets_in_cbom": 1,
+        "total_usage_sites": 1,
+        "distinct_assets": 1,
+        "assets_listed": 1,
+        "assets_truncated": 0,
+        "aggregation_note": null,
+        "classification_coverage": {
+          "classified": 0,
+          "unclassified": 1,
+          "note": "0 of 1 assets could be classified; 1 could not and are reported as UNKNOWN rather than assumed safe."
+        },
+        "by_quantum_status": {
+          "UNKNOWN": 1
+        },
+        "migration_queue": [],
+        "assets": [
+          {
+            "qbom_id": "QBOM-d69d1397fa36cee0",
+            "algorithm": "TLS / SSL",
+            "normalized_algorithm": "ssl",
+            "algorithm_provenance": "INFERRED_FROM_DISPLAY_NAME",
+            "key_size": null,
+            "library": null,
+            "occurrence_count": 1,
+            "quantum_status": "UNKNOWN",
+            "quantum_risk": "UNKNOWN",
+            "migration_priority": "NONE",
+            "classification_note": null,
+            "confidence": 0.0
+          }
+        ],
+        "table_9_fields": "Per-asset CERT-In Table 9 minimum elements remain in the CBOM artifact; this element is the quantum-facing view.",
+        "source": "Classified from this scan's own CBOM by scanner/crypto_quantum_analyzer. No external database consulted."
+      }
+    },
+    "communication_protocol": {
+      "element": "Communication Protocol",
+      "table": "Table 8",
+      "description": "Specifies the communication protocols used by the quantum device, ensuring seamless integration and compatibility with other systems.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Wire protocols between a quantum device and control infrastructure. Not present in source code.",
+      "value": null
+    },
+    "hardware": {
+      "element": "Hardware",
+      "table": "Table 8",
+      "description": "Describes the hardware components that make up the quantum device, including the processor, simulators, networking components, and sensors required for quantum operations.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Processor, simulator, networking and sensor inventory of a physical device. Explicitly a Hardware Bill of Materials subject, which is tracked separately as NOT_IMPLEMENTED.",
+      "value": null
+    },
+    "software_dependencies": {
+      "element": "Software Dependencies",
+      "table": "Table 8",
+      "description": "Describes the software elements interacting with the quantum hardware, including libraries, APIs, SDKs, and firmware updates.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the SBOM already produced for this scan.",
+      "value": [
+        {
+          "name": "async",
+          "version": "2.6.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "async",
+          "version": "0.2.10",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "async",
+          "version": "0.2.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "async",
+          "version": "1.5.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "async",
+          "version": "0.9.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bcrypt-nodejs",
+          "version": "0.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package.json"
+        },
+        {
+          "name": "body-parser",
+          "version": "1.18.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "consolidate",
+          "version": "0.14.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-env",
+          "version": "7.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "csurf",
+          "version": "1.9.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cypress",
+          "version": "3.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dont-sniff-mimetype",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "express",
+          "version": "4.16.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "express-session",
+          "version": "1.15.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "forever",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-cli",
+          "version": "1.3.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-cli",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-concurrent",
+          "version": "2.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-contrib-jshint",
+          "version": "3.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-contrib-jshint",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-contrib-watch",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-env",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-if",
+          "version": "0.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-jsbeautifier",
+          "version": "0.2.13",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-mocha-test",
+          "version": "0.12.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-npm-install",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-retire",
+          "version": "0.3.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "helmet",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "jshint",
+          "version": "2.12.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package.json"
+        },
+        {
+          "name": "jshint",
+          "version": "2.13.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "jshint",
+          "version": "2.9.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "marked",
+          "version": "0.3.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package.json"
+        },
+        {
+          "name": "mocha",
+          "version": "2.5.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "mongodb",
+          "version": "2.2.36",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "needle",
+          "version": "2.2.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package.json"
+        },
+        {
+          "name": "needle",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "node-esapi",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package.json"
+        },
+        {
+          "name": "nodemon",
+          "version": "1.19.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "selenium-webdriver",
+          "version": "2.53.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "serve-favicon",
+          "version": "2.5.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "should",
+          "version": "8.4.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "swig",
+          "version": "1.4.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "underscore",
+          "version": "1.8.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "underscore",
+          "version": "1.9.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "zaproxy",
+          "version": "0.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": true,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "@cypress/listr-verbose-renderer",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "@cypress/xvfb",
+          "version": "1.2.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "@types/node",
+          "version": "10.12.18",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "@types/semver",
+          "version": "5.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "abbrev",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "abbrev",
+          "version": "1.0.9",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "accepts",
+          "version": "1.3.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "adm-zip",
+          "version": "0.4.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ajv",
+          "version": "6.10.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "align-text",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "amdefine",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "amdefine",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause AND MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-align",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-escapes",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-regex",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-regex",
+          "version": "2.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-regex",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "2.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "3.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansi-styles",
+          "version": "4.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansicolors",
+          "version": "0.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ansistyles",
+          "version": "0.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "anymatch",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "append-transform",
+          "version": "0.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aproba",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aproba",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arch",
+          "version": "2.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "archy",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "are-we-there-yet",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "are-we-there-yet",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "argparse",
+          "version": "1.0.10",
+          "ecosystem": "npm",
+          "license": "Python-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arr-diff",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arr-diff",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arr-flatten",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arr-flatten",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arr-union",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-each",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-filter",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-find-index",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-flatten",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-index",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-slice",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-unique",
+          "version": "0.3.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "array-unique",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "arrify",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asap",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asap",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asn1",
+          "version": "0.2.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asn1",
+          "version": "0.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asn1",
+          "version": "0.1.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "assert-plus",
+          "version": "0.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "assert-plus",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "assert-plus",
+          "version": "0.1.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "assign-symbols",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "async-each",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "asynckit",
+          "version": "0.4.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "atob",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "available-typed-arrays",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aws-sign2",
+          "version": "0.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aws-sign2",
+          "version": "0.7.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aws-sign2",
+          "version": "0.5.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aws4",
+          "version": "1.8.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "aws4",
+          "version": "1.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-code-frame",
+          "version": "6.11.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-generator",
+          "version": "6.11.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-messages",
+          "version": "6.8.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-runtime",
+          "version": "6.9.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-template",
+          "version": "6.9.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-traverse",
+          "version": "6.11.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babel-types",
+          "version": "6.11.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "babylon",
+          "version": "6.8.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "balanced-match",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "balanced-match",
+          "version": "0.4.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "base",
+          "version": "0.11.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bcrypt-pbkdf",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bcrypt-pbkdf",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "BSD-4-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "binary-extensions",
+          "version": "1.13.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bl",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bl",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "block-stream",
+          "version": "0.0.8",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bluebird",
+          "version": "3.5.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bluebird",
+          "version": "3.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "body",
+          "version": "5.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "boom",
+          "version": "2.10.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "boom",
+          "version": "0.4.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "boxen",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.11",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "brace-expansion",
+          "version": "1.1.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "braces",
+          "version": "2.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "braces",
+          "version": "1.8.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "broadway",
+          "version": "0.3.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bson",
+          "version": "1.0.9",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "buffer-crc32",
+          "version": "0.2.13",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "buffer-from",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "buffer-shims",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "builtin-modules",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "builtins",
+          "version": "0.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bytes",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "bytes",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cache-base",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cachedir",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "caching-transform",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "caller",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelcase",
+          "version": "4.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelcase",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelcase",
+          "version": "2.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelcase",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelcase-keys",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "camelize",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "capture-stack-trace",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "caseless",
+          "version": "0.11.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "caseless",
+          "version": "0.12.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "center-align",
+          "version": "0.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "2.4.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chalk",
+          "version": "4.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "check-more-types",
+          "version": "2.24.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chokidar",
+          "version": "2.1.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chokidar",
+          "version": "2.1.8",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chownr",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "chownr",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ci-info",
+          "version": "1.6.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "class-utils",
+          "version": "0.3.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "clean-yaml-object",
+          "version": "0.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cli",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cli-boxes",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cli-cursor",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cli-spinners",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cli-truncate",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cliff",
+          "version": "0.1.9",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cliff",
+          "version": "0.1.10",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cliui",
+          "version": "3.2.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cliui",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "clone",
+          "version": "2.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "clone",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cmd-shim",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "code-point-at",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "code-point-at",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "coffeescript",
+          "version": "1.10.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "collection-visit",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "color-convert",
+          "version": "1.9.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "color-convert",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "color-support",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "colors",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "colors",
+          "version": "0.6.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "colors",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "colors",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "columnify",
+          "version": "1.5.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "combined-stream",
+          "version": "1.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "combined-stream",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "combined-stream",
+          "version": "0.0.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "2.19.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "2.15.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "0.6.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "2.9.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commander",
+          "version": "2.5.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "common-tags",
+          "version": "1.8.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "commondir",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "component-emitter",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "concat-map",
+          "version": "0.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "concat-stream",
+          "version": "1.6.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "concat-stream",
+          "version": "1.5.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "config-chain",
+          "version": "1.1.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "config-chain",
+          "version": "1.1.11",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "configstore",
+          "version": "3.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "connect",
+          "version": "3.4.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "console-browserify",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "console-control-strings",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "content-disposition",
+          "version": "0.5.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "content-security-policy-builder",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "content-type",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "continuable-cache",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "convert-source-map",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cookie",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cookie-signature",
+          "version": "1.0.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "copy-descriptor",
+          "version": "0.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "core-js",
+          "version": "2.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "core-util-is",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "coveralls",
+          "version": "2.13.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "crc",
+          "version": "3.4.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "create-error-class",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "7.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "4.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "6.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "5.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cross-spawn",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cryptiles",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cryptiles",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "crypto-random-string",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "csrf",
+          "version": "3.0.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ctype",
+          "version": "0.5.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "currently-unhandled",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "cycle",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "d",
+          "version": "0.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dashdash",
+          "version": "1.14.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dashdash",
+          "version": "1.14.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dashify",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "date-fns",
+          "version": "1.30.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "date-now",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dateformat",
+          "version": "1.0.12",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "3.2.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "2.6.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "debug",
+          "version": "4.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "debuglog",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "decamelize",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "decode-uri-component",
+          "version": "0.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "deep-equal",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "deep-equal",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "deep-equal",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "deep-extend",
+          "version": "0.6.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "deeper",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "default-require-extensions",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "defaults",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "define-properties",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "define-property",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "define-property",
+          "version": "0.2.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "define-property",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "defined",
+          "version": "0.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "delayed-stream",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "delayed-stream",
+          "version": "0.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "delegates",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "depd",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "depd",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "destroy",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "detect-file",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "detect-indent",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "detect-libc",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dezalgo",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "diff",
+          "version": "1.4.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "director",
+          "version": "1.2.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dns-prefetch-control",
+          "version": "0.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dom-serializer",
+          "version": "0.2.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "domelementtype",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "domelementtype",
+          "version": "1.3.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "domhandler",
+          "version": "2.3.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "domutils",
+          "version": "1.5.1",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "dot-prop",
+          "version": "4.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "duplexer3",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "duplexify",
+          "version": "3.6.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ecc-jsbn",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ecc-jsbn",
+          "version": "0.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "editor",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "editorconfig",
+          "version": "0.15.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ee-first",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "elegant-spinner",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "encodeurl",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "end-of-stream",
+          "version": "1.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "entities",
+          "version": "2.2.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "entities",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "error",
+          "version": "7.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "error-ex",
+          "version": "1.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "error-ex",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es-abstract",
+          "version": "1.17.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es-get-iterator",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es-to-primitive",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es5-ext",
+          "version": "0.10.12",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es6-iterator",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es6-promise",
+          "version": "3.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "es6-symbol",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "escape-html",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "escape-string-regexp",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "escape-string-regexp",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "esprima",
+          "version": "2.7.3",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "esutils",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "BSD-2-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "etag",
+          "version": "1.8.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "event-stream",
+          "version": "0.5.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "eventemitter2",
+          "version": "0.4.14",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "events-to-array",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "execa",
+          "version": "0.10.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "execa",
+          "version": "0.7.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "executable",
+          "version": "4.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "exit",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "exit-hook",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "expand-brackets",
+          "version": "2.1.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "expand-brackets",
+          "version": "0.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "expand-range",
+          "version": "1.8.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "expand-tilde",
+          "version": "2.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extend",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extend-shallow",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extend-shallow",
+          "version": "3.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extglob",
+          "version": "2.0.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extglob",
+          "version": "0.3.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extract-zip",
+          "version": "1.6.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extsprintf",
+          "version": "1.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "extsprintf",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "eyes",
+          "version": "0.1.8",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fast-deep-equal",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fast-json-stable-stringify",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "faye-websocket",
+          "version": "0.10.0",
+          "ecosystem": "npm",
+          "license": "Apache-2.0",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fd-slicer",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fd-slicer",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "figures",
+          "version": "1.7.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "filename-regex",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fill-range",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fill-range",
+          "version": "2.2.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "finalhandler",
+          "version": "0.4.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "finalhandler",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "find-cache-dir",
+          "version": "0.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "find-up",
+          "version": "1.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "findup-sync",
+          "version": "0.3.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "findup-sync",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fined",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "flagged-respawn",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "flatiron",
+          "version": "0.4.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "for-in",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "for-in",
+          "version": "0.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "for-own",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "for-own",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "foreach",
+          "version": "2.0.5",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "foreground-child",
+          "version": "1.5.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "foreground-child",
+          "version": "1.5.3",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "forever-agent",
+          "version": "0.6.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "forever-agent",
+          "version": "0.5.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "forever-monitor",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "2.3.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "2.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "form-data",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "forwarded",
+          "version": "0.1.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fragment-cache",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "frameguard",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fresh",
+          "version": "0.5.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fs-extra",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fs-minipass",
+          "version": "1.2.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fs-vacuum",
+          "version": "1.2.9",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fs-write-stream-atomic",
+          "version": "1.0.8",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fs.realpath",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fsevents",
+          "version": "1.2.9",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fstream",
+          "version": "1.0.10",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fstream-ignore",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "fstream-npm",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "function-bind",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "gauge",
+          "version": "2.7.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "gauge",
+          "version": "2.6.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "gaze",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "generate-function",
+          "version": "2.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "generate-function",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "generate-object-property",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "get-caller-file",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "get-stdin",
+          "version": "4.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "get-stream",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "get-value",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "getobject",
+          "version": "0.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "getos",
+          "version": "3.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "getpass",
+          "version": "0.1.7",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "getpass",
+          "version": "0.1.6",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "5.0.15",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "7.1.3",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "7.0.6",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "3.2.11",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "7.1.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "6.0.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob",
+          "version": "7.0.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob-base",
+          "version": "0.3.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "3.1.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "glob-parent",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "global-dirs",
+          "version": "0.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "global-modules",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "global-prefix",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "globals",
+          "version": "8.18.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "globule",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "got",
+          "version": "6.7.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "graceful-fs",
+          "version": "4.1.15",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "graceful-fs",
+          "version": "4.1.9",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "graceful-fs",
+          "version": "4.1.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "graceful-readlink",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "growl",
+          "version": "1.9.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-contrib-clean",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-contrib-nodeunit",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-known-options",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-legacy-log",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-legacy-log-utils",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "grunt-legacy-util",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "handlebars",
+          "version": "4.0.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "har-schema",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "har-validator",
+          "version": "5.1.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "har-validator",
+          "version": "2.0.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has",
+          "version": "1.0.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-ansi",
+          "version": "2.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-color",
+          "version": "0.1.7",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-flag",
+          "version": "4.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-flag",
+          "version": "3.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-flag",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-symbols",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-unicode",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-value",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-value",
+          "version": "0.3.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-values",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "has-values",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hawk",
+          "version": "3.1.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hawk",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "helmet-csp",
+          "version": "1.2.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hide-powered-by",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hoek",
+          "version": "2.16.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hoek",
+          "version": "0.9.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "homedir-polyfill",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hooker",
+          "version": "0.2.3",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hosted-git-info",
+          "version": "2.7.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hosted-git-info",
+          "version": "2.1.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hpkp",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "hsts",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "htmlparser2",
+          "version": "3.8.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-errors",
+          "version": "1.5.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-errors",
+          "version": "1.6.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-parser-js",
+          "version": "0.5.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-signature",
+          "version": "1.2.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-signature",
+          "version": "1.1.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "http-signature",
+          "version": "0.10.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "i",
+          "version": "0.3.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "iconv-lite",
+          "version": "0.4.24",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "iconv-lite",
+          "version": "0.4.23",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ienoopen",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "iferr",
+          "version": "0.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ignore-by-default",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ignore-walk",
+          "version": "3.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "import-lazy",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "imurmurhash",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "indent-string",
+          "version": "2.1.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "indent-string",
+          "version": "3.2.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "inflight",
+          "version": "1.0.6",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "inflight",
+          "version": "1.0.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "inherits",
+          "version": "2.0.3",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "inherits",
+          "version": "2.0.1",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ini",
+          "version": "1.3.5",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ini",
+          "version": "1.3.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "init-package-json",
+          "version": "1.9.4",
+          "ecosystem": "npm",
+          "license": "ISC",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "interpret",
+          "version": "1.1.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "invariant",
+          "version": "2.2.1",
+          "ecosystem": "npm",
+          "license": "BSD-3-Clause",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "invert-kv",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "ipaddr.js",
+          "version": "1.8.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-absolute",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-accessor-descriptor",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-accessor-descriptor",
+          "version": "0.1.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-arguments",
+          "version": "1.0.4",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-arrayish",
+          "version": "0.2.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-bigint",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-binary-path",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-boolean-object",
+          "version": "1.0.1",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-buffer",
+          "version": "1.1.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-buffer",
+          "version": "1.1.3",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-builtin-module",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-callable",
+          "version": "1.1.5",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-ci",
+          "version": "1.2.1",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-data-descriptor",
+          "version": "1.0.0",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-data-descriptor",
+          "version": "0.1.4",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-date-object",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "MIT",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-descriptor",
+          "version": "1.0.2",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        },
+        {
+          "name": "is-descriptor",
+          "version": "0.1.6",
+          "ecosystem": "npm",
+          "license": "UNKNOWN",
+          "direct": false,
+          "manifest_file": "D:\\Data\\Code test\\NodeGoat-master_regression_clean_20260927\\package-lock.json"
+        }
+      ]
+    },
+    "environmental_impact": {
+      "element": "Environmental Impact",
+      "table": "Table 8",
+      "description": "Tracks the environmental impact of the quantum system, including energy consumption and other sustainability factors.",
+      "element_status": "NOT_OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Energy consumption and sustainability of quantum hardware. Requires operational measurement, not source analysis.",
+      "value": null
+    },
+    "vulnerabilities_information": {
+      "element": "Vulnerabilities Information",
+      "table": "Table 8",
+      "description": "Information about known security vulnerabilities or weaknesses associated with the components, including severity ratings and references to security advisories or CVE identifiers.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "Derived from the advisories and findings of this scan, for the components this scan actually inventoried.",
+      "value": {
+        "findings_total": 12,
+        "by_severity": {
+          "Medium": 8,
+          "Low": 4
+        },
+        "rules_observed": [
+          "API_LOGIN_BRUTE_FORCE",
+          "COMPOSE_MISSING_USER",
+          "EVAL_CALL",
+          "EXPRESS_OPEN_REDIRECT",
+          "EXPRESS_SESSION_COOKIE_NO_EXPIRY",
+          "GENERIC_API_KEY_PASSWORD",
+          "MISSING_RATE_LIMIT_ENDPOINT",
+          "NPM_SUPPLY_CHAIN_SCRIPT",
+          "TAINT_NOSQL_INJECTION"
+        ],
+        "source": "Findings of this scan only. No external vulnerability database was consulted for this element."
+      }
+    },
+    "attestations": {
+      "element": "Attestations",
+      "table": "Table 8",
+      "description": "Digital signature for the QBOM to ensure authenticity and integrity.",
+      "element_status": "OBSERVABLE_FROM_SOURCE",
+      "scope_note": "A SHA-256 content digest over the canonicalised inventory is computable and is emitted. It is a content digest, NOT a digital signature: no signing key is held, so no signature is claimed. The element's authenticity guarantee is therefore only partially satisfied, and that limit is recorded in the artifact.",
+      "value": {
+        "type": "content-digest",
+        "algorithm": "SHA-256",
+        "digest": "fad34a40a9a30c97fe6a09ba46cbd0f28de8b2973aeb27e0f6612837678c06cf",
+        "covers": "every field of this document except this attestations element: the specification block, scope, status, quantum_components, post_quantum_references, element_coverage, limits, and the complete value of all 10 other minimum elements",
+        "excluded": [
+          "minimum_elements.attestations.value"
+        ],
+        "is_digital_signature": false,
+        "note": "This is a content digest, not a signature. It establishes that the document has not changed since it was produced, including the inventory it records. It does NOT establish authenticity, because no signing key is held and no party vouches for the contents."
+      }
+    }
+  },
+  "limits": [
+    "Partial coverage of Table 8 by construction: 6 of 11 elements describe physical quantum hardware and cannot be observed from source.",
+    "The Attestations element is a SHA-256 content digest, NOT a digital signature. No signing key is held.",
+    "No external vulnerability database was consulted for the Vulnerabilities Information element; it reflects this scan only.",
+    "A Hardware Bill of Materials (Table 11) is a separate artifact and is NOT implemented. The Hardware element of Table 8 is correspondingly null.",
+    "A Quantum BOM that lists no quantum components is the correct output for a codebase with no quantum dependency. No component is ever synthesised."
+  ]
+}

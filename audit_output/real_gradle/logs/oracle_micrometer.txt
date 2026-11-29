@@ -1,0 +1,13 @@
+oracle expected VERIFIED edges: 517 (direct declarations counted: 295)
+oracle expected (n)-class UNRESOLVED edges: 0
+extractor VERIFIED edges: 0 | (n)-class UNRESOLVED: 0 | other UNRESOLVED (project-parent): 0
+WRONG (VERIFIED):   0  []
+MISSING (VERIFIED): 517  [('biz.aQute.bnd:biz.aQute.bnd.annotation', '7.1.0', 'org.osgi:org.osgi.resource', '1.0.0'), ('biz.aQute.bnd:biz.aQute.bnd.annotation', '7.1.0', 'org.osgi:org.osgi.service.serviceloader', '1.0.0'), ('ch.qos.logback:logback-classic', '1.2.13', 'ch.qos.logback:logback-core', '1.2.13'), ('ch.qos.logback:logback-classic', '1.2.13', 'org.slf4j:slf4j-api', '1.7.36'), ('ch.qos.logback:logback-classic', '1.2.3', 'ch.qos.logback:logback-core', '1.2.3')]
+WRONG ((n) UNRESOLVED):   0  []
+MISSING ((n) UNRESOLVED): 0  []
+CONFIDENCE MISMATCHES ((n) identity emitted VERIFIED): 0
+WRONG ((c) UNRESOLVED):   0  []
+MISSING ((c) UNRESOLVED): 24  [('io.micrometer:context-propagation', '1.2.1', 'org.jetbrains.kotlin:kotlin-reflect', ''), ('io.micrometer:context-propagation', '1.2.1', 'org.jetbrains.kotlin:kotlin-stdlib', ''), ('io.micrometer:context-propagation', '1.2.1', 'org.jetbrains.kotlin:kotlin-stdlib-common', ''), ('io.micrometer:context-propagation', '1.2.1', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7', ''), ('io.micrometer:context-propagation', '1.2.1', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8', '')]
+CONSTRAINT FINGERPRINT VIOLATIONS: 0
+CONSTRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 0
+ORACLE RESULT: FAIL

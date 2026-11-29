@@ -1,0 +1,70 @@
+=== SAST OVERNIGHT SNAPSHOT (SAST_overnight_tasks.md T0.1) ===
+timestamp: 2026-11-17T22:26:46+05:30
+
+--- branch / HEAD / parent ---
+feature/r2-multiecosystem-graph
+6a07066eafb9efa116872ed47963110cc58cdc36
+40c0b4b92c65159b8a1db948ef3e069ae7935d28
+
+--- git status --short --branch ---
+## feature/r2-multiecosystem-graph
+ M data/.vuln_cache.json
+?? audit_output/B1_B7_HYGIENE_BACKLOG_ASSESSMENT.md
+?? audit_output/B1_FAST_FORWARD_INTEGRATION_REPORT.md
+?? audit_output/B1_IMPLEMENTATION_REPORT.md
+?? audit_output/B1_INDEPENDENT_REVIEW.md
+?? audit_output/B1_SKIP_PROMOTION_INVESTIGATION.md
+?? audit_output/CYCLONEDX16_FINDINGS_DISPOSITION_REVIEW.md
+?? audit_output/CYCLONEDX16_OFFLINE_SCHEMA_INDEPENDENT_REVIEW.md
+?? audit_output/CYCLONEDX16_OFFLINE_SCHEMA_INTEGRATION_REPORT.md
+?? audit_output/CYCLONEDX16_R2_R3_INDEPENDENT_REVIEW.md
+?? audit_output/CYCLONEDX16_R2_R3_TEST_REMEDIATION_REPORT.md
+?? audit_output/D040_V033_LEDGER_SYNC_VALIDATION.md
+?? audit_output/DEV1_FRESH_CHECKOUT_REMEDIATION_REPORT.md
+?? audit_output/DEV1_INDEPENDENT_VERIFICATION_REPORT.md
+?? audit_output/FR3_FAST_FORWARD_INTEGRATION_REPORT.md
+?? audit_output/FR3_IMPLEMENTATION_REPORT.md
+?? audit_output/FR3_INDEPENDENT_REVIEW.md
+?? audit_output/FR3_S2_CALIBRATION_REPORT.md
+?? audit_output/FR3_S2_INDEPENDENT_REVIEW.md
+?? audit_output/FR3_S2_V4_CORRECTION_REPORT.md
+?? audit_output/FR3_S2_V4_INDEPENDENT_REVIEW.md
+?? audit_output/FRG_1_INDEPENDENT_REVIEW.md
+?? audit_output/FRG_2_INDEPENDENT_REVIEW.md
+?? audit_output/F_R3_CPU_BUDGET_REMEDIATION_PROPOSAL.md
+?? audit_output/F_RG_1_FAST_FORWARD_INTEGRATION_REPORT.md
+?? audit_output/F_RG_1_IMPLEMENTATION_REPORT.md
+?? audit_output/F_RG_1_OVERNIGHT_READINESS_REPORT.md
+?? audit_output/F_RG_1_REMEDIATION_PROPOSAL.md
+?? audit_output/F_RG_2_FAST_FORWARD_INTEGRATION_REPORT.md
+(total entries: 151)
+
+--- staged diff (expect empty) ---
+
+--- unstaged diff stat (pre-existing only) ---
+ data/.vuln_cache.json | 22641 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 20494 insertions(+), 2147 deletions(-)
+
+--- stash ---
+stash@{0}: WIP on fix/dependency-quarantine-edge-join: d39b2aa Task 3: quarantine heuristic candidates + verified-edge integration
+
+--- upstream tracking (rev-list left-right) ---
+0	9
+tracking-ref count: 24
+
+--- history 0929dbd..HEAD ---
+6a07066 docs: overnight closure -- D-043/V-036 ledger sync + OVERNIGHT reports (tasks.md plan complete)
+40c0b4b docs: B-3 -- canonical-interpretation note for the historical mangled commit subject 3fbc317 (history untouched)
+b8df396 docs: F-CDX16-R9 -- handover header correction (stale R2.1-era HEAD line + dated note; body preserved)
+dbe1f3c docs: F-CDX16-R5 -- correct misleading _attach_official_schema docstring + two stale test headers (comment-only)
+77f21f4 docs: F-CDX16-R4 erratum -- dated cache-hash clarification addendum (historical report preserved byte-identical)
+
+--- cache hashes ---
+vuln_cache sha256[:16] = 56581588bc89bd5d
+maven_pom sha256[:16] = 2134529194202253
+intel_feed sha256[:16] = d38c8817617d582b
+
+--- V11 protected repo (read-only) ---
+fix/report-integrity
+889170a
+V11 status count: 49

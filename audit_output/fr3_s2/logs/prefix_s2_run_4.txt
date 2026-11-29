@@ -1,0 +1,8 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: rows over budget under 1-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 378.666, 'cpu_ms': 390.625, 'matches': 0}]
+    assert not [{'cpu_ms': 390.625, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', ...}]
+D:\Data\Code test\R-SecOpsX_S2_PRE_WT\tests\test_redos_budget.py:497: AssertionError: rows over budget under 1-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 378.666, 'cpu_ms': 390.625, 'matches': 0}]
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s2_one_spinner_thread_envelope - ...
+1 failed in 12.89s

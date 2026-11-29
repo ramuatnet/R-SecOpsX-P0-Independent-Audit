@@ -1,0 +1,126 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:24c36ed6-2106-4197-9c24-50ff62b7cc12",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-12T00:23:49Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "NodeGoat-master",
+      "bom-ref": "rsecopsx:application:NodeGoat-master"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:1:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\server.js"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "152"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "engine\n    app.engine(\".html\", consolidate.swig);\n    app.set(\"view engine\", \"html\");\n    app.set(\"views\", `${__dirname}/app/views`);\n    // Fix for A5 - Security MisConfig\n    // TODO: make sure assets are declared before app.use(session())\n    app.use(express.static(`${__dirname}/app/assets`));\n\n\n    // Initializing marked library\n    // Fix for A9 - Insecure Dependencies\n    marked.setOptions({\n        sanitize: true\n    });\n    app.locals.marked = marked;\n\n    // Application routes\n    route"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\NodeGoat-master\\server.js",
+            "line": 152,
+            "additionalContext": "engine\n    app.engine(\".html\", consolidate.swig);\n    app.set(\"view engine\", \"html\");\n    app.set(\"views\", `${__dirname}/app/views`);\n    // Fix for A5 - Security MisConfig\n    // TODO: make sure assets are declared before app.use(session())\n    app.use(express.static(`${__dirname}/app/assets`));\n\n\n    // Initializing marked library\n    // Fix for A9 - Insecure Dependencies\n    marked.setOptions({\n        sanitize: true\n    });\n    app.locals.marked = marked;\n\n    // Application routes\n    route"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:2:TLS / SSL",
+      "name": "TLS / SSL",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Transport Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\server.js"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "152"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Ensure TLS 1.2+ only; disable SSL/TLS 1.0/1.1."
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "engine\n    app.engine(\".html\", consolidate.swig);\n    app.set(\"view engine\", \"html\");\n    app.set(\"views\", `${__dirname}/app/views`);\n    // Fix for A5 - Security MisConfig\n    // TODO: make sure assets are declared before app.use(session())\n    app.use(express.static(`${__dirname}/app/assets`));\n\n\n    // Initializing marked library\n    // Fix for A9 - Insecure Dependencies\n    marked.setOptions({\n        sanitize: true\n    });\n    app.locals.marked = marked;\n\n    // Application routes\n    route"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\NodeGoat-master\\server.js",
+            "line": 152,
+            "additionalContext": "engine\n    app.engine(\".html\", consolidate.swig);\n    app.set(\"view engine\", \"html\");\n    app.set(\"views\", `${__dirname}/app/views`);\n    // Fix for A5 - Security MisConfig\n    // TODO: make sure assets are declared before app.use(session())\n    app.use(express.static(`${__dirname}/app/assets`));\n\n\n    // Initializing marked library\n    // Fix for A9 - Insecure Dependencies\n    marked.setOptions({\n        sanitize: true\n    });\n    app.locals.marked = marked;\n\n    // Application routes\n    route"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "rsecopsx:application:NodeGoat-master",
+      "dependsOn": [
+        "rsecopsx:cbom:1:TLS / SSL",
+        "rsecopsx:cbom:2:TLS / SSL"
+      ]
+    }
+  ]
+}

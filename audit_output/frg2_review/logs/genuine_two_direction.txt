@@ -1,0 +1,8 @@
+pre-fix extractor on fixture: status=EXTRACTION_ERROR edges=[]
+S12 empty payload == pre-fix real output: True
+reject_prefix_real_output: exit=1 platform-identity-MISSING=True
+post-fix edges=1 partial (platform removed)=0
+reject_partial_payload: exit=1 platform-identity-MISSING=True
+accept_postfix_real_output: exit=0 platform-identity-MISSING=False
+mockito leak re-scan: exit=0 gradle-edges=106 CDX-gradle=0 SPDX-gradle=0
+micrometer leak re-scan: exit=0 gradle-edges=547 CDX-gradle=0 SPDX-gradle=0

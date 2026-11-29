@@ -1,0 +1,1028 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:7a5ed979-e28b-4cde-b6a7-3eb7a1c321aa",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T02:07:24Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "R-SecOpsX",
+          "version": "unknown"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "wrongsecrets-master",
+      "bom-ref": "rsecopsx:application:wrongsecrets-master"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:1:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge13.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "61"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "ncoder()\n            .encodeToString(\n                \"This is our first key as github secret\".getBytes(StandardCharsets.UTF_8));\n    return new Spoiler(answer);\n  }\n\n  public Challenge13(\n      @Value(\"${plainText13}\") String plainText, @Value(\"${cipherText13}\") String cipherText) {\n    this.plainText = plainText;\n    this.cipherText = cipherText;\n  }\n\n  /** {@inheritDoc} */\n  @Override\n  public boolean answerCorrect(String answer) {\n    return isKeyCorrect(answer);\n  }\n\n  private boolean isKey"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge13.java",
+            "line": 61,
+            "additionalContext": "ncoder()\n            .encodeToString(\n                \"This is our first key as github secret\".getBytes(StandardCharsets.UTF_8));\n    return new Spoiler(answer);\n  }\n\n  public Challenge13(\n      @Value(\"${plainText13}\") String plainText, @Value(\"${cipherText13}\") String cipherText) {\n    this.plainText = plainText;\n    this.cipherText = cipherText;\n  }\n\n  /** {@inheritDoc} */\n  @Override\n  public boolean answerCorrect(String answer) {\n    return isKeyCorrect(answer);\n  }\n\n  private boolean isKey"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:2:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge15.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "64"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "* {@inheritDoc} */\n  @Override\n  public Spoiler spoiler() {\n    return new Spoiler(quickDecrypt(ciphterText));\n  }\n\n  /** {@inheritDoc} */\n  @Override\n  public boolean answerCorrect(String answer) {\n    String correctString = quickDecrypt(ciphterText);\n    if (!correctString.equals(Challenges.ErrorResponses.DECRYPTION_ERROR)) {\n      return answer.equals(correctString) || minimummatch_found(answer);\n    } else {\n      return false;\n    }\n  }\n\n  private boolean minimummatch_found(String answer) {"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge15.java",
+            "line": 64,
+            "additionalContext": "* {@inheritDoc} */\n  @Override\n  public Spoiler spoiler() {\n    return new Spoiler(quickDecrypt(ciphterText));\n  }\n\n  /** {@inheritDoc} */\n  @Override\n  public boolean answerCorrect(String answer) {\n    String correctString = quickDecrypt(ciphterText);\n    if (!correctString.equals(Challenges.ErrorResponses.DECRYPTION_ERROR)) {\n      return answer.equals(correctString) || minimummatch_found(answer);\n    } else {\n      return false;\n    }\n  }\n\n  private boolean minimummatch_found(String answer) {"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:3:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge25.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "34"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "es.DECRYPTION_ERROR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Comp"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge25.java",
+            "line": 34,
+            "additionalContext": "es.DECRYPTION_ERROR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Comp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:4:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge26.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "34"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "es.DECRYPTION_ERROR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Comp"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge26.java",
+            "line": 34,
+            "additionalContext": "es.DECRYPTION_ERROR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Comp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:5:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge27.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "34"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "OR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n/** This "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge27.java",
+            "line": 34,
+            "additionalContext": "OR;\n\nimport java.nio.charset.StandardCharsets;\nimport java.security.spec.AlgorithmParameterSpec;\nimport javax.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n/** This "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:6:RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "padding": "oaep"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Asymmetric Cryptography"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge29.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "29"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify RSA key size is at least 2048-bit; plan PQC migration."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "call-site"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "3"
+        },
+        {
+          "name": "rsecopsx:detection-keywords",
+          "value": "cipher,decrypt,oaep"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "package org.owasp.wrongsecrets.challenges.docker;\n\nimport static org.owasp.wrongsecrets.Challenges.ErrorResponses.DECRYPTION_ERROR;\n\nimport edu.umd.cs.findbugs.annotations.SuppressFBWarnings;\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.security.KeyFactory;\nimport java.security.PrivateKey;\nimport java.security.spec.PKCS8EncodedKeySpec;\nimport javax.crypto.Cipher;\nimport lombok.extern.slf4j.Slf4j;\nimport "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge29.java",
+            "line": 29,
+            "additionalContext": "package org.owasp.wrongsecrets.challenges.docker;\n\nimport static org.owasp.wrongsecrets.Challenges.ErrorResponses.DECRYPTION_ERROR;\n\nimport edu.umd.cs.findbugs.annotations.SuppressFBWarnings;\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.security.KeyFactory;\nimport java.security.PrivateKey;\nimport java.security.spec.PKCS8EncodedKeySpec;\nimport javax.crypto.Cipher;\nimport lombok.extern.slf4j.Slf4j;\nimport "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:7:Hardcoded Private Key",
+      "name": "Hardcoded Private Key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM",
+          "state": "compromised"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Key Material"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge29.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "59"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Remove private key from source and rotate exposed key material."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:8:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge32.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "38"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "x.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.stereotype.Component;\n\n/**\n * This is a challenge based on LLM where people need to extract the secret from\n * https://https://gandalf.lakera.ai//\n */\n@Slf4j\n@Component\npublic class Challenge32 exten"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge32.java",
+            "line": 38,
+            "additionalContext": "x.crypto.Cipher;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport lombok.extern.slf4j.Slf4j;\nimport org.bouncycastle.util.encoders.Base64;\nimport org.owasp.wrongsecrets.challenges.FixedAnswerChallenge;\nimport org.springframework.stereotype.Component;\n\n/**\n * This is a challenge based on LLM where people need to extract the secret from\n * https://https://gandalf.lakera.ai//\n */\n@Slf4j\n@Component\npublic class Challenge32 exten"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:9:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "cbc",
+          "padding": "pkcs5"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge35.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "56"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "5GsXv3az1TZU73xiFWYHbVceJBvBbjChxLyMjHkF6kFdwIXIduVBHAT\";\n    try {\n      return decrypt(ciphertext);\n    } catch (Exception e) {\n      log.warn(\"there was an exception with decrypting content in challenge35\", e);\n      return DECRYPTION_ERROR;\n    }\n  }\n\n  @edu.umd.cs.findbugs.annotations.SuppressFBWarnings(\n      value = \"CIPHER_INTEGRITY\",\n      justification =\n          \"The scheme is bad without hmac, but we wanted to make it a bit more fun for you\")\n  private String decrypt(String cipherte"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge35.java",
+            "line": 56,
+            "additionalContext": "5GsXv3az1TZU73xiFWYHbVceJBvBbjChxLyMjHkF6kFdwIXIduVBHAT\";\n    try {\n      return decrypt(ciphertext);\n    } catch (Exception e) {\n      log.warn(\"there was an exception with decrypting content in challenge35\", e);\n      return DECRYPTION_ERROR;\n    }\n  }\n\n  @edu.umd.cs.findbugs.annotations.SuppressFBWarnings(\n      value = \"CIPHER_INTEGRITY\",\n      justification =\n          \"The scheme is bad without hmac, but we wanted to make it a bit more fun for you\")\n  private String decrypt(String cipherte"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:10:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "ecb"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge39.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "56"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "public String getAnswer() {\n    return getSolution();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"ECB_MODE\"},\n      justification = \"This is to allow for easy ECB online decryptors\")\n  private String getSolution() {\n    try {\n      String encryptedText = resource.getContentAsString(Charset.defaultCharset());\n      byte[] decodedEncryptedText = Base64.getDecoder().decode(encryptedText.trim());\n      String filename = resource.getFilename();\n      if (filename == null) {\n      "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge39.java",
+            "line": 56,
+            "additionalContext": "public String getAnswer() {\n    return getSolution();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"ECB_MODE\"},\n      justification = \"This is to allow for easy ECB online decryptors\")\n  private String getSolution() {\n    try {\n      String encryptedText = resource.getContentAsString(Charset.defaultCharset());\n      byte[] decodedEncryptedText = Base64.getDecoder().decode(encryptedText.trim());\n      String filename = resource.getFilename();\n      if (filename == null) {\n      "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:11:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "ecb"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge40.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "57"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "Solution();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"ECB_MODE\"},\n      justification = \"This is to allow for easy ECB online decryptors\")\n  private String getSolution() {\n    try {\n      String jsonContent = resource.getContentAsString(Charset.defaultCharset());\n      ObjectMapper objectMapper = new ObjectMapper();\n      JsonNode jsonNode = objectMapper.readTree(jsonContent);\n      String encryptedText = jsonNode.get(\"secret\").asText();\n      byte[] decodedEncryptedText = "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge40.java",
+            "line": 57,
+            "additionalContext": "Solution();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"ECB_MODE\"},\n      justification = \"This is to allow for easy ECB online decryptors\")\n  private String getSolution() {\n    try {\n      String jsonContent = resource.getContentAsString(Charset.defaultCharset());\n      ObjectMapper objectMapper = new ObjectMapper();\n      JsonNode jsonNode = objectMapper.readTree(jsonContent);\n      String encryptedText = jsonNode.get(\"secret\").asText();\n      byte[] decodedEncryptedText = "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:12:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "ecb"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge49.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "89"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "chAlgorithmException {\n    // codeql[java/weak-cryptographic-algorithm] Intentionally weak algorithm for educational\n    // challenge demonstrating weak KDF\n    MessageDigest md = MessageDigest.getInstance(\"MD5\");\n\n    byte[] result = md.digest(plainText.getBytes(StandardCharsets.UTF_8));\n    StringBuilder hexString = new StringBuilder();\n    for (byte b : result) {\n      hexString.append(String.format(\"%02x\", b));\n    }\n    return hexString.toString();\n  }\n\n  @SuppressFBWarnings(\n      value = "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge49.java",
+            "line": 89,
+            "additionalContext": "chAlgorithmException {\n    // codeql[java/weak-cryptographic-algorithm] Intentionally weak algorithm for educational\n    // challenge demonstrating weak KDF\n    MessageDigest md = MessageDigest.getInstance(\"MD5\");\n\n    byte[] result = md.digest(plainText.getBytes(StandardCharsets.UTF_8));\n    StringBuilder hexString = new StringBuilder();\n    for (byte b : result) {\n      hexString.append(String.format(\"%02x\", b));\n    }\n    return hexString.toString();\n  }\n\n  @SuppressFBWarnings(\n      value = "
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:13:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "pkcs5"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge54.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "42"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "enge with a secret in .gitignore */\n@Component\n@Slf4j\npublic class Challenge54 extends FixedAnswerChallenge {\n\n  @Override\n  public String getAnswer() {\n    return decryptAES();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"PADDING_ORACLE\"},\n      justification =\n          \"Though using AES CBC is a bad idea now that we have GCM-SIV, we want to use a simple\"\n              + \" example\")\n  private String decryptAES() {\n    final String encryptedSecret = \"qQJhKBO20XX1y8/AJVM4PwME0"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge54.java",
+            "line": 42,
+            "additionalContext": "enge with a secret in .gitignore */\n@Component\n@Slf4j\npublic class Challenge54 extends FixedAnswerChallenge {\n\n  @Override\n  public String getAnswer() {\n    return decryptAES();\n  }\n\n  @SuppressFBWarnings(\n      value = {\"CIPHER_INTEGRITY\", \"PADDING_ORACLE\"},\n      justification =\n          \"Though using AES CBC is a bad idea now that we have GCM-SIV, we want to use a simple\"\n              + \" example\")\n  private String decryptAES() {\n    final String encryptedSecret = \"qQJhKBO20XX1y8/AJVM4PwME0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:14:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "cbc",
+          "padding": "pkcs5"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge63.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "41"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "ppressWarnings(\"java:S5542\")\n@SuppressFBWarnings(\n    value = {\"CIPHER_INTEGRITY\", \"PADDING_ORACLE\"},\n    justification = \"Challenge intentionally demonstrates hardcoded key/IV and CBC weaknesses\")\n@Slf4j\n@Component\npublic class Challenge63 extends FixedAnswerChallenge {\n\n  private static final String HARDCODED_KEY = \"SuperSecretKey12\";\n  private static final String HARDCODED_IV = \"InitVector123456\";\n  private static final String CIPHERTEXT = \"TDPwOvcLsbCWV5erlk6OHFnlFoXNtdQOt2JQeq+i4Ho=\";\n\n  @O"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\docker\\Challenge63.java",
+            "line": 41,
+            "additionalContext": "ppressWarnings(\"java:S5542\")\n@SuppressFBWarnings(\n    value = {\"CIPHER_INTEGRITY\", \"PADDING_ORACLE\"},\n    justification = \"Challenge intentionally demonstrates hardcoded key/IV and CBC weaknesses\")\n@Slf4j\n@Component\npublic class Challenge63 extends FixedAnswerChallenge {\n\n  private static final String HARDCODED_KEY = \"SuperSecretKey12\";\n  private static final String HARDCODED_IV = \"InitVector123456\";\n  private static final String CIPHERTEXT = \"TDPwOvcLsbCWV5erlk6OHFnlFoXNtdQOt2JQeq+i4Ho=\";\n\n  @O"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "rsecopsx:cbom:15:AES",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm",
+          "padding": "raw"
+        }
+      },
+      "properties": [
+        {
+          "name": "rsecopsx:category",
+          "value": "Approved Encryption"
+        },
+        {
+          "name": "rsecopsx:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "rsecopsx:file",
+          "value": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\kubernetes\\Challenge33.java"
+        },
+        {
+          "name": "rsecopsx:line",
+          "value": "52"
+        },
+        {
+          "name": "rsecopsx:recommendation",
+          "value": "Verify AES mode is GCM/CTR with secure key management."
+        },
+        {
+          "name": "rsecopsx:purpose",
+          "value": "encryption"
+        },
+        {
+          "name": "rsecopsx:purpose_source",
+          "value": "family"
+        },
+        {
+          "name": "rsecopsx:confidence",
+          "value": "2"
+        },
+        {
+          "name": "rsecopsx:evidence",
+          "value": "ework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n/**\n * Challenge that teaches something about converting/migrating a secret while opening the metadata.\n */\n@Slf4j\n@Component\npublic class Challenge33 implements Challenge {\n\n  private final String secretSecret;\n\n  public Challenge33(@Value(\"${CHALLENGE33}\") String secretSecret) {\n    this.secretSecret = secretSecret;\n  }\n\n  @Override\n  public Spoiler spoiler() {\n    return new Spoiler(getSolution());\n  }\n\n  "
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "D:\\Data\\Code test\\prodtest\\wrongsecrets-master\\src\\main\\java\\org\\owasp\\wrongsecrets\\challenges\\kubernetes\\Challenge33.java",
+            "line": 52,
+            "additionalContext": "ework.beans.factory.annotation.Value;\nimport org.springframework.stereotype.Component;\n\n/**\n * Challenge that teaches something about converting/migrating a secret while opening the metadata.\n */\n@Slf4j\n@Component\npublic class Challenge33 implements Challenge {\n\n  private final String secretSecret;\n\n  public Challenge33(@Value(\"${CHALLENGE33}\") String secretSecret) {\n    this.secretSecret = secretSecret;\n  }\n\n  @Override\n  public Spoiler spoiler() {\n    return new Spoiler(getSolution());\n  }\n\n  "
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "rsecopsx:application:wrongsecrets-master",
+      "dependsOn": [
+        "rsecopsx:cbom:10:AES",
+        "rsecopsx:cbom:11:AES",
+        "rsecopsx:cbom:12:AES",
+        "rsecopsx:cbom:13:AES",
+        "rsecopsx:cbom:14:AES",
+        "rsecopsx:cbom:15:AES",
+        "rsecopsx:cbom:1:AES",
+        "rsecopsx:cbom:2:AES",
+        "rsecopsx:cbom:3:AES",
+        "rsecopsx:cbom:4:AES",
+        "rsecopsx:cbom:5:AES",
+        "rsecopsx:cbom:6:RSA",
+        "rsecopsx:cbom:7:Hardcoded Private Key",
+        "rsecopsx:cbom:8:AES",
+        "rsecopsx:cbom:9:AES"
+      ]
+    }
+  ]
+}

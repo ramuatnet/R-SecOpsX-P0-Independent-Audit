@@ -1,0 +1,15 @@
+version = 1
+requires-python = ">=3.9"
+
+[[package]]
+name = "uapp"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+
+[package.metadata]
+requires-dist = [{ name = "uchain", specifier = ">=1.0" }]
+
+[[package]]
+name = "uchain"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }

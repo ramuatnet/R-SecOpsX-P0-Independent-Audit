@@ -1,0 +1,146 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:ee1f2ae2-c751-4361-ab88-44886bfd5c97",
+    "created": "2026-11-15T02:15:08.785088+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 1,
+    "status_counts": {
+      "under_investigation": 1
+    },
+    "risk_score": 34.9,
+    "executive_decision": "SECURITY_REVIEW_REQUIRED",
+    "release_decision": "SECURITY_REVIEW_REQUIRED",
+    "reachability_summary": {
+      "total_packages": 65,
+      "reachable_packages": 0,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 65,
+      "unknown_packages": 0,
+      "direct_reachable": 0,
+      "transitive_reachable": 0
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 1,
+      "known_age_packages": 1,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 1
+      },
+      "age_buckets": {
+        "AGING": 1
+      },
+      "patch_urgency_counts": {
+        "STANDARD": 1
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 1
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "NOT_AVAILABLE",
+      "kev_provenance_counts": {
+        "NOT_AVAILABLE": 1
+      },
+      "live_feeds_used": false
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 1,
+      "known_epss_packages": 0,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "UNKNOWN": 1
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 1
+      },
+      "summary_status": "STATIC_OFFLINE_EPSS_INTELLIGENCE_V1",
+      "provenance": "NOT_AVAILABLE",
+      "provenance_counts": {
+        "NOT_AVAILABLE": 1
+      },
+      "sources": {
+        "NONE": 1
+      },
+      "as_of": null,
+      "live_feeds_used": false
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 1,
+      "normalized_cve_packages": 0,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 1
+      },
+      "ransomware_use_counts": {
+        "Unknown": 1
+      },
+      "summary_status": "STATIC_OFFLINE_CISA_KEV_V1",
+      "provenance": "NOT_AVAILABLE",
+      "provenance_counts": {
+        "NOT_AVAILABLE": 1
+      },
+      "sources": {
+        "NONE": 1
+      },
+      "catalog_version": null,
+      "as_of": null,
+      "live_feeds_used": false
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "GHSA-36hh-v3qg-5jq4",
+        "source": "GitHub Advisory"
+      },
+      "product": {
+        "component": "pyo3",
+        "version": "0.26.0",
+        "ecosystem": "crates.io",
+        "bom_ref": "pkg:cargo/pyo3@0.26.0",
+        "purl": "pkg:cargo/pyo3@0.26.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:15:08.784973+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": null,
+        "epss_bucket": "UNKNOWN",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "NOT_AVAILABLE",
+        "kev_provenance": "NOT_AVAILABLE",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-36hh-v3qg-5jq4",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.7,
+        "fixed_in": "0.29.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+warning: in the working copy of 'conftest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_privacy_single_engine.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_v11_dead_code_guard.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_v11_g035_framework_taint.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_v11_p0_owasp_aibom_conformance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_v11_report_validation_fixes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_v11_root_cause_priority.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/conftest.py b/conftest.py
+index 16d670c..59e7ec9 100644
+--- a/conftest.py
++++ b/conftest.py
+@@ -24,8 +24,14 @@ REGISTERED_MARKERS = {
+         "Appendix A). Skipped with a reason when the extension is not "
+         "built; runs when it is. Do not build/fix Rust to un-skip.",
+     "requires_prod_tree":
+-        "needs gitignored production-tree artifacts (reports/, backup/, "
+-        "quarantine/) that a clean clone lacks",
++        "asserts authentic project data that lives in gitignored "
++        "production-tree artifacts of this worktree (Option B: synthetic "
++        "fixtures are separate). Usage: "
++        "@pytest.mark.requires_prod_tree(artifact=\"reports/gap_register.json\") "
++        "-- the artifact kwarg names the exact missing-on-fresh-clone file "
++        "(mandatory; enforced at collection) and the test skips with a "
++        "specific reason when that artifact is absent. Runs when the "
++        "artifact exists (e.g. this worktree).",
+     "requires_posix": "requires POSIX-only mechanisms (resource/process-group)",
+     "requires_windows": "requires Windows-only mechanisms",
+     "requires_py314": "requires CPython 3.14 semantics",
+@@ -58,6 +64,11 @@ def pytest_collection_modifyitems(config, items):
+     every registered marker carries its mandatory reason string, and the
+     skip hook emits it verbatim. Plain (non requires_*) skips are out of
+     scope for this hook (recorded as a P2 audit in SAST_GAP_MATRIX.csv).
++
++    Option B (fixture governance): ``requires_prod_tree`` must name the
++    exact artifact it requires via the ``artifact=`` kwarg -- a
++    reason-less/artifact-less use fails collection, so every conditional
++    test explains precisely which authentic artifact it needs.
+     """
+     problems = []
+     for item in items:
+@@ -68,12 +79,30 @@ def pytest_collection_modifyitems(config, items):
+                 problems.append(
+                     f"{item.nodeid}: unregistered marker {marker.name!r} "
+                     f"(add it to conftest.REGISTERED_MARKERS with a reason)")
++                continue
++            if marker.name == "requires_prod_tree" and not (
++                    marker.kwargs or {}).get("artifact"):
++                problems.append(
++                    f"{item.nodeid}: requires_prod_tree without artifact= "
++                    "(name the exact production-tree artifact this test "
++                    "requires)")
+     if problems:
+         raise pytest.UsageError(
+-            "unregistered requires_* marker(s) (cltask rule 2):\n  "
++            "requires_* marker policy violation(s) (cltask rule 2):\n  "
+             + "\n  ".join(problems))
+ 
+ 
+ def pytest_runtest_setup(item):
+     if item.get_closest_marker("requires_rust_ext") and not _rust_core_available():
+         pytest.skip(RUST_SKIP_REASON)
++    marker = item.get_closest_marker("requires_prod_tree")
++    if marker:
++        artifact = (marker.kwargs or {}).get("artifact")
++        if artifact:
++            from pathlib import Path as _Path
++            repo_root = _Path(__file__).resolve().parent
++            if not (repo_root / artifact).exists():
++                pytest.skip(
++                    f"requires the authentic production-tree artifact "
++                    f"{artifact!r}, absent from this checkout (synthetic "
++                    f"fixtures are separate and do not replace it)")
+diff --git a/tests/test_privacy_single_engine.py b/tests/test_privacy_single_engine.py
+index 7780271..7dc163a 100644
+--- a/tests/test_privacy_single_engine.py
++++ b/tests/test_privacy_single_engine.py
+@@ -25,6 +25,8 @@ from __future__ import annotations
+ import pathlib
+ import re
+ 
++import pytest
++
+ REPO = pathlib.Path(__file__).resolve().parents[1]
+ 
+ #: Directories never scanned for definitions: untracked legacy .bak
+@@ -93,6 +95,7 @@ def test_checker_flags_a_duplicate(tmp_path):
+     assert len(hits) == 2, hits
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="backup/")
+ def test_backup_copies_are_excluded():
+     """The 33 untracked legacy backup/ copies must not trip the guard."""
+     backup = REPO / "backup"
+diff --git a/tests/test_v11_dead_code_guard.py b/tests/test_v11_dead_code_guard.py
+index 350624e..a1b96af 100644
+--- a/tests/test_v11_dead_code_guard.py
++++ b/tests/test_v11_dead_code_guard.py
+@@ -16,6 +16,8 @@ from __future__ import annotations
+ import io
+ import os
+ import sys
++
++import pytest
+ from pathlib import Path
+ 
+ REPO = Path(__file__).resolve().parents[1]
+@@ -119,6 +121,7 @@ def test_quarantine_is_never_imported_by_live_code():
+     assert len(list(REPO.rglob("*.py"))) > 200
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="quarantine/MANIFEST.txt")
+ def test_quarantine_manifest_records_every_move():
+     manifest = REPO / "quarantine" / "MANIFEST.txt"
+     assert manifest.exists(), "quarantine/MANIFEST.txt must document every move"
+diff --git a/tests/test_v11_g035_framework_taint.py b/tests/test_v11_g035_framework_taint.py
+index 766591d..db5f79f 100644
+--- a/tests/test_v11_g035_framework_taint.py
++++ b/tests/test_v11_g035_framework_taint.py
+@@ -411,6 +411,7 @@ def _reg() -> dict:
+     )
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_g035_is_recorded_as_measured_closed_with_before_and_after():
+     by_id = {g["id"]: g for g in _reg()["gaps"]}
+     g35 = by_id["G-035"]
+@@ -427,6 +428,7 @@ def test_g035_is_recorded_as_measured_closed_with_before_and_after():
+     assert "319 passed" in ev, "regression suite result missing"
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_g035_closure_ledger_entry_names_every_root_cause_involved():
+     reg = _reg()
+     hits = [e for e in reg["closed_this_program"] if "G-035" in e["item"]]
+@@ -444,6 +446,7 @@ def test_g035_closure_ledger_entry_names_every_root_cause_involved():
+         assert cause in reg["root_cause_classes"], cause
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_g035_scoping_decision_is_recorded_not_silently_dropped():
+     """The withheld half of this phase must be visible in the register."""
+     hits = [n for n in _reg()["not_proposed"] if "os.getenv" in n.get("item", "")]
+@@ -453,6 +456,7 @@ def test_g035_scoping_decision_is_recorded_not_silently_dropped():
+     assert "negative control" in hits[0]["reason"] or "negative-control" in hits[0]["reason"]
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_new_rows_added_alongside_this_phase_keep_the_register_schema():
+     reg = _reg()
+     for gid in ("G-045", "G-046"):
+diff --git a/tests/test_v11_p0_owasp_aibom_conformance.py b/tests/test_v11_p0_owasp_aibom_conformance.py
+index 2bcbdb0..2fe9080 100644
+--- a/tests/test_v11_p0_owasp_aibom_conformance.py
++++ b/tests/test_v11_p0_owasp_aibom_conformance.py
+@@ -20,6 +20,8 @@ from __future__ import annotations
+ 
+ import re
+ import sys
++
++import pytest
+ from pathlib import Path
+ 
+ PROJECT_ROOT = Path(__file__).resolve().parent.parent
+@@ -502,6 +504,7 @@ def _register() -> dict:
+     )
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_37_register_rows_share_one_schema_and_a_closed_vocabulary():
+     reg = _register()
+     gaps = reg["gaps"]
+@@ -528,6 +531,7 @@ def test_37_register_rows_share_one_schema_and_a_closed_vocabulary():
+             assert g["evidence"].strip(), g["id"]
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_38_renderer_emits_every_register_row():
+     reg = _register()
+     rendered = _render(reg)
+@@ -540,6 +544,7 @@ def test_38_renderer_emits_every_register_row():
+     assert "| Considered | Why not |" in rendered
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_39_closure_ledger_only_cites_defined_root_causes():
+     reg = _register()
+     assert reg["closed_this_program"], "closure ledger is empty"
+@@ -558,6 +563,7 @@ def test_39_closure_ledger_only_cites_defined_root_causes():
+         assert rejected["item"].strip() and rejected["reason"].strip(), rejected
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_40_every_new_closure_is_backed_by_a_detector():
+     by_id = {g["id"]: g for g in _register()["gaps"]}
+     for closed_id in ("G-004", "G-040", "G-041", "G-042", "G-043"):
+@@ -568,6 +574,7 @@ def test_40_every_new_closure_is_backed_by_a_detector():
+         )
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure():
+     by_id = {g["id"]: g for g in _register()["gaps"]}
+ 
+diff --git a/tests/test_v11_report_validation_fixes.py b/tests/test_v11_report_validation_fixes.py
+index e0ab81e..3fb5f63 100644
+--- a/tests/test_v11_report_validation_fixes.py
++++ b/tests/test_v11_report_validation_fixes.py
+@@ -453,6 +453,7 @@ def test_ship_gap_register_with_missing_source_is_a_noop(tmp_path):
+     assert not (out / "gap_register.json").exists()
+ 
+ 
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_ship_gap_register_default_source_is_the_repo_register(tmp_path):
+     from reporting.companion_artifacts import ship_gap_register
+ 
+diff --git a/tests/test_v11_root_cause_priority.py b/tests/test_v11_root_cause_priority.py
+index e417429..6400f2a 100644
+--- a/tests/test_v11_root_cause_priority.py
++++ b/tests/test_v11_root_cause_priority.py
+@@ -236,6 +236,7 @@ def test_measured_magnitude_reads_only_forms_that_exist(evidence, want):
+ # ---------------------------------------------------- the real register ------
+ 
+ @pytest.mark.skipif(not REGISTER.exists(), reason="gap register absent")
++@pytest.mark.requires_prod_tree(artifact="reports/gap_register.json")
+ def test_the_real_register_ranking_is_sane():
+     """The real data, checked for the properties that matter.
+ 

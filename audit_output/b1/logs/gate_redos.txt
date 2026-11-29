@@ -1,0 +1,30 @@
+...............F.........                                                [100%]
+================================== FAILURES ===================================
+_____________________ test_fr3_s3_eight_spinner_isolation _____________________
+
+collector = <core.regex_budget.RegexBudgetCollector object at 0x0000023F0B029390>
+
+    def test_fr3_s3_eight_spinner_isolation(collector):
+        """Scenario 3 (red-first, decisive): the 5 MB acceptance scan under
+        EIGHT unrelated CPU-bound threads.  Pre-fix the recorded per-rule cpu
+        absorbs the whole process's spinner CPU (observed: worst row 1343.8 ms,
+        8 rows over budget); per-thread measurement must keep every row under
+        the 250 ms budget and within 2.5x+floor of its own quiet value."""
+        src = _fr3_bundle(5 * 1024 * 1024)
+        regex_budget.begin_scan()
+        quiet = {r["rule_id"]: r["cpu_ms"] for r in _run_js_rules(src)}
+        with _spinners(8):
+            regex_budget.begin_scan()
+            rows = _run_js_rules(src)
+        over = [r for r in rows if r["cpu_ms"] > regex_budget.DEFAULT_BUDGET_MS]
+>       assert not over, (
+            "rows over the %d ms budget under 8-spinner load: %s"
+            % (regex_budget.DEFAULT_BUDGET_MS,
+               sorted(over, key=lambda r: -r["cpu_ms"])[:10]))
+E       AssertionError: rows over the 250 ms budget under 8-spinner load: [{'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', 'file': 'bundle.min.js', 'wall_ms': 3822.229, 'cpu_ms': 281.25, 'matches': 0}]
+E       assert not [{'cpu_ms': 281.25, 'file': 'bundle.min.js', 'matches': 0, 'rule_id': 'NODE_PROTOTYPE_POLLUTION_MERGE', ...}]
+
+tests\test_redos_budget.py:576: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_redos_budget.py::test_fr3_s3_eight_spinner_isolation - Asse...
+1 failed, 24 passed in 58.21s

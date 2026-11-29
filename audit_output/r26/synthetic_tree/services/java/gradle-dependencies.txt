@@ -1,0 +1,10 @@
+> Task :app:dependencies
+
+runtimeClasspath
++--- org.gradle.test:gd-a:1.0.0
+|    \--- org.gradle.test:gd-b:2.0.0
+\--- org.gradle.test:gd-c:3.0.0 (n)
+     \--- org.gradle.test:gd-d:4.0.0
+
+testCompileClasspath
+\--- org.example:shared:3.3.3

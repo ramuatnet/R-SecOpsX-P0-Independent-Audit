@@ -1,0 +1,964 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:20:30.407905Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\Damn-Vulnerable-RESTaurant-API-Game-main",
+    "name": "Damn-Vulnerable-RESTaurant-API-Game-main"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 44,
+    "by_severity": {
+      "Medium": 42,
+      "High": 1,
+      "Low": 1
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "d8972a1a-256e-5d25-b72f-fbe9a72a7176",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/admin/services/reset_chef_password_service.py",
+      "line": 20,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "a892c6e6-3dc6-5bd7-933d-2bf64fafe442",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/patch_profile_service.py",
+      "line": 47,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "c076861c-d8d4-555f-a486-952cdc94ac93",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/reset_password_new_password_service.py",
+      "line": 30,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "f875a067-fce1-5061-a37d-0b63145f79da",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/reset_password_new_password_service.py",
+      "line": 36,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "330ae2cd-cf3a-502a-9120-a86786eaf01d",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/update_profile_service.py",
+      "line": 35,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "7e6b04de-3966-5030-ac57-ca3ba0c0f296",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 5,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "e17f0b4a-c359-5233-bf04-2aaf2017a6e4",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 23,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "8d8fced6-8df0-54f5-9bdb-ef8035407174",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 25,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "23d064b3-2d01-565a-a02e-dbc821606a46",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 26,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "de45844e-03af-599d-9dca-9d15d04060ee",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 27,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "14b5224a-dec6-5c34-8dfd-74f33566d499",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 28,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "5ca5e917-0648-5a14-81bf-665102ed7437",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/orders/services/create_order_service.py",
+      "line": 32,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "81d055fd-0bb2-5f7e-82c8-86d3d93638bb",
+      "rule_id": "TAINT_SQL_INJECTION",
+      "vuln_type": "sql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-89",
+      "file": "app/apis/orders/services/get_order_status.py",
+      "line": 41,
+      "description": "Taint flow: route parameter order_id -> order_id -> delivery_data -> status_value -> raw_sql -> db.execute",
+      "remediation": [
+        "Use parameterized queries / prepared statements exclusively.",
+        "Apply an ORM with query parameter binding.",
+        "Validate and sanitize all user-supplied input server-side.",
+        "Implement a WAF rule to detect common SQL injection patterns.",
+        "Apply principle of least privilege on database accounts."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "cursor.execute(\"SELECT * FROM users WHERE id=\" + str(uid))",
+        "after": "cursor.execute(\"SELECT * FROM users WHERE id = %s\", (uid,))",
+        "placeholders": [
+          "cursor",
+          "uid"
+        ],
+        "note": "Placeholder style follows the driver: %s for psycopg, ? for sqlite3/qmark drivers.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "5740711f-7a20-52a0-8d7b-cdf948c98850",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 5,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "4522e4d6-51df-52dd-9495-3df1ad2527da",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 7,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "7474c66c-eb13-5a83-809d-38cd4985518e",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 63,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "c0d1a32e-5ef2-5f6a-af97-cb405bcfe907",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 68,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "7e9999c7-4ca9-5a1b-bc62-0edf9c890610",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 77,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "36fc478f-3b32-584b-9bd6-5e8663b6fc24",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 78,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "2bf56aa0-caee-53c4-80a2-bac86bbcd70c",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 83,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "5f62ce3e-4d5d-5b9b-9970-13aa59b80694",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 84,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d1ba03d5-26c8-540d-9908-17c1458f9194",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/referrals/service.py",
+      "line": 86,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d6df8862-7139-5def-b1b6-7579fa78e635",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/init.py",
+      "line": 33,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "6b89d52e-39c9-5aac-8c51-599e4c636b19",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/init.py",
+      "line": 42,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "ab1c9f98-dde5-5d45-8c39-cde9ae9dd65a",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/init.py",
+      "line": 51,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "904a0753-befd-53ef-b331-f9a899f57327",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/init.py",
+      "line": 60,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "fcd5825f-9aa9-5973-9694-fade7afcd19b",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/init.py",
+      "line": 69,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "a1fa8f21-843d-5b9a-8015-cd7dcf0fde3c",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/admin/test_admin_service.py",
+      "line": 7,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "b8cc7f03-15aa-5e46-9764-d187acf95872",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/admin/test_admin_service.py",
+      "line": 30,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "bbf5fde9-5d4b-53eb-b79b-1933c29ea928",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/auth/test_auth_service.py",
+      "line": 116,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "3d67bf98-c7d2-572f-a963-62cb6b34c6f7",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/auth/test_auth_service.py",
+      "line": 141,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "0f58cf61-3a1e-5f84-bd23-316c21ef900e",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/auth/test_auth_service.py",
+      "line": 175,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "3c468b63-863e-50de-a018-e1d9f7a2c894",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/modules/auth/test_auth_service.py",
+      "line": 199,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "c20121d2-7a5c-528e-8849-8734d7aa2c9c",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/vulns/level_2_unrestricted_profile_update_IDOR.py",
+      "line": 27,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "5eb4acfc-a0a0-592f-a0a1-99d56326be9c",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/vulns/level_4_server_side_request_forgery.py",
+      "line": 48,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "54c3346d-5a94-5941-a362-eea9a1f0d3ae",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "app/tests/vulns/level_3_privilege_escalation.py",
+      "line": 32,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "93b2e7cc-01cc-5175-a6cd-d3fefed48c54",
+      "rule_id": "DOCKER_SUDO_INSTALLED",
+      "vuln_type": "docker_sudo_installed",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "Dockerfile",
+      "line": 13,
+      "description": "Installing sudo inside containers can increase privilege escalation risk.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b1d73e97-8143-53e0-be82-3976302ef0dc",
+      "rule_id": "COMPOSE_PRIVILEGED",
+      "vuln_type": "compose_privileged",
+      "severity": "High",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 12,
+      "description": "privileged: true disables container isolation and grants near-root host capabilities.",
+      "remediation": [
+        "Never trust role/admin fields from client input.",
+        "Enforce role checks server-side for every privileged action.",
+        "Use least-privilege service accounts.",
+        "Add negative authorization tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a2199d28-52f9-5a6e-9e73-98e1e8f840bc",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 2,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5d96667a-2610-5a4a-a70d-bcf0b05a0b15",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 10,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6a745f8b-2d60-51ec-8fd7-666e301ed5bb",
+      "rule_id": "API_TOKEN_REFRESH_ABUSE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/get_token_service.py",
+      "line": 16,
+      "description": "Abuse-prone token_refresh endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "dd8ce420-73f1-5ddc-a5ab-d21d23b5e29c",
+      "rule_id": "API_PASSWORD_RESET_ABUSE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/reset_password_new_password_service.py",
+      "line": 15,
+      "description": "Abuse-prone password_reset endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "b3bbe927-b048-5ff1-b490-cb321d202120",
+      "rule_id": "API_PASSWORD_RESET_ABUSE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/apis/auth/services/reset_password_service.py",
+      "line": 16,
+      "description": "Abuse-prone password_reset endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "9b5957d0-54a0-5fef-95c6-10bf9616e57d",
+      "rule_id": "STRUCTURED_CONNECTION_CREDENTIAL",
+      "vuln_type": "connection_string",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "app/config.py",
+      "line": 57,
+      "description": "Potential credential embedded in connection uri detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

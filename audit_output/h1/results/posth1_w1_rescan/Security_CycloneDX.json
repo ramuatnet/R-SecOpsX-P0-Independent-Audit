@@ -1,0 +1,2937 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:ef27514f-5d34-4316-9a6e-7161b1d8ceb9",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T09:15:14.383669+00:00",
+    "tools": [
+      {
+        "vendor": "R-SecOpsX",
+        "name": "R-SecOpsX SAST",
+        "version": "2.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:npm/__root__",
+      "name": "synthetic_tree",
+      "version": "unknown"
+    },
+    "properties": [
+      {
+        "name": "rsecopsx:total_findings",
+        "value": "2"
+      },
+      {
+        "name": "rsecopsx:risk_score",
+        "value": "40.5"
+      },
+      {
+        "name": "rsecopsx:executive_decision",
+        "value": "SECURITY_REVIEW_REQUIRED"
+      },
+      {
+        "name": "rsecopsx:framework_mapping_status",
+        "value": "RULE_BASED_FRAMEWORK_ENRICHMENT_V1"
+      },
+      {
+        "name": "rsecopsx:vulnerability_age_status",
+        "value": "VULNERABILITY_AGE_INTELLIGENCE_V2"
+      },
+      {
+        "name": "rsecopsx:scan_date",
+        "value": "2026-11-15"
+      },
+      {
+        "name": "rsecopsx:edge_ref_resolution",
+        "value": "{\"dropped\": 33, \"resolved\": 38, \"root_mapped\": 3, \"workspace_file_dropped\": 0}"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/NDirect@1.0.0",
+      "name": "NDirect",
+      "version": "1.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "nuget"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Direct"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:nuget/NDirect@1.0.0",
+      "cpe": "cpe:2.3:a:ndirect:ndirect:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/palpha@1.2.0",
+      "name": "palpha",
+      "version": "1.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Direct"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/palpha@1.2.0",
+      "cpe": "cpe:2.3:a:palpha:palpha:1.2.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:gem/racc@7.0.4",
+      "name": "racc",
+      "version": "7.0.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "rubygems"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Direct"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:gem/racc@7.0.4",
+      "cpe": "cpe:2.3:a:racc:racc:7.0.4:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40scope/util@3.2.1",
+      "name": "@scope/util",
+      "version": "3.2.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/%40scope/util@3.2.1",
+      "cpe": "cpe:2.3:a:scope:util:3.2.1:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/alpha@1.2.0",
+      "name": "alpha",
+      "version": "1.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/alpha@1.2.0",
+      "cpe": "cpe:2.3:a:alpha:alpha:1.2.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/beta@1.5.0",
+      "name": "beta",
+      "version": "1.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/beta@1.5.0",
+      "cpe": "cpe:2.3:a:beta:beta:1.5.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cambig@2.0.0",
+      "name": "cambig",
+      "version": "2.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cambig@2.0.0",
+      "cpe": "cpe:2.3:a:cambig:cambig:2.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/capp@1.0.0",
+      "name": "capp",
+      "version": "1.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/capp@1.0.0",
+      "cpe": "cpe:2.3:a:capp:capp:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cgit@3.1.0",
+      "name": "cgit",
+      "version": "3.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cgit@3.1.0",
+      "cpe": "cpe:2.3:a:cgit:cgit:3.1.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cjson@1.0.50",
+      "name": "cjson",
+      "version": "1.0.50",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cjson@1.0.50",
+      "cpe": "cpe:2.3:a:cjson:cjson:1.0.50:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cproc-macro@1.0.80",
+      "name": "cproc-macro",
+      "version": "1.0.80",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cproc-macro@1.0.80",
+      "cpe": "cpe:2.3:a:cproc-macro:cproc-macro:1.0.80:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cserde@1.0.100",
+      "name": "cserde",
+      "version": "1.0.100",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cserde@1.0.100",
+      "cpe": "cpe:2.3:a:cserde:cserde:1.0.100:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cserde@0.9.0",
+      "name": "cserde",
+      "version": "0.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "crates.io"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:cargo/cserde@0.9.0",
+      "cpe": "cpe:2.3:a:cserde:cserde:0.9.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/delta@1.9.0",
+      "name": "delta",
+      "version": "1.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/delta@1.9.0",
+      "cpe": "cpe:2.3:a:delta:delta:1.9.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/gamma@2.3.4",
+      "name": "gamma",
+      "version": "2.3.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/gamma@2.3.4",
+      "cpe": "cpe:2.3:a:gamma:gamma:2.3.4:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ghost-parent@9.9.9",
+      "name": "ghost-parent",
+      "version": "9.9.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/ghost-parent@9.9.9",
+      "cpe": "cpe:2.3:a:ghost-parent:ghost-parent:9.9.9:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "AGING"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/lodash@4.17.21",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:lodash:lodash:4.17.21:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lodash@4.17.15",
+      "name": "lodash",
+      "version": "4.17.15",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "AGING"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/lodash@4.17.15",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:lodash:lodash:4.17.15:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/papp@1.0.0",
+      "name": "papp",
+      "version": "1.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/papp@1.0.0",
+      "cpe": "cpe:2.3:a:papp:papp:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pbeta@1.5.0",
+      "name": "pbeta",
+      "version": "1.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/pbeta@1.5.0",
+      "cpe": "cpe:2.3:a:pbeta:pbeta:1.5.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pchain@1.1.0",
+      "name": "pchain",
+      "version": "1.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pchain@1.1.0",
+      "cpe": "cpe:2.3:a:pchain:pchain:1.1.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pchain@1.2.0",
+      "name": "pchain",
+      "version": "1.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pchain@1.2.0",
+      "cpe": "cpe:2.3:a:pchain:pchain:1.2.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pgamma@2.3.4",
+      "name": "pgamma",
+      "version": "2.3.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/pgamma@2.3.4",
+      "cpe": "cpe:2.3:a:pgamma:pgamma:2.3.4:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pghost@4.0.0",
+      "name": "pghost",
+      "version": "4.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pghost@4.0.0",
+      "cpe": "cpe:2.3:a:pghost:pghost:4.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pmulti@3.0.0",
+      "name": "pmulti",
+      "version": "3.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pmulti@3.0.0",
+      "cpe": "cpe:2.3:a:pmulti:pmulti:3.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pmulti-dep@0.5.0",
+      "name": "pmulti-dep",
+      "version": "0.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pmulti-dep@0.5.0",
+      "cpe": "cpe:2.3:a:pmulti-dep:pmulti-dep:0.5.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pver@2.5.0",
+      "name": "pver",
+      "version": "2.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/pver@2.5.0",
+      "cpe": "cpe:2.3:a:pver:pver:2.5.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:gem/rrack@2.2.8",
+      "name": "rrack",
+      "version": "2.2.8",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "rubygems"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:gem/rrack@2.2.8",
+      "cpe": "cpe:2.3:a:rrack:rrack:2.2.8:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:gem/rrack@3.0.8",
+      "name": "rrack",
+      "version": "3.0.8",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "rubygems"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:gem/rrack@3.0.8",
+      "cpe": "cpe:2.3:a:rrack:rrack:3.0.8:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:gem/rrack-session@2.0.1",
+      "name": "rrack-session",
+      "version": "2.0.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "rubygems"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:gem/rrack-session@2.0.1",
+      "cpe": "cpe:2.3:a:rrack-session:rrack-session:2.0.1:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uapp@1.0.0",
+      "name": "uapp",
+      "version": "1.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/uapp@1.0.0",
+      "cpe": "cpe:2.3:a:uapp:uapp:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uchain@1.5.0",
+      "name": "uchain",
+      "version": "1.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:pypi/uchain@1.5.0",
+      "cpe": "cpe:2.3:a:uchain:uchain:1.5.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/yalpha@2.1.0",
+      "name": "yalpha",
+      "version": "2.1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/yalpha@2.1.0",
+      "cpe": "cpe:2.3:a:yalpha:yalpha:2.1.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ybeta@1.4.0",
+      "name": "ybeta",
+      "version": "1.4.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/ybeta@1.4.0",
+      "cpe": "cpe:2.3:a:ybeta:ybeta:1.4.0:*:*:*:*:*:*:*"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ygamma@3.0.2",
+      "name": "ygamma",
+      "version": "3.0.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "rsecopsx:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "rsecopsx:dependency_type",
+          "value": "Transitive"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_bucket",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:vulnerability_severity",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": ""
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "Unknown"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        }
+      ],
+      "purl": "pkg:npm/ygamma@3.0.2",
+      "cpe": "cpe:2.3:a:ygamma:ygamma:3.0.2:*:*:*:*:*:*:*"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-2950",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "CVSSv31",
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.21"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2026-2950"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-f23m-r3pf-42rh"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "Medium"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "6.5"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-04-01T23:50:27Z"
+        }
+      ],
+      "published": "2026-04-01T23:50:27Z",
+      "description": "lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`"
+    },
+    {
+      "id": "CVE-2026-4800",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "CVSSv31",
+          "score": 8.1,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.21"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2026-4800"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-r5fr-rjxr-66jc"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "8.1"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-04-01T23:51:12Z"
+        }
+      ],
+      "published": "2026-04-01T23:51:12Z",
+      "description": "lodash vulnerable to Code Injection via `_.template` imports key names"
+    },
+    {
+      "id": "CVE-2025-13465",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "CVSSv4",
+          "score": 6.9,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.21"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2025-13465"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-xxjr-mmjv-4gpg"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "Medium"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "6.5"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "297"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "9mo 27d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-01-21T23:01:22Z"
+        }
+      ],
+      "published": "2026-01-21T23:01:22Z",
+      "description": "Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions"
+    },
+    {
+      "id": "CVE-2020-28500",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-29mw-wpgm-hmr9"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "CVSSv31",
+          "score": 5.3,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2020-28500"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-29mw-wpgm-hmr9"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "Medium"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "5.3"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "GOVERNANCE_REVIEW"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "1773"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "4y 10mo 13d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2022-01-06T20:30:46Z"
+        }
+      ],
+      "published": "2022-01-06T20:30:46Z",
+      "description": "Regular Expression Denial of Service (ReDoS) in lodash"
+    },
+    {
+      "id": "CVE-2021-23337",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "CVSSv31",
+          "score": 7.2,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2021-23337"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-35jh-r3h4-6jhm"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "7.2"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "GOVERNANCE_REVIEW"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "2018"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "5y 6mo 13d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2021-05-06T16:05:51Z"
+        }
+      ],
+      "published": "2021-05-06T16:05:51Z",
+      "description": "Command Injection in lodash"
+    },
+    {
+      "id": "CVE-2026-2950",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "CVSSv31",
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2026-2950"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-f23m-r3pf-42rh"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "Medium"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "6.5"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-04-01T23:50:27Z"
+        }
+      ],
+      "published": "2026-04-01T23:50:27Z",
+      "description": "lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`"
+    },
+    {
+      "id": "CVE-2020-8203",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-p6mc-m468-83gw"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "CVSSv31",
+          "score": 7.4,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2020-8203"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-p6mc-m468-83gw"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "7.4"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "GOVERNANCE_REVIEW"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "2313"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "6y 4mo 3d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2020-07-15T19:15:48Z"
+        }
+      ],
+      "published": "2020-07-15T19:15:48Z",
+      "description": "Prototype Pollution in lodash"
+    },
+    {
+      "id": "CVE-2026-4800",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "CVSSv31",
+          "score": 8.1,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2026-4800"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-r5fr-rjxr-66jc"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "High"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "8.1"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "227"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "7mo 17d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-04-01T23:51:12Z"
+        }
+      ],
+      "published": "2026-04-01T23:51:12Z",
+      "description": "lodash vulnerable to Code Injection via `_.template` imports key names"
+    },
+    {
+      "id": "CVE-2025-13465",
+      "source": {
+        "name": "GitHub Security Advisory",
+        "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "CVSSv4",
+          "score": 6.9,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "rsecopsx:cve",
+          "value": "CVE-2025-13465"
+        },
+        {
+          "name": "rsecopsx:advisory_id",
+          "value": "GHSA-xxjr-mmjv-4gpg"
+        },
+        {
+          "name": "rsecopsx:severity",
+          "value": "Medium"
+        },
+        {
+          "name": "rsecopsx:cvss",
+          "value": "6.5"
+        },
+        {
+          "name": "rsecopsx:kev_status",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:kev_provenance",
+          "value": "STATIC_REFERENCE"
+        },
+        {
+          "name": "rsecopsx:epss_provenance",
+          "value": "LIVE_FEED"
+        },
+        {
+          "name": "rsecopsx:actively_exploited",
+          "value": "False"
+        },
+        {
+          "name": "rsecopsx:zero_day_status",
+          "value": "NOT_ASSESSED"
+        },
+        {
+          "name": "rsecopsx:outbreak_status",
+          "value": "NO_ACTIVE_OUTBREAK_SIGNAL"
+        },
+        {
+          "name": "rsecopsx:patch_urgency",
+          "value": "STANDARD"
+        },
+        {
+          "name": "rsecopsx:reachability_status",
+          "value": "NOT_OBSERVED"
+        },
+        {
+          "name": "rsecopsx:reachability_priority",
+          "value": "NOT_OBSERVED_VULNERABLE"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age_days",
+          "value": "297"
+        },
+        {
+          "name": "rsecopsx:vulnerability_age",
+          "value": "9mo 27d"
+        },
+        {
+          "name": "rsecopsx:published_date",
+          "value": "2026-01-21T23:01:22Z"
+        }
+      ],
+      "published": "2026-01-21T23:01:22Z",
+      "description": "Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:cargo/capp@1.0.0",
+      "dependsOn": [
+        "pkg:cargo/cjson@1.0.50",
+        "pkg:cargo/cserde@1.0.100"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/cgit@3.1.0",
+      "dependsOn": [
+        "pkg:cargo/cserde@1.0.100"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/cserde@1.0.100",
+      "dependsOn": [
+        "pkg:cargo/cproc-macro@1.0.80"
+      ]
+    },
+    {
+      "ref": "pkg:gem/racc@7.0.4",
+      "dependsOn": [
+        "pkg:gem/rrack-session@2.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:gem/rrack-session@2.0.1",
+      "dependsOn": [
+        "pkg:gem/rrack@3.0.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/__root__",
+      "dependsOn": [
+        "pkg:npm/%40scope/util@3.2.1",
+        "pkg:npm/alpha@1.2.0",
+        "pkg:npm/lodash@4.17.21"
+      ]
+    },
+    {
+      "ref": "pkg:npm/alpha@1.2.0",
+      "dependsOn": [
+        "pkg:npm/beta@1.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/beta@1.5.0",
+      "dependsOn": [
+        "pkg:npm/delta@1.9.0",
+        "pkg:npm/gamma@2.3.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/palpha@1.2.0",
+      "dependsOn": [
+        "pkg:npm/pbeta@1.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/pbeta@1.5.0",
+      "dependsOn": [
+        "pkg:npm/pgamma@2.3.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/yalpha@2.1.0",
+      "dependsOn": [
+        "pkg:npm/ybeta@1.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/ybeta@1.4.0",
+      "dependsOn": [
+        "pkg:npm/ygamma@3.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/papp@1.0.0",
+      "dependsOn": [
+        "pkg:pypi/pver@2.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pmulti@3.0.0",
+      "dependsOn": [
+        "pkg:pypi/pmulti-dep@0.5.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/uapp@1.0.0",
+      "dependsOn": [
+        "pkg:pypi/uchain@1.5.0"
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "rsecopsx:reachability_summary",
+      "value": "{\"total_packages\": 35, \"reachable_packages\": 0, \"manifest_referenced_packages\": 0, \"not_observed_packages\": 35, \"unknown_packages\": 0, \"direct_reachable\": 0, \"transitive_reachable\": 0}"
+    },
+    {
+      "name": "rsecopsx:kev_intelligence_summary",
+      "value": "{\"total_vulnerable_packages\": 2, \"normalized_cve_packages\": 2, \"kev_packages\": 0, \"reachable_kev_packages\": 0, \"known_ransomware_use_packages\": 0, \"kev_priority_counts\": {\"NO_KEV_SIGNAL\": 2}, \"ransomware_use_counts\": {\"Unknown\": 2}, \"summary_status\": \"LIVE_CISA_KEV_V1\", \"provenance\": \"LIVE_FEED\", \"provenance_counts\": {\"LIVE_FEED\": 2}, \"sources\": {\"CISA_KEV_LIVE\": 2}, \"catalog_version\": \"2026.11.13\", \"as_of\": \"2026-11-13T20:24:18.3008Z\", \"live_feeds_used\": true}"
+    },
+    {
+      "name": "rsecopsx:epss_intelligence_summary",
+      "value": "{\"total_vulnerable_packages\": 2, \"known_epss_packages\": 2, \"very_high_exploit_probability\": 0, \"p0_immediate_packages\": 0, \"epss_buckets\": {\"LOW_EXPLOIT_PROBABILITY\": 2}, \"epss_priority_counts\": {\"P3_STANDARD\": 2}, \"summary_status\": \"LIVE_FIRST_ORG_EPSS_V1\", \"provenance\": \"LIVE_FEED\", \"provenance_counts\": {\"LIVE_FEED\": 2}, \"sources\": {\"FIRST_ORG_EPSS\": 2}, \"as_of\": \"2026-11-14\", \"live_feeds_used\": true}"
+    },
+    {
+      "name": "rsecopsx:license_policy_summary",
+      "value": "{\"total_components\": 35, \"risk_counts\": {\"MEDIUM\": 33, \"LOW\": 2}, \"decision_counts\": {\"REVIEW_REQUIRED\": 33, \"ALLOW\": 2}, \"license_counts\": {\"UNKNOWN\": 33, \"MIT\": 2}, \"issue_counts\": {\"UNKNOWN_LICENSE\": 33, \"PERMISSIVE_LICENSE\": 2}, \"notice_required_components\": 2, \"legal_review_required_components\": 0, \"unknown_license_components\": 33, \"summary_status\": \"RULE_BASED_LICENSE_POLICY_V3\"}"
+    },
+    {
+      "name": "rsecopsx:copyright_ip_compliance_summary",
+      "value": "{\"copyright_ip_findings\": 0, \"critical\": 0, \"high\": 0, \"medium\": 0, \"low\": 0, \"decision\": \"NO_COPYRIGHT_SIGNAL\", \"risk_score\": 0, \"review_required\": false}"
+    },
+    {
+      "name": "rsecopsx:supply_chain_trust_summary",
+      "value": "{\"total_supply_chain_trust_indicators\": 0, \"critical_affected_components\": 0, \"high_affected_components\": 0, \"unique_affected_component_risks\": 0, \"unique_high_component_risks\": 0, \"unique_critical_component_risks\": 0, \"unpinned_dependencies\": 0, \"git_dependencies\": 0, \"mutable_tags\": 0, \"recent_packages\": 0, \"private_namespace_hints\": 0, \"package_risk_summary\": {\"affected_components\": 0, \"unique_affected_component_risks\": 0, \"unique_critical_component_risks\": 0, \"unique_high_component_risks\": 0, \"critical_affected_components\": 0, \"high_affected_components\": 0, \"unpinned_dependencies\": 0, \"git_dependencies\": 0, \"mutable_tags\": 0, \"recent_packages\": 0, \"private_namespace_hints\": 0}, \"global_risk_summary\": {\"total_global_indicators\": 0, \"manifest_trust_indicators\": 0, \"namespace_trust_indicators\": 0, \"freshness_trust_indicators\": 0}, \"engine_mode\": \"OFFLINE_RULE_BASED\", \"summary_status\": \"NO_SUPPLY_CHAIN_TRUST_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:runtime_artifact_integrity_summary",
+      "value": "{\"total_artifact_integrity_indicators\": 0, \"total_artifact_presence_indicators\": 0, \"critical_affected_components\": 0, \"high_affected_components\": 0, \"unsigned_artifacts\": 0, \"tampered_artifacts\": 0, \"packed_binaries\": 0, \"embedded_secret_artifacts\": 0, \"provenance_gaps\": 0, \"digest_pinning_gaps\": 0, \"checksum_gaps\": 0, \"sbom_gaps\": 0, \"global_artifact_integrity_indicators\": 0, \"global_artifact_presence_indicators\": 0, \"global_critical_indicators\": 0, \"global_high_indicators\": 0, \"executive_relevant_global_indicators\": 0, \"engine_mode\": \"OFFLINE_RULE_BASED\", \"summary_status\": \"NO_ARTIFACT_INTEGRITY_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:data_flow_sensitivity_summary",
+      "value": "{\"total_data_flow_sensitivity_indicators\": 0, \"critical_indicators\": 0, \"high_indicators\": 0, \"medium_indicators\": 0, \"executive_relevant_indicators\": 0, \"highest_risk_indicator\": \"NONE\", \"flow_confirmed\": false, \"indicator_only\": true, \"enterprise_impact\": \"No material sensitive data handling indicator identified.\", \"recommended_action\": \"No action required.\", \"engine_mode\": \"OFFLINE_RULE_BASED_INDICATOR_ONLY\", \"summary_status\": \"NO_DATA_FLOW_SENSITIVITY_INDICATORS_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:data_flow_correlation_summary",
+      "value": "{\"total_correlated_flows\": 0, \"critical_correlated_flows\": 0, \"high_correlated_flows\": 0, \"confirmed_flows\": 0, \"fallback_candidate_flows\": 0, \"by_context\": {\"file_context\": 0, \"function_context\": 0}, \"correlated_flows\": [], \"correlation_confidence\": \"MIXED_OR_CONTEXTUAL\", \"correlation_mode\": \"STATIC_CONTEXT_SOURCE_SINK_CORRELATION_V2_WITH_FILE_FALLBACK\", \"correlation_status\": \"NO_DATA_FLOW_CORRELATION_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:identity_access_risk_summary",
+      "value": "{\"total_identity_access_indicators\": 0, \"critical_identity_access_indicators\": 0, \"high_identity_access_indicators\": 0, \"executive_relevant_indicators\": 0, \"highest_risk_indicator\": \"NONE\", \"enterprise_impact\": \"No material identity or access risk indicator identified.\", \"recommended_action\": \"No action required.\", \"engine_mode\": \"OFFLINE_RULE_BASED_IDENTITY_ACCESS_RISK_V1\", \"summary_status\": \"NO_IDENTITY_ACCESS_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:identity_access_correlation_summary",
+      "value": "{\"total_identity_access_correlations\": 0, \"critical_identity_access_correlations\": 0, \"high_identity_access_correlations\": 0, \"medium_identity_access_correlations\": 0, \"executive_relevant_correlations\": 0, \"by_type\": {}, \"privileged_routes_observed\": 0, \"unauthenticated_privileged_routes\": 0, \"correlation_mode\": \"STATIC_IDENTITY_ACCESS_CORRELATION_V2_HARDENED\", \"summary_status\": \"NO_IDENTITY_ACCESS_CORRELATION_RISK_IDENTIFIED\", \"correlations\": []}"
+    },
+    {
+      "name": "rsecopsx:auth_hardening_risk_summary",
+      "value": "{\"total_auth_hardening_indicators\": 0, \"critical_auth_hardening_indicators\": 0, \"high_auth_hardening_indicators\": 0, \"medium_auth_hardening_indicators\": 0, \"executive_relevant_indicators\": 0, \"summary_status\": \"NO_AUTH_HARDENING_RISK_IDENTIFIED\", \"engine_mode\": \"STATIC_AUTH_HARDENING_RISK_V2_TARGET_SCAN\"}"
+    },
+    {
+      "name": "rsecopsx:auth_hardening_correlation_summary",
+      "value": "{\"total_auth_hardening_correlations\": 0, \"critical_auth_hardening_correlations\": 0, \"high_auth_hardening_correlations\": 0, \"medium_auth_hardening_correlations\": 0, \"executive_relevant_correlations\": 0, \"by_type\": {}, \"correlation_mode\": \"STATIC_AUTH_HARDENING_CORRELATION_V1\", \"summary_status\": \"NO_AUTH_HARDENING_CORRELATION_RISK_IDENTIFIED\", \"correlations\": []}"
+    },
+    {
+      "name": "rsecopsx:ai_model_risk_summary",
+      "value": "{\"total_ai_model_risk_indicators\": 0, \"confirmed_executive_risk_indicators\": 0, \"critical_ai_model_risk_indicators\": 0, \"high_ai_model_risk_indicators\": 0, \"medium_ai_model_risk_indicators\": 0, \"executive_relevant_indicators\": 0, \"highest_risk_indicator\": \"NONE\", \"enterprise_impact\": \"No material AI model risk indicator identified.\", \"recommended_action\": \"No action required.\", \"engine_mode\": \"OFFLINE_RULE_BASED_AI_MODEL_RISK_V2_CONTEXT_GATED\", \"summary_status\": \"NO_AI_MODEL_RISK_IDENTIFIED\", \"executive_risk_status\": \"NO_CONFIRMED_EXECUTIVE_AI_RISK\"}"
+    },
+    {
+      "name": "rsecopsx:business_logic_risk_summary",
+      "value": "{\"total_business_logic_indicators\": 0, \"critical_business_logic_indicators\": 0, \"high_business_logic_indicators\": 0, \"medium_business_logic_indicators\": 0, \"executive_relevant_indicators\": 0, \"highest_risk_indicator\": \"NONE\", \"unique_indicator_types\": [], \"unique_indicator_type_count\": 0, \"by_context\": {\"finding\": 0, \"file\": 0, \"function\": 0, \"api_route\": 0, \"ai_agent\": 0}, \"workflow_confirmed\": false, \"enterprise_impact\": \"No material business logic risk indicator identified.\", \"recommended_action\": \"No action required.\", \"engine_mode\": \"OFFLINE_RULE_BASED_BUSINESS_LOGIC_CONTEXT_V2\", \"summary_status\": \"NO_BUSINESS_LOGIC_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:business_logic_correlation_summary",
+      "value": "{\"workflow_confirmed\": false, \"total_business_logic_correlations\": 0, \"critical_business_logic_correlations\": 0, \"high_business_logic_correlations\": 0, \"medium_business_logic_correlations\": 0, \"executive_relevant_correlations\": 0, \"by_type\": {}, \"correlation_mode\": \"STATIC_BUSINESS_LOGIC_CORRELATION_V1\", \"summary_status\": \"NO_BUSINESS_LOGIC_CORRELATION_RISK_IDENTIFIED\", \"correlations\": []}"
+    },
+    {
+      "name": "rsecopsx:api_abuse_risk_summary",
+      "value": "{\"total_api_abuse_indicators\": 0, \"total_unique_api_abuse_indicators\": 0, \"critical_api_abuse_indicators\": 0, \"high_api_abuse_indicators\": 0, \"executive_relevant_indicators\": 0, \"by_context\": {\"api_route_context\": 0}, \"by_type\": {}, \"summary_status\": \"NO_API_ABUSE_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:security_control_coverage_summary",
+      "value": "{\"total_controls_evaluated\": 32, \"controls_observed\": 0, \"controls_not_observed\": 32, \"control_coverage_ratio\": 0.0, \"static_evidence_control_coverage_ratio\": 0.0, \"domains_evaluated\": 10, \"domains_observed_count\": 0, \"domains_not_observed_count\": 10, \"coverage_ratio\": 0.0, \"domain_coverage_ratio\": 0.0, \"coverage_ratio_semantics\": \"STATIC_EVIDENCE_ONLY_NOT_CONTROL_EFFECTIVENESS\", \"control_coverage_semantics\": \"UNIQUE_OBSERVED_CONTROL_RULES_DIVIDED_BY_DEFINED_CONTROL_RULES\", \"domain_coverage_semantics\": \"OBSERVED_DOMAINS_DIVIDED_BY_REQUIRED_DOMAINS\", \"coverage_grade\": \"NOT_OBSERVED\", \"defense_in_depth_status\": \"CONTROL_COVERAGE_GAPS_IDENTIFIED\", \"executive_relevant_gaps\": 8, \"domains_observed\": [], \"domains_not_observed\": [\"AUTHENTICATION\", \"AUTHORIZATION\", \"INPUT_VALIDATION\", \"OUTPUT_PROTECTION\", \"ABUSE_PREVENTION\", \"WEB_SECURITY\", \"CRYPTO\", \"SECRETS\", \"MONITORING\", \"RESILIENCE\"], \"by_domain\": {\"AUTHENTICATION\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"HIGH\"}, \"AUTHORIZATION\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"HIGH\"}, \"INPUT_VALIDATION\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"MEDIUM\"}, \"OUTPUT_PROTECTION\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"MEDIUM\"}, \"ABUSE_PREVENTION\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"MEDIUM\"}, \"WEB_SECURITY\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"MEDIUM\"}, \"CRYPTO\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"HIGH\"}, \"SECRETS\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"HIGH\"}, \"MONITORING\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"LOW\"}, \"RESILIENCE\": {\"status\": \"NOT_OBSERVED\", \"observed_controls\": 0, \"not_observed_controls\": 1, \"risk_level\": \"LOW\"}}, \"by_context\": {\"finding_context\": 0, \"file_context\": 0, \"function_context\": 0, \"api_route_context\": 0, \"cbom_component_context\": 0, \"ai_agent_context\": 0, \"domain_coverage_context\": 10}, \"control_findings\": [{\"context_id\": \"AUTHENTICATION\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"AUTHENTICATION_CONTROL_NOT_OBSERVED\", \"domain\": \"AUTHENTICATION\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"HIGH\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review whether authentication enforcement is consistently applied to protected routes and services.\"}, {\"context_id\": \"AUTHORIZATION\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"AUTHORIZATION_CONTROL_NOT_OBSERVED\", \"domain\": \"AUTHORIZATION\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"HIGH\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review object-level, role-level, and permission-level authorization controls.\"}, {\"context_id\": \"INPUT_VALIDATION\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"INPUT_VALIDATION_CONTROL_NOT_OBSERVED\", \"domain\": \"INPUT_VALIDATION\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"MEDIUM\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review schema validation, input normalization, and sanitization coverage.\"}, {\"context_id\": \"OUTPUT_PROTECTION\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"OUTPUT_PROTECTION_CONTROL_NOT_OBSERVED\", \"domain\": \"OUTPUT_PROTECTION\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"MEDIUM\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review response filtering and output encoding for sensitive or user-controlled data.\"}, {\"context_id\": \"ABUSE_PREVENTION\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"ABUSE_PREVENTION_CONTROL_NOT_OBSERVED\", \"domain\": \"ABUSE_PREVENTION\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"MEDIUM\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review rate limits, replay protection, and idempotency controls for abuse-prone flows.\"}, {\"context_id\": \"WEB_SECURITY\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"WEB_SECURITY_CONTROL_NOT_OBSERVED\", \"domain\": \"WEB_SECURITY\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"MEDIUM\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review CSRF protection, CORS restrictions, and browser security headers.\"}, {\"context_id\": \"CRYPTO\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"CRYPTO_CONTROL_NOT_OBSERVED\", \"domain\": \"CRYPTO\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"HIGH\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review encryption, password hashing, TLS, and certificate-validation controls.\"}, {\"context_id\": \"SECRETS\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"SECRETS_CONTROL_NOT_OBSERVED\", \"domain\": \"SECRETS\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"HIGH\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review use of secrets managers, environment isolation, and runtime secret handling.\"}, {\"context_id\": \"MONITORING\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"MONITORING_CONTROL_NOT_OBSERVED\", \"domain\": \"MONITORING\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"LOW\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review audit logging, security event logging, and SIEM integration.\"}, {\"context_id\": \"RESILIENCE\", \"context_type\": \"DOMAIN_COVERAGE\", \"control\": \"RESILIENCE_CONTROL_NOT_OBSERVED\", \"domain\": \"RESILIENCE\", \"status\": \"NOT_OBSERVED\", \"risk_level\": \"LOW\", \"coverage_observed\": false, \"confidence\": \"Low\", \"evidence_match\": null, \"evidence\": {\"note\": \"Control was not observed in available static evidence. This is not proof the control is absent.\"}, \"recommended_action\": \"Review structured error handling and safe exception disclosure.\"}], \"engine_mode\": \"STATIC_SECURITY_CONTROL_COVERAGE_V2_SEMANTICALLY_ALIGNED\"}"
+    },
+    {
+      "name": "rsecopsx:crypto_misuse_summary",
+      "value": "{\"total_crypto_misuse_indicators\": 0, \"critical_crypto_misuse_indicators\": 0, \"high_crypto_misuse_indicators\": 0, \"medium_crypto_misuse_indicators\": 0, \"executive_relevant_indicators\": 0, \"highest_risk_indicator\": \"NONE\", \"by_context\": {\"finding_context\": 0, \"file_context\": 0, \"function_context\": 0, \"cbom_component_context\": 0}, \"crypto_confirmed\": false, \"engine_mode\": \"STATIC_CONTEXT_CRYPTO_MISUSE_INTELLIGENCE_V2\", \"summary_status\": \"NO_CRYPTO_MISUSE_IDENTIFIED\", \"executive_risk_status\": \"NO_CONFIRMED_EXECUTIVE_CRYPTO_RISK\", \"enterprise_impact\": \"No material cryptographic misuse identified.\", \"recommended_action\": \"No action required.\"}"
+    },
+    {
+      "name": "rsecopsx:secret_intelligence_summary",
+      "value": "{\"total_secrets\": 0, \"critical_blast_radius\": 0, \"high_blast_radius\": 0, \"validation_status\": \"OFFLINE_ONLY_NOT_VALIDATED\", \"summary_status\": \"SECRET_INTELLIGENCE_SUMMARY_AVAILABLE\", \"by_secret_type\": {}, \"by_severity\": {}, \"total_detected\": 0, \"review_required\": 0, \"confirmed_active\": 0, \"confirmed_inactive\": 0, \"validity_model\": {\"UNKNOWN\": \"Review required; validity not established\", \"VALID\": \"Confirmed active credential\", \"INVALID\": \"Confirmed inactive credential\", \"CANNOT_CHECK\": \"Validation not possible\", \"FAILED_TO_CHECK\": \"Validation attempted but failed\"}, \"live_validation_mode\": \"OFFLINE_ONLY_NOT_VALIDATED\", \"live_validated_secrets\": 0, \"live_validation_status\": \"SECRET_LIVE_VALIDATION_DISABLED\"}"
+    },
+    {
+      "name": "rsecopsx:secret_blast_radius_correlation_summary",
+      "value": "{\"total_secret_blast_radius_correlations\": 0, \"critical_secret_blast_radius\": 0, \"high_secret_blast_radius\": 0, \"executive_relevant_correlations\": 0, \"total_unique_secret_blast_radius\": 0, \"critical_unique_secret_blast_radius\": 0, \"high_unique_secret_blast_radius\": 0, \"total_unique_secret_types\": 0, \"critical_unique_secret_types\": 0, \"high_unique_secret_types\": 0, \"providers_affected\": [], \"providers_affected_count\": 0, \"likely_assets_affected\": [], \"likely_assets_affected_count\": 0, \"by_context\": {\"finding_context\": 0, \"file_context\": 0, \"function_context\": 0, \"api_route_context\": 0, \"ai_agent_context\": 0, \"ai_bom_context\": 0}, \"correlation_mode\": \"STATIC_SECRET_PROVIDER_BLAST_RADIUS_CORRELATION_V2\", \"correlation_status\": \"NO_SECRET_BLAST_RADIUS_CORRELATION_IDENTIFIED\", \"correlations\": [], \"unique_secret_blast_radius_correlations\": []}"
+    },
+    {
+      "name": "rsecopsx:governance_signal_summary",
+      "value": "{\"total_signals\": 2, \"high_signals\": 2, \"medium_signals\": 0, \"low_signals\": 0}"
+    },
+    {
+      "name": "rsecopsx:vulnerability_age_summary",
+      "value": "{\"total_vulnerable_packages\": 2, \"known_age_packages\": 2, \"kev_packages\": 0, \"reachable_kev_packages\": 0, \"legacy_high_risk_packages\": 0, \"zero_day_status_counts\": {\"NOT_ASSESSED\": 2}, \"age_buckets\": {\"AGING\": 2}, \"patch_urgency_counts\": {\"STANDARD\": 2}, \"outbreak_status_counts\": {\"NO_ACTIVE_OUTBREAK_SIGNAL\": 2}, \"summary_status\": \"VULNERABILITY_AGE_INTELLIGENCE_V2\", \"kev_provenance\": \"LIVE_FEED\", \"kev_provenance_counts\": {\"LIVE_FEED\": 2}, \"live_feeds_used\": true}"
+    },
+    {
+      "name": "rsecopsx:asvs_summary",
+      "value": "{\"cwe\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"vuln_type\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"combined\": {\"total\": 0, \"mapped\": 0, \"unmapped\": 0, \"coverage_ratio\": 0.0}, \"requirements_reachable\": [], \"requirements_reachable_count\": 0, \"catalogue_size\": 278, \"catalogue_with_cwe_edge\": 268, \"catalogue_without_cwe_edge\": 10, \"tombstones_excluded\": 8, \"dataset\": \"OWASP ASVS v4.0.3\", \"semantics\": \"Ratios describe reachability into ASVS's catalogue, not compliance. ASVS is a verification standard: most requirements are verification activities, so most are unreachable by design.\", \"findings_mapped\": 0, \"findings_unmapped\": 0, \"findings_resolved\": 0, \"unreferenced_cwe\": {}}"
+    },
+    {
+      "name": "rsecopsx:bom_correlation_summary",
+      "value": "{\"status\": \"CORRELATED\", \"error\": \"\", \"relationships\": 0, \"by_relationship_type\": {}, \"abom_items\": 0, \"aibom_items\": 0, \"detection\": \"CROSS_BOM_CORRELATION_V1\"}"
+    },
+    {
+      "name": "rsecopsx:dependency_summary",
+      "value": "{\"direct_dependencies\": 3, \"transitive_dependencies\": 32, \"unknown_dependencies\": 0, \"vulnerable_direct_dependencies\": 0, \"vulnerable_transitive_dependencies\": 2}"
+    },
+    {
+      "name": "rsecopsx:exploitability_summary",
+      "value": "{\"total_vulnerable_packages\": 2, \"decision_counts\": {\"MONITOR\": 2}, \"urgency_counts\": {\"P3\": 2}, \"immediate_remediate\": 0, \"priority_patch\": 0, \"summary_status\": \"RUNTIME_RISK_FUSION_V1\"}"
+    },
+    {
+      "name": "rsecopsx:exposure_surface_summary",
+      "value": "{\"component_exposure_indicators\": 0, \"global_exposure_indicators\": 0, \"critical_affected_components\": 0, \"high_affected_components\": 0, \"global_critical_indicators\": 0, \"global_high_indicators\": 0, \"executive_relevant_global_indicators\": 0, \"executive_status\": \"NO_EXPOSURE_SURFACE_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:framework_mapping_summary",
+      "value": "{\"mapped_findings\": 0, \"total_findings\": 0, \"by_owasp\": {}, \"by_cwe\": {}, \"mapping_status\": \"RULE_BASED_FRAMEWORK_ENRICHMENT_V1\"}"
+    },
+    {
+      "name": "rsecopsx:free_ai_summary",
+      "value": "{\"rule_id\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"vuln_type\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"combined\": {\"total\": 0, \"mapped\": 0, \"unmapped\": 0, \"coverage_ratio\": 0.0}, \"recommendations_reachable\": [], \"recommendations_reachable_count\": 0, \"catalogue_size\": 26, \"catalogue_observable_by_a_scanner\": 7, \"catalogue_not_attestable_by_a_scanner\": 19, \"sutra_count\": 7, \"dataset\": \"RBI FREE-AI Committee Report (2025-08-13)\", \"legal_status\": \"Committee report. NOT a binding RBI direction, Master Direction or regulation. Presenting it as an obligation would overstate it.\", \"semantics\": \"Ratios describe reachability into a committee report addressed to Indian financial-sector regulated entities. They are NOT compliance, NOT a regulatory obligation, and NOT a statement that the framework applies to this corpus: applicability to a given codebase is never established by this tool. 19 of 26 recommendations ask for organisational acts that no source scan can observe, so full coverage is impossible by construction.\", \"findings_mapped\": 0, \"findings_unmapped\": 0}"
+    },
+    {
+      "name": "rsecopsx:git_history_secret_summary",
+      "value": "{\"available\": true, \"commits_scanned\": 122, \"files_scanned\": 600, \"truncated\": true, \"findings\": 0}"
+    },
+    {
+      "name": "rsecopsx:ioc_malware_intelligence_summary",
+      "value": "{\"summary_status\": \"NO_IOC_OR_BACKDOOR_INDICATORS_IDENTIFIED\", \"total_ioc_indicators\": 0, \"critical_ioc_indicators\": 0, \"high_ioc_indicators\": 0, \"suspicious_domains\": [\"registry.npmjs.org\"], \"public_ips\": [], \"hashes_observed\": [], \"malware_behavior_indicators\": 0, \"executive_relevant\": 0, \"engine_mode\": \"STATIC_IOC_BACKDOOR_HEURISTIC_ANALYSIS_V1_OFFLINE\"}"
+    },
+    {
+      "name": "rsecopsx:legacy_protocol_summary",
+      "value": "{\"component_legacy_indicators\": 0, \"global_legacy_indicators\": 0, \"critical_affected_components\": 0, \"high_affected_components\": 0, \"global_critical_indicators\": 0, \"global_high_indicators\": 0, \"openssl_1_0_x_detected\": 0, \"tls_deprecated_detected\": 0, \"weak_hash_detected\": 0, \"weak_cipher_detected\": 0, \"executive_status\": \"NO_LEGACY_PROTOCOL_RISK_IDENTIFIED\"}"
+    },
+    {
+      "name": "rsecopsx:license_evidence_summary",
+      "value": "{\"total_components\": 35, \"category_counts\": {\"Unknown\": 33, \"Permissive\": 2}, \"resolution_status_counts\": {\"NO_LICENSE_EVIDENCE\": 33, \"RESOLVED_FROM_CANONICAL_REPORT\": 2}, \"evidence_source_counts\": {\"--\": 33, \"CANONICAL_REPORT\": 2}, \"review_required_components\": 0, \"resolver\": \"R-SecOpsX License Evidence Resolver v2\", \"evidence_artifact\": \"LICENSE_EVIDENCE_RESOLVER_V2.json\", \"evidence_artifact_mode\": \"READ_ONLY_FROZEN\", \"policy_review_required_components\": 33, \"legal_review_required_components\": 0, \"unknown_license_components\": 33, \"final_reporting_stage\": \"POST_LICENSE_POLICY\"}"
+    },
+    {
+      "name": "rsecopsx:pr_security_summary",
+      "value": "{\"status\": \"AVAILABLE\", \"change\": {\"changed_files\": 2, \"added_files\": 0, \"modified_files\": 2, \"deleted_files\": 0, \"renamed_files\": 0, \"added_lines\": 20501, \"removed_lines\": 2150, \"findings_on_changed_lines\": 0, \"findings_in_changed_files\": 0}, \"changed_line_findings\": {\"findings_on_changed_lines\": 0, \"findings_in_changed_files\": 0, \"findings_outside_changed_files\": 0}, \"finding_lifecycle\": {}, \"change_impact\": {\"changed_files\": 2, \"files_with_findings\": 0}, \"security_test_coverage\": {\"changed_files\": 2, \"with_candidate_tests\": 0, \"test_files_discovered\": 0}, \"limitations\": [\"Lifecycle states require baseline evidence.\", \"Candidate test files do not prove semantic security coverage.\", \"Change impact is static evidence and does not establish runtime reachability.\", \"No severity, exploitability, risk, or decision state is changed by this summary.\"], \"read_only\": true}"
+    },
+    {
+      "name": "rsecopsx:privacy_data_exposure_summary",
+      "value": "{\"summary_status\": \"NO_PRIVACY_DATA_EXPOSURE_INDICATORS_IDENTIFIED\", \"total_privacy_indicators\": 0, \"total_privacy_evidence\": 0, \"privacy_observed_only_indicators\": 0, \"privacy_exposure_indicators\": 0, \"privacy_static_exposure_indicators\": 0, \"privacy_runtime_exposure_confirmed\": 0, \"privacy_vulnerability_indicators\": 0, \"privacy_unclassified_indicators\": 0, \"privacy_classification_complete\": true, \"critical_privacy_indicators\": 0, \"high_privacy_indicators\": 0, \"third_party_transfer_indicators\": 0, \"pii_type_counts\": {}, \"pii_data_indicators\": 0, \"context_only_indicators\": 0, \"count_semantics\": \"TOTAL_INCLUDES_CONTEXT_ONLY_ROWS;PII_DATA_INDICATORS_HAVE_AT_LEAST_ONE_PII_TYPE\", \"raw_privacy_evidence_count\": 0, \"deduplicated_privacy_finding_count\": 0, \"deduplicated_privacy_findings\": [], \"potential_executive_review_indicators\": 0, \"confirmed_executive_exposures\": 0, \"executive_relevant\": 0, \"indicator_semantics\": \"PII_OBSERVED_SEPARATE_FROM_EXPOSURE;_EXPOSURE_REQUIRES_STATIC_SINK_CORRELATION;_RUNTIME_NOT_CONFIRMED\", \"exposure_semantics\": \"STATIC_EXPOSURE_REQUIRES_PII_TO_DISCLOSURE_SINK_CORRELATION;_RUNTIME_DISCLOSURE_IS_NOT_CONFIRMED_BY_STATIC_ANALYSIS\", \"static_exposure_semantics\": \"STATIC_EXPOSURE_ESTABLISHED_MEANS_A_PII_BEARING_EXPRESSION_WAS_CORRELATED_TO_A_DISCLOSURE_SINK\", \"runtime_exposure_semantics\": \"RUNTIME_EXPOSURE_CONFIRMED_REQUIRES_RUNTIME_EVIDENCE_AND_IS_FALSE_FOR_STATIC_ONLY_SCANS\", \"exposure_classifier\": \"SINK_DRIVEN_V17_9_3\", \"challenge_context_semantics\": \"CHALLENGE_PREDICATE_OBSERVATION_ONLY_UNLESS_INDEPENDENT_EXPOSURE_SINK_EXISTS\", \"request_side_semantics\": \"REQUEST_COLLECTION_OR_COMPARISON_IS_NOT_DISCLOSURE_WITHOUT_EXPOSURE_SINK\", \"engine_mode\": \"STATIC_PRIVACY_PATTERN_AND_CONTEXT_ANALYSIS_V3_SINK_DRIVEN\"}"
+    },
+    {
+      "name": "rsecopsx:qbom_pq_summary",
+      "value": "{\"status\": \"MEASURED\", \"artifact\": \"Security_QBOM.pq.json\", \"bom_type\": \"PQ QBOM (post-quantum crypto exposure)\", \"total_usage_sites\": 0, \"distinct_assets\": 0, \"classified\": 0, \"unclassified\": 0, \"by_quantum_status\": {}, \"migration_queue_length\": 0, \"coverage_note\": \"all 0 assets were classified\", \"aggregation_note\": null, \"pqc_policy\": {\"jurisdictions\": [\"nist-ir-8547\", \"nsa-cnsa-2-0\", \"bsi-tr-02102\", \"anssi-pqc-transition\"], \"verdict_totals\": {\"nist-ir-8547\": {\"ACCEPTABLE\": 0, \"ALIGNED\": 0, \"MIGRATE\": 0, \"REPLACE\": 0, \"REVIEW\": 0}, \"nsa-cnsa-2-0\": {\"ACCEPTABLE\": 0, \"ALIGNED\": 0, \"MIGRATE\": 0, \"REPLACE\": 0, \"REVIEW\": 0}, \"bsi-tr-02102\": {\"ACCEPTABLE\": 0, \"ALIGNED\": 0, \"MIGRATE\": 0, \"REPLACE\": 0, \"REVIEW\": 0}, \"anssi-pqc-transition\": {\"ACCEPTABLE\": 0, \"ALIGNED\": 0, \"MIGRATE\": 0, \"REPLACE\": 0, \"REVIEW\": 0}}}}"
+    },
+    {
+      "name": "rsecopsx:qbom_summary",
+      "value": "{\"status\": \"PARTIAL_BY_CONSTRUCTION\", \"artifact\": \"Security_QBOM.qbom.json\", \"bom_type\": \"QBOM (Quantum Bill of Materials)\", \"minimum_elements\": 11, \"observable_from_source\": 5, \"not_observable_from_source\": 6, \"not_observable_elements\": [\"communication_protocol\", \"environmental_impact\", \"hardware\", \"model_name\", \"vendor_origin\", \"version\"], \"quantum_components_detected\": false, \"quantum_components_found\": 0, \"post_quantum_references_found\": 0, \"scope\": \"This QBOM is produced by a static source-code analyser. It covers the Table 8 elements that a source inventory can state and marks the rest as NOT_OBSERVABLE_FROM_SOURCE with a reason. Elements describing a physical quantum device -- model, vendor, communication protocol, hardware, energy -- cannot be observed from source and are emitted as null by design, not by omission. A consumer should treat this as PARTIAL coverage of Table 8 and complete it from a device or procurement inventory.\", \"limits\": [\"Partial coverage of Table 8 by construction: 6 of 11 elements describe physical quantum hardware and cannot be observed from source.\", \"The Attestations element is a SHA-256 content digest, NOT a digital signature. No signing key is held.\", \"No external vulnerability database was consulted for the Vulnerabilities Information element; it reflects this scan only.\", \"A Hardware Bill of Materials (Table 11) is a separate artifact and is NOT implemented. The Hardware element of Table 8 is correspondingly null.\", \"A Quantum BOM that lists no quantum components is the correct output for a codebase with no quantum dependency. No component is ever synthesised.\"], \"hbom_implemented\": false, \"hbom_note\": \"A Hardware Bill of Materials (Table 11) is a distinct artifact and is NOT implemented. The Table 8 Hardware element is correspondingly null.\", \"qbom_specification\": \"CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM v2.0 (Table 8)\", \"qbom_table\": \"Table 8\", \"qbom_minimum_elements\": 11, \"qbom_pdf_sha256\": \"28AA48F329114D665F8E4F8C4D2F33BAF4981E29168A318E6E719C11A5FF5151\", \"qbom_source_url\": \"https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf\", \"qbom_status\": \"CERT-In v2.0 Table 8 implementation, partial by construction: 5 of 11 minimum elements are observable from source and 6 describe physical quantum hardware that source analysis cannot see.\"}"
+    },
+    {
+      "name": "rsecopsx:reachability_vulnerability_summary",
+      "value": "{\"vulnerable_packages\": 2, \"reachable_vulnerable_packages\": 0, \"not_observed_vulnerable_packages\": 2, \"unknown_reachability_vulnerable_packages\": 0}"
+    },
+    {
+      "name": "rsecopsx:sans_summary",
+      "value": "{\"rule_id\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"vuln_type\": {\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0}, \"combined\": {\"total\": 0, \"mapped\": 0, \"unmapped\": 0, \"coverage_ratio\": 0.0}, \"controls_reachable\": [], \"controls_reachable_count\": 0, \"catalogue_size\": 31, \"catalogue_categories\": 8, \"catalogue_observable_by_a_scanner\": 15, \"catalogue_not_attestable_by_a_scanner\": 16, \"controls_with_no_rule\": [\"SANS-AIC-CAT1-C04\", \"SANS-AIC-CAT2-C01\", \"SANS-AIC-CAT2-C02\", \"SANS-AIC-CAT5-C01\", \"SANS-AIC-CAT7-C01\"], \"dataset\": \"SANS Critical AI Security Guidelines v1.4 (2026-03)\", \"alignment\": \"Aligned with the OWASP AI Exchange\", \"guidance_status\": \"Guidance from a training vendor. NOT a regulation, not a certification requirement, and not a binding standard.\", \"semantics\": \"Ratios describe reachability into SANS guidance. They are NOT compliance and NOT a certification score. Control identifiers are locally assigned by this project because the guidelines number nothing; see id_origin. A majority of the controls concern governance, hosting and oversight that a source scan cannot observe, so full coverage is impossible by construction.\", \"findings_mapped\": 0, \"findings_unmapped\": 0}"
+    },
+    {
+      "name": "rsecopsx:sbom_summary",
+      "value": "{\"total_packages\": 35, \"direct_packages\": 3, \"transitive_packages\": 32, \"unique_vulnerable_packages\": 2, \"cve_count\": 6, \"advisory_count\": 6, \"vulnerable_advisory_records\": 9, \"vulnerable_package_dedup_key\": \"purl_or_ecosystem_name_version\", \"critical_cves\": 0, \"high_cves\": 4, \"medium_cves\": 5, \"low_cves\": 0, \"license_risks\": 33}"
+    },
+    {
+      "name": "rsecopsx:secret_live_validation_summary",
+      "value": "{\"enabled\": false, \"mode\": \"OFFLINE_ONLY_NOT_VALIDATED\", \"total_secret_findings\": 0, \"validated\": 0, \"live_valid\": 0, \"not_valid_or_revoked\": 0, \"inconclusive\": 0, \"unsupported\": 0, \"no_secret_value\": 0, \"errors\": 0, \"max_validations\": 50, \"timeout_seconds\": 6, \"status\": \"SECRET_LIVE_VALIDATION_DISABLED\"}"
+    },
+    {
+      "name": "rsecopsx:undeclared_dependency_summary",
+      "value": "{\"total_import_records\": 0, \"unique_imported_packages\": 0, \"undeclared_package_count\": 0, \"declared_package_count\": 0, \"by_ecosystem\": {}}"
+    },
+    {
+      "name": "rsecopsx:wstg_summary",
+      "value": "{\"total\": 0, \"by_mode\": {}, \"mapped\": [], \"unmapped\": [], \"coverage_ratio\": 0.0, \"cases_reached\": [], \"cases_statically_attestable\": [], \"catalogue_size\": 97, \"catalogue_categories\": 12, \"catalogue_static_attestable\": 72, \"catalogue_not_static_attestable\": 25, \"rules_mapped\": 51, \"dataset\": \"OWASP Web Security Testing Guide v4.2\", \"status\": \"OWASP guidance. A TESTING guide, not a regulation, certification requirement, or vulnerability taxonomy. A mapping means the finding is the kind of weakness a test case looks for; it does NOT mean this scan performed that test.\", \"semantics\": \"Ratios describe reachability into WSTG guidance. They are NOT conformance and NOT a certification score. A WSTG test case is a procedure against a running application; mapping a finding to one does not mean the procedure was performed. Cases a source scan cannot discharge are reported separately rather than counted as covered.\", \"licence_gap\": \"The WSTG checkout carries no root LICENSE file, so no licence is asserted for the identifiers and titles embedded here. Treat redistribution as an open question until the terms are read from an authoritative source.\", \"findings_mapped\": 0, \"findings_unmapped\": 0}"
+    },
+    {
+      "name": "rsecopsx:executive_decision",
+      "value": "{\"executive_decision\": \"SECURITY_REVIEW_REQUIRED\", \"decision_priority\": \"P3\", \"decision_confidence\": 0.8, \"decision_drivers\": [\"UNKNOWN_LICENSES\", \"CONTROL_COVERAGE_GAPS\"], \"decision_rationale\": [\"Executive decision aligned with release-readiness evaluation.\", \"No blocking release-readiness gates were identified; review signals are not treated as P0/P1 blockers.\"], \"decision_model\": \"rule_based_governance_signal_v1\", \"decision_scope\": \"advisory_governance_decision\"}"
+    },
+    {
+      "name": "rsecopsx:dependency_graph_status",
+      "value": "VERIFIED_EDGES_AVAILABLE"
+    },
+    {
+      "name": "rsecopsx:verified_dependency_edge_count",
+      "value": "37"
+    },
+    {
+      "name": "rsecopsx:dependency_graph_evidence",
+      "value": "AUTHORITATIVE_RELATIONSHIP_FIELDS_ONLY"
+    }
+  ]
+}

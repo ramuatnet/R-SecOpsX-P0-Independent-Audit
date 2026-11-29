@@ -1,0 +1,233 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:af92bd1d-83bd-4cec-9d7c-fb3568514129",
+    "created": "2026-11-15T02:13:56.693217+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 3,
+    "status_counts": {
+      "under_investigation": 3
+    },
+    "risk_score": 48.8,
+    "executive_decision": "SECURITY_REVIEW_REQUIRED",
+    "release_decision": "SECURITY_REVIEW_REQUIRED",
+    "reachability_summary": {
+      "total_packages": 112,
+      "reachable_packages": 32,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 80,
+      "unknown_packages": 0,
+      "direct_reachable": 18,
+      "transitive_reachable": 14
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 3,
+      "known_age_packages": 3,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 3
+      },
+      "age_buckets": {
+        "NEWLY_DISCLOSED": 2,
+        "AGING": 1
+      },
+      "patch_urgency_counts": {
+        "STANDARD": 3
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 3
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 3
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 3,
+      "known_epss_packages": 3,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "VERY_LOW_EXPLOIT_PROBABILITY": 3
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 3
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 3
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 3
+      },
+      "as_of": "2026-11-14",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 3,
+      "normalized_cve_packages": 3,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 3
+      },
+      "ransomware_use_counts": {
+        "Unknown": 3
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 3
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 3
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2026-120006",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "Aspire.Hosting",
+        "version": "9.0.0",
+        "ecosystem": "nuget",
+        "bom_ref": "pkg:nuget/Aspire.Hosting@9.0.0",
+        "purl": "pkg:nuget/Aspire.Hosting@9.0.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:56.692793+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00353,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-f7vh-h5g3-7jrh",
+        "cve": "CVE-2026-120006",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "13.6.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-120006",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "Aspire.Hosting.AppHost",
+        "version": "9.0.0",
+        "ecosystem": "nuget",
+        "bom_ref": "pkg:nuget/Aspire.Hosting.AppHost@9.0.0",
+        "purl": "pkg:nuget/Aspire.Hosting.AppHost@9.0.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:56.692863+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00353,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-f7vh-h5g3-7jrh",
+        "cve": "CVE-2026-120006",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "13.6.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-42191",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+        "version": "1.10.0",
+        "ecosystem": "nuget",
+        "bom_ref": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol@1.10.0",
+        "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol@1.10.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:56.692952+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00108,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 6.5,
+        "advisory_id": "GHSA-4625-4j76-fww9",
+        "cve": "CVE-2026-42191",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
+        "cvss_preferred_score": 6.5,
+        "fixed_in": "1.15.3",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

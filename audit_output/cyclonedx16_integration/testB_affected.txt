@@ -1,0 +1,55 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________ test_documents_validate_against_official_cyclonedx_16_schema _________
+
+    def test_documents_validate_against_official_cyclonedx_16_schema():
+        from analysis.validation.sbom_conformance import _cyclonedx_schema_check
+    
+        cbom = build_cyclonedx_cbom([
+            _item("MD5", "hashlib.md5(x)"),
+            _item("TLS / SSL", "ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)"),
+            _item("Hardcoded Private Key", FIXTURE_PEM),
+        ], "t", "1")
+        aibom = build_cyclonedx_aibom(
+            [{"provider": "OpenAI", "component": "openai", "file": "a.py", "line": 1}],
+            "t", "1")
+    
+        for label, doc in (("cbom", cbom), ("aibom", aibom)):
+            entry = _cyclonedx_schema_check(doc, target_versions=("1.6",)).get("1.6", {})
+            if "valid" not in entry:
+                pytest.skip("official schema unavailable: %s" % entry)
+>           assert entry["valid"], "%s failed official 1.6 schema: %s" % (
+                label, entry.get("errors"))
+E           AssertionError: cbom failed official 1.6 schema: ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d']
+E           assert False
+
+tests\test_phase4_cbom_conformance.py:369: AssertionError
+________ test_new_fields_validate_against_official_cyclonedx_16_schema ________
+
+    def test_new_fields_validate_against_official_cyclonedx_16_schema():
+        from analysis.validation.sbom_conformance import _cyclonedx_schema_check
+    
+        ecc_rule = next(r for r in CRYPTO_RULES if r["component"] == "ECC")
+        doc = build_cyclonedx_cbom([
+            # Scanner-path item: carries purpose/confidence/keywords properties.
+            _make_cbom_item(ecc_rule, "src/ecc.py", 7,
+                            "crypto.createSign('ecdsa')"),
+            _item("AES", "Cipher.getInstance(\"AES/GCM/NoPadding\")"),
+            _item("RSA", "Signature.getInstance(\"SHA256withRSAandMGF1\")"),
+            _item("Hardcoded Private Key", FIXTURE_PEM),
+            _item("TLS / SSL", "ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)"),
+        ], "t", "1", target_name="demo-app")
+    
+        entry = _cyclonedx_schema_check(doc, target_versions=("1.6",)).get("1.6", {})
+        if "valid" not in entry:
+            pytest.skip("official schema unavailable: %s" % entry)
+>       assert entry["valid"], "purpose/padding/occurrences/dependencies doc " \
+                               "failed official 1.6 schema: %s" % entry.get("errors")
+E       AssertionError: purpose/padding/occurrences/dependencies doc failed official 1.6 schema: ['schema integrity failure: schema.json sha256 4b07c1243712ca645b12b76809067201cce0d1008665d74a05ddd6e17c29d144 != pinned 18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d']
+E       assert False
+
+tests\test_phase4_cbom_purpose.py:345: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_phase4_cbom_conformance.py::test_documents_validate_against_official_cyclonedx_16_schema
+FAILED tests/test_phase4_cbom_purpose.py::test_new_fields_validate_against_official_cyclonedx_16_schema
+2 failed in 1.73s

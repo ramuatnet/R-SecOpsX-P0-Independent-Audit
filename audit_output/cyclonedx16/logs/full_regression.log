@@ -1,0 +1,176 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+......................................................F................. [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+................................F....................................... [ 36%]
+......................................................sssss.ss.s........ [ 37%]
+........................................................................ [ 38%]
+....................F.F.....FFFF.F..F................................... [ 40%]
+........................................................................ [ 41%]
+........F...............................s............................... [ 43%]
+...............F....................sssssssssF..F..F.F..ss.............. [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+..............ss........................................................ [ 75%]
+s..sss........F...F..................................................... [ 76%]
+........................................................................ [ 77%]
+...................................................FFFF................. [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+....................................................................FFFF [ 86%]
+F....................................................................... [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+..................s................s.................................... [ 91%]
+........................................................................ [ 93%]
+....................................ssssssssssss.ssss...sssssss.s.sss.ss [ 94%]
+ssssss....s.....................ss...................................... [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+..................................................................       [100%]
+=========================== short test summary info ===========================
+FAILED tests/test_corpus_replay.py::test_emitter_check_passes_on_committed_artifacts
+FAILED tests/test_privacy_single_engine.py::test_backup_copies_are_excluded
+FAILED tests/test_supply_chain_trust_signals.py::test_package_release_date_still_counts_as_freshness
+FAILED tests/test_supply_chain_trust_signals.py::test_looks_recent_ignores_missing_and_advisory_dates
+FAILED tests/test_t111_fuzz_targets.py::test_rule_compiler_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_program_parser_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_source_parse_fuzz_contract_small
+FAILED tests/test_t111_fuzz_targets.py::test_walker_fuzz_deterministic_small
+FAILED tests/test_t111_fuzz_targets.py::test_run_all_same_seed_deterministic
+FAILED tests/test_t111_fuzz_targets.py::test_main_cli_exit_codes - AssertionE...
+FAILED tests/test_t118_self_sbom.py::test_check_passes_fresh - AssertionError...
+FAILED tests/test_t1402_dead_code_ci.py::test_audit_script_runs_clean - Asser...
+FAILED tests/test_t14_span_layer.py::test_span_layer_delegates_to_native_core
+FAILED tests/test_t14_span_layer.py::test_enclosing_symbol_innermost_method_beats_class
+FAILED tests/test_t14_span_layer.py::test_enclosing_symbol_for_file_reads_source
+FAILED tests/test_t14_span_layer.py::test_fix_validation_code_context_is_additive
+FAILED tests/test_v11_dead_code_guard.py::test_no_unreachable_module_in_the_live_tree
+FAILED tests/test_v11_dead_code_guard.py::test_quarantine_manifest_records_every_move
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_is_recorded_as_measured_closed_with_before_and_after
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_closure_ledger_entry_names_every_root_cause_involved
+FAILED tests/test_v11_g035_framework_taint.py::test_g035_scoping_decision_is_recorded_not_silently_dropped
+FAILED tests/test_v11_g035_framework_taint.py::test_new_rows_added_alongside_this_phase_keep_the_register_schema
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_37_register_rows_share_one_schema_and_a_closed_vocabulary
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_38_renderer_emits_every_register_row
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_39_closure_ledger_only_cites_defined_root_causes
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_40_every_new_closure_is_backed_by_a_detector
+FAILED tests/test_v11_p0_owasp_aibom_conformance.py::test_41_the_residual_gap_is_registered_not_absorbed_into_the_closure
+SKIPPED [1] tests\test_rust_core.py:160: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:188: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:208: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:245: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:256: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:304: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:336: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_rust_core.py:367: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_t1401_cpp_ast.py:225: engine pattern does not match this shape
+SKIPPED [11] tests\test_t14_span_layer.py:45: native core not built: Rust engine extension not built. Build it with:
+    cd rust && cargo build --release
+then re-run with --engine rust. (Toolchain: rustc/cargo plus a C linker; set RSX_RUST_EXT=/path/to/rsecopsx_core.pyd to point at an existing build. --engine py, the default, does not need it.)
+SKIPPED [1] tests\test_v11_attack_path_regression.py:134: artifact snapshot not present
+SKIPPED [1] tests\test_v11_attack_path_regression.py:160: artifact snapshot not present
+SKIPPED [1] tests\test_v11_conformance_baseline.py:282: reference artifact not present
+SKIPPED [1] tests\test_v11_conformance_baseline.py:314: reference artifact not present
+SKIPPED [1] tests\test_v11_conformance_baseline.py:323: reference artifact not present
+SKIPPED [1] tests\test_v11_conformance_baseline.py:335: benchmark has not been run yet
+SKIPPED [1] tests\test_v11_report_validation_fixes.py:461: reports/gap_register.json absent from this checkout
+SKIPPED [1] tests\test_v11_root_cause_priority.py:238: gap register absent
+SKIPPED [1] tests\test_v11_spdx_export.py:54: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:62: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:68: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:75: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:86: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:91: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:100: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:107: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:114: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:122: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:129: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:136: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:163: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:167: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:171: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:180: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:215: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:225: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:236: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:244: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:249: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:258: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:264: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:278: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:290: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:299: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:309: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:335: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:345: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:353: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:365: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:371: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:380: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:406: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:416: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_spdx_export.py:468: Juice Shop artifact snapshot not present
+SKIPPED [1] tests\test_v11_ssdf_alignment.py:225: reference artifact not present
+SKIPPED [1] tests\test_v11_ssdf_alignment.py:247: no pipeline artifact present
+27 failed, 5085 passed, 66 skipped in 1571.54s (0:26:11)
+REGRESSION_EXIT=1

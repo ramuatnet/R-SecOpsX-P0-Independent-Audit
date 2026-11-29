@@ -1,0 +1,2701 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T02:06:47.957847Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\wrongsecrets-master",
+    "name": "wrongsecrets-master"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 154,
+    "by_severity": {
+      "Medium": 51,
+      "Low": 71,
+      "High": 22,
+      "Critical": 10
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "5535c820-8961-54d3-b3c0-f81d4e2dd3f0",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "js/index.js",
+      "line": 3,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "const API_KEY = \"hard-coded credential\";",
+        "after": "const API_KEY = process.env.API_KEY;",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Rotate the exposed credential after extraction.",
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "d5e63863-1e86-5227-921b-a1ccb405afcb",
+      "rule_id": "GO_SHARED_MAP_RACE",
+      "vuln_type": "race_condition",
+      "severity": "Low",
+      "cwe": "CWE-362",
+      "file": "scripts/sort_contibutors/main.go",
+      "line": 45,
+      "description": "Enterprise static control matched: Go Shared Map/Slice Race Indicator.",
+      "remediation": [
+        "Protect shared mutable state with locks/transactions.",
+        "Use idempotency keys for duplicate actions.",
+        "Make check-and-act operations atomic."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "67606f74-bc72-5e01-a3b2-9bc13c673bb4",
+      "rule_id": "GO_SHARED_MAP_RACE",
+      "vuln_type": "race_condition",
+      "severity": "Low",
+      "cwe": "CWE-362",
+      "file": "scripts/sort_contibutors/main.go",
+      "line": 72,
+      "description": "Enterprise static control matched: Go Shared Map/Slice Race Indicator.",
+      "remediation": [
+        "Protect shared mutable state with locks/transactions.",
+        "Use idempotency keys for duplicate actions.",
+        "Make check-and-act operations atomic."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a933a4e5-bc54-5455-963b-7d96c73c735d",
+      "rule_id": "HARDCODED_CREDENTIAL_COMPARISON",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "scripts/sort_contibutors/main_test.go",
+      "line": 27,
+      "description": "A credential-named value is compared against a literal, so the secret is committed to source and doubles as the authorization check.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "acbcdf06-f2b0-5caa-9042-95bc9740e627",
+      "rule_id": "HARDCODED_CREDENTIAL_COMPARISON",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "scripts/sort_contibutors/main_test.go",
+      "line": 35,
+      "description": "A credential-named value is compared against a literal, so the secret is committed to source and doubles as the authorization check.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7992640f-a12c-5fd8-882d-66985024e7c2",
+      "rule_id": "SPRING_MISSING_VALIDATION",
+      "vuln_type": "missing_validation",
+      "severity": "Medium",
+      "cwe": "CWE-20",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 190,
+      "description": "Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.",
+      "remediation": [
+        "Add @Valid/@Validated at controller boundaries.",
+        "Use DTO-level constraints and reject invalid fields.",
+        "Validate nested objects and collections.",
+        "Add negative tests for malformed and over-posted input."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "aa067a68-f615-5a0d-8a60-b6d6dd4ecd9d",
+      "rule_id": "SPRING_MISSING_VALIDATION",
+      "vuln_type": "missing_validation",
+      "severity": "Medium",
+      "cwe": "CWE-20",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 204,
+      "description": "Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.",
+      "remediation": [
+        "Add @Valid/@Validated at controller boundaries.",
+        "Use DTO-level constraints and reject invalid fields.",
+        "Validate nested objects and collections.",
+        "Add negative tests for malformed and over-posted input."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3d23bf2c-8cd8-5047-afb9-55279b05c6b1",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 190,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "86ba722a-70c2-5129-95d1-df7f62cb984b",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 191,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "a544b6cc-d795-5780-be84-d43bf3206a46",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 192,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "85e20d55-d1b0-51cd-8363-6ecdd424044c",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/ChallengesController.java",
+      "line": 195,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "0a913c75-52fd-552a-ae2a-4f68542b3249",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge10.java",
+      "line": 40,
+      "description": "Source-to-sink indicator: fileName reaches Paths.get near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "resolved_path_containment",
+        "before": "new File(base + name)",
+        "after": "Path p = Paths.get(base, name).normalize();\nif (!p.startsWith(Paths.get(base).normalize())) throw new IllegalArgumentException(\"path escape\");",
+        "placeholders": [
+          "base",
+          "name"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "179e7f01-6c4e-5c1e-bb6c-dcccf2f34e6c",
+      "rule_id": "TAINT_MULTIPART_TRAVERSAL",
+      "vuln_type": "path_traversal",
+      "severity": "Medium",
+      "cwe": "CWE-22",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/cloud/Challenge9.java",
+      "line": 43,
+      "description": "Source-to-sink indicator: FILENAME reaches Paths.get near the same function/block.",
+      "remediation": [
+        "Canonicalize file paths using os.path.realpath() before use.",
+        "Validate that resolved paths reside within an allowed base directory.",
+        "Avoid user-controlled input in file system paths entirely.",
+        "Implement strict access controls on sensitive directories."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "resolved_path_containment",
+        "before": "new File(base + name)",
+        "after": "Path p = Paths.get(base, name).normalize();\nif (!p.startsWith(Paths.get(base).normalize())) throw new IllegalArgumentException(\"path escape\");",
+        "placeholders": [
+          "base",
+          "name"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "87f3f9f0-b811-53d1-9e84-0daaa36e8bb2",
+      "rule_id": "JAVA_J2_WEAK_CRYPTO",
+      "vuln_type": "weak_crypto",
+      "severity": "Low",
+      "cwe": "CWE-327",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java",
+      "line": 29,
+      "description": "Java security API semantic finding: Cipher.getInstance(\"RSA/ECB/.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "4c5e39d2-0c32-5272-9f34-232d16ddacc2",
+      "rule_id": "JAVA_CIPHER_CBC_STATIC_IV",
+      "vuln_type": "weak_crypto",
+      "severity": "Low",
+      "cwe": "CWE-329",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge35.java",
+      "line": 56,
+      "description": "Enterprise static control matched: Java AES/CBC Cipher with Static IV.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "8ca106bf-5bde-5433-9a5c-a407aab4fb52",
+      "rule_id": "MD5_USAGE",
+      "vuln_type": "weak_crypto",
+      "severity": "Medium",
+      "cwe": "CWE-327",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java",
+      "line": 52,
+      "description": "MD5 is cryptographically broken.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "caae9691-dfee-543e-b88b-a776dee6fa31",
+      "rule_id": "JAVA_J2_WEAK_HASH",
+      "vuln_type": "weak_hash",
+      "severity": "Medium",
+      "cwe": "CWE-328",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge41.java",
+      "line": 52,
+      "description": "Java security API semantic finding: MessageDigest.getInstance(\"MD5\".",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "ff0f3ddf-3b3c-59d0-b94c-f95a9c91814e",
+      "rule_id": "MD5_USAGE",
+      "vuln_type": "weak_crypto",
+      "severity": "Medium",
+      "cwe": "CWE-327",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java",
+      "line": 68,
+      "description": "MD5 is cryptographically broken.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "b8f40e47-2032-5e15-9b80-3bcac4306d83",
+      "rule_id": "JAVA_J2_WEAK_HASH",
+      "vuln_type": "weak_hash",
+      "severity": "Medium",
+      "cwe": "CWE-328",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge49.java",
+      "line": 68,
+      "description": "Java security API semantic finding: MessageDigest.getInstance(\"MD5\".",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "4c7fd50d-c29d-58bf-9179-69923797889b",
+      "rule_id": "JAVA_CIPHER_CBC_STATIC_IV",
+      "vuln_type": "weak_crypto",
+      "severity": "Low",
+      "cwe": "CWE-329",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge54.java",
+      "line": 42,
+      "description": "Enterprise static control matched: Java AES/CBC Cipher with Static IV.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "3c3bb2fe-5bea-56f4-b9c8-016dabefbd3e",
+      "rule_id": "SPRING_MISSING_VALIDATION",
+      "vuln_type": "missing_validation",
+      "severity": "Medium",
+      "cwe": "CWE-20",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge60McpController.java",
+      "line": 46,
+      "description": "Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.",
+      "remediation": [
+        "Add @Valid/@Validated at controller boundaries.",
+        "Use DTO-level constraints and reject invalid fields.",
+        "Validate nested objects and collections.",
+        "Add negative tests for malformed and over-posted input."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0f2098a1-9d58-5b18-b53a-a264ef472d36",
+      "rule_id": "JAVA_CIPHER_CBC_STATIC_IV",
+      "vuln_type": "weak_crypto",
+      "severity": "Low",
+      "cwe": "CWE-329",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge63.java",
+      "line": 41,
+      "description": "Enterprise static control matched: Java AES/CBC Cipher with Static IV.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "MessageDigest.getInstance(\"MD5\").digest(password)",
+        "after": "SecretKeyFactory skf = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\");\nbyte[] hash = skf.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 600000, 256)).getEncoded();",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "66725c46-9529-588b-8e80-09e68f883dfc",
+      "rule_id": "SPRING_MISSING_VALIDATION",
+      "vuln_type": "missing_validation",
+      "severity": "Medium",
+      "cwe": "CWE-20",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge62McpController.java",
+      "line": 87,
+      "description": "Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.",
+      "remediation": [
+        "Add @Valid/@Validated at controller boundaries.",
+        "Use DTO-level constraints and reject invalid fields.",
+        "Validate nested objects and collections.",
+        "Add negative tests for malformed and over-posted input."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0f1577b3-5690-5a6b-8a9f-b354cc04f5d0",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/WrongSecretsConstants.java",
+      "line": 9,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "static final String API_KEY = \"hard-coded credential\";",
+        "after": "static final String API_KEY = System.getenv(\"API_KEY\");",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Rotate the exposed credential after extraction.",
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "457e6b16-cf32-540e-81da-899883e873e1",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/authchallenge/Challenge37.java",
+      "line": 23,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "static final String API_KEY = \"hard-coded credential\";",
+        "after": "static final String API_KEY = System.getenv(\"API_KEY\");",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Rotate the exposed credential after extraction.",
+        "language": "java",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "046d0d34-9cca-5e0f-9014-682085f4cc01",
+      "rule_id": "SPRING_MISSING_VALIDATION",
+      "vuln_type": "missing_validation",
+      "severity": "Medium",
+      "cwe": "CWE-20",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/challenge61/TelegramWebhookController.java",
+      "line": 44,
+      "description": "Enterprise static control matched: Spring Missing @Valid / @Validated Indicator.",
+      "remediation": [
+        "Add @Valid/@Validated at controller boundaries.",
+        "Use DTO-level constraints and reject invalid fields.",
+        "Validate nested objects and collections.",
+        "Add negative tests for malformed and over-posted input."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5fdfe560-0027-5676-816f-966bf1b95f15",
+      "rule_id": "K8S_MISSING_READ_ONLY_ROOT_FS",
+      "vuln_type": "k8s_missing_read_only_root_fs",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "k8s/challenge53/debug-container.yml",
+      "line": 11,
+      "description": "Container does not explicitly enforce a read-only root filesystem.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "741af59e-5af8-5d32-aad5-c68572cc1214",
+      "rule_id": "K8S_MISSING_RESOURCE_LIMITS",
+      "vuln_type": "k8s_missing_resource_limits",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "k8s/challenge53/debug-container.yml",
+      "line": 11,
+      "description": "Container does not define CPU or memory resource limits.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8fb85725-7c95-5268-90c0-ff6846f54796",
+      "rule_id": "K8S_MISSING_RESOURCE_LIMITS",
+      "vuln_type": "k8s_missing_resource_limits",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "k8s/challenge53/secret-challenge53-sidecar.yml",
+      "line": 24,
+      "description": "Container does not define CPU or memory resource limits.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3f2c7bf6-94f2-52c1-a6ae-3bb7ff2ea800",
+      "rule_id": "K8S_MISSING_RUN_AS_NON_ROOT",
+      "vuln_type": "k8s_missing_run_as_non_root",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "k8s/challenge53/secret-challenge53-sidecar.yml",
+      "line": 48,
+      "description": "Container does not explicitly enforce non-root execution.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "531b5e86-c065-550d-a084-96f876a04d7c",
+      "rule_id": "K8S_MISSING_READ_ONLY_ROOT_FS",
+      "vuln_type": "k8s_missing_read_only_root_fs",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "k8s/challenge53/secret-challenge53-sidecar.yml",
+      "line": 48,
+      "description": "Container does not explicitly enforce a read-only root filesystem.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8fee6a62-115a-54a0-aeb5-a65e2d414675",
+      "rule_id": "K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION",
+      "vuln_type": "k8s_missing_allow_privilege_escalation",
+      "severity": "Medium",
+      "cwe": "CWE-269",
+      "file": "k8s/challenge53/secret-challenge53-sidecar.yml",
+      "line": 48,
+      "description": "Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.",
+      "remediation": [
+        "Never trust role/admin fields from client input.",
+        "Enforce role checks server-side for every privileged action.",
+        "Use least-privilege service accounts.",
+        "Add negative authorization tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "879e5351-2c6a-51ef-89cd-a282cacc89be",
+      "rule_id": "K8S_MISSING_NET_RAW_DROP",
+      "vuln_type": "k8s_missing_net_raw_drop",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "k8s/challenge53/secret-challenge53-sidecar.yml",
+      "line": 48,
+      "description": "Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6503fbd0-834b-51a9-8831-a8e94ca82ee8",
+      "rule_id": "K8S_IMAGE_PULL_ALWAYS",
+      "vuln_type": "k8s_image_pull_always",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "k8s/sealed-secret-controller.yaml",
+      "line": 32,
+      "description": "ImagePullPolicy Always can introduce uncontrolled image drift.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "535cc929-e2c8-50d6-834f-2fb524871cb4",
+      "rule_id": "K8S_LATEST_IMAGE_TAG",
+      "vuln_type": "k8s_latest_image_tag",
+      "severity": "Medium",
+      "cwe": "CWE-1104",
+      "file": "k8s/sealed-secret-controller.yaml",
+      "line": 31,
+      "description": "Container image uses the mutable latest tag.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ab5dfa9a-b078-5c4c-bd36-27636964522b",
+      "rule_id": "K8S_MISSING_RESOURCE_LIMITS",
+      "vuln_type": "k8s_missing_resource_limits",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "k8s/sealed-secret-controller.yaml",
+      "line": 28,
+      "description": "Container does not define CPU or memory resource limits.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ce6b3bd0-0b57-52e8-bd62-599b5c5434c3",
+      "rule_id": "K8S_MISSING_ALLOW_PRIVILEGE_ESCALATION",
+      "vuln_type": "k8s_missing_allow_privilege_escalation",
+      "severity": "Medium",
+      "cwe": "CWE-269",
+      "file": "k8s/sealed-secret-controller.yaml",
+      "line": 28,
+      "description": "Container never sets allowPrivilegeEscalation: false; the runtime default permits privilege escalation.",
+      "remediation": [
+        "Never trust role/admin fields from client input.",
+        "Enforce role checks server-side for every privileged action.",
+        "Use least-privilege service accounts.",
+        "Add negative authorization tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "38f74a12-816c-5bb5-9245-821419cff91f",
+      "rule_id": "K8S_MISSING_NET_RAW_DROP",
+      "vuln_type": "k8s_missing_net_raw_drop",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "k8s/sealed-secret-controller.yaml",
+      "line": 28,
+      "description": "Container does not drop NET_RAW (or ALL) capabilities; the runtime default retains NET_RAW.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0a7cb55d-9105-5a73-97f4-fe65663451be",
+      "rule_id": "TF_IAM_WILDCARD_ACTION",
+      "vuln_type": "tf_iam_wildcard_action",
+      "severity": "High",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 46,
+      "description": "IAM policy allows wildcard actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ce9f4ca7-e23f-5972-ab73-3072e6613cc7",
+      "rule_id": "TF_IAM_WILDCARD_RESOURCE",
+      "vuln_type": "tf_iam_wildcard_resource",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 46,
+      "description": "IAM policy applies to wildcard resources.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "bbf337d1-0087-59af-96be-24df9e00a562",
+      "rule_id": "TF_IAM_WILDCARD_RESOURCE",
+      "vuln_type": "tf_iam_wildcard_resource",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 101,
+      "description": "IAM policy applies to wildcard resources.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ba56144a-85ec-55bd-8bd5-571b6fb9038f",
+      "rule_id": "TF_AWS_IAM_WILDCARD_ACTION_SERVICE",
+      "vuln_type": "tf_aws_iam_wildcard_action_service",
+      "severity": "High",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 101,
+      "description": "An IAM policy statement grants a bare '*' or full-service '<service>:*' action, violating least privilege.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "345dbb13-ce82-59f9-94b4-cf0f075534a6",
+      "rule_id": "TF_AWS_IAM_PARTIAL_WILDCARD_ACTION",
+      "vuln_type": "tf_aws_iam_partial_wildcard_action",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 46,
+      "description": "An IAM policy statement grants a verb-level wildcard action (e.g. secretsmanager:Get*), which is broader than least privilege.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3fde97cc-6bc7-5c18-a193-95be2374af0d",
+      "rule_id": "TF_AWS_IAM_PARTIAL_WILDCARD_ACTION",
+      "vuln_type": "tf_aws_iam_partial_wildcard_action",
+      "severity": "Medium",
+      "cwe": "CWE-732",
+      "file": "aws/irsa.tf",
+      "line": 101,
+      "description": "An IAM policy statement grants a verb-level wildcard action (e.g. secretsmanager:Get*), which is broader than least privilege.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "43202252-777d-59ee-8466-8484507a8c7c",
+      "rule_id": "TF_AWS_IAM_ADMIN_WILDCARD",
+      "vuln_type": "tf_aws_iam_admin_wildcard",
+      "severity": "Critical",
+      "cwe": "CWE-266",
+      "file": "aws/irsa.tf",
+      "line": 101,
+      "description": "An IAM policy statement combines a wildcard action with a wildcard resource, granting full administrative privileges.",
+      "remediation": [
+        "Never trust role/admin fields from client input.",
+        "Enforce role checks server-side for every privileged action.",
+        "Use least-privilege service accounts.",
+        "Add negative authorization tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a33ba260-abeb-5651-bd98-3c07784e87f8",
+      "rule_id": "TF_AWS_SECRETS_KMS",
+      "vuln_type": "tf_aws_secrets_kms",
+      "severity": "High",
+      "cwe": "CWE-311",
+      "file": "aws/secrets.tf",
+      "line": 5,
+      "description": "The Secrets Manager secret does not specify a KMS CMK, so it relies on the default AWS-managed key.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "38c676d1-b3a8-5514-b7d2-c9fc3bfbb225",
+      "rule_id": "TF_AWS_S3_PUBLIC_ACCESS_ABSENT",
+      "vuln_type": "tf_aws_s3_public_access_absent",
+      "severity": "High",
+      "cwe": "CWE-284",
+      "file": "aws/shared-state/main.tf",
+      "line": 15,
+      "description": "The S3 bucket has no aws_s3_bucket_public_access_block, so its public-access settings are unmanaged.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d496c582-f7a0-5e68-b135-5ac23d8cabbe",
+      "rule_id": "TF_AWS_S3_VERSIONING_ABSENT",
+      "vuln_type": "tf_aws_s3_versioning_absent",
+      "severity": "Medium",
+      "cwe": "CWE-693",
+      "file": "aws/shared-state/main.tf",
+      "line": 15,
+      "description": "The S3 bucket has no aws_s3_bucket_versioning, so object versions are not preserved.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2be93bb6-6935-5933-bac0-7cc7e2fe8fa9",
+      "rule_id": "TF_AWS_S3_ACCESS_LOGGING_ABSENT",
+      "vuln_type": "tf_aws_s3_access_logging_absent",
+      "severity": "Medium",
+      "cwe": "CWE-778",
+      "file": "aws/shared-state/main.tf",
+      "line": 15,
+      "description": "The S3 bucket has no aws_s3_bucket_logging, so request records are not captured.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "64a62c3b-8bf6-5642-8efb-6bd79464ebff",
+      "rule_id": "TF_AWS_S3_REPLICATION_ABSENT",
+      "vuln_type": "tf_aws_s3_replication_absent",
+      "severity": "Medium",
+      "cwe": "CWE-693",
+      "file": "aws/shared-state/main.tf",
+      "line": 15,
+      "description": "The S3 bucket has no replication configuration, so objects are not replicated for redundancy/recovery.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d09f5ba9-2705-51c4-972c-0eee2fcef4eb",
+      "rule_id": "TF_AZURE_AKS_NETWORK_POLICY",
+      "vuln_type": "tf_azure_aks_network_policy",
+      "severity": "High",
+      "cwe": "CWE-923",
+      "file": "azure/main.tf",
+      "line": 48,
+      "description": "The AKS cluster has no network policy, so pod traffic is unrestricted.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "12af2828-c93a-5e1c-9fe0-970dcaacf8a7",
+      "rule_id": "TF_AZURE_AKS_PRIVATE",
+      "vuln_type": "tf_azure_aks_private",
+      "severity": "Medium",
+      "cwe": "CWE-284",
+      "file": "azure/main.tf",
+      "line": 48,
+      "description": "The AKS API server is reachable from the public internet (private_cluster_enabled is not true).",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "20731959-97b5-599b-aeca-764ca25ace10",
+      "rule_id": "TF_AZURE_AKS_DISK_ENCRYPTION",
+      "vuln_type": "tf_azure_aks_disk_encryption",
+      "severity": "Medium",
+      "cwe": "CWE-311",
+      "file": "azure/main.tf",
+      "line": 48,
+      "description": "The AKS cluster does not use a customer-managed disk encryption set.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "979e022e-f7ec-59f4-b28f-d90d5d468372",
+      "rule_id": "TF_AZURE_AKS_POLICY_ADDON",
+      "vuln_type": "tf_azure_aks_policy_addon",
+      "severity": "Low",
+      "cwe": "CWE-1188",
+      "file": "azure/main.tf",
+      "line": 48,
+      "description": "The AKS cluster does not enable the Azure Policy add-on for centralized policy enforcement.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "89c3da85-51a9-5175-bd5d-2667c8a76394",
+      "rule_id": "TF_AZURE_AKS_MONITORING",
+      "vuln_type": "tf_azure_aks_monitoring",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "azure/main.tf",
+      "line": 48,
+      "description": "The AKS cluster does not send container logs to Azure Monitor / Log Analytics.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "053b679e-a952-5a88-a387-49a67aca93d3",
+      "rule_id": "TF_AZURE_KV_PURGE_PROTECTION",
+      "vuln_type": "tf_azure_kv_purge_protection",
+      "severity": "High",
+      "cwe": "CWE-704",
+      "file": "azure/secrets.tf",
+      "line": 17,
+      "description": "Purge protection is explicitly disabled, allowing key vault secrets/keys to be permanently deleted.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6ab3104c-db6e-50d7-87ab-f4de7dbb6b96",
+      "rule_id": "TF_AZURE_KV_NETWORK_ACL",
+      "vuln_type": "tf_azure_kv_network_acl",
+      "severity": "High",
+      "cwe": "CWE-284",
+      "file": "azure/secrets.tf",
+      "line": 17,
+      "description": "The Key Vault has no network ACL, so it is reachable from any network.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "08f0c64f-6027-5963-af22-927ff43636be",
+      "rule_id": "TF_AZURE_KV_SECRET_EXPIRATION",
+      "vuln_type": "tf_azure_kv_secret_expiration",
+      "severity": "Medium",
+      "cwe": "CWE-613",
+      "file": "azure/secrets.tf",
+      "line": 55,
+      "description": "The Key Vault secret has no expiration date set, so it is never rotated.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7e285484-b507-50c4-831d-d444bcd7b7ea",
+      "rule_id": "TF_AZURE_KV_SECRET_CONTENT_TYPE",
+      "vuln_type": "tf_azure_kv_secret_content_type",
+      "severity": "Low",
+      "cwe": "CWE-1188",
+      "file": "azure/secrets.tf",
+      "line": 55,
+      "description": "The Key Vault secret has no content type defined, reducing secret-management metadata.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "de0006f5-4ea9-5c0d-b563-2deee04cb460",
+      "rule_id": "TF_AZURE_STORAGE_PUBLIC_ACCESS",
+      "vuln_type": "tf_azure_storage_public_access",
+      "severity": "High",
+      "cwe": "CWE-284",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account allows public network access.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "bff842ef-c9f6-5f00-a8e2-c55040e40a97",
+      "rule_id": "TF_AZURE_STORAGE_HTTPS",
+      "vuln_type": "tf_azure_storage_https",
+      "severity": "Critical",
+      "cwe": "CWE-319",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account does not enforce HTTPS-only traffic.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f8f336cd-6b80-516e-ac5e-586b277a4f2d",
+      "rule_id": "TF_AZURE_STORAGE_TLS",
+      "vuln_type": "tf_azure_storage_tls",
+      "severity": "High",
+      "cwe": "CWE-326",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account does not set the minimum TLS version to TLS 1.2.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a8f08f94-e1c1-5e39-a6c7-39ed094685db",
+      "rule_id": "TF_AZURE_STORAGE_DEFAULT_DENY",
+      "vuln_type": "tf_azure_storage_default_deny",
+      "severity": "High",
+      "cwe": "CWE-284",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account network rules do not default to Deny, so unmatched traffic is allowed.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "53e5eb5e-1ffb-5994-b0a4-4249b45bcf34",
+      "rule_id": "TF_AZURE_STORAGE_BYPASS",
+      "vuln_type": "tf_azure_storage_bypass",
+      "severity": "High",
+      "cwe": "CWE-284",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account network rules do not define which trusted Microsoft services may bypass them.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "11cca2e0-f458-58c8-9262-e37f614d2a7c",
+      "rule_id": "TF_AZURE_STORAGE_CMK",
+      "vuln_type": "tf_azure_storage_cmk",
+      "severity": "High",
+      "cwe": "CWE-311",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account does not use a customer-managed key for encryption.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ec56ac11-8dc2-5256-8cc9-622a9d4824ba",
+      "rule_id": "TF_AZURE_STORAGE_QUEUE_LOGGING",
+      "vuln_type": "tf_azure_storage_queue_logging",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account does not enable queue service logging.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "bbac125f-0cdd-50be-98d3-033fbf8d67ec",
+      "rule_id": "TF_AZURE_STORAGE_BLOB_LOGGING",
+      "vuln_type": "tf_azure_storage_blob_logging",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "azure/shared-state/main.tf",
+      "line": 46,
+      "description": "The storage account does not enable blob service access logging (read/write/delete requests are not recorded).",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1ca5551e-a54e-588e-97e8-4e50bda9d203",
+      "rule_id": "TF_GCP_IAM_DIRECT_MEMBER",
+      "vuln_type": "tf_gcp_iam_direct_member",
+      "severity": "Medium",
+      "cwe": "CWE-269",
+      "file": "gcp/iam.tf",
+      "line": 23,
+      "description": "IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "075f3a9e-c13b-5661-8847-8de06d6afbcf",
+      "rule_id": "TF_GCP_IAM_DIRECT_MEMBER",
+      "vuln_type": "tf_gcp_iam_direct_member",
+      "severity": "Medium",
+      "cwe": "CWE-269",
+      "file": "gcp/iam.tf",
+      "line": 49,
+      "description": "IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d8172c26-0d25-5d70-af27-f3fcb618503f",
+      "rule_id": "TF_GKE_PRIVATE_CONTROL_PLANE",
+      "vuln_type": "tf_gke_private_control_plane",
+      "severity": "Critical",
+      "cwe": "CWE-284",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "The GKE cluster's control plane endpoint is publicly reachable (private_cluster_config.enable_private_endpoint is not true).",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "07e4ee65-16ac-5e89-bca5-bf5d7bf51f7b",
+      "rule_id": "TF_GKE_PRIVATE_NODES",
+      "vuln_type": "tf_gke_private_nodes",
+      "severity": "Medium",
+      "cwe": "CWE-284",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "GKE nodes are assigned public IPs (private_cluster_config.private_nodes is not true).",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "717f4547-b9c3-5004-aa4b-3620f28c6a9c",
+      "rule_id": "TF_GKE_NETWORK_POLICY",
+      "vuln_type": "tf_gke_network_policy",
+      "severity": "Medium",
+      "cwe": "CWE-923",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Kubernetes NetworkPolicy is disabled on the cluster, so pod traffic is unrestricted.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b8e5d7f1-33a3-5bfd-be85-97791d8239c1",
+      "rule_id": "TF_GKE_SECURE_BOOT",
+      "vuln_type": "tf_gke_secure_boot",
+      "severity": "High",
+      "cwe": "CWE-494",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Shielded GKE nodes do not have secure boot enabled, so unsigned kernel modules can load.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "10b0f2ed-b6e8-5238-857a-745262e06ee0",
+      "rule_id": "TF_GKE_INTEGRITY_MONITORING",
+      "vuln_type": "tf_gke_integrity_monitoring",
+      "severity": "Medium",
+      "cwe": "CWE-354",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Shielded GKE nodes do not have integrity monitoring, so boot-component tampering is not alerted.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7f61874b-340d-5679-acc7-924e22e2fbd8",
+      "rule_id": "TF_GKE_SHIELDED_NODES",
+      "vuln_type": "tf_gke_shielded_nodes",
+      "severity": "Medium",
+      "cwe": "CWE-1188",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Shielded GKE Nodes are not enabled on the cluster.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8cc6dd48-afca-5017-abcb-2dbc988b633c",
+      "rule_id": "TF_GKE_INTRANODE_VISIBILITY",
+      "vuln_type": "tf_gke_intranode_visibility",
+      "severity": "Medium",
+      "cwe": "CWE-778",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Intranode visibility is disabled, so flow logs between nodes are not captured.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0cb907ea-3a7b-5c2f-8572-236312cca71a",
+      "rule_id": "TF_GKE_ALIAS_IP",
+      "vuln_type": "tf_gke_alias_ip",
+      "severity": "Medium",
+      "cwe": "CWE-1188",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "Alias IP ranges are not configured on the cluster.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "64e08c9f-e138-5811-9579-d06fda58e278",
+      "rule_id": "TF_GKE_CLIENT_CERT",
+      "vuln_type": "tf_gke_client_cert",
+      "severity": "Medium",
+      "cwe": "CWE-287",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "The cluster does not explicitly disable client-certificate authentication to the API server.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "70f22374-ef0e-52e4-a41a-2fc6e6ea6781",
+      "rule_id": "TF_GKE_METADATA_SERVER",
+      "vuln_type": "tf_gke_metadata_server",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "gcp/main.tf",
+      "line": 26,
+      "description": "The GKE metadata server is not enabled, so pods can read node metadata (kubelet credentials, instance identity tokens).",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b3f76cdd-9a39-50f9-b2a1-a72d4f24cac3",
+      "rule_id": "TF_GCP_IAM_DIRECT_MEMBER",
+      "vuln_type": "tf_gcp_iam_direct_member",
+      "severity": "Medium",
+      "cwe": "CWE-269",
+      "file": "gcp/secrets.tf",
+      "line": 12,
+      "description": "IAM permissions are granted directly to an individual principal (google_*_iam_member) instead of to a role/group, which is hard to audit and manage at scale.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "aaafc959-a746-5f3d-ad08-0f4422e10982",
+      "rule_id": "TF_GCP_STORAGE_LOGGING",
+      "vuln_type": "tf_gcp_storage_logging",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "gcp/shared-state/main.tf",
+      "line": 25,
+      "description": "The GCS bucket does not have access logging enabled.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4869a79b-9c59-5e2d-a622-7dd32d5ad295",
+      "rule_id": "TF_GCP_SUBNET_FLOW_LOGS",
+      "vuln_type": "tf_gcp_subnet_flow_logs",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "gcp/vpc.tf",
+      "line": 6,
+      "description": "VPC flow logs are not enabled on the subnet, so traffic metadata is not recorded for audit.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8589bc80-0b26-58ff-b506-c563b6a29f90",
+      "rule_id": "TF_GCP_SUBNET_FLOW_LOGS",
+      "vuln_type": "tf_gcp_subnet_flow_logs",
+      "severity": "Low",
+      "cwe": "CWE-778",
+      "file": "gcp/vpc.tf",
+      "line": 13,
+      "description": "VPC flow logs are not enabled on the subnet, so traffic metadata is not recorded for audit.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "99daf51a-39f5-56b6-a450-08e582528e32",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 16,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "15346ca6-bce2-56b3-91af-cc5ac923f3f5",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 18,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a078dc10-d538-525e-838c-a7d971f4fb23",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 21,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cc72661f-fa13-56f6-9f10-9c3d6a51f4e5",
+      "rule_id": "DOCKER_SECRETS_IN_ARG",
+      "vuln_type": "docker_secrets_in_arg",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 12,
+      "description": "Potential secret is defined as Docker build argument.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "636b499a-f07b-5303-ae5a-7c8a3cdfaef6",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f509a068-5747-5569-8e34-c02ca388c89f",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "Dockerfile.web",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9c697838-1707-51e2-a01b-16d12b714751",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile.web",
+      "line": 22,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c8f5c406-7f51-5306-ac55-2bdf1dd6ba62",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile.web",
+      "line": 29,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2d03d41a-0c4b-5b12-b1d4-487ef8cc1121",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile.web",
+      "line": 30,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "46a4a4f9-2cf9-538c-bd1b-70805b0e4f79",
+      "rule_id": "DOCKER_SECRETS_IN_ENV",
+      "vuln_type": "docker_secrets_in_env",
+      "severity": "Critical",
+      "cwe": "CWE-798",
+      "file": "Dockerfile.web",
+      "line": 31,
+      "description": "Potential secret is defined in Dockerfile ENV instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "868dfe2a-b343-54c9-8707-a49b4f2f2c43",
+      "rule_id": "DOCKER_SECRETS_IN_ARG",
+      "vuln_type": "docker_secrets_in_arg",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "Dockerfile.web",
+      "line": 4,
+      "description": "Potential secret is defined as Docker build argument.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "22010ee8-53e0-523c-a50b-c14f2c108189",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile.web",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "81bdec22-140c-5df2-8b3c-541ba1f8f02f",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "k8s/challenge53/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "267fa892-712f-5511-aa71-922ebbeb29e8",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "k8s/challenge53/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d3cd4b4d-10b6-597b-9cb9-721b63d73b8b",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": ".github/workflows/desktop-container-publish.yml",
+      "line": 131,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "00e5da7c-64de-5014-8828-9db60e3ccb71",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": ".github/workflows/desktop-container-publish.yml",
+      "line": 132,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0d25c5db-be0b-5c01-a559-5d8253846db1",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": ".github/workflows/desktop-container-publish.yml",
+      "line": 138,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "37c90086-4dcf-57d8-baf5-b11f14cdf679",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": ".github/workflows/desktop-container-publish.yml",
+      "line": 144,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f5e8b053-6223-52ab-ad1d-70ee3037a4ec",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": ".github/workflows/master-container-publish.yml",
+      "line": 121,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b2bcc1b0-e023-5516-b74a-bb8a68faf0ee",
+      "rule_id": "DOCKER_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 18,
+      "description": "Potential hardcoded credential in dockerfile env detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "acb7bf3c-e3c0-5b72-9870-57f3fb3dea84",
+      "rule_id": "DOCKER_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 19,
+      "description": "Potential hardcoded credential in dockerfile env detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2e8c92ec-e268-53d2-85d7-86a7f248a877",
+      "rule_id": "DOCKER_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "Dockerfile",
+      "line": 21,
+      "description": "Potential hardcoded credential in dockerfile env detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "06268773-592b-5cd3-bc81-67612572b630",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/irsa.tf",
+      "line": 52,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5eb394c4-fa35-56b6-9531-0ce487454853",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/irsa.tf",
+      "line": 57,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fd307dbd-0ac0-588a-b29d-fe6e6d374ca4",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/k8s/secret-challenge-vault-deployment.yml",
+      "line": 27,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7ec6741b-5a6d-570b-bf9a-4659d376a30a",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/k8s/secret-challenge-vault-deployment.yml",
+      "line": 34,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "89336b07-9c90-5ca4-b675-44fcbd906206",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/k8s/secret-challenge-vault-deployment.yml",
+      "line": 59,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b546f08c-2b1f-5d90-a192-37e1e9585936",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/secrets.tf",
+      "line": 11,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5dd166e8-030b-5825-8151-a6dd36003fdb",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/secrets.tf",
+      "line": 23,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "42934930-a3c6-5059-857d-1e730ef21524",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "aws/secrets.tf",
+      "line": 57,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c189993d-e86c-534e-879d-20d71418f471",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 6,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "95442745-f0c6-52bf-abd2-5a0eadce6fb6",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 14,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4922e2a6-297c-5666-b3a7-738c51faae67",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 26,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4ffe4f08-1d36-58f0-b041-fa256dfb1a6d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 37,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d5da38e6-f542-582c-8278-6868c9f9f122",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 45,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c85ada62-5862-50be-a874-6aaa87ced317",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 55,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cb353205-1c23-5958-9c9d-c84873936f3f",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "gcp/secrets.tf",
+      "line": 63,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0c028e49-0e6a-5bdd-a15f-bc855d708f22",
+      "rule_id": "K8S_SECRET_MATERIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "k8s/challenge33.yml",
+      "line": 3,
+      "description": "Potential hardcoded kubernetes secret material detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "541bb220-5fa2-5219-aaf7-431f91ddf7c8",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "k8s/sealed-challenge48.json",
+      "line": 18,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "e0df6b8a-3744-5384-86e1-7a4ed0217ac2",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "k8s/secret-challenge-vault-deployment.yml",
+      "line": 27,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "93f31287-c214-5e65-953b-d604d772065a",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "k8s/secret-challenge-vault-deployment.yml",
+      "line": 34,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9f23fbbc-422a-5249-8326-842d56997997",
+      "rule_id": "K8S_SECRET_MATERIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "k8s/secrets-secret.yml",
+      "line": 3,
+      "description": "Potential hardcoded kubernetes secret material detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "e1698732-e30c-578a-89ee-5ec25ca00d9c",
+      "rule_id": "K8S_SECRET_MATERIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "okteto/k8s/challenge33.yml",
+      "line": 3,
+      "description": "Potential hardcoded kubernetes secret material detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "64857826-626e-5dc4-9ba8-f44746bb4804",
+      "rule_id": "K8S_SECRET_MATERIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "okteto/k8s/secrets-secret.yml",
+      "line": 3,
+      "description": "Potential hardcoded kubernetes secret material detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9e59e91b-7d1b-53b6-9804-3c8de1a7ad13",
+      "rule_id": "PEM_PRIVATE_KEY",
+      "vuln_type": "cryptographic_private_key",
+      "severity": "Low",
+      "cwe": "CWE-321",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge29.java",
+      "line": 59,
+      "description": "Potential private cryptographic key material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "69493e13-9a23-51c5-b078-ab5202121fc0",
+      "rule_id": "JDBC_URL_CREDENTIALS",
+      "vuln_type": "database_connection_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/java/org/owasp/wrongsecrets/challenges/docker/Challenge58.java",
+      "line": 19,
+      "description": "Potential jdbc connection string credentials detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8c826e64-cba0-5903-af5d-fa32033d3393",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 8,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "28343793-dadc-57a1-bcd8-a4a18e03b022",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 10,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "387afd28-8169-5f18-871d-0f2a11414d54",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 11,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eb4847b1-f8e5-5361-a7ba-427d7f00c864",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 12,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2a2c4a41-e724-537f-8065-f86de58f4558",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 14,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "dc81eafd-d437-50da-86b3-16ae55e1c3f5",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 15,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f08c6872-26ca-5149-8d60-e38711cf5e3a",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 16,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "09c07d0c-0229-5b1f-9f27-a0a36a42dc1c",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 18,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ee2bcbc1-00bc-5800-b53e-7ab79356fc9d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 32,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cdb8661a-0b62-5e91-9089-053f3e44e6f4",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 44,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "41adc620-b705-5471-9a4c-a00e6408d61f",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 66,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "53eaf445-3043-59a0-9e7a-a9acc09d0a6d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 75,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1ff40873-e6c6-5db5-ba62-d61e0193ed9e",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "mcp_token",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 79,
+      "description": "Potential hardcoded mcp credential/token detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5af1f72e-42e8-5dc6-8299-9595d6bff0f3",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "mcp_token",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 80,
+      "description": "Potential hardcoded mcp credential/token detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2544159c-d4f0-5344-ac14-7844948453cc",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 84,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ede963da-50e6-5e47-a3c3-f1e3c45b58ef",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 94,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7bcef65e-390e-5a86-9aec-a2ef5d46812a",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 113,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "93408a0c-2fd2-53c9-8c2d-7b800e740445",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 124,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "04c56793-98d5-51ed-bba4-0d496d30d20e",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 129,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5ad3cbe0-04b3-5fb7-91dc-27232379a7ca",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 134,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4fa7c530-bb83-5e95-8bd2-d51ff836704d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 136,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "18891954-7964-58c2-94b0-44d05e0bbc02",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 137,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c5f8069d-ddad-573e-a910-14694555b75c",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/application.properties",
+      "line": 138,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a59d62d8-ea40-5d53-b817-cdada88d809b",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "src/main/resources/executables/secrchallenge.json",
+      "line": 3,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d3a1343f-3dc2-5f26-9a40-59a16909aec5",
+      "rule_id": "PEM_PRIVATE_KEY",
+      "vuln_type": "cryptographic_private_key",
+      "severity": "Low",
+      "cwe": "CWE-321",
+      "file": "src/test/resources/RSAprivatekey.pem",
+      "line": 1,
+      "description": "Potential private cryptographic key material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

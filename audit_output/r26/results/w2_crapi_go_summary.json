@@ -1,0 +1,122 @@
+{
+ "benchmark": "crapi_go",
+ "target": "D:\\data\\Code test\\prodtest\\crAPI",
+ "evidence_class": "REAL (project go.mod/go.sum)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\data\\Code test\\prodtest\\crAPI --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_crapi_go --no-pdf",
+ "exit_code": 0,
+ "seconds": 374.2,
+ "inputs": {
+  "\\services\\community\\go.mod": {
+   "sha256": "5f13489359b385e70e8cc0043b9af7a8cb9aed48da51f2ef0c92db2bc3ce2ea4",
+   "bytes": 1004
+  },
+  "\\services\\community\\go.sum": {
+   "sha256": "8366c7fa5f1f93b5cd1f9159f01388c29bb8d023936c84c5134dcb96ffecf731",
+   "bytes": 14048
+  },
+  "\\services\\gateway-service\\go.mod": {
+   "sha256": "e694f722b653ae9f085e93d587ef9723ec573999b9d44da89cbfef7da6805c8e",
+   "bytes": 237
+  },
+  "\\services\\gateway-service\\go.sum": {
+   "sha256": "e0b838cd13d019348989427c60224063dc5cf9d2f9b041a4491b4a9cda966e44",
+   "bytes": 573
+  },
+  "\\services\\web\\package-lock.json": {
+   "sha256": "34837ba575a01184640ab657afbff0568f0e4e163d43737902b6efda11efc538",
+   "bytes": 1667182
+  },
+  "\\services\\web\\package.json": {
+   "sha256": "58eb4bd1aac1bcf91a48584d10036286c83bb711f60e3e53831983a1125bbcaa",
+   "bytes": 2443
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 3714,
+ "edges_total": 3714,
+ "by_evidence_source": {
+  "NPM_LOCKFILE_DEPENDENCIES": {
+   "total": 3714,
+   "VERIFIED": 3714,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 0,
+   "OTHER": 0,
+   "provenance_edges": 0
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 3714,
+  "matched": 1574,
+  "parented": 995,
+  "ambiguous_parents": 495,
+  "ambiguous_parent_versions": 37,
+  "root_declared_only": 32,
+  "unmatched": 92,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 9,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 1574,
+    "parented": 995,
+    "ambiguous_parents": 495,
+    "ambiguous_parent_versions": 37,
+    "root_declared_only": 32,
+    "unmatched": 12
+   },
+   "pypi": {
+    "matched": 0,
+    "parented": 0,
+    "ambiguous_parents": 0,
+    "ambiguous_parent_versions": 0,
+    "root_declared_only": 0,
+    "unmatched": 47
+   },
+   "golang": {
+    "matched": 0,
+    "parented": 0,
+    "ambiguous_parents": 0,
+    "ambiguous_parent_versions": 0,
+    "root_declared_only": 0,
+    "unmatched": 33
+   }
+  }
+ },
+ "sbom_total": 1675,
+ "sbom_by_ecosystem": {
+  "npm": 1586,
+  "pypi": 56,
+  "golang": 33
+ },
+ "sbom_direct_transitive": {
+  "golang/Direct": 22,
+  "golang/Transitive": 11,
+  "npm/Direct": 51,
+  "npm/Transitive": 1535,
+  "pypi/Direct": 56
+ },
+ "vulnerability_count": 339,
+ "heuristic_candidates": 2
+}

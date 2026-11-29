@@ -1,0 +1,16 @@
+== P1: guard effectiveness ==
+  blocked: ConnectionError raised -> blocked
+  attempts recorded: ['get']
+  GUARD_EFFECTIVE = True
+== P2: old-assertion gap under failing-resolver sabotage ==
+  sabotage output: False ['Unresolvable: jsf-0.82.schema.json#/definitions/signature']
+  OLD assertion set verdict on this output: PASS
+  -> gap confirmed
+== P3: failing resolver vs silently-skipping resolver ==
+  real loader, exercising doc: True []
+  restored guard attempts: []
+  silent-skip resolver, exercising doc: True []
+  silent-skip resolver, malformed doc: True []
+  -> tests that catch silent skip: any asserting valid is False on
+     retargeted/unresolvable refs (test_unresolved_external_ref_fails_
+     explicitly) or on malformed docs (test_external_refs_resolve_offline)

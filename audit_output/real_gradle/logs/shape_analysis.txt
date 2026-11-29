@@ -1,0 +1,35 @@
+== micrometer ==
+  resolution lines with left version (g:a:requested -> v): 217
+  no-left-version resolution lines (g:a -> v): 25
+    +--- io.netty:netty-transport -> 4.2.20.Final
+    +--- org.jetbrains.kotlin:kotlin-bom -> 2.4.21
+    +--- org.jetbrains.kotlin:kotlin-reflect -> 2.4.21
+    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)
+    +--- io.netty:netty-transport -> 4.2.20.Final
+    +--- org.jetbrains.kotlin:kotlin-bom -> 2.4.21
+    +--- org.jetbrains.kotlin:kotlin-reflect -> 2.4.21
+    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8 -> 2.4.21 (*)
+    +--- io.netty:netty-transport -> 4.2.20.Final
+    +--- org.jetbrains.kotlin:kotlin-bom -> 2.4.21
+  (n) marker lines: 109; (c) marker lines: 88
+    (n) sample: api - API dependencies for 'main'. (n)
+    (n) sample: +--- org.jspecify:jspecify:1.0.1 (n)
+    (n) sample: +--- project micrometer-commons (n)
+    (n) sample: \--- project micrometer-observation (n)
+    (c) sample: |    +--- io.netty:netty-transport:4.2.20.Final (c)
+    (c) sample: |    +--- io.netty:netty-common:4.2.20.Final (c)
+    (c) sample: |    +--- io.netty:netty-buffer:4.2.20.Final (c)
+    (c) sample: |    \--- io.netty:netty-resolver:4.2.20.Final (c)
+
+== mockito ==
+  resolution lines with left version (g:a:requested -> v): 22
+  no-left-version resolution lines (g:a -> v): 0
+  (n) marker lines: 38; (c) marker lines: 9
+    (n) sample: api - API dependencies for the 'main' feature. (n)
+    (n) sample: +--- net.bytebuddy:byte-buddy:1.17.7 (n)
+    (n) sample: \--- net.bytebuddy:byte-buddy-agent:1.17.7 (n)
+    (n) sample: apiElements - API elements for the 'main' feature. (n)
+    (c) sample: |    |    +--- org.junit.jupiter:junit-jupiter-api:5.13.4 (c)
+    (c) sample: |    |    +--- org.junit.jupiter:junit-jupiter-params:5.13.4 (c)
+    (c) sample: |    |    \--- org.junit.platform:junit-platform-commons:1.13.4 (c)
+    (c) sample: |    |    +--- org.junit.jupiter:junit-jupiter-api:5.13.4 (c)

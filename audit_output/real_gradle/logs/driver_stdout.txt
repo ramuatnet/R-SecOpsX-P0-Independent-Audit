@@ -1,0 +1,58 @@
+=== real-Gradle evidence driver === 2026-11-15 21:25:30
+python 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+
+==== project: mockito (mockito-core) ====
+[PASS] mockito: gradlew --version exit 0 -- exit=0
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+
+[PASS] mockito: ':<core>:dependencies' exit 0 -- exit=0
+    raw report: 39267 chars, 462 lines
+    configuration headers (sample): ["testCompileClasspath - Compile classpath for source set 'test'.", "testFixturesCompileClasspath - Compile classpath for source set 'test fixtures'.", "testFixturesRuntimeClasspath - Runtime classpath of source set 'test fixtures'.", "testRuntimeClasspath - Runtime classpath of source set 'test'."]
+
+    scan exit=0
+    gradle edges: 106 | confidence: {'VERIFIED': 101, 'UNRESOLVED': 5}
+    resolution_status: {'RESOLVED': 103, 'GRADLE_CONSTRAINT_ENTRY_NOT_DEPENDENCY': 3}
+    configurations seen: ['animalsniffer - The AnimalSniffer libraries to be used for this project.', 'checkstyle - The Checkstyle libraries to be used for this project.', 'jacocoAnt - The Jacoco ant tasks to use to get execute Gradle tasks.', "testCompileClasspath - Compile classpath for source set 'test'.", "testFixturesCompileClasspath - Compile classpath for source set 'test fixtures'."]
+[FAIL] mockito: independent oracle PASS (exit 0) -- exit=1; ORACLE RESULT: FAIL
+    CDX gradle-string components: 0 | SPDX gradle-string rels: 0
+    verified_edge_join keys: ['engine', 'evidence_policy', 'identity', 'edges_seen', 'matched', 'parented']
+    CDX components matching VERIFIED gradle child names: 0
+[PASS] mockito: every VERIFIED edge carries a fingerprint -- 101 VERIFIED edges
+
+==== project: micrometer (micrometer-core) ====
+[PASS] micrometer: gradlew --version exit 0 -- exit=0
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.1-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.1!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+
+[PASS] micrometer: ':<core>:dependencies' exit 0 -- exit=0
+    raw report: 90208 chars, 1710 lines
+    configuration headers (sample): ['kotlinAbiValidationCompatClasspath', 'kotlinBuildToolsApiClasspath', 'kotlinCompilerClasspath', 'kotlinCompilerPluginClasspath', 'kotlinKlibCommonizerClasspath', 'kotlinNativeCompilerPluginClasspath']
+
+    scan exit=0
+    gradle edges: 0 | confidence: {}
+    resolution_status: {}
+    configurations seen: []
+[FAIL] micrometer: independent oracle PASS (exit 0) -- exit=1; ORACLE RESULT: FAIL
+    CDX gradle-string components: 0 | SPDX gradle-string rels: 0
+    verified_edge_join keys: ['engine', 'evidence_policy', 'identity', 'edges_seen', 'matched', 'parented']
+    CDX components matching VERIFIED gradle child names: 0
+[PASS] micrometer: every VERIFIED edge carries a fingerprint -- 0 VERIFIED edges
+
+=== evidence generation complete ===
+FAILED: 2
+  - mockito: independent oracle PASS (exit 0): exit=1; ORACLE RESULT: FAIL
+  - micrometer: independent oracle PASS (exit 0): exit=1; ORACLE RESULT: FAIL
+DRIVER_EXIT=1

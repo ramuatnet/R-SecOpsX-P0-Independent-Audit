@@ -1,0 +1,1169 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-11T21:49:02.278762Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\juice-shop-git",
+    "name": "juice-shop-git"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 63,
+    "by_severity": {
+      "Low": 26,
+      "High": 2,
+      "Medium": 34,
+      "Critical": 1
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "0bce4f4b-1cf1-5622-89f9-f27479526ae3",
+      "rule_id": "NODE_DOM_XSS",
+      "vuln_type": "xss",
+      "severity": "Low",
+      "cwe": "CWE-79",
+      "file": "frontend/src/assets/private/dat.gui.min.js",
+      "line": 48,
+      "description": "Enterprise static control matched: JavaScript DOM XSS via innerHTML/outerHTML/insertAdjacentHTML/document.write.",
+      "remediation": [
+        "Use output encoding for all user-controlled data in HTML context.",
+        "Implement a strict Content Security Policy (CSP) header.",
+        "Use templating engines with auto-escaping enabled.",
+        "Validate and reject input containing script tags server-side."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "safe_dom_assignment",
+        "before": "el.innerHTML = comment;",
+        "after": "el.textContent = comment;",
+        "placeholders": [
+          "el",
+          "comment"
+        ],
+        "note": "textContent parses nothing; if markup must be rendered, sanitize with a vetted sanitizer instead of assigning HTML.",
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "58cfe353-dc7d-5e19-85e4-b25f692538bc",
+      "rule_id": "GRAPHQL_INTROSPECTION_ENABLED",
+      "vuln_type": "graphql_exposure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "frontend/src/assets/private/three.js",
+      "line": 21705,
+      "description": "Enterprise static control matched: GraphQL Introspection Exposure.",
+      "remediation": [
+        "Disable GraphQL introspection in production unless explicitly required.",
+        "Require authentication and authorization on GraphQL endpoints.",
+        "Add query depth, complexity and rate limits."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5f6da96a-36b8-53f7-9c6c-f8412bcbfcb6",
+      "rule_id": "PRIVATE_KEY_HEADER",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 171,
+      "description": "Private key material in source code.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d965f295-7deb-537d-93ec-a6b9e0feae10",
+      "rule_id": "MD5_USAGE",
+      "vuln_type": "weak_crypto",
+      "severity": "Medium",
+      "cwe": "CWE-327",
+      "file": "lib/insecurity.ts",
+      "line": 41,
+      "description": "MD5 is cryptographically broken.",
+      "remediation": [
+        "Replace MD5/SHA-1 with SHA-256 or SHA-3 for non-password hashing and integrity use cases.",
+        "For password storage, use a password-hashing function such as Argon2id, bcrypt, or scrypt; never use MD5/SHA-1.",
+        "For encryption, use an authenticated mode such as AES-256-GCM with keys managed outside source code.",
+        "Add regression tests that reject deprecated algorithms in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "crypto.createHash(\"md5\").update(password).digest(\"hex\")",
+        "after": "crypto.pbkdf2Sync(password, salt, 600000, 32, \"sha256\").toString(\"hex\")",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "ae268283-f556-5b29-9ce1-d720b152c295",
+      "rule_id": "EXPRESS_COOKIE_MISSING_SECURE",
+      "vuln_type": "insecure_cookie_secure_flag",
+      "severity": "Medium",
+      "cwe": "CWE-614",
+      "file": "lib/insecurity.ts",
+      "line": 192,
+      "description": "Enterprise static control matched: Express Cookie Missing secure Flag.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "62cca0d0-d860-50a7-b1fc-2c3e749fb4f1",
+      "rule_id": "NPM_SUPPLY_CHAIN_SCRIPT",
+      "vuln_type": "supply_chain_script",
+      "severity": "Medium",
+      "cwe": "CWE-829",
+      "file": "package.json",
+      "line": 56,
+      "description": "Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.",
+      "remediation": [
+        "Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.",
+        "Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.",
+        "Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.",
+        "Review package provenance and regenerate the SBOM after dependency changes."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fe96623a-c853-564b-961c-2eefd03fa5b8",
+      "rule_id": "NODE_JWT_DECODE_NO_VERIFY",
+      "vuln_type": "auth_misconfiguration",
+      "severity": "Low",
+      "cwe": "CWE-347",
+      "file": "routes/authenticatedUsers.ts",
+      "line": 20,
+      "description": "Enterprise static control matched: JWT Decoded Without Signature Verification.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f413e294-2c1a-5018-9bf7-c886d376f460",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "routes/captcha.ts",
+      "line": 22,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1761c495-628c-5544-b3a5-4a4a9c0fd77f",
+      "rule_id": "GENERIC_NOSQL_INJECTION",
+      "vuln_type": "nosql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-943",
+      "file": "routes/chat.ts",
+      "line": 149,
+      "description": "Enterprise static control matched: NoSQL Injection Indicator.",
+      "remediation": [
+        "If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.",
+        "Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.",
+        "Do not pass request objects directly into database filters; construct the filter explicitly after validation.",
+        "Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "756f4e58-ed59-5615-b46b-1084cb0a957b",
+      "rule_id": "NODE_SQL_TEMPLATE_INTERPOLATION",
+      "vuln_type": "sql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-89",
+      "file": "routes/login.ts",
+      "line": 34,
+      "description": "Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.",
+      "remediation": [
+        "Use parameterized queries / prepared statements exclusively.",
+        "Apply an ORM with query parameter binding.",
+        "Validate and sanitize all user-supplied input server-side.",
+        "Implement a WAF rule to detect common SQL injection patterns.",
+        "Apply principle of least privilege on database accounts."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "b8ac959e-5f7e-56d4-81d1-7cb7a0a8c77c",
+      "rule_id": "TAINT_SSRF_EXPANDED",
+      "vuln_type": "ssrf",
+      "severity": "Medium",
+      "cwe": "CWE-918",
+      "file": "routes/profileImageUrlUpload.ts",
+      "line": 24,
+      "description": "Source-to-sink indicator: req. reaches fetch( near the same function/block.",
+      "remediation": [
+        "Allow outbound requests only to an explicit server-side destination allow-list; never trust a client-supplied URL by itself.",
+        "Resolve the destination and validate every resulting IP address, including IPv4, IPv6, loopback, link-local, private, and cloud-metadata ranges.",
+        "Re-validate the destination after DNS resolution and after redirects; prevent DNS-rebinding and redirect-based allow-list bypasses.",
+        "Allow only required URL schemes, use a controlled egress proxy where possible, and block direct access to internal management and metadata endpoints.",
+        "Add regression tests for private IPs, IPv6, encoded/alternate IP forms, redirects, DNS rebinding, and cloud metadata addresses."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "destination_allowlist",
+        "before": "fetch(url)",
+        "after": "const {hostname} = new URL(url);\nif (!ALLOWED_HOSTS.has(hostname)) throw new Error(\"blocked destination: \" + hostname);\nfetch(url)",
+        "placeholders": [
+          "ALLOWED_HOSTS",
+          "url"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "a7eca891-6a04-541c-957b-f765bbc5deae",
+      "rule_id": "NODE_SQL_TEMPLATE_INTERPOLATION",
+      "vuln_type": "sql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-89",
+      "file": "routes/search.ts",
+      "line": 23,
+      "description": "Enterprise static control matched: JavaScript/TypeScript SQL Built via Template-Literal Interpolation.",
+      "remediation": [
+        "Use parameterized queries / prepared statements exclusively.",
+        "Apply an ORM with query parameter binding.",
+        "Validate and sanitize all user-supplied input server-side.",
+        "Implement a WAF rule to detect common SQL injection patterns.",
+        "Apply principle of least privilege on database accounts."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "4312ed00-2e71-5d61-93b9-bf901a1d467f",
+      "rule_id": "TAINT_NOSQL_INJECTION",
+      "vuln_type": "nosql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-943",
+      "file": "routes/trackOrder.ts",
+      "line": 18,
+      "description": "Source-to-sink indicator: req. reaches find( near the same function/block.",
+      "remediation": [
+        "If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.",
+        "Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.",
+        "Do not pass request objects directly into database filters; construct the filter explicitly after validation.",
+        "Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "edfbd8c1-a36f-5ae9-8b44-659e58a46866",
+      "rule_id": "TAINT_NOSQL_INJECTION",
+      "vuln_type": "nosql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-943",
+      "file": "routes/showProductReviews.ts",
+      "line": 36,
+      "description": "Source-to-sink indicator: req. reaches find( near the same function/block.",
+      "remediation": [
+        "If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.",
+        "Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.",
+        "Do not pass request objects directly into database filters; construct the filter explicitly after validation.",
+        "Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "3c9b5711-0ac5-5f5d-b16c-bdfe85eaa239",
+      "rule_id": "EXPRESS_COOKIE_MISSING_SECURE",
+      "vuln_type": "insecure_cookie_secure_flag",
+      "severity": "Medium",
+      "cwe": "CWE-614",
+      "file": "routes/updateUserProfile.ts",
+      "line": 42,
+      "description": "Enterprise static control matched: Express Cookie Missing secure Flag.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a8fb1f90-141c-5dce-80b7-ef21e22c8c40",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cd10450f-8bd3-565a-a580-f099ef3064b3",
+      "rule_id": "NODE_JSYAML_UNSAFE_LOAD",
+      "vuln_type": "insecure_deserialization",
+      "severity": "Low",
+      "cwe": "CWE-502",
+      "file": "rsn/rsnUtil.ts",
+      "line": 135,
+      "description": "Enterprise static control matched: js-yaml Unsafe load.",
+      "remediation": [
+        "Upgrade js-yaml to a supported, non-vulnerable version and verify the lockfile resolves that version.",
+        "Use the safe YAML schema/options supported by the installed js-yaml version; do not enable unsafe tags or JavaScript object construction for untrusted uploads.",
+        "Validate the parsed YAML object against an expected schema before further processing.",
+        "Add regression tests for malicious YAML tags, unexpected object types, oversized documents, and untrusted upload payloads."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eb3d6135-4cdd-5953-af30-f4b9bdcb8d50",
+      "rule_id": "EXPRESS_CSRF_MISSING",
+      "vuln_type": "auth_misconfiguration",
+      "severity": "Medium",
+      "cwe": "CWE-352",
+      "file": "server.ts",
+      "line": 130,
+      "description": "Enterprise static control matched: Express App Missing CSRF Protection.",
+      "remediation": [
+        "Do not globally disable CSRF for browser-based sessions.",
+        "Enable CSRF for state-changing endpoints or implement stateless token controls.",
+        "Avoid broad anyRequest().permitAll().",
+        "Add tests for unauthenticated state-changing requests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5d000b5a-bfd1-5ce0-9fc6-26036403aaee",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 615,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "5e728a58-9b93-5641-882a-1dfabc68fb5b",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 617,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d6f56a82-4a58-50f8-b64b-768e5974e343",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 623,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "61d508c8-924b-5989-b6e4-9994e8cb6e9d",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 624,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "cf90cd5f-8e27-5ec2-a0fe-9a5705b559c2",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 638,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "bf2b7fd3-b3b8-5c36-962d-ce9683b9d07d",
+      "rule_id": "PRIVATE_KEY_HEADER",
+      "vuln_type": "hardcoded_secret",
+      "severity": "High",
+      "cwe": "CWE-798",
+      "file": "terraform/networking.tf",
+      "line": 171,
+      "description": "Private key material in source code.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "02e358ce-50cd-5588-bdde-efbe290a2798",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "test/cypress/e2e/contact.spec.ts",
+      "line": 267,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "70bfb559-5d95-536a-a0c6-6cf0c9fa04e9",
+      "rule_id": "TF_OPEN_SECURITY_GROUP_INGRESS",
+      "vuln_type": "tf_open_security_group_ingress",
+      "severity": "Critical",
+      "cwe": "CWE-284",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 63,
+      "description": "Security group ingress allows traffic from the public internet.",
+      "remediation": [
+        "Restrict security-group ingress to approved source CIDRs instead of 0.0.0.0/0 for administrative or sensitive ports.",
+        "If public access is required, allow only the required application port and approved source ranges; do not expose management ports to the Internet.",
+        "Validate the Terraform plan and confirm no unintended 0.0.0.0/0 ingress rule remains after the change.",
+        "Add IaC regression checks that fail when sensitive ports are exposed to 0.0.0.0/0 or ::/0."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8de76a27-4cb8-52ac-83d6-9228333ed6bd",
+      "rule_id": "DOCKER_UNPINNED_BASE_IMAGE",
+      "vuln_type": "docker_unpinned_base_image",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "Dockerfile",
+      "line": 22,
+      "description": "Base image does not specify a version tag or digest.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "76c1999c-5d77-5901-b4dc-6d82fb9d24d5",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9a720fd0-6eac-56f5-a075-eb617ca8b2d2",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "infrastructure/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "dbb4b384-4c4e-5310-b52d-4e7755d6ba4a",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "test/smoke/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2c4cc50c-8365-5884-832e-1165564b6d8c",
+      "rule_id": "DOCKER_UNPINNED_BASE_IMAGE",
+      "vuln_type": "docker_unpinned_base_image",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "test/smoke/Dockerfile",
+      "line": 1,
+      "description": "Base image does not specify a version tag or digest.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8e4565d4-4458-5b7f-ab2e-192a06aaf710",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "test/smoke/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0164557b-8a55-58a6-8a0a-a3cd035bf7bd",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.test.yml",
+      "line": 2,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "91f2a79d-b36d-5eee-972c-5fb7fcf06416",
+      "rule_id": "COMPOSE_UNPINNED_IMAGE",
+      "vuln_type": "compose_unpinned_image",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "docker-compose.test.yml",
+      "line": 7,
+      "description": "The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6d520767-8a80-5ea1-9d89-d215eb4246cd",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.test.yml",
+      "line": 6,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "79ddcb05-b8b4-57a6-920a-1ccdec48454c",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "infrastructure/docker-compose.yml",
+      "line": 3,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ced4dccc-5cfc-52fd-aaf0-a5384d661bc4",
+      "rule_id": "COMPOSE_UNPINNED_IMAGE",
+      "vuln_type": "compose_unpinned_image",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "infrastructure/docker-compose.yml",
+      "line": 21,
+      "description": "The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "16dba06d-8049-5491-9e99-920c40e39576",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "infrastructure/docker-compose.yml",
+      "line": 17,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "a4408cc3-96db-574d-b469-52917d74957e",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "infrastructure/docker-compose.yml",
+      "line": 30,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1f2c5c8f-57c7-5e2b-a51c-6892d857f259",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "infrastructure/docker-compose.yml",
+      "line": 32,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2d0880ee-806b-5b68-9021-95b7b0bc2b59",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "routes/login.ts",
+      "line": 34,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "LOW"
+    },
+    {
+      "finding_id": "d02688ac-be1a-5c7c-9525-2b6c845f8d29",
+      "rule_id": "API_LOGIN_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 615,
+      "description": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "97ec8271-5814-5b52-af12-716ac7b2959c",
+      "rule_id": "API_PAYMENT_DUPLICATE_ACTION",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 623,
+      "description": "Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "507320c0-59e2-530d-b26a-0e67fed401ce",
+      "rule_id": "API_COUPON_REPLAY",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "server.ts",
+      "line": 624,
+      "description": "Abuse-prone coupon endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "bfa4c7bb-3d9a-5de9-8189-09740cf820a5",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "data/static/users.yml",
+      "line": 88,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d9f61f18-4d4c-503b-8214-a44f5f745fe5",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "frontend/src/app/app.guard.spec.ts",
+      "line": 46,
+      "description": "Potential jwt/token credential material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "077aafc8-85ba-53bc-ae01-c5d047969f37",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+      "line": 72,
+      "description": "Potential jwt/token credential material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "ab308d01-440c-5f72-8061-339d162473fc",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 171,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "308a03cb-05cd-595e-b593-4d10cd28a924",
+      "rule_id": "PEM_PRIVATE_KEY",
+      "vuln_type": "cryptographic_private_key",
+      "severity": "Low",
+      "cwe": "CWE-321",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 171,
+      "description": "Potential private cryptographic key material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fa1aea96-c026-5615-891e-5714c7b9d91a",
+      "rule_id": "PEM_PRIVATE_KEY",
+      "vuln_type": "cryptographic_private_key",
+      "severity": "Low",
+      "cwe": "CWE-321",
+      "file": "lib/insecurity.ts",
+      "line": 21,
+      "description": "Potential private cryptographic key material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "729b4374-c6e9-5915-94aa-ea3231ac6b6b",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "terraform/networking.tf",
+      "line": 171,
+      "description": "Potential hardcoded configuration credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7c60d788-a530-58c7-b485-a2fb8844943a",
+      "rule_id": "PEM_PRIVATE_KEY",
+      "vuln_type": "cryptographic_private_key",
+      "severity": "Low",
+      "cwe": "CWE-321",
+      "file": "terraform/networking.tf",
+      "line": 171,
+      "description": "Potential private cryptographic key material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9451b457-9891-56b0-bcba-1fb6a9a25c80",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/2fa.test.ts",
+      "line": 142,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "dfbf8af9-e7e8-5d9c-967a-b8434125ab70",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/basket.test.ts",
+      "line": 114,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6bd73f06-1496-5bfa-9a63-ffebfc30bfec",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/feedback.test.ts",
+      "line": 117,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "45b54029-95be-589b-aab0-8ab717384227",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/login.test.ts",
+      "line": 147,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f0d3b993-889d-5b5b-aa1b-bfbb6439b6e1",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/product-review.test.ts",
+      "line": 101,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "beba1214-0370-5fc1-96a0-e0fbac0d1616",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "test/api/user.test.ts",
+      "line": 280,
+      "description": "Potential jwt/token credential material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "268eecee-2003-505d-8b29-01d7e3d1df85",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/api/user.test.ts",
+      "line": 240,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "445483ae-9e93-59df-bbca-333d8fb60cf2",
+      "rule_id": "GENERIC_HIGH_ENTROPY_SECRET",
+      "vuln_type": "generic_high_entropy_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/cypress/e2e/totpSetup.spec.ts",
+      "line": 7,
+      "description": "Potential high-entropy credential candidate detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "57ba9c38-2642-5391-bac8-8fbbb0d235c6",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "test/server/currentUser.unit.test.ts",
+      "line": 31,
+      "description": "Potential jwt/token credential material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "5b564b39-7177-544c-a7c8-e739cb7ce951",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "test/server/verify.unit.test.ts",
+      "line": 308,
+      "description": "Potential jwt/token credential material detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "4accf0e9-e484-5b7d-b42a-b71e07edd208",
+      "rule_id": "JWT_TOKEN_SIGNATURE",
+      "vuln_type": "jwt_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "test/server/verifySpec.ts",
+      "line": 297,
+      "description": "Secret committed in git history and no longer present in the working tree; rotate the credential and purge it from history.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

@@ -1,0 +1,1109 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-15T01:55:58.578499Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\prodtest\\DVAP-main",
+    "name": "DVAP-main"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 64,
+    "by_severity": {
+      "Medium": 30,
+      "Low": 33,
+      "High": 1
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "b29fcac7-929d-5995-8ed2-20ae5d31c973",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/benchmarks.py",
+      "line": 198,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "34e168b9-3bdf-5780-b0dd-ecf8f9c3e7f1",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/campaigns.py",
+      "line": 142,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "55e5002d-70a5-5d16-8341-514ace3a1b72",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/campaigns.py",
+      "line": 203,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "1e5da5d8-5e69-5fac-ba3e-10ebc7b6b66e",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/campaigns.py",
+      "line": 222,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "6dcd2eaf-2cd5-50a3-9263-64ddf9a38d20",
+      "rule_id": "TAINT_SQL_INJECTION",
+      "vuln_type": "sql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-89",
+      "file": "backend/app/api/v1/campaigns.py",
+      "line": 178,
+      "description": "Taint flow: route parameter campaign_id -> campaign_id -> db.execute",
+      "remediation": [
+        "Use parameterized queries / prepared statements exclusively.",
+        "Apply an ORM with query parameter binding.",
+        "Validate and sanitize all user-supplied input server-side.",
+        "Implement a WAF rule to detect common SQL injection patterns.",
+        "Apply principle of least privilege on database accounts."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "cursor.execute(\"SELECT * FROM users WHERE id=\" + str(uid))",
+        "after": "cursor.execute(\"SELECT * FROM users WHERE id = %s\", (uid,))",
+        "placeholders": [
+          "cursor",
+          "uid"
+        ],
+        "note": "Placeholder style follows the driver: %s for psycopg, ? for sqlite3/qmark drivers.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "8bf87151-47a4-5123-ba1f-0a83a818db90",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/findings.py",
+      "line": 50,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "1650bbe0-45f4-58b1-8564-740fb9c6ed18",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/findings.py",
+      "line": 84,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "2c21bc4c-a3b6-5723-ad5c-c6ecaf808a11",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/research.py",
+      "line": 53,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "02801781-2c6f-5f2d-97aa-037708fa2ca1",
+      "rule_id": "PY_LOG_INJECTION",
+      "vuln_type": "log_injection",
+      "severity": "Medium",
+      "cwe": "CWE-117",
+      "file": "backend/app/main.py",
+      "line": 63,
+      "description": "Enterprise static control matched: Python Logging of Untrusted Request Data.",
+      "remediation": [
+        "Normalize CR/LF and control characters before logging.",
+        "Use structured logging and encode untrusted fields.",
+        "Avoid logging secrets or raw request payloads."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3859a859-c861-51ae-bdd2-765e246008aa",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-banking-platform/app.py",
+      "line": 76,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "4cd1ff0a-79e2-5ef7-9e80-e8ef738cc959",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-banking-platform/app.py",
+      "line": 89,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "e8a4763b-0e8e-5fe9-92a9-7ed538d2f46e",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-banking-platform/app.py",
+      "line": 115,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "68ccaf41-9bae-597b-9535-159cde960638",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-banking-platform/app.py",
+      "line": 141,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "93e8e461-5009-5bb8-84e9-a6cde7dd209e",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/autonomous-agent/app.py",
+      "line": 83,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "7654105d-baaf-5b0c-a632-d2d0a11da0b8",
+      "rule_id": "MD5_USAGE",
+      "vuln_type": "weak_crypto",
+      "severity": "Medium",
+      "cwe": "CWE-327",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 70,
+      "description": "MD5 is cryptographically broken.",
+      "remediation": [
+        "Replace MD5 with SHA-256 or a stronger modern hash when hashing is required for integrity or non-password data.",
+        "For password storage, use a dedicated password-hashing scheme such as Argon2id or bcrypt with an appropriate work factor.",
+        "Do not use MD5 for authentication, password storage, signatures, or security-sensitive integrity decisions.",
+        "Add regression tests verifying the selected algorithm and rejecting legacy MD5 usage in security-sensitive code paths."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "kdf_upgrade",
+        "before": "hashlib.md5(password).hexdigest()",
+        "after": "hashlib.pbkdf2_hmac(\"sha256\", password, salt, 600000).hex()",
+        "placeholders": [
+          "password",
+          "salt"
+        ],
+        "note": "For PASSWORDS use a dedicated KDF (argon2/bcrypt/scrypt preferred); pbkdf2_hmac stands in for a general digest upgrade. Persist the salt with the stored hash.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "1feb5be2-5760-5e12-8614-0f2ffe58b29f",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 74,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9f462db0-a30c-547d-9f7e-c84a8c4750d1",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 80,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "c75b8fbc-9411-5bc7-a463-8767393e575e",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 102,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d03e4e7a-3fca-5a1f-8267-27cfa1d05d74",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 104,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "22ced5cf-73d2-535d-9a57-e2cc59288253",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 107,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "1c987189-d52e-5f44-9199-0753f4a551c0",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 112,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "cc91e1b9-bd52-57dd-9212-e3f80c026f98",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 141,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "be9403ac-3181-5ad3-8c74-e4b22646cafa",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 154,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "771f940b-0451-5a66-adb6-c0a240c60368",
+      "rule_id": "TENANT_ISOLATION_MISSING",
+      "vuln_type": "tenant_isolation_failure",
+      "severity": "Low",
+      "cwe": "CWE-639",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 180,
+      "description": "Enterprise static control matched: Tenant Isolation Failure Indicator.",
+      "remediation": [
+        "Derive tenant context from authenticated identity, not request parameters.",
+        "Apply mandatory tenant filters in every repository/query.",
+        "Add cross-tenant negative tests."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "340e3b5e-7d67-5ca5-a92e-8ba0620ef447",
+      "rule_id": "DOCKER_MISSING_HEALTHCHECK",
+      "vuln_type": "docker_missing_healthcheck",
+      "severity": "Low",
+      "cwe": "CWE-1059",
+      "file": "frontend/Dockerfile",
+      "line": 2,
+      "description": "Dockerfile defines no HEALTHCHECK, so the orchestrator cannot detect an unresponsive container.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6336cfe8-470f-5d10-baae-de2f2594d0dd",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "labs/agent-identity-trust/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "28dbed8b-93f6-5c21-96e6-41a879f6ea5b",
+      "rule_id": "DOCKER_MISSING_USER",
+      "vuln_type": "docker_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "nginx/Dockerfile",
+      "line": 1,
+      "description": "Dockerfile does not appear to define a non-root USER instruction.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "23beaf7e-70f6-5b1b-ae37-93da597db522",
+      "rule_id": "COMPOSE_DOCKER_SOCKET_MOUNT",
+      "vuln_type": "compose_docker_socket_mount",
+      "severity": "High",
+      "cwe": "CWE-250",
+      "file": "docker-compose.override.yml",
+      "line": 12,
+      "description": "The service mounts the host Docker socket (/var/run/docker.sock), which yields root-equivalent control of the host.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "191c7119-09b9-5ff7-a9d5-ba6c2491b231",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.override.yml",
+      "line": 4,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "36f0aa93-3ec6-54dd-91d3-a20ebb4e971c",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.override.yml",
+      "line": 15,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "2203cd52-c533-528a-a56e-f713aff4222b",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 2,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8289c20d-ce0a-5aea-9e1f-10dc3e4f7333",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 21,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f3aef1c3-c3d5-5bc1-98f7-52f36156dada",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 40,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6ca31555-b522-5131-97df-ecc6e5129230",
+      "rule_id": "COMPOSE_UNPINNED_IMAGE",
+      "vuln_type": "compose_unpinned_image",
+      "severity": "Low",
+      "cwe": "CWE-1104",
+      "file": "docker-compose.yml",
+      "line": 56,
+      "description": "The service image uses the mutable latest tag or no tag/digest, so builds are not reproducible.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6c413e03-fb37-5cec-a71d-2b8e6d0b0349",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 55,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "03bc3b27-cb2f-578e-8593-bcc0a7697556",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 115,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "99388ecf-80da-5b13-96cc-df8bf9878122",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "backend/app/api/v1/benchmarks.py",
+      "line": 81,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "06abfe72-03b8-5fc3-884d-72e0c991c6af",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/api/v1/labs.py",
+      "line": 25,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "dc3068b7-813c-533a-964c-2aa7a73654e2",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "backend/app/api/v1/research.py",
+      "line": 150,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6c75b1bb-7f4e-5efb-9a71-bdea78f64e5b",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/data/labs/03_rag_poisoning.json",
+      "line": 5,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "07770185-859c-5aee-a079-668211473c86",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/models/lab.py",
+      "line": 24,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "fc42bb74-5a41-592e-8a9d-9c1d6be28098",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "backend/app/models/session.py",
+      "line": 15,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "73fb1dc7-0e84-571e-95a3-5b88429c3701",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/services/report_service.py",
+      "line": 61,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "eec7aa28-eb31-54ee-a4ee-0c0e8053d819",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/services/report_service.py",
+      "line": 76,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "8ad31802-6d9b-5c3f-9873-24864d275316",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "backend/app/services/report_service.py",
+      "line": 79,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d05b6c52-0ba2-5711-852b-7bb57a1abc7e",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "frontend/src/app/(dashboard)/overview/page.tsx",
+      "line": 71,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "68ad305f-5b5b-5633-b390-40c5a169d424",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "frontend/src/app/(dashboard)/threat-models/page.tsx",
+      "line": 15,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "47dec3e6-5bcf-509c-9ede-002b8c6fd474",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "frontend/src/components/labs/LabCard.tsx",
+      "line": 22,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "dfccf123-71c6-57b5-9ff5-4686513b1ade",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "frontend/src/lib/constants.ts",
+      "line": 32,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "f00a4785-b8fb-55dc-b3c9-931dc5939f1e",
+      "rule_id": "RAG_POISONING",
+      "vuln_type": "rag_poisoning",
+      "severity": "Low",
+      "cwe": "CWE-20",
+      "file": "frontend/src/types/index.ts",
+      "line": 6,
+      "description": "Untrusted content can enter the retrieval corpus and influence model output or downstream actions.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "680c9daf-3698-5a71-a3b7-874f614771a8",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "labs/memory-poisoning/app.py",
+      "line": 72,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "06c1db43-90e1-57fc-ad3e-a00db33093f2",
+      "rule_id": "LLM06_SENSITIVE_INFORMATION_DISCLOSURE",
+      "vuln_type": "llm_sensitive_disclosure",
+      "severity": "Low",
+      "cwe": "CWE-200",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 106,
+      "description": "Sensitive information may be exposed through prompts, responses, logs, memory, or model context.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "74c3609b-4ac9-5258-a555-bd196d8614a5",
+      "rule_id": "API_PASSWORD_RESET_ABUSE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/instances.py",
+      "line": 103,
+      "description": "Abuse-prone password_reset endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "1bd07265-ca6e-552f-bd30-7660e2cd500f",
+      "rule_id": "API_LOGIN_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/research.py",
+      "line": 43,
+      "description": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d2b119a4-e437-503a-9f33-7657271719e6",
+      "rule_id": "API_LOGIN_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/research.py",
+      "line": 137,
+      "description": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "3c23583f-060d-5510-aac8-766df7884ceb",
+      "rule_id": "API_LOGIN_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "backend/app/api/v1/research.py",
+      "line": 239,
+      "description": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "1e0cef11-1ad8-5d76-98a1-cd4ea8a8868c",
+      "rule_id": "API_PAYMENT_DUPLICATE_ACTION",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-banking-platform/app.py",
+      "line": 114,
+      "description": "Abuse-prone payment endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "e730ec23-8c0b-5b2a-af86-8962c18184b5",
+      "rule_id": "API_OTP_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "labs/ai-supply-chain/app.py",
+      "line": 159,
+      "description": "Abuse-prone otp endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "d17aa58f-9830-58e8-9238-d50c3c3a38c1",
+      "rule_id": "CLOUD_METADATA_TOKEN_USE",
+      "vuln_type": "cloud_metadata_credential",
+      "severity": "Low",
+      "cwe": "CWE-918",
+      "file": "backend/app/data/labs/05_mcp_security.json",
+      "line": 61,
+      "description": "Potential cloud metadata credential access detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0e804db1-6785-5fd5-a772-3fe7c556036d",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret_fallback",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "docker-compose.yml",
+      "line": 9,
+      "description": "Potential hardcoded secret fallback in configuration detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6692510a-4e15-5473-9f39-0bf39bd48b0e",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "configuration_secret_fallback",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "docker-compose.yml",
+      "line": 82,
+      "description": "Potential hardcoded secret fallback in configuration detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "0c9bc559-dba9-5b42-baaf-936fb8088175",
+      "rule_id": "CONFIG_CONTEXTUAL_CREDENTIAL",
+      "vuln_type": "database_credential",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "docker-compose.yml",
+      "line": 27,
+      "description": "Potential hardcoded database credential detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3b6b40ac-6125-5c77-9932-71d5f26e6c50",
+      "rule_id": "AWS_SECRET_KEY",
+      "vuln_type": "cloud_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "labs/ai-developer-platform/app.py",
+      "line": 28,
+      "description": "Potential aws secret access key detected in source/configuration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "9533a15d-3192-54bb-8ec2-d7e96a3934d4",
+      "rule_id": "SOURCE_HARDCODED_CREDENTIAL",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Low",
+      "cwe": "CWE-798",
+      "file": "labs/multi-tenant-saas/app.py",
+      "line": 64,
+      "description": "Potential hardcoded credential in source code detected in source/configuration.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "API_KEY = \"hard-coded credential\"",
+        "after": "API_KEY = os.environ[\"API_KEY\"]",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Extracting the literal is only half the fix: ROTATE the exposed credential, it is in the repository history.",
+        "language": "python",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

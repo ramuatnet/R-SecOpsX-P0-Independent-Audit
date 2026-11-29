@@ -1,0 +1,13 @@
+oracle expected VERIFIED edges: 516 (direct declarations counted: 320)
+oracle expected (n)-class UNRESOLVED edges: 0
+extractor VERIFIED edges: 493 | (n)-class UNRESOLVED: 0 | other UNRESOLVED (project-parent): 30
+WRONG (VERIFIED):   0  []
+MISSING (VERIFIED): 23  [('com.fasterxml.jackson.datatype:jackson-datatype-jdk8', '2.10.5', 'com.fasterxml.jackson.core:jackson-databind', '2.10.5.1 (*)'), ('com.google.auto:auto-common', '1.2.2', 'com.google.guava:guava', '33.7.2-jre (*)'), ('com.google.googlejavaformat:google-java-format', '1.37.0', 'com.google.guava:guava', '33.7.2-jre (*)'), ('com.google.inject:guice', '5.1.0', 'com.google.guava:guava', '33.6.0-android (*)'), ('com.innoq:junit5-logging-extension', '0.2.0', 'org.junit.jupiter:junit-jupiter-api', '5.14.4 (*)')]
+WRONG ((n) UNRESOLVED):   0  []
+MISSING ((n) UNRESOLVED): 0  []
+CONFIDENCE MISMATCHES ((n) identity emitted VERIFIED): 0
+WRONG ((c) UNRESOLVED):   0  []
+MISSING ((c) UNRESOLVED): 0  []
+CONSTRAINT FINGERPRINT VIOLATIONS: 0
+CONSTRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 0
+ORACLE RESULT: FAIL

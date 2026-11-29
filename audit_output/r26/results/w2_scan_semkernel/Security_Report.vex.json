@@ -1,0 +1,933 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:1965234a-18e3-401a-912d-d5f2195e9486",
+    "created": "2026-11-15T02:13:21.217560+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 19,
+    "status_counts": {
+      "under_investigation": 15,
+      "affected": 4
+    },
+    "risk_score": 50.8,
+    "executive_decision": "DO_NOT_RELEASE",
+    "release_decision": "REMEDIATE_BEFORE_RELEASE",
+    "reachability_summary": {
+      "total_packages": 689,
+      "reachable_packages": 100,
+      "manifest_referenced_packages": 0,
+      "not_observed_packages": 589,
+      "unknown_packages": 0,
+      "direct_reachable": 94,
+      "transitive_reachable": 6
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 19,
+      "known_age_packages": 19,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 19
+      },
+      "age_buckets": {
+        "NEWLY_DISCLOSED": 6,
+        "RECENT": 10,
+        "OLD": 1,
+        "AGING": 2
+      },
+      "patch_urgency_counts": {
+        "STANDARD": 14,
+        "HIGH": 4,
+        "GOVERNANCE_REVIEW": 1
+      },
+      "outbreak_status_counts": {
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 19
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 17,
+        "NOT_AVAILABLE": 2
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 19,
+      "known_epss_packages": 17,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "VERY_LOW_EXPLOIT_PROBABILITY": 15,
+        "LOW_EXPLOIT_PROBABILITY": 2,
+        "UNKNOWN": 2
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 19
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 17,
+        "NOT_AVAILABLE": 2
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 17,
+        "NONE": 2
+      },
+      "as_of": "2026-11-14",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 19,
+      "normalized_cve_packages": 17,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 19
+      },
+      "ransomware_use_counts": {
+        "Unknown": 19
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 17,
+        "NOT_AVAILABLE": 2
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 17,
+        "NONE": 2
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2026-120006",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "Aspire.Hosting.AppHost",
+        "version": "13.4.6",
+        "ecosystem": "nuget",
+        "bom_ref": "pkg:nuget/Aspire.Hosting.AppHost@13.4.6",
+        "purl": "pkg:nuget/Aspire.Hosting.AppHost@13.4.6"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.215939+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00353,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-f7vh-h5g3-7jrh",
+        "cve": "CVE-2026-120006",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "13.6.5",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-101898",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "axios",
+        "version": "1.18.0",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/axios@1.18.0",
+        "purl": "pkg:npm/axios@1.18.0"
+      },
+      "status": "affected",
+      "justification": "reachable_code",
+      "impact_statement": "R-SecOpsX determined this vulnerable component is reachable, exploitable, mitigated, or formally accepted and requires tracked remediation or exception handling.",
+      "action_statement": "Prioritize remediation according to severity, reachability, KEV, EPSS, and release gate decision.",
+      "timestamp": "2026-11-15T02:13:21.216014+00:00",
+      "properties": {
+        "reachability_status": "REACHABLE_VULNERABLE",
+        "reachability_confidence": 0.85,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "HIGH",
+        "epss_score": 0.00545,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-3pq3-5fj3-cg6v",
+        "cve": "CVE-2026-101898",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+        "cvss_preferred_score": 7.0,
+        "fixed_in": "0.34.0, 1.20.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-101898",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "axios",
+        "version": "1.18.1",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/axios@1.18.1",
+        "purl": "pkg:npm/axios@1.18.1"
+      },
+      "status": "affected",
+      "justification": "reachable_code",
+      "impact_statement": "R-SecOpsX determined this vulnerable component is reachable, exploitable, mitigated, or formally accepted and requires tracked remediation or exception handling.",
+      "action_statement": "Prioritize remediation according to severity, reachability, KEV, EPSS, and release gate decision.",
+      "timestamp": "2026-11-15T02:13:21.216088+00:00",
+      "properties": {
+        "reachability_status": "REACHABLE_VULNERABLE",
+        "reachability_confidence": 0.85,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "HIGH",
+        "epss_score": 0.00545,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-3pq3-5fj3-cg6v",
+        "cve": "CVE-2026-101898",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N",
+        "cvss_preferred_score": 7.0,
+        "fixed_in": "0.34.0, 1.20.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-92707",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "MessagePack",
+        "version": "3.1.7",
+        "ecosystem": "nuget",
+        "bom_ref": "pkg:nuget/MessagePack@3.1.7",
+        "purl": "pkg:nuget/MessagePack@3.1.7"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216187+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00678,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": 5.3,
+        "advisory_id": "GHSA-qhrr-8q5h-9q3h",
+        "cve": "CVE-2026-92707",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "cvss_preferred_score": 5.3,
+        "fixed_in": "2.5.303, 3.1.9",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-112942",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "vite",
+        "version": "8.0.16",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/vite@8.0.16",
+        "purl": "pkg:npm/vite@8.0.16"
+      },
+      "status": "affected",
+      "justification": "reachable_code",
+      "impact_statement": "R-SecOpsX determined this vulnerable component is reachable, exploitable, mitigated, or formally accepted and requires tracked remediation or exception handling.",
+      "action_statement": "Prioritize remediation according to severity, reachability, KEV, EPSS, and release gate decision.",
+      "timestamp": "2026-11-15T02:13:21.216342+00:00",
+      "properties": {
+        "reachability_status": "REACHABLE_VULNERABLE",
+        "reachability_confidence": 0.85,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "HIGH",
+        "epss_score": 0.01694,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-587h-7wmj-h5pm",
+        "cve": "CVE-2026-112942",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.0, 2.14.2, 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-112942",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "vite",
+        "version": "8.1.4",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/vite@8.1.4",
+        "purl": "pkg:npm/vite@8.1.4"
+      },
+      "status": "affected",
+      "justification": "reachable_code",
+      "impact_statement": "R-SecOpsX determined this vulnerable component is reachable, exploitable, mitigated, or formally accepted and requires tracked remediation or exception handling.",
+      "action_statement": "Prioritize remediation according to severity, reachability, KEV, EPSS, and release gate decision.",
+      "timestamp": "2026-11-15T02:13:21.216377+00:00",
+      "properties": {
+        "reachability_status": "REACHABLE_VULNERABLE",
+        "reachability_confidence": 0.85,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "HIGH",
+        "epss_score": 0.01694,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": null,
+        "advisory_id": "GHSA-587h-7wmj-h5pm",
+        "cve": "CVE-2026-112942",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.0, 2.14.2, 6.4.4, 7.3.7, 8.1.6, 8.2.4, 8.3.3",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-xffm-g5w8-qvg7",
+        "source": "GitHub Advisory"
+      },
+      "product": {
+        "component": "@eslint/plugin-kit",
+        "version": "0.2.8",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/%40eslint/plugin-kit@0.2.8",
+        "purl": "pkg:npm/%40eslint/plugin-kit@0.2.8"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216484+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "GOVERNANCE_REVIEW",
+        "epss_score": null,
+        "epss_bucket": "UNKNOWN",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "NOT_AVAILABLE",
+        "kev_provenance": "NOT_AVAILABLE",
+        "severity": "Low",
+        "cvss": null,
+        "advisory_id": "GHSA-xffm-g5w8-qvg7",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 2.3,
+        "fixed_in": "0.3.4",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-p498-v437-472g",
+        "source": "GitHub Advisory"
+      },
+      "product": {
+        "component": "@humanfs/node",
+        "version": "0.16.6",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/%40humanfs/node@0.16.6",
+        "purl": "pkg:npm/%40humanfs/node@0.16.6"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216608+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": null,
+        "epss_bucket": "UNKNOWN",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "NOT_AVAILABLE",
+        "kev_provenance": "NOT_AVAILABLE",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-p498-v437-472g",
+        "cve": null,
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 5.7,
+        "fixed_in": "0.16.8",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2025-69873",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "ajv",
+        "version": "6.12.6",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/ajv@6.12.6",
+        "purl": "pkg:npm/ajv@6.12.6"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216716+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00539,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-2g4f-4pwh-qvx6",
+        "cve": "CVE-2025-69873",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P",
+        "cvss_preferred_score": 5.5,
+        "fixed_in": "6.14.0, 8.18.0",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-102276",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "brace-expansion",
+        "version": "2.1.4",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/brace-expansion@2.1.4",
+        "purl": "pkg:npm/brace-expansion@2.1.4"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216762+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00455,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-6j4f-fj2g-mc7p",
+        "cve": "CVE-2026-102276",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.19, 1.1.20, 1.1.21, 2.1.5, 2.1.6, 2.1.7, 3.0.7, 3.0.8, 3.0.9, 5.0.10, 5.0.11, 5.0.12",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-102276",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "brace-expansion",
+        "version": "1.1.18",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/brace-expansion@1.1.18",
+        "purl": "pkg:npm/brace-expansion@1.1.18"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216799+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00455,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-6j4f-fj2g-mc7p",
+        "cve": "CVE-2026-102276",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.19, 1.1.20, 1.1.21, 2.1.5, 2.1.6, 2.1.7, 3.0.7, 3.0.8, 3.0.9, 5.0.10, 5.0.11, 5.0.12",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-102276",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "brace-expansion",
+        "version": "2.1.2",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/brace-expansion@2.1.2",
+        "purl": "pkg:npm/brace-expansion@2.1.2"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216836+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00455,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-6j4f-fj2g-mc7p",
+        "cve": "CVE-2026-102276",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.17, 1.1.18, 1.1.19, 1.1.20, 1.1.21, 2.1.3, 2.1.4, 2.1.5, 2.1.6, 2.1.7, 3.0.3, 3.0.6, 3.0.7, 3.0.8, 3.0.9, 5.0.10, 5.0.11, 5.0.12, 5.0.8, 5.0.9",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-102276",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "brace-expansion",
+        "version": "1.1.16",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/brace-expansion@1.1.16",
+        "purl": "pkg:npm/brace-expansion@1.1.16"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216872+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00455,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-6j4f-fj2g-mc7p",
+        "cve": "CVE-2026-102276",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "1.1.17, 1.1.18, 1.1.19, 1.1.20, 1.1.21, 2.1.3, 2.1.4, 2.1.5, 2.1.6, 2.1.7, 3.0.3, 3.0.6, 3.0.7, 3.0.8, 3.0.9, 5.0.10, 5.0.11, 5.0.12, 5.0.8, 5.0.9",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-116689",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "follow-redirects",
+        "version": "1.16.0",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/follow-redirects@1.16.0",
+        "purl": "pkg:npm/follow-redirects@1.16.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.216971+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00266,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 5.9,
+        "advisory_id": "GHSA-mrwp-f3q8-3g9p",
+        "cve": "CVE-2026-116689",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.2,
+        "fixed_in": "1.16.1, 1.16.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-84375",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "js-yaml",
+        "version": "4.3.0",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/js-yaml@4.3.0",
+        "purl": "pkg:npm/js-yaml@4.3.0"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.217043+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00541,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-2883-xcg3-v3hh",
+        "cve": "CVE-2026-84375",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "3.15.1, 3.15.2, 4.3.1, 4.3.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-84375",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "js-yaml",
+        "version": "4.3.1",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/js-yaml@4.3.1",
+        "purl": "pkg:npm/js-yaml@4.3.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.217078+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00541,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-2883-xcg3-v3hh",
+        "cve": "CVE-2026-84375",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_preferred_score": 7.5,
+        "fixed_in": "3.15.2, 4.3.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-118764",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "minimatch",
+        "version": "9.0.9",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/minimatch@9.0.9",
+        "purl": "pkg:npm/minimatch@9.0.9"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.217195+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00301,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Medium",
+        "cvss": null,
+        "advisory_id": "GHSA-g3hv-75wg-m249",
+        "cve": "CVE-2026-118764",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 6.9,
+        "fixed_in": "11.0.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-67213",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "nanoid",
+        "version": "3.3.16",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/nanoid@3.3.16",
+        "purl": "pkg:npm/nanoid@3.3.16"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.217235+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00331,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 5.9,
+        "advisory_id": "GHSA-2v37-7h3g-55p8",
+        "cve": "CVE-2026-67213",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.2,
+        "fixed_in": "3.3.18, 5.1.6",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-93749",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "source-map-js",
+        "version": "1.2.1",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/source-map-js@1.2.1",
+        "purl": "pkg:npm/source-map-js@1.2.1"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T02:13:21.217318+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.00455,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 7.5,
+        "advisory_id": "GHSA-68fv-2mgg-jv7q",
+        "cve": "CVE-2026-93749",
+        "cvss_version": "4.0",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "cvss_preferred_score": 8.7,
+        "fixed_in": "1.2.2",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

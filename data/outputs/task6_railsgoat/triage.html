@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-SecOpsX Triage</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI",
+       sans-serif; background: #f6f7f9; color: #1c2733; }
+@media (prefers-color-scheme: dark) {
+  body { background: #14181d; color: #dfe6ee; }
+  table, .detail { background: #1b2129 !important; }
+  th { background: #232b35 !important; }
+  input, select, button { background: #232b35 !important;
+    color: #dfe6ee !important; border-color: #3a4552 !important; }
+}
+header { padding: 14px 18px 8px; }
+h1 { margin: 0 0 6px; font-size: 18px; }
+#provenance { font-size: 12px; opacity: .85; margin-bottom: 8px; }
+#filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+           margin-bottom: 8px; }
+#filters input, #filters select { padding: 4px 6px; }
+#counts { font-size: 12px; opacity: .85; margin-left: auto; }
+main { padding: 0 18px 24px; }
+#error { background: #b3261e; color: #fff; padding: 10px 12px;
+         border-radius: 6px; margin: 8px 0; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d5dbe3; padding: 5px 8px; text-align: left;
+         vertical-align: top; }
+th { background: #eceff4; font-size: 12px; cursor: default; }
+tr.row { cursor: pointer; }
+tr.row:hover { outline: 1px solid #7aa2e8; }
+.sev-Critical { border-left: 4px solid #8b0000; }
+.sev-High { border-left: 4px solid #d93025; }
+.sev-Medium { border-left: 4px solid #f9ab00; }
+.sev-Low { border-left: 4px solid #1a73e8; }
+.detail { background: #fbfcfe; }
+.detail td { font-size: 13px; }
+.detail pre { margin: 4px 0; padding: 6px; background: #eef1f6;
+              overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+              }
+.detail ul { margin: 4px 0; padding-left: 18px; }
+#stubbar { margin: 10px 0; display: flex; gap: 8px; align-items: center; }
+.empty { padding: 16px; opacity: .8; }
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+<h1>R-SecOpsX Triage</h1>
+<div id="provenance">loading&hellip;</div>
+<div id="filters">
+<input id="q" type="search" placeholder="search title/rule/file"
+       aria-label="search">
+<select id="f-severity" aria-label="severity filter"><option value="">severity: all</option></select>
+<select id="f-rule" aria-label="rule filter"><option value="">rule: all</option></select>
+<select id="f-cwe" aria-label="cwe filter"><option value="">CWE: all</option></select>
+<select id="f-owasp" aria-label="owasp filter"><option value="">OWASP: all</option></select>
+<select id="f-verdict" aria-label="verdict filter"><option value="">verdict: all</option></select>
+<button id="reset" type="button">reset</button>
+<span id="counts"></span>
+</div>
+</header>
+<main>
+<div id="error" hidden></div>
+<div id="stubbar">
+<button id="stub" type="button" disabled>download baseline stub (0)</button>
+<span id="stubhint" style="font-size:12px;opacity:.8"></span>
+</div>
+<table id="list">
+<thead><tr><th>sev</th><th>rule</th><th>CWE</th><th>OWASP</th>
+<th>verdict</th><th>file:line</th><th>title</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div id="empty" class="empty" hidden>no findings match the current filters</div>
+</main>
+<script id="rsx-triage-data" type="application/json">{"aggregates":{"consistency":{"checks":{"combined_severity_sums_to_total":true,"total_equals_sast_plus_sca":true},"failing":[],"legacy_metadata_total_matches":true,"ok":true},"counts":{"grouped_records":22,"sast_records":22,"sca_vulnerable_packages":38,"total_reported":60},"legacy_severity_distribution":{"Critical":2,"High":20,"Info":0,"Low":12,"Medium":26},"schema":"rsecopsx.report_aggregates/v1","severity":{"combined":{"Critical":2,"High":20,"Info":0,"Low":12,"Medium":26},"sast":{"Critical":0,"High":0,"Info":0,"Low":10,"Medium":12},"sca":{"Critical":2,"High":20,"Info":0,"Low":2,"Medium":14},"sca_unrated":0,"scope":"SAST records plus unique vulnerable dependency packages; packages with no published severity are counted in Info (see severity.sca_unrated)"},"units":{"counts.grouped_records":{"label":"SAST findings (grouped records)","unit":"records"},"counts.sast_records":{"label":"SAST records","unit":"records"},"counts.sca_vulnerable_packages":{"label":"Vulnerable dependency packages","unit":"packages"},"counts.total_reported":{"label":"Total reported items","unit":"items"},"severity.combined.Critical":{"label":"Combined severity: Critical","unit":"items"},"severity.combined.High":{"label":"Combined severity: High","unit":"items"},"severity.combined.Info":{"label":"Combined severity: Info","unit":"items"},"severity.combined.Low":{"label":"Combined severity: Low","unit":"items"},"severity.combined.Medium":{"label":"Combined severity: Medium","unit":"items"},"severity.sca_unrated":{"label":"Vulnerable packages with no published severity","unit":"packages"}}},"findings":[{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["new Function(\"return \"+e","Enterprise SAST Pattern"],"file":"app/assets/javascripts/bootstrap-editable.min.js","id":"d08dc860-d95e-501e-b8de-5b3cd5b795d5","line":5,"owasp":"A03:2021 - Injection","rule_id":"NODE_UNSAFE_EVAL_VM_FUNCTION","severity":"Low","snippet":"new Function(\"return \"+e","title":"Node Unsafe eval/vm/new Function","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["new Function(\"return \"+t","Enterprise SAST Pattern"],"file":"app/assets/javascripts/jquery.min.js","id":"1733e387-a9a4-544e-94b0-caf94d57aab6","line":2,"owasp":"A03:2021 - Injection","rule_id":"NODE_UNSAFE_EVAL_VM_FUNCTION","severity":"Low","snippet":"new Function(\"return \"+t","title":"Node Unsafe eval/vm/new Function","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(","Enterprise SAST Pattern"],"file":"app/assets/javascripts/jquery.snippet.js","id":"be4f55b9-067f-5f28-8429-9d9f1ab0e673","line":737,"owasp":"A03:2021 - Injection","rule_id":"EVAL_CALL","severity":"Low","snippet":"eval(","title":"eval() Call","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["google.loader.ApiKey = '[REDACTED SECRET]';","Enterprise SAST Pattern"],"file":"app/assets/javascripts/jsapi.js","id":"fcfdc5be-233f-5064-a6cf-0d5bad3145ce","line":8,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"google.loader.ApiKey = '[REDACTED SECRET]';","title":"Generic API Key/Password","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-94","description":"Enterprise static control matched: Node Unsafe eval/vm/new Function.","disposition":"INSUFFICIENT_EVIDENCE","evidence":["eval(k","Enterprise SAST Pattern"],"file":"app/assets/javascripts/jsapi.js","id":"8f381ecb-18e7-5cc0-8ef3-ff00a364d4cb","line":17,"owasp":"A03:2021 - Injection","rule_id":"NODE_UNSAFE_EVAL_VM_FUNCTION","severity":"Low","snippet":"eval(k","title":"Node Unsafe eval/vm/new Function","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"code_injection"},{"confidence":"HIGH","cwe":"CWE-798","description":"Enterprise static control matched: Rails Hardcoded Secret Key Base.","disposition":"CONFIRMED","evidence":["Railsgoat::Application.config.secret_key_base = \"2f1d90a26236c3245d96f5606c201a780dc9ca687e5ed82b45e211bb5dc84c1870f61ca9e002dad5dd8a149c9792d8f07f31a9575065cca064bd6af44f8750e4\"","Enterprise SAST Pattern"],"file":"config/initializers/secret_token.rb","id":"52258c13-5e53-5453-8687-10781db37f21","line":8,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"RUBY_RAILS_SECRET_TOKEN","severity":"Low","snippet":"Railsgoat::Application.config.secret_key_base = \"2f1d90a26236c3245d96f5606c201a780dc9ca687e5ed82b45e211bb5dc84c1870f61ca9e002dad5dd8a149c9792d8f07f31a9575065cca064bd6af44f8750e4\"","title":"Rails Hardcoded Secret Key Base","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"6ce17f65-c071-564c-a76c-1601bbf43641","line":10,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"1e08a88f-f262-509c-901a-c2e4056cb9a2","line":19,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"31cabc82-08ec-52df-9cf8-a272c1487d10","line":28,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"eada446e-6d24-5496-bbd1-94412743db03","line":37,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"993f540d-0d2c-59af-b122-37f7c19b5f41","line":46,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"d9c7eb3f-a592-59bf-918b-76e90bd3d8b5","line":55,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"db/seeds.rb","id":"2af0ad16-61ce-5f4c-af80-ec4b8deed27e","line":64,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"LIKELY_FALSE_POSITIVE","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-798","description":"Possible hardcoded credential or API key.","disposition":"CONFIRMED","evidence":["password: \"[REDACTED SECRET]\",","Enterprise SAST Pattern"],"file":"spec/vulnerabilities/mass_assignment_spec.rb","id":"15b45221-e2ba-51b1-a90e-9b831b64bdaf","line":31,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"GENERIC_API_KEY_PASSWORD","severity":"Medium","snippet":"password: \"[REDACTED SECRET]\",","title":"Generic API Key/Password","verdict":"NEEDS_REVIEW","vuln_type":"hardcoded_secret"},{"confidence":"HIGH","cwe":"CWE-250","description":"Dockerfile does not appear to define a non-root USER instruction.","disposition":"CONFIRMED","evidence":["FROM --platform=linux/amd64 ruby:3.4.1","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"5924d450-4c43-52b8-9b55-f425500c77ac","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_USER","severity":"Medium","snippet":"FROM --platform=linux/amd64 ruby:3.4.1","title":"Dockerfile Missing Non-Root USER","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_user"},{"confidence":"HIGH","cwe":"CWE-1059","description":"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.","disposition":"CONFIRMED","evidence":["ADD Gemfile /myapp/Gemfile","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"f4b05444-9f64-5781-b32a-a793f5ab2fb9","line":5,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_ADD_VS_COPY","severity":"Low","snippet":"ADD Gemfile /myapp/Gemfile","title":"ADD Used For Local File Instead Of COPY","verdict":"NEEDS_REVIEW","vuln_type":"docker_add_vs_copy"},{"confidence":"HIGH","cwe":"CWE-1059","description":"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.","disposition":"CONFIRMED","evidence":["ADD Gemfile.lock /myapp/Gemfile.lock","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"ff656042-71e3-52b6-8c3a-4b877a80f4d7","line":6,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_ADD_VS_COPY","severity":"Low","snippet":"ADD Gemfile.lock /myapp/Gemfile.lock","title":"ADD Used For Local File Instead Of COPY","verdict":"NEEDS_REVIEW","vuln_type":"docker_add_vs_copy"},{"confidence":"HIGH","cwe":"CWE-1059","description":"ADD is used for a local file; COPY is preferred because it does not auto-extract archives or fetch URLs.","disposition":"CONFIRMED","evidence":["ADD . /myapp","Dockerfile IaC Static Analysis"],"file":"Dockerfile","id":"64ab20b0-112b-5f98-a347-0bbad9848c0d","line":9,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_ADD_VS_COPY","severity":"Low","snippet":"ADD . /myapp","title":"ADD Used For Local File Instead Of COPY","verdict":"NEEDS_REVIEW","vuln_type":"docker_add_vs_copy"},{"confidence":"HIGH","cwe":"CWE-250","description":"Dockerfile does not appear to define a non-root USER instruction.","disposition":"CONFIRMED","evidence":["FROM ruby:2.6.5","Dockerfile IaC Static Analysis"],"file":"openshift-configs/Dockerfile","id":"bd4174d8-02c2-5c78-a35e-ddefe4f31b09","line":1,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"DOCKER_MISSING_USER","severity":"Medium","snippet":"FROM ruby:2.6.5","title":"Dockerfile Missing Non-Root USER","verdict":"NEEDS_REVIEW","vuln_type":"docker_missing_user"},{"confidence":"HIGH","cwe":"CWE-250","description":"The service defines no user: directive, so the container process may run as root.","disposition":"NEEDS_REVIEW","evidence":["service web defines no user:","docker-compose IaC Static Analysis"],"file":"docker-compose.yml","id":"6b03d6ba-5fcd-5356-ad97-3a0e1f07edac","line":3,"owasp":"A05:2021 - Security Misconfiguration","rule_id":"COMPOSE_MISSING_USER","severity":"Medium","snippet":"service web defines no user:","title":"Service Does Not Run As A Non-Root User","verdict":"NEEDS_REVIEW","vuln_type":"compose_missing_user"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential hardcoded database credential detected in source/configuration.","disposition":"CONFIRMED","evidence":["\u003c% user = ENV.key?(\"POSTGRESQL_ADMIN_PASSWORD\") ? \"root=[REDACTED]","Enterprise Secret Intelligence"],"file":"config/database.yml","id":"262827d7-78c0-5b63-add6-159ee08796ab","line":6,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"CONFIG_CONTEXTUAL_CREDENTIAL","severity":"Low","snippet":"\u003c% user = ENV.key?(\"POSTGRESQL_ADMIN_PASSWORD\") ? \"root=[REDACTED]","title":"Hardcoded database credential","verdict":"NEEDS_REVIEW","vuln_type":"database_credential"},{"confidence":"HIGH","cwe":"CWE-798","description":"Potential hardcoded database credential detected in source/configuration.","disposition":"CONFIRMED","evidence":["\u003c% password = [REDACTED SECRET]\"POSTGRESQL_ADMIN_PASSWORD\") ? ENV[\"POSTGRESQL_ADMIN_PASSWORD\"]=[REDACTED]","Enterprise Secret Intelligence"],"file":"config/database.yml","id":"078a9b4f-92a1-536c-92e6-5f7d76e5c187","line":7,"owasp":"A07:2021 - Identification and Authentication Failures","rule_id":"CONFIG_CONTEXTUAL_CREDENTIAL","severity":"Low","snippet":"\u003c% password = [REDACTED SECRET]\"POSTGRESQL_ADMIN_PASSWORD\") ? ENV[\"POSTGRESQL_ADMIN_PASSWORD\"]=[REDACTED]","title":"Hardcoded database credential","verdict":"NEEDS_REVIEW","vuln_type":"database_credential"}],"report":{"aggregates_inconsistent":false,"sast_findings":22,"sca_findings":38,"scan_date":"2026-11-11T21:52:00.754706Z","tool":"R-SecOpsX SAST v2.1","total_findings":60},"schema":"rsecopsx.triage_spa/v1"}</script>
+<script>
+(function () {
+"use strict";
+var SCHEMA = "rsecopsx.triage_spa/v1";
+function el(id) { return document.getElementById(id); }
+function showErr(msg) { var e = el("error"); e.hidden = false; e.textContent = msg; }
+function normRow(f) { return f; }
+function rowFromFull(f) {
+  var acc = (f && typeof f === "object" && f.accuracy) ? f.accuracy : {};
+  return {
+    id: (f.finding_id || f.fingerprint || (f.rule_id + ":" + f.file + ":" + f.line)),
+    rule_id: f.rule_id != null ? f.rule_id : null,
+    title: (f.title || f.vuln_type || f.rule_id || ""),
+    severity: f.severity != null ? f.severity : null,
+    cwe: f.cwe != null ? f.cwe : null,
+    owasp: f.owasp != null ? f.owasp : null,
+    verdict: acc.verdict != null ? acc.verdict : null,
+    disposition: f.disposition != null ? f.disposition : null,
+    file: f.file != null ? f.file : null,
+    line: (typeof f.line === "number" ? f.line : null),
+    confidence: f.confidence != null ? f.confidence : null,
+    vuln_type: f.vuln_type != null ? f.vuln_type : null,
+    snippet: f.snippet != null ? f.snippet : null,
+    evidence: Array.isArray(f.evidence) ? f.evidence : [],
+    description: f.description != null ? f.description : null
+  };
+}
+function normalize(doc) {
+  if (doc && doc.schema === SCHEMA) {
+    return { report: doc.report || {},
+             agg: (doc && doc.aggregates) || {},
+             rows: (doc.findings || []).map(normRow) };
+  }
+  var meta = (doc && doc.metadata) ? doc.metadata : {};
+  var fs = (doc && Array.isArray(doc.findings)) ? doc.findings : [];
+  // clean_report.json carries the canonical aggregate at the top level
+  // (payload["aggregates"]); older files do not, and boot() falls back.
+  return { report: meta, agg: (doc && doc.aggregates) || {},
+           rows: fs.map(rowFromFull) };
+}
+var DATA = [], selected = {}, filters =
+  { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+var SAST_N = null;   // aggregates.counts.sast_records once boot() runs
+function text(v) { return (v === null || v === undefined || v === "") ? "—" : String(v); }
+function distinct(key) {
+  var seen = {}, out = [];
+  for (var i = 0; i < DATA.length; i++) {
+    var v = DATA[i][key];
+    if (v === null || v === undefined || v === "") continue;
+    var s = String(v);
+    if (!seen[s]) { seen[s] = 1; out.push(s); }
+  }
+  out.sort();
+  return out;
+}
+function fillSelect(id, dataKey, filterKey) {
+  var sel = el(id), vals = distinct(dataKey);
+  for (var i = 0; i < vals.length; i++) {
+    var o = document.createElement("option");
+    o.value = vals[i]; o.textContent = vals[i];
+    sel.appendChild(o);
+  }
+  sel.addEventListener("change", function () {
+    filters[filterKey] = sel.value; render();
+  });
+}
+function matches(r) {
+  if (filters.severity && String(r.severity) !== filters.severity) return false;
+  if (filters.rule && String(r.rule_id) !== filters.rule) return false;
+  if (filters.cwe && String(r.cwe) !== filters.cwe) return false;
+  if (filters.owasp && String(r.owasp) !== filters.owasp) return false;
+  if (filters.verdict && String(r.verdict) !== filters.verdict) return false;
+  if (filters.q) {
+    var hay = [r.title, r.rule_id, r.file, r.cwe, r.owasp]
+      .map(function (v) { return v == null ? "" : String(v).toLowerCase(); })
+      .join(" ");
+    if (hay.indexOf(filters.q) === -1) return false;
+  }
+  return true;
+}
+function td(parent, cls, val) {
+  var c = document.createElement("td");
+  if (cls) c.className = cls;
+  c.textContent = text(val);
+  parent.appendChild(c);
+  return c;
+}
+function fillEvidence(cell, r) {
+  var pre = document.createElement("pre");
+  pre.textContent = r.snippet != null ? String(r.snippet) : "—";
+  cell.appendChild(pre);
+  if (Array.isArray(r.evidence) && r.evidence.length) {
+    var ul = document.createElement("ul");
+    for (var i = 0; i < r.evidence.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = String(r.evidence[i]);
+      ul.appendChild(li);
+    }
+    cell.appendChild(ul);
+  }
+  if (r.description) {
+    var p = document.createElement("p");
+    p.textContent = String(r.description);
+    cell.appendChild(p);
+  }
+  var meta = document.createElement("div");
+  meta.textContent = "disposition: " + text(r.disposition) +
+    " | confidence: " + text(r.confidence);
+  cell.appendChild(meta);
+}
+function stubJson(ids) {
+  var picked = {};
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!ids[r.id] || r.file == null) continue;
+    var rule = String(r.rule_id || "UNKNOWN");
+    if (!picked[rule]) picked[rule] = [];
+    var entry = { file: String(r.file) };
+    if (r.line != null) entry.line = r.line;
+    picked[rule].push(entry);
+  }
+  var rules = Object.keys(picked).sort(), out = {};
+  for (var j = 0; j < rules.length; j++) {
+    picked[rules[j]].sort(function (a, b) {
+      return a.file === b.file ? (a.line || 0) - (b.line || 0)
+                               : (a.file < b.file ? -1 : 1);
+    });
+    out[rules[j]] = picked[rules[j]];
+  }
+  return JSON.stringify(out, null, 2) + "\n";
+}
+function updateStubBar() {
+  var n = 0;
+  for (var k in selected) { if (selected[k]) n++; }
+  var btn = el("stub");
+  btn.textContent = "download baseline stub (" + n + ")";
+  btn.disabled = n === 0;
+  el("stubhint").textContent = n === 0
+    ? "expand a row and press suppress to build a baseline/sast_baseline.json patch stub"
+    : "stub shape: {rule_id: [{file, line}]} -- merge into baseline/sast_baseline.json";
+}
+function render() {
+  var body = el("rows");
+  while (body.firstChild) body.removeChild(body.firstChild);
+  var shown = 0;
+  for (var i = 0; i < DATA.length; i++) {
+    var r = DATA[i];
+    if (!matches(r)) continue;
+    shown++;
+    var tr = document.createElement("tr");
+    tr.className = "row";
+    var sevCls = r.severity ? "sev-" + String(r.severity) : "";
+    td(tr, sevCls, r.severity);
+    td(tr, "", r.rule_id);
+    td(tr, "", r.cwe);
+    td(tr, "", r.owasp);
+    td(tr, "", r.verdict);
+    td(tr, "", r.file != null && r.line != null ? r.file + ":" + r.line : r.file);
+    td(tr, "", r.title);
+    body.appendChild(tr);
+    var detail = document.createElement("tr");
+    detail.className = "detail";
+    detail.hidden = true;
+    var dcell = document.createElement("td");
+    dcell.colSpan = 7;
+    fillEvidence(dcell, r);
+    detail.appendChild(dcell);
+    body.appendChild(detail);
+    (function (det, row) {
+      tr.addEventListener("click", function () { det.hidden = !det.hidden; });
+      var sup = document.createElement("button");
+      sup.type = "button";
+      sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+      sup.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        selected[row.id] = !selected[row.id];
+        sup.textContent = selected[row.id] ? "unsuppress" : "suppress";
+        updateStubBar();
+      });
+      dcell.appendChild(sup);
+    })(detail, r);
+  }
+  el("empty").hidden = shown !== 0;
+  // Counter names its population (taskf T-4.3): the denominator is the
+  // artifact's SAST record count, not an unlabelled "findings" total that
+  // readers would confuse with the reported items figure.
+  var denom = (SAST_N != null) ? SAST_N : DATA.length;
+  el("counts").textContent = shown + " / " + denom + " SAST records";
+}
+function boot(doc) {
+  var model = normalize(doc);
+  DATA = model.rows;
+  var rep = model.report || {};
+  var counts = (model.agg && typeof model.agg === "object")
+    ? (model.agg.counts || {}) : {};
+  // Fail loud (taskf T-4.3 / ground rule 12): the artifact's own SAST
+  // record count must equal the list it embeds; a mismatch is shown in the
+  // error banner, never silently reconciled.
+  if (counts.sast_records != null && counts.sast_records !== DATA.length) {
+    showErr("count parity broken: artifact says " + counts.sast_records +
+            ", list has " + DATA.length);
+  }
+  SAST_N = (counts.sast_records != null) ? counts.sast_records : DATA.length;
+  var bits = [];
+  if (rep.tool) bits.push("tool: " + rep.tool);
+  if (rep.scan_date) bits.push("scanned: " + rep.scan_date);
+  if (counts.total_reported != null) {
+    bits.push(counts.total_reported + " reported items (" +
+              counts.sast_records + " SAST records + " +
+              counts.sca_vulnerable_packages + " vulnerable packages)");
+  } else {
+    // Payload without an aggregate (older clean_report.json): honest
+    // fallback to the metadata it does carry.
+    bits.push("findings in artifact: " + text(rep.total_findings != null
+      ? rep.total_findings : DATA.length));
+    if (rep.sast_findings != null) bits.push("sast: " + rep.sast_findings);
+    if (rep.sca_findings != null) bits.push("sca: " + rep.sca_findings);
+  }
+  if (rep.aggregates_inconsistent) {
+    bits.push("WARNING: aggregates inconsistent -- treat totals as unreliable");
+  }
+  el("provenance").textContent = bits.join(" | ");
+  fillSelect("f-severity", "severity", "severity");
+  fillSelect("f-rule", "rule_id", "rule");
+  fillSelect("f-cwe", "cwe", "cwe");
+  fillSelect("f-owasp", "owasp", "owasp");
+  fillSelect("f-verdict", "verdict", "verdict");
+  el("q").addEventListener("input", function () {
+    filters.q = el("q").value.trim().toLowerCase(); render();
+  });
+  el("reset").addEventListener("click", function () {
+    filters = { q: "", severity: "", rule: "", cwe: "", owasp: "", verdict: "" };
+    el("q").value = "";
+    var sels = ["f-severity", "f-rule", "f-cwe", "f-owasp", "f-verdict"];
+    for (var i = 0; i < sels.length; i++) el(sels[i]).value = "";
+    render();
+  });
+  el("stub").addEventListener("click", function () {
+    var json = stubJson(selected);
+    var blob = new Blob([json],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sast_baseline_patch.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  updateStubBar();
+  render();
+  window.__rsx = { rows: function () { return DATA.slice(); },
+                   matches: matches, stubJson: stubJson, boot: boot };
+}
+function fromRaw(raw) {
+  try {
+    boot(JSON.parse(raw));
+  } catch (e) {
+    showErr("embedded data is not valid JSON: " + e);
+  }
+}
+var dataEl = el("rsx-triage-data");
+var raw = dataEl ? (dataEl.textContent || "").trim() : "";
+if (raw) {
+  fromRaw(raw);
+} else {
+  fetch("./clean_report.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    })
+    .then(fromRaw)
+    .catch(function (e) {
+      showErr("could not load ./clean_report.json (" + e + ").\n" +
+        "Most browsers block fetch() from file:// pages.\n" +
+        "Remedies: generate an embedded copy (--html-embedded, or " +
+        "python -m reporting.triage_spa --report clean_report.json " +
+        "--out triage.html) or serve this folder over HTTP.");
+    });
+}
+})();
+</script>
+</body>
+</html>

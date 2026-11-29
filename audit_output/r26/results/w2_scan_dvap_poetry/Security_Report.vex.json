@@ -1,0 +1,193 @@
+{
+  "document": {
+    "type": "R-SecOpsX VEX",
+    "version": "1.1",
+    "id": "urn:uuid:745443e7-0315-4ee2-82c9-fb7c148aa2fd",
+    "created": "2026-11-15T01:56:11.197395+00:00",
+    "author": "R-SecOpsX",
+    "profile": "RSECOpsX_VEX_REACHABILITY_KEV_EPSS_RELEASE_GATE"
+  },
+  "metadata": {
+    "total_statements": 2,
+    "status_counts": {
+      "affected": 1,
+      "under_investigation": 1
+    },
+    "risk_score": 47.4,
+    "executive_decision": "DO_NOT_RELEASE",
+    "release_decision": "REMEDIATE_BEFORE_RELEASE",
+    "reachability_summary": {
+      "total_packages": 57,
+      "reachable_packages": 29,
+      "manifest_referenced_packages": 7,
+      "not_observed_packages": 21,
+      "unknown_packages": 0,
+      "direct_reachable": 29,
+      "transitive_reachable": 0
+    },
+    "vulnerability_age_summary": {
+      "total_vulnerable_packages": 2,
+      "known_age_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "legacy_high_risk_packages": 0,
+      "zero_day_status_counts": {
+        "NOT_ASSESSED": 2
+      },
+      "age_buckets": {
+        "AGING": 2
+      },
+      "patch_urgency_counts": {
+        "HIGH": 1,
+        "STANDARD": 1
+      },
+      "outbreak_status_counts": {
+        "HIGH_THREAT_REACHABLE": 1,
+        "NO_ACTIVE_OUTBREAK_SIGNAL": 1
+      },
+      "summary_status": "VULNERABILITY_AGE_INTELLIGENCE_V2",
+      "kev_provenance": "LIVE_FEED",
+      "kev_provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "live_feeds_used": true
+    },
+    "epss_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "known_epss_packages": 2,
+      "very_high_exploit_probability": 0,
+      "p0_immediate_packages": 0,
+      "epss_buckets": {
+        "VERY_LOW_EXPLOIT_PROBABILITY": 1,
+        "LOW_EXPLOIT_PROBABILITY": 1
+      },
+      "epss_priority_counts": {
+        "P3_STANDARD": 2
+      },
+      "summary_status": "LIVE_FIRST_ORG_EPSS_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "FIRST_ORG_EPSS": 2
+      },
+      "as_of": "2026-11-14",
+      "live_feeds_used": true
+    },
+    "kev_intelligence_summary": {
+      "total_vulnerable_packages": 2,
+      "normalized_cve_packages": 2,
+      "kev_packages": 0,
+      "reachable_kev_packages": 0,
+      "known_ransomware_use_packages": 0,
+      "kev_priority_counts": {
+        "NO_KEV_SIGNAL": 2
+      },
+      "ransomware_use_counts": {
+        "Unknown": 2
+      },
+      "summary_status": "LIVE_CISA_KEV_V1",
+      "provenance": "LIVE_FEED",
+      "provenance_counts": {
+        "LIVE_FEED": 2
+      },
+      "sources": {
+        "CISA_KEV_LIVE": 2
+      },
+      "catalog_version": "2026.11.13",
+      "as_of": "2026-11-13T20:24:18.3008Z",
+      "live_feeds_used": true
+    },
+    "exploitability_decision_summary": null,
+    "release_readiness_summary": null
+  },
+  "statements": [
+    {
+      "vulnerability": {
+        "id": "CVE-2026-44573",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "next",
+        "version": "15.1.0",
+        "ecosystem": "npm",
+        "bom_ref": "pkg:npm/next@15.1.0",
+        "purl": "pkg:npm/next@15.1.0"
+      },
+      "status": "affected",
+      "justification": "reachable_code",
+      "impact_statement": "R-SecOpsX determined this vulnerable component is reachable, exploitable, mitigated, or formally accepted and requires tracked remediation or exception handling.",
+      "action_statement": "Prioritize remediation according to severity, reachability, KEV, EPSS, and release gate decision.",
+      "timestamp": "2026-11-15T01:56:11.197266+00:00",
+      "properties": {
+        "reachability_status": "REACHABLE_VULNERABLE",
+        "reachability_confidence": 0.85,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "HIGH_THREAT_REACHABLE",
+        "patch_urgency": "HIGH",
+        "epss_score": 0.00796,
+        "epss_bucket": "VERY_LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "Critical",
+        "cvss": 10.0,
+        "advisory_id": "GHSA-9qr9-h5gf-34mp",
+        "cve": null,
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_preferred_score": 10.0,
+        "fixed_in": "12.3.5, 13.5.8, 13.5.9, 14.2.21, 14.2.24, 14.2.25, 14.2.30, 14.2.31, 14.2.32, 15.0.5, 15.1.2, 15.1.6, 15.1.8, 15.1.9, 15.2.2, 15.2.3, 15.2.6, 15.3.6, 15.4.5, 15.4.7, 15.4.8, 15.5.10, 15.5.13, 15.5.14, 15.5.15, 15.5.16, 15.5.21, 15.5.24, 15.5.27, 15.5.28, 15.5.7, 16.0.7, 16.1.5, 16.1.7, 16.2.11, 16.2.3, 16.2.5, 16.3.3, 16.3.8, 16.4.1",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-24486",
+        "source": "NVD"
+      },
+      "product": {
+        "component": "python-multipart",
+        "version": "0.0.12",
+        "ecosystem": "pypi",
+        "bom_ref": "pkg:pypi/python-multipart@0.0.12",
+        "purl": "pkg:pypi/python-multipart@0.0.12"
+      },
+      "status": "under_investigation",
+      "justification": "insufficient_runtime_evidence",
+      "impact_statement": "R-SecOpsX found vulnerability evidence, but reachability or exploitability could not be conclusively established.",
+      "action_statement": "Review component usage, exposure, and exploitability evidence before approving release.",
+      "timestamp": "2026-11-15T01:56:11.197299+00:00",
+      "properties": {
+        "reachability_status": "NOT_OBSERVED_VULNERABLE",
+        "reachability_confidence": 0.3,
+        "kev_status": false,
+        "actively_exploited": false,
+        "outbreak_status": "NO_ACTIVE_OUTBREAK_SIGNAL",
+        "patch_urgency": "STANDARD",
+        "epss_score": 0.02206,
+        "epss_bucket": "LOW_EXPLOIT_PROBABILITY",
+        "epss_priority": "P3_STANDARD",
+        "epss_provenance": "LIVE_FEED",
+        "kev_provenance": "LIVE_FEED",
+        "severity": "High",
+        "cvss": 8.6,
+        "advisory_id": "GHSA-wp53-j4wj-2cfg",
+        "cve": "CVE-2026-24486",
+        "cvss_version": "3.1",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
+        "cvss_preferred_score": 8.6,
+        "fixed_in": "0.0.18, 0.0.22, 0.0.26, 0.0.27, 0.0.30, 0.0.31",
+        "accepted_risk": null,
+        "mitigation_status": null,
+        "release_gate": null,
+        "exploitability_decision": "MONITOR"
+      }
+    }
+  ]
+}

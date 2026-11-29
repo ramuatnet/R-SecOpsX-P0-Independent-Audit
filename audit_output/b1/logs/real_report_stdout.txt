@@ -1,0 +1,23 @@
+=== B-1 real-report validation ===
+
+--- mockito-core (exact reconciliation gate) ---
+  status=VERIFIED_EDGES_AVAILABLE edges=106 tallies={"verified": 103, "ambiguous": 0, "unresolved": 3, "unsupported": 8, "invalid": 0, "duplicate_records_dropped": 90, "direct_declarations": 65, "not_resolved_markers": 0, "constraint_entries": 8, "invalid_nodes": 0}
+  VERIFIED=103 (target 103 = 101 + 2 remediated combo)
+  remediated combo edges: 2 (clean child_version: ['33.4.0-jre'])
+  oracle exit=0 WRONG (VERIFIED):   0  [] MISSING (VERIFIED): 0  []
+
+--- micrometer-core (first-exact-agreement gate) ---
+  status=VERIFIED_EDGES_AVAILABLE edges=547 tallies={"verified": 516, "ambiguous": 0, "unresolved": 31, "unsupported": 20, "invalid": 0, "duplicate_records_dropped": 649, "direct_declarations": 305, "not_resolved_markers": 0, "constraint_entries": 87, "invalid_nodes": 9}
+  VERIFIED=516 (target 516 = 493 + 23 remediated combo identities)
+  oracle expected VERIFIED edges: 516 (direct declarations counted: 320)
+  extractor VERIFIED edges: 516 | (n)-class UNRESOLVED: 0 | other UNRESOLVED (project-parent): 7
+  WRONG (VERIFIED):   0  []
+  MISSING (VERIFIED): 0  []
+  WRONG ((c) UNRESOLVED):   0  []
+  MISSING ((c) UNRESOLVED): 0  []
+  WRONG ((n) UNRESOLVED):   0  []
+  MISSING ((n) UNRESOLVED): 0  []
+  CONSTRAINT CONFIDENCE MISMATCHES ((c) identity emitted VERIFIED -- the F-R1 defect): 0
+  ORACLE RESULT: PASS
+
+=== validation complete ===

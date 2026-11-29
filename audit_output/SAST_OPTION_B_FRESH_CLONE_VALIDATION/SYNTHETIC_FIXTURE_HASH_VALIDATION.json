@@ -1,0 +1,171 @@
+{
+ "checks": [
+  {
+   "check": "protected_group_absent:reports/gap_register.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "protected_group_absent:quarantine",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "protected_group_absent:backup",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:gap_register/synthetic_gap_register.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:quarantine/MANIFEST-SYNTHETIC.txt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:quarantine/synthetic_moved_module_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:quarantine/synthetic_moved_module_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:backup/synthetic_legacy_copy_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "labelled_synthetic:backup/synthetic_legacy_copy_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance_mandated_statement",
+   "ok": true,
+   "detail": "statement present in FIXTURE_PROVENANCE.md (markdown bold + line-wrap normalized)"
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_a.py",
+   "ok": true,
+   "detail": "manifest=0fc46b5d25ec actual=0fc46b5d25ec"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_b.py",
+   "ok": true,
+   "detail": "manifest=74479491a4d5 actual=74479491a4d5"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/backup/synthetic_legacy_copy_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/gap_register/synthetic_gap_register.json",
+   "ok": true,
+   "detail": "manifest=7fe665ef744f actual=7fe665ef744f"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/gap_register/synthetic_gap_register.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/gap_register/synthetic_gap_register.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/quarantine/MANIFEST-SYNTHETIC.txt",
+   "ok": true,
+   "detail": "manifest=1c0d1c3854b2 actual=1c0d1c3854b2"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/quarantine/MANIFEST-SYNTHETIC.txt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/quarantine/MANIFEST-SYNTHETIC.txt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_a.py",
+   "ok": true,
+   "detail": "manifest=7fdd03c38b14 actual=7fdd03c38b14"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_a.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest_hash_matches:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_b.py",
+   "ok": true,
+   "detail": "manifest=cbd5eb85bdfa actual=cbd5eb85bdfa"
+  },
+  {
+   "check": "manifest_path_exists:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "consumer_is_test_module:tests/fixtures/prod_tree/quarantine/synthetic_moved_module_b.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "synthetic_register_schema_contract",
+   "ok": true,
+   "detail": "3 rows, 3 classes"
+  },
+  {
+   "check": "synthetic_register_ids_synthetic_prefixed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no_authentic_content_claim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no_local_v11_derived_file_references_in_data_fixtures",
+   "ok": true,
+   "detail": "no data fixture references a local path"
+  },
+  {
+   "check": "provenance_doc_declares_non_dependency_explicitly",
+   "ok": true,
+   "detail": "the governance doc names the three local artifacts and states they are required only by the authentic-history tests, not by the synthetic fixtures"
+  }
+ ],
+ "overall": "VERIFIED",
+ "version": 2
+}

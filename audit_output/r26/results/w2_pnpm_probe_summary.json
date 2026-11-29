@@ -1,0 +1,105 @@
+{
+ "benchmark": "pnpm_probe",
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\pnpm_probe",
+ "evidence_class": "TOOL-GENERATED (pnpm 11.10.0 import of NodeGoat package-lock.json; disclosed R2.3)",
+ "command": "C:\\Users\\janan\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe main.py D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\pnpm_probe --output-dir D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\r26\\results\\w2_scan_pnpm_probe --no-pdf",
+ "exit_code": 0,
+ "seconds": 151.6,
+ "inputs": {
+  "\\package-lock.json": {
+   "sha256": "b9ed49893a9d3bcf6fe567cd38fe8168850591e0018f19d3bb0d1f80a4c2eecc",
+   "bytes": 888024
+  },
+  "\\package.json": {
+   "sha256": "138377cf0f19b955d6ba043e49c24fb5eec4041a789fea5134e1fecda620c829",
+   "bytes": 1979
+  },
+  "\\pnpm-lock.yaml": {
+   "sha256": "bca6d7af216cb4c77507ca40cdc7d1e84ff431d8263f8e9234cadd04dfef864b",
+   "bytes": 216888
+  },
+  "\\NodeGoat-master\\package-lock.json": {
+   "sha256": "b9ed49893a9d3bcf6fe567cd38fe8168850591e0018f19d3bb0d1f80a4c2eecc",
+   "bytes": 888024
+  },
+  "\\NodeGoat-master\\package.json": {
+   "sha256": "138377cf0f19b955d6ba043e49c24fb5eec4041a789fea5134e1fecda620c829",
+   "bytes": 1979
+  }
+ },
+ "outputs": [
+  "Scan_Performance.json",
+  "Security_AIBOM.cdx.json",
+  "Security_CBOM.cdx.json",
+  "Security_CycloneDX.json",
+  "Security_DefectDojo_Import.json",
+  "Security_Executive_Report.xlsx",
+  "Security_Findings_Webhook.json",
+  "Security_Jira_Import.csv",
+  "Security_PR_Comment.md",
+  "Security_QBOM.pq.json",
+  "Security_QBOM.qbom.json",
+  "Security_Report.sarif",
+  "Security_Report.vex.json",
+  "Security_Report.xlsx",
+  "Security_SPDX.spdx.json",
+  "Security_Technical_Report.xlsx",
+  "clean_report.json",
+  "scan.log"
+ ],
+ "graph_status": "VERIFIED_EDGES_AVAILABLE",
+ "verified_edge_count": 5221,
+ "edges_total": 5221,
+ "by_evidence_source": {
+  "NPM_LOCKFILE_DEPENDENCIES": {
+   "total": 3856,
+   "VERIFIED": 3856,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 0,
+   "OTHER": 0,
+   "provenance_edges": 0
+  },
+  "PNPM_SNAPSHOT_DEPENDENCIES": {
+   "total": 1365,
+   "VERIFIED": 1360,
+   "AMBIGUOUS": 0,
+   "UNRESOLVED": 5,
+   "OTHER": 0,
+   "provenance_edges": 1365
+  }
+ },
+ "join": {
+  "engine": "VERIFIED_EDGE_JOIN_V1",
+  "evidence_policy": "VERIFIED_LOCKFILE_EDGES_ONLY",
+  "identity": "PURL_EQUIVALENT_ECOSYSTEM_NAME_VERSION",
+  "edges_seen": 5216,
+  "matched": 1070,
+  "parented": 678,
+  "ambiguous_parents": 286,
+  "ambiguous_parent_versions": 77,
+  "root_declared_only": 12,
+  "unmatched": 21,
+  "skipped_non_npm": 0,
+  "skipped_incomplete_identity": 0,
+  "by_ecosystem": {
+   "npm": {
+    "matched": 1070,
+    "parented": 678,
+    "ambiguous_parents": 286,
+    "ambiguous_parent_versions": 77,
+    "root_declared_only": 12,
+    "unmatched": 21
+   }
+  }
+ },
+ "sbom_total": 1091,
+ "sbom_by_ecosystem": {
+  "npm": 1091
+ },
+ "sbom_direct_transitive": {
+  "npm/Direct": 46,
+  "npm/Transitive": 1045
+ },
+ "vulnerability_count": 312,
+ "heuristic_candidates": 0
+}

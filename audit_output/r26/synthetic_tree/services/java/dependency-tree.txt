@@ -1,0 +1,9 @@
+> Task :maven-synthetic:dependencyTree
+
+com.example:app:jar:1.0.0
++- com.example:lib-a:jar:2.0.0:compile
+|  \- com.example:lib-b:jar:3.0.0:compile
+|     \- com.example:lodash:jar:4.17.21:compile
+\- org.example:shared:jar:3.3.3:test
+   \- com.example:opt:jar:1.0.0:compile (optional)
+      \- com.example:opt-dep:jar:0.5.0:compile

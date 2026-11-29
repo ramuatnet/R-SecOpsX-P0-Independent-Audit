@@ -1,0 +1,494 @@
+{
+  "_notice": "R2.6 W1 INDEPENDENT hand-authored expected graph. Written from the fixture semantics BEFORE any extractor comparison; never derived from extractor output. Statuses use the contract vocabulary VERIFIED/AMBIGUOUS/UNRESOLVED. NOT_VERIFIED means: the correct contract answer is any non-VERIFIED state (the Gradle (n) marker must never yield an exact-version VERIFIED edge - known latent finding F-1). Keys are the contract evidence_source values; NOTE the payload ecosystem field is coarse (yarn/pnpm edges carry ecosystem=npm; gradle edges ecosystem=maven), so evidence_source is the per-format attribution authority.",
+  "evidence_class": "SYNTHETIC",
+  "ecosystems": {
+    "NPM_LOCKFILE_DEPENDENCIES": {
+      "file": "app/package-lock.json",
+      "edges": [
+        {
+          "parent_name": "__root__",
+          "parent_version": null,
+          "child_name": "alpha",
+          "child_version": "1.2.0",
+          "confidence": "VERIFIED",
+          "class": "ROOT_DECLARED",
+          "note": "standing npm engine semantics (Task 2/3): root-declared edges carry no package parent; join classifies root_declared_only"
+        },
+        {
+          "parent_name": "__root__",
+          "parent_version": null,
+          "child_name": "lodash",
+          "child_version": "4.17.21",
+          "confidence": "VERIFIED",
+          "class": "ROOT_DECLARED"
+        },
+        {
+          "parent_name": "__root__",
+          "parent_version": null,
+          "child_name": "@scope/util",
+          "child_version": "3.2.1",
+          "confidence": "VERIFIED",
+          "class": "ROOT_DECLARED"
+        },
+        {
+          "parent_name": "alpha",
+          "parent_version": "1.2.0",
+          "child_name": "beta",
+          "child_version": "1.5.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "beta",
+          "parent_version": "1.5.0",
+          "child_name": "gamma",
+          "child_version": "2.3.4",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "beta",
+          "parent_version": "1.5.0",
+          "child_name": "delta",
+          "child_version": "1.9.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "ghost-parent",
+          "parent_version": "9.9.9",
+          "child_name": "ghost-child",
+          "child_version": null,
+          "confidence": "VERIFIED",
+          "resolution_status": "UNRESOLVED_FROM_TOPOLOGY",
+          "class": "CHILD_UNRESOLVED",
+          "note": "standing npm engine semantics: the DECLARATION is verified from authoritative lockfile topology while the child does not resolve (no resolved identity); join correctly skips it (skipped_incomplete_identity) so no parent is minted downstream"
+        }
+      ],
+      "expected_transitive": [
+        "beta@1.5.0",
+        "gamma@2.3.4",
+        "delta@1.9.0",
+        "lodash@4.17.15",
+        "ghost-parent@9.9.9"
+      ],
+      "duplicates": {
+        "lodash": [
+          "4.17.15",
+          "4.17.21"
+        ]
+      },
+      "expected_direct_note": "no package.json in tree: npm root-declared deps stay Transitive in SBOM (standing npm behavior; join discloses root_declared_only=3); palpha Direct comes from the pnpm importer section; pnpm ecosystem string is npm"
+    },
+    "YARN_ENTRY_DEPENDENCIES": {
+      "file": "app/yarn.lock",
+      "edges": [
+        {
+          "parent_name": "yalpha",
+          "parent_version": "2.1.0",
+          "child_name": "ybeta",
+          "child_version": "1.4.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "ybeta",
+          "parent_version": "1.4.0",
+          "child_name": "ygamma",
+          "child_version": "3.0.2",
+          "confidence": "VERIFIED"
+        }
+      ],
+      "duplicates": {
+        "yalpha_records": "two selector keys resolve to one record (2.1.0)"
+      }
+    },
+    "PNPM_SNAPSHOT_DEPENDENCIES": {
+      "file": "app/pnpm-lock.yaml",
+      "edges": [
+        {
+          "parent_name": "palpha",
+          "parent_version": "1.2.0",
+          "child_name": "pbeta",
+          "child_version": "1.5.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "pbeta",
+          "parent_version": "1.5.0",
+          "child_name": "pgamma",
+          "child_version": "2.3.4",
+          "confidence": "VERIFIED"
+        }
+      ]
+    },
+    "MAVEN_DEPENDENCY_TREE": {
+      "file": "services/java/dependency-tree.txt",
+      "edges": [
+        {
+          "parent_name": "com.example:app",
+          "parent_version": "1.0.0",
+          "child_name": "com.example:lib-a",
+          "child_version": "2.0.0",
+          "confidence": "VERIFIED",
+          "class": "PROJECT_ROOT_PARENT",
+          "note": "standing maven behavior (R2.2 baseline: org.owasp:benchmark roots 41 edges in BenchmarkJava)"
+        },
+        {
+          "parent_name": "com.example:app",
+          "parent_version": "1.0.0",
+          "child_name": "org.example:shared",
+          "child_version": "3.3.3",
+          "confidence": "VERIFIED",
+          "class": "PROJECT_ROOT_PARENT"
+        },
+        {
+          "parent_name": "com.example:lib-a",
+          "parent_version": "2.0.0",
+          "child_name": "com.example:lib-b",
+          "child_version": "3.0.0",
+          "confidence": "VERIFIED",
+          "scope": "compile"
+        },
+        {
+          "parent_name": "com.example:lib-b",
+          "parent_version": "3.0.0",
+          "child_name": "com.example:lodash",
+          "child_version": "4.17.21",
+          "confidence": "VERIFIED",
+          "scope": "compile"
+        },
+        {
+          "parent_name": "org.example:shared",
+          "parent_version": "3.3.3",
+          "child_name": "com.example:opt",
+          "child_version": "1.0.0",
+          "confidence": "VERIFIED",
+          "scope": "optional",
+          "note": "(optional) marker"
+        },
+        {
+          "parent_name": "com.example:opt",
+          "parent_version": "1.0.0",
+          "child_name": "com.example:opt-dep",
+          "child_version": "0.5.0",
+          "confidence": "VERIFIED",
+          "scope": "compile"
+        }
+      ]
+    },
+    "GRADLE_DEPENDENCIES": {
+      "file": "services/java/gradle-dependencies.txt",
+      "edges": [
+        {
+          "parent_name": "org.gradle.test:gd-a",
+          "parent_version": "1.0.0",
+          "child_name": "org.gradle.test:gd-b",
+          "child_version": "2.0.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "org.gradle.test:gd-c",
+          "parent_version": null,
+          "child_name": "org.gradle.test:gd-d",
+          "child_version": "4.0.0",
+          "confidence": "NOT_VERIFIED",
+          "note": "(n) marker: requested version was NOT the resolved version; correct answer is any non-VERIFIED state. Known latent finding F-1 predicts VERIFIED -> recorded as a documented discordance, not a new defect."
+        }
+      ]
+    },
+    "GO_MODULE_GRAPH": {
+      "file": "services/gosvc/go-mod-graph.txt",
+      "edges": [
+        {
+          "parent_name": "gexample/app",
+          "parent_version": "v1.0.0",
+          "child_name": "gexample/gin",
+          "child_version": "v1.9.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "gexample/gin",
+          "parent_version": "v1.9.0",
+          "child_name": "gexample/protobuf",
+          "child_version": "v1.3.3",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "gexample/other",
+          "parent_version": "v2.0.0",
+          "child_name": "gexample/protobuf",
+          "child_version": "v1.3.3",
+          "confidence": "VERIFIED",
+          "note": "protobuf has two parents"
+        },
+        {
+          "parent_name": "gexample/app",
+          "parent_version": "v1.0.0",
+          "child_name": "gexample/mod/v2",
+          "child_version": "v2.1.0",
+          "confidence": "VERIFIED",
+          "note": "major-version suffix"
+        },
+        {
+          "parent_name": "gexample/app",
+          "parent_version": "v1.0.0",
+          "child_name": "gexample/olddep",
+          "child_version": "v1.0.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "gexample/app",
+          "parent_version": "v1.0.0",
+          "child_name": "gexample/olddep",
+          "child_version": "v1.1.0",
+          "confidence": "VERIFIED",
+          "note": "olddep has two versions"
+        }
+      ]
+    },
+    "CARGO_LOCK_DEPENDENCIES": {
+      "file": "libs/Cargo.lock",
+      "edges": [
+        {
+          "parent_name": "capp",
+          "parent_version": "1.0.0",
+          "child_name": "cserde",
+          "child_version": "1.0.100",
+          "confidence": "VERIFIED",
+          "note": "explicit versioned dep entry"
+        },
+        {
+          "parent_name": "capp",
+          "parent_version": "1.0.0",
+          "child_name": "cjson",
+          "child_version": "1.0.50",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "cserde",
+          "parent_version": "1.0.100",
+          "child_name": "cproc-macro",
+          "child_version": "1.0.80",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "cgit",
+          "parent_version": "3.1.0",
+          "child_name": "cserde",
+          "child_version": "1.0.100",
+          "confidence": "VERIFIED",
+          "note": "git-source parent provenance"
+        },
+        {
+          "parent_name": "cambig",
+          "parent_version": "2.0.0",
+          "child_name": "cserde",
+          "child_version": null,
+          "confidence": "AMBIGUOUS",
+          "candidates": [
+            "1.0.100",
+            "0.9.0"
+          ],
+          "note": "bare name matches two lock instances"
+        }
+      ]
+    },
+    "BUNDLER_LOCK_SPECS": {
+      "file": "libs/Gemfile.lock",
+      "edges": [
+        {
+          "parent_name": "racc",
+          "parent_version": "7.0.4",
+          "child_name": "rrack",
+          "child_version": null,
+          "confidence": "AMBIGUOUS",
+          "candidates": [
+            "2.2.8",
+            "3.0.8"
+          ],
+          "note": ">=2.2.4 matches two instances"
+        },
+        {
+          "parent_name": "racc",
+          "parent_version": "7.0.4",
+          "child_name": "rrack-session",
+          "child_version": "2.0.1",
+          "confidence": "VERIFIED",
+          "note": "~>2.0 matches one instance"
+        },
+        {
+          "parent_name": "racc",
+          "parent_version": "7.0.4",
+          "child_name": "runknown",
+          "child_version": null,
+          "confidence": "UNRESOLVED",
+          "note": "absent from specs"
+        },
+        {
+          "parent_name": "rrack-session",
+          "parent_version": "2.0.1",
+          "child_name": "rrack",
+          "child_version": "3.0.8",
+          "confidence": "VERIFIED",
+          "note": ">=3.0.0 matches only 3.0.8"
+        },
+        {
+          "parent_name": "rpathgem",
+          "parent_version": "1.0.0",
+          "child_name": "rgemdep",
+          "child_version": "1.2.0",
+          "confidence": "VERIFIED",
+          "source_kind": "path",
+          "note": "PATH-section provenance; child constraint written with operator (Bundler never emits bare pins as declarations - fixture v2 correction, initial fixture used a non-standard bare pin)"
+        }
+      ]
+    },
+    "NUGET_LOCK_TARGETS": {
+      "file": "libs/dotnet/packages.lock.json",
+      "edges": [
+        {
+          "parent_name": "NDirect",
+          "parent_version": "1.0.0",
+          "child_name": "NTransA",
+          "child_version": "2.0.0",
+          "confidence": "VERIFIED",
+          "tfm": "net6.0"
+        },
+        {
+          "parent_name": "NDirect",
+          "parent_version": "1.0.0",
+          "child_name": "NTransB",
+          "child_version": "2.0.0",
+          "confidence": "VERIFIED",
+          "tfm": "net6.0"
+        },
+        {
+          "parent_name": "NTransA",
+          "parent_version": "2.0.0",
+          "child_name": "NTransB",
+          "child_version": "2.0.0",
+          "confidence": "VERIFIED",
+          "tfm": "net6.0",
+          "note": "NTransB has two parents"
+        }
+      ]
+    },
+    "PYPI": {
+      "files": [
+        "python/poetry.lock",
+        "python/uv.lock"
+      ],
+      "POETRY_PACKAGE_DEPENDENCIES": [
+        {
+          "parent_name": "papp",
+          "parent_version": "1.0.0",
+          "child_name": "pchain",
+          "child_version": null,
+          "confidence": "AMBIGUOUS",
+          "candidates": [
+            "1.1.0",
+            "1.2.0"
+          ]
+        },
+        {
+          "parent_name": "papp",
+          "parent_version": "1.0.0",
+          "child_name": "pver",
+          "child_version": "2.5.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "pmulti",
+          "parent_version": "3.0.0",
+          "child_name": "pmulti-dep",
+          "child_version": "0.5.0",
+          "confidence": "VERIFIED"
+        },
+        {
+          "parent_name": "pghost",
+          "parent_version": "4.0.0",
+          "child_name": "pmissing",
+          "child_version": null,
+          "confidence": "UNRESOLVED",
+          "note": "absent from lock"
+        }
+      ],
+      "UV_REQUIRES_DIST": [
+        {
+          "parent_name": "uapp",
+          "parent_version": "1.0.0",
+          "child_name": "uchain",
+          "child_version": "1.5.0",
+          "confidence": "VERIFIED"
+        }
+      ]
+    },
+    "cross_ecosystem_collision": {
+      "pairs": [
+        {
+          "npm": "lodash@4.17.21",
+          "maven": "com.example:lodash@4.17.21"
+        },
+        {
+          "maven": "org.example:shared@3.3.3",
+          "gradle": "org.example:shared@3.3.3"
+        },
+        {
+          "npm": "gamma@2.3.4",
+          "pnpm": "pgamma@2.3.4"
+        }
+      ],
+      "rule": "identity is ecosystem-scoped; no join may cross ecosystems and no SBOM component may be deduplicated across ecosystems"
+    }
+  },
+  "expected_totals": {
+    "npm": {
+      "edges": 4,
+      "VERIFIED": 3,
+      "UNRESOLVED": 1
+    },
+    "YARN_ENTRY_DEPENDENCIES": {
+      "edges": 2,
+      "VERIFIED": 2
+    },
+    "PNPM_SNAPSHOT_DEPENDENCIES": {
+      "edges": 2,
+      "VERIFIED": 2
+    },
+    "MAVEN_DEPENDENCY_TREE": {
+      "edges": 4,
+      "VERIFIED": 4
+    },
+    "GRADLE_DEPENDENCIES": {
+      "edges": 2,
+      "VERIFIED": 1,
+      "NOT_VERIFIED": 1
+    },
+    "GO_MODULE_GRAPH": {
+      "edges": 6,
+      "VERIFIED": 6
+    },
+    "CARGO_LOCK_DEPENDENCIES": {
+      "edges": 5,
+      "VERIFIED": 4,
+      "AMBIGUOUS": 1
+    },
+    "BUNDLER_LOCK_SPECS": {
+      "edges": 5,
+      "VERIFIED": 3,
+      "AMBIGUOUS": 1,
+      "UNRESOLVED": 1
+    },
+    "NUGET_LOCK_TARGETS": {
+      "edges": 3,
+      "VERIFIED": 3
+    },
+    "poetry": {
+      "edges": 4,
+      "VERIFIED": 2,
+      "AMBIGUOUS": 1,
+      "UNRESOLVED": 1
+    },
+    "uv": {
+      "edges": 1,
+      "VERIFIED": 1
+    }
+  }
+}

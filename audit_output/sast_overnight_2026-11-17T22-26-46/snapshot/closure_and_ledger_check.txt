@@ -1,0 +1,25 @@
+--- closure commit 6a07066 full diff scope ---
+commit 6a07066eafb9efa116872ed47963110cc58cdc36
+Author:     R-SecOpsX <noreply@local>
+AuthorDate: Tue Nov 17 22:13:26 2026 +0530
+Commit:     R-SecOpsX <noreply@local>
+CommitDate: Tue Nov 17 22:13:26 2026 +0530
+
+    docs: overnight closure -- D-043/V-036 ledger sync + OVERNIGHT reports (tasks.md plan complete)
+    
+    Ledgers pre-edit hashes: PROJECT_DECISION_LOG.md sha256[:16] b3e6456ccca516d2, PROJECT_VALIDATION_LEDGER.md ca0448749f7795d9 (append-only D-043 line 1088, V-036 line 791). D-043 records the tasks.md overnight execution: F-CDX16-R4 (77f21f4) / R5 (dbe1f3c) / R9 (b8df396) documentation batch, B-3 note (40c0b4b), B-6 verified closed, B-2/B-4/B-5/B-7 evidence + separately-gated proposals, full regression EXECUTED baseline-identical (27 failed / 5,089 passed / 66 skipped, identities 27/27 f62c7e25, counts reconciled 5,085 + DEV-1 +1 + R2/R3 +3), publication assessment READY-FOR-AUTHORIZATION with NO publication, GAP-13/B-8 BLOCKED documented, exclusions honored (no R3, no skip-flipper, no push, V11 untouched). Deliverables: OVERNIGHT_PENDING_WORK_INVENTORY.md + OVERNIGHT_EXECUTION_REPORT.md (consolidated status table: 9 COMPLETE, 4 PARTIAL-assessed, 1 BLOCKED, 0 NOT_EXECUTED). All evidence under audit_output/overnight_nov17/ (untracked by convention).
+    
+    Ledgers pre-edit hashes: PROJECT_DECISION_LOG.md sha256[:16] b3e6456ccca516d2, PROJECT_VALIDATION_LEDGER.md ca0448749f7795d9 (append-only D-043 line 1088, V-036 line 791). D-043 records the tasks.md overnight execution: F-CDX16-R4 (77f21f4) / R5 (dbe1f3c) / R9 (b8df396) documentation batch, B-3 note (40c0b4b), B-6 verified closed, B-2/B-4/B-5/B-7 evidence + separately-gated proposals, full regression EXECUTED baseline-identical (27 failed / 5,089 passed / 66 skipped, identities 27/27 f62c7e25, counts reconciled 5,085 + DEV-1 +1 + R2/R3 +3), publication assessment READY-FOR-AUTHORIZATION with NO publication, GAP-13/B-8 BLOCKED documented, exclusions honored (no R3, no skip-flipper, no push, V11 untouched). Deliverables: OVERNIGHT_PENDING_WORK_INVENTORY.md + OVERNIGHT_EXECUTION_REPORT.md (consolidated status table: 9 COMPLETE, 4 PARTIAL-assessed, 1 BLOCKED, 0 NOT_EXECUTED). All evidence under audit_output/overnight_nov17/ (untracked by convention).
+
+ audit_output/OVERNIGHT_EXECUTION_REPORT.md       |  70 +++++++++++++++
+ audit_output/OVERNIGHT_PENDING_WORK_INVENTORY.md |  89 +++++++++++++++++++
+ audit_output/PROJECT_DECISION_LOG.md             | 106 +++++++++++++++++++++++
+ audit_output/PROJECT_VALIDATION_LEDGER.md        |  25 ++++++
+ 4 files changed, 290 insertions(+)
+
+--- D-043/V-036 in the closure commit = authorized by tasks.md (previous plan) ---
+D-043 line: 1088:## D-043 · 2026-11-17 · Overnight plan executed (tasks.md): F-CDX16-R4/R5/R9 + B-3 documentation batch, B-6 verified, B-2/B-4/B-5/B-7 evidence + proposals, full regression baseline-identical, publication assessment (no publication), GAP-13/B-8 blocked
+V-036 line: 791:## V-036 · 2026-11-17 · Overnight plan execution validation (tasks.md §11 regression + documentation-batch gates; related decision D-043)
+authorization source: tasks.md plan (same session, 2026-11-17) - D-043 entry itself cites tasks.md sections; closure commit message records pre-edit ledger hashes b3e6456ccca516d2 / ca0448749f7795d9
+
+--- collection check (SAST_overnight T0.1/T2/A1) ---

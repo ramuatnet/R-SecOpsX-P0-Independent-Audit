@@ -1,0 +1,13 @@
+> Task :app:dependencies
+
+runtimeClasspath
++--- com.fasterxml.jackson.core:jackson-databind:2.13.0
+|    +--- com.fasterxml.jackson.core:jackson-core:2.13.0
+|    \--- com.fasterxml.jackson.core:jackson-annotations:2.13.0
+\--- org.slf4j:slf4j-api:1.7.32
+
+testRuntimeClasspath
++--- org.junit.jupiter:junit-jupiter:5.8.2
+|    \--- org.junit.jupiter:junit-jupiter-api:5.8.2
+\--- com.fasterxml.jackson.core:jackson-databind:2.13.0
+|    \--- com.fasterxml.jackson.core:jackson-core:2.13.0

@@ -1,0 +1,176 @@
+{
+ "cwd": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT",
+ "findings_count": 23,
+ "grouped_count": 23,
+ "grouped_order": [
+  [
+   "CPP_SYSTEM_VARIABLE",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+   41,
+   "b3id1-c0248025d455b24613389cb6e2f88d34"
+  ],
+  [
+   "GO_EXEC_SH_C",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   48,
+   "b3id1-d7da05069040ed7db86c2a04764d4d20"
+  ],
+  [
+   "JAVA_TAINT_COMMAND_INJECTION",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   32,
+   "b3id1-90732840229ad1f00ef82229e5267617"
+  ],
+  [
+   "TAINT_PHP_SQL_INJECTION",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   16,
+   "b3id1-bd29ccc155ca8698e44a3579aeaa6053"
+  ],
+  [
+   "TAINT_PHP_COMMAND_INJECTION",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   23,
+   "b3id1-6ddb0a42edab1e33bc9022281ef4922a"
+  ],
+  [
+   "EVAL_CALL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   31,
+   "b3id1-a8d698af2127be227c41fa2f54a114f3"
+  ],
+  [
+   "TAINT_SQL_INJECTION",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   17,
+   "b3id1-6bd8a8c20c97b259b88f219d7ebf94da"
+  ],
+  [
+   "PYTHON_PICKLE_LOADS",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   34,
+   "b3id1-665f25eedc7bbb698bbca1a293ead491"
+  ],
+  [
+   "CPP_HARDCODED_CREDENTIAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\cpp\\vulnerable.cpp",
+   11,
+   "b3id1-68aaa9b6e01d083affc82d27bf917c6c"
+  ],
+  [
+   "DOTNET_HARDCODED_CREDENTIAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+   12,
+   "b3id1-442e32e78dd907e587d2ce34e43c7ec7"
+  ],
+  [
+   "TAINT_MULTIPART_TRAVERSAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\dotnet\\VulnerableController.cs",
+   54,
+   "b3id1-53ccf56070800dd587ee5be8854029b7"
+  ],
+  [
+   "GO_HARDCODED_CREDENTIAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   25,
+   "b3id1-136f66601fe7eb22918ccd355819ccb7"
+  ],
+  [
+   "GO_SQL_CONCAT_INTERMEDIATE",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\go\\vulnerable.go",
+   35,
+   "b3id1-66e6de40be93bf5b33710d924f33b97f"
+  ],
+  [
+   "JAVA_JDBC_SQL_INTERMEDIATE_QUERY",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   23,
+   "b3id1-7f77024d32f47c520ec72c886feb7d93"
+  ],
+  [
+   "TAINT_MULTIPART_TRAVERSAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\java\\VulnerableServlet.java",
+   38,
+   "b3id1-136edd7905405f1dae08c64e9a94fef6"
+  ],
+  [
+   "PHP_HARDCODED_CREDENTIAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   5,
+   "b3id1-36bf1e22c571914efc2cdcb4c957e77d"
+  ],
+  [
+   "PHP_PATH_USER_INPUT_VAR",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable.php",
+   27,
+   "b3id1-11a93ff4385ce63f46375a7eb43b939a"
+  ],
+  [
+   "PHP_XSS_TAINTED_ECHO",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\php\\vulnerable_xss.php",
+   4,
+   "b3id1-56f3ed88c8659000531a2edc44937386"
+  ],
+  [
+   "FLASK_DEBUG",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_app.py",
+   45,
+   "b3id1-1c09ad1c11c4acbc46650c8a833ed53f"
+  ],
+  [
+   "PY_IDOR_OBJECT_FETCH",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_idor.py",
+   9,
+   "b3id1-63e38cc56e89542f49ef770a421945ba"
+  ],
+  [
+   "TAINT_SSRF_EXPANDED",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_ssrf.py",
+   11,
+   "b3id1-d02e871c561adec5bccb98a282ad6013"
+  ],
+  [
+   "PY_TLS_CERT_VALIDATION_DISABLED",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\python\\vulnerable_tls.py",
+   9,
+   "b3id1-deeea5fb2d6127bf0adb4e6e92c542ea"
+  ],
+  [
+   "RUST_HARDCODED_CREDENTIAL",
+   "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast\\rust\\vulnerable.rs",
+   9,
+   "b3id1-d0ca8dd43cf94349a3bcd1aac29d63cd"
+  ]
+ ],
+ "grouped_severity_ranks": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "grouped_severity_sorted": true,
+ "mode": "parity",
+ "multiset_equal": true,
+ "scan_rows": 34,
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast",
+ "workers": 4
+}

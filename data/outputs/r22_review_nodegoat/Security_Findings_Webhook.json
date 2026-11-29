@@ -1,0 +1,253 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-12T18:08:06.219264Z"
+  },
+  "project": {
+    "target": "D:\\data\\Code test\\NodeGoat-master_regression_clean_20260927",
+    "name": "NodeGoat-master_regression_clean_20260927"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 12,
+    "by_severity": {
+      "Medium": 8,
+      "Low": 4
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "0a4d5586-093b-59e8-b508-ba368b6fc234",
+      "rule_id": "TAINT_NOSQL_INJECTION",
+      "vuln_type": "nosql_injection",
+      "severity": "Medium",
+      "cwe": "CWE-943",
+      "file": "app/data/allocations-dao.js",
+      "line": 73,
+      "description": "Source-to-sink indicator: query reaches $where near the same function/block.",
+      "remediation": [
+        "If the flagged value is attacker-controlled, build a structured query from validated scalar values instead of dynamic query expressions.",
+        "Allow-list accepted fields/operators and reject unexpected operators such as $where or $regex when they are not required.",
+        "Do not pass request objects directly into database filters; construct the filter explicitly after validation.",
+        "Add negative tests for operator injection, object-shaped parameters, regex abuse, and unexpected query fields."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "parameterized_query",
+        "before": "db.query(\"SELECT * FROM users WHERE id=\" + uid)",
+        "after": "db.query(\"SELECT * FROM users WHERE id = ?\", [uid])",
+        "placeholders": [
+          "db",
+          "uid"
+        ],
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "24d3f746-c530-5abe-9617-59fe8e0c62e3",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/routes/contributions.js",
+      "line": 32,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "b2beee96-338e-522d-939b-5d4ea1f449cd",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/routes/contributions.js",
+      "line": 33,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "7a2e9f04-7ff4-50f4-adef-a6427436722f",
+      "rule_id": "EVAL_CALL",
+      "vuln_type": "code_injection",
+      "severity": "Low",
+      "cwe": "CWE-94",
+      "file": "app/routes/contributions.js",
+      "line": 34,
+      "description": "Enterprise static control matched: Node Unsafe eval/vm/new Function.",
+      "remediation": [
+        "Remove eval(), new Function(), vm.runIn*(), or equivalent dynamic execution from request-controlled paths.",
+        "Use JSON.parse() or a schema validator for data; do not turn input strings into executable JavaScript.",
+        "If dynamic behavior is unavoidable, allow-list the supported operations and map them to fixed functions.",
+        "Add regression tests proving crafted expressions are rejected and cannot execute code."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "566a1564-3a28-5826-adf8-0767458682ab",
+      "rule_id": "EXPRESS_OPEN_REDIRECT",
+      "vuln_type": "open_redirect",
+      "severity": "Low",
+      "cwe": "CWE-601",
+      "file": "app/routes/index.js",
+      "line": 72,
+      "description": "Enterprise static control matched: Express Open Redirect from Request Input.",
+      "remediation": [
+        "Validate redirect URLs against an allow-list of trusted domains.",
+        "Use relative URLs for internal redirects.",
+        "Never trust user-supplied next/redirect URL parameters without validation."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "12ae160d-5fde-57dd-9208-4c88085a56ba",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/routes/index.js",
+      "line": 33,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "b48a636d-fb9f-5ee4-8222-c1fea3615edd",
+      "rule_id": "MISSING_RATE_LIMIT_ENDPOINT",
+      "vuln_type": "api_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/routes/index.js",
+      "line": 34,
+      "description": "Enterprise static control matched: Abuse-Prone Endpoint Missing Rate-Limit Control.",
+      "remediation": [
+        "Add server-side per-account/per-IP/per-tenant limits appropriate to the endpoint.",
+        "Add progressive backoff for login/OTP/reset and idempotency keys for payment or other duplicate-sensitive actions.",
+        "Return 429 on throttling, emit abuse metrics, and add burst/replay regression tests."
+      ],
+      "confidence": "MEDIUM"
+    },
+    {
+      "finding_id": "5a976f89-9568-5dec-b800-942353423b7b",
+      "rule_id": "NPM_SUPPLY_CHAIN_SCRIPT",
+      "vuln_type": "supply_chain_script",
+      "severity": "Medium",
+      "cwe": "CWE-829",
+      "file": "package.json",
+      "line": 7,
+      "description": "Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.",
+      "remediation": [
+        "Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.",
+        "Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.",
+        "Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.",
+        "Review package provenance and regenerate the SBOM after dependency changes."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "759d8f48-0c49-5356-94a1-16a79464c63c",
+      "rule_id": "EXPRESS_SESSION_COOKIE_NO_EXPIRY",
+      "vuln_type": "auth_misconfiguration",
+      "severity": "Medium",
+      "cwe": "CWE-613",
+      "file": "server.js",
+      "line": 78,
+      "description": "Enterprise static control matched: Session Cookie Without Expiration.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "d82de001-907e-58a0-8ce5-5a3063830a9b",
+      "rule_id": "GENERIC_API_KEY_PASSWORD",
+      "vuln_type": "hardcoded_secret",
+      "severity": "Medium",
+      "cwe": "CWE-798",
+      "file": "test/security/profile-test.js",
+      "line": 37,
+      "description": "Possible hardcoded credential or API key.",
+      "remediation": [
+        "Remove all hardcoded credentials immediately.",
+        "Store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager).",
+        "Rotate any exposed credentials immediately.",
+        "Scan git history (truffleHog, gitleaks) and revoke previously committed secrets.",
+        "Add pre-commit hooks (detect-secrets) to prevent future leakage."
+      ],
+      "confidence": "HIGH",
+      "fix_snippet": {
+        "kind": "externalize_credential",
+        "before": "const API_KEY = \"hard-coded credential\";",
+        "after": "const API_KEY = process.env.API_KEY;",
+        "placeholders": [
+          "API_KEY"
+        ],
+        "note": "Rotate the exposed credential after extraction.",
+        "language": "javascript",
+        "template": true,
+        "applied": false,
+        "human_review_required": true
+      }
+    },
+    {
+      "finding_id": "1c145f37-bc0b-5969-9403-e0a9d23d2ba0",
+      "rule_id": "COMPOSE_MISSING_USER",
+      "vuln_type": "compose_missing_user",
+      "severity": "Medium",
+      "cwe": "CWE-250",
+      "file": "docker-compose.yml",
+      "line": 4,
+      "description": "The service defines no user: directive, so the container process may run as root.",
+      "remediation": [
+        "Validate all user-controlled input at trust boundaries.",
+        "Use safe framework APIs and least privilege.",
+        "Add unit tests and security regression tests for this pattern."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "6514126d-c035-526d-a3db-2a49a03b1834",
+      "rule_id": "API_LOGIN_BRUTE_FORCE",
+      "vuln_type": "api_abuse_missing_rate_limit",
+      "severity": "Medium",
+      "cwe": "CWE-770",
+      "file": "app/routes/index.js",
+      "line": 34,
+      "description": "Abuse-prone login endpoint appears without nearby rate-limit, replay, lockout, or idempotency controls.",
+      "remediation": [
+        "Add a server-side rate limit appropriate to this endpoint: per-account and per-IP, and per-tenant where applicable.",
+        "For login/OTP/reset flows, add progressive backoff and temporary blocking after repeated failures; do not rely on client-side throttling.",
+        "For payment, checkout, coupon, and other duplicate-sensitive actions, require an idempotency key and enforce it in the server-side transaction.",
+        "Return 429 when throttled, emit abuse metrics, and alert on repeated failures or abnormal request velocity.",
+        "Add automated tests for burst traffic, replayed requests, duplicate submissions, and lockout/backoff behavior."
+      ],
+      "confidence": "MEDIUM"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

@@ -1,0 +1,42 @@
+== P1 repo root ==
+/d/Data/Code test/R-SecOpsX_P0_AUDIT
+== P2 current branch/HEAD ==
+fix/rg1-gradle-conflict-elision
+20542e319e4c102163ecb04cc30ca258cf33bc82
+== P3 git status --short (incl untracked) ==
+ M data/.vuln_cache.json
+?? audit_output/
+?? data/.intel_feed_cache.json
+?? data/.maven_pom_cache.json
+?? data/outputs/
+?? "juice-shop-git Security_Report 09112026 1710.zip"
+?? p0_acceptance_out/
+== P4 branch pointers ==
+fix/rg1-gradle-conflict-elision = 20542e319e4c102163ecb04cc30ca258cf33bc82
+feature/r2-multiecosystem-graph = 3fbc317dfbef917ca7205059f81bbbe33936a744
+== P5 ancestry/parent of 20542e3 ==
+20542e3 F-RG-1: Gradle conflict+elision combo (g:a:req -> sel (*)) -- extractor+oracle paired selected-side marker strip (VERIFIED at the clean selected version, conflict_resolved + subtree_elided, fingerprint; O-RG-1 oracle artifact corrected), section-2.5 unknown-marker strict-unparseable, section-2.2 star-only-selected not-resolved; red-first matrix 8 red / 4 green incl. genuine two-direction on the ACTUAL pre-fix payload; mockito exact reconciliation 103/103 (0 WRONG / 0 MISSING), micrometer FIRST exact oracle agreement 516/516 exit 0; F-RG-2 platform path and (c)/(n) semantics byte-unchanged (M8 pin); suite 49 -> 60 (11 new + s8 rewrite sanctioned by the authorization); regression 27/5,069/67 identities 27/27 f62c7e25
+3fbc317 F-RG-2: Gradle platform/BOM-selected version shape (g:a -> selected) -- extractor resolves at selected version with version_selected_by_platform disclosure, paired oracle parsing + skip-orphan fix, (5)-hardening leaf tally (11 red / 3 green matrix; mockito identity-identical; micrometer first extraction 547 edges, agreement modulo F-RG-1)
+3fbc317dfbef917ca7205059f81bbbe33936a744
+== P6 impl commit exact ==
+YES
+== P7 parent exact ==
+YES
+== P8 feature branch at expected base ==
+YES
+== P9 review report + verdict ==
+-rw-r--r-- 1 janan 197609 15967 Nov 17 06:47 audit_output/FRG_1_INDEPENDENT_REVIEW.md
+-rw-r--r-- 1 janan 197609  2698 Nov 17 06:06 audit_output/frg1/REVIEW_PACKAGE.md
+## Verdict: **ACCEPTED**
+## Verdict: **ACCEPTED**
+== P10 remote refs (read-only) ==
+0
+  origin/HEAD -> origin/main
+  origin/main
+  origin/master
+== P11 ledger heads ==
+## D-037
+## V-030
+== P12 FF feasibility ==
+3fbc317dfbef917ca7205059f81bbbe33936a744
+1

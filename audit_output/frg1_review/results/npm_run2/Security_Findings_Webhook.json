@@ -1,0 +1,59 @@
+{
+  "schema": "rsecopsx.findings-webhook/v1",
+  "tool": {
+    "name": "R-SecOpsX SAST v2.1",
+    "scan_date": "2026-11-17T00:50:38.643913Z"
+  },
+  "project": {
+    "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\audit_output\\evidence\\r23\\pnpm_probe",
+    "name": "pnpm_probe"
+  },
+  "generated_from": "clean_report.json",
+  "summary": {
+    "findings": 2,
+    "by_severity": {
+      "Medium": 2
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "6850966a-4653-5ec1-a535-9d9d40fd6313",
+      "rule_id": "NPM_SUPPLY_CHAIN_SCRIPT",
+      "vuln_type": "supply_chain_script",
+      "severity": "Medium",
+      "cwe": "CWE-829",
+      "file": "NodeGoat-master/package.json",
+      "line": 7,
+      "description": "Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.",
+      "remediation": [
+        "Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.",
+        "Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.",
+        "Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.",
+        "Review package provenance and regenerate the SBOM after dependency changes."
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "finding_id": "3e73039a-6c26-553c-96d1-8e058b17143d",
+      "rule_id": "NPM_SUPPLY_CHAIN_SCRIPT",
+      "vuln_type": "supply_chain_script",
+      "severity": "Medium",
+      "cwe": "CWE-829",
+      "file": "package.json",
+      "line": 7,
+      "description": "Enterprise static control matched: NPM Supply Chain Lifecycle Script / Unpinned Dependency.",
+      "remediation": [
+        "Review the preinstall/postinstall/prepare script and remove it if it is not required for the build or install process.",
+        "Pin direct dependencies to reviewed versions and commit the lockfile; avoid * and latest ranges for security-sensitive builds.",
+        "Run npm install/CI with a least-privileged build identity and disable lifecycle scripts where they are not required.",
+        "Review package provenance and regenerate the SBOM after dependency changes."
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "redaction": "Projection of the PEM-redacted canonical report; free-text fields are redacted again on the way out. No unredacted upstream data is added here.",
+  "limits": [
+    "A projection, not the full report: clean_report.json remains the system of record.",
+    "Severity values are this tool's own scale; map them onto the consumer's scale at the boundary."
+  ]
+}

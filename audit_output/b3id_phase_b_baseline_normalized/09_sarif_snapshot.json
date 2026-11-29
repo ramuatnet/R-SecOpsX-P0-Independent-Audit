@@ -1,0 +1,79 @@
+{
+ "cwd": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT",
+ "mode": "sarif",
+ "partial_fingerprints": [
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/cpp/vulnerable.cpp:11:CPP_HARDCODED_CREDENTIAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/cpp/vulnerable.cpp:41:CPP_SYSTEM_VARIABLE"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/dotnet/VulnerableController.cs:12:DOTNET_HARDCODED_CREDENTIAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/dotnet/VulnerableController.cs:54:TAINT_MULTIPART_TRAVERSAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/go/vulnerable.go:25:GO_HARDCODED_CREDENTIAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/go/vulnerable.go:35:GO_SQL_CONCAT_INTERMEDIATE"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/go/vulnerable.go:48:GO_EXEC_SH_C"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/java/VulnerableServlet.java:23:JAVA_JDBC_SQL_INTERMEDIATE_QUERY"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/java/VulnerableServlet.java:32:JAVA_TAINT_COMMAND_INJECTION"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/java/VulnerableServlet.java:38:TAINT_MULTIPART_TRAVERSAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable.php:5:PHP_HARDCODED_CREDENTIAL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable.php:16:TAINT_PHP_SQL_INJECTION"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable.php:23:TAINT_PHP_COMMAND_INJECTION"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable.php:27:PHP_PATH_USER_INPUT_VAR"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable.php:31:EVAL_CALL"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/php/vulnerable_xss.php:4:PHP_XSS_TAINTED_ECHO"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_app.py:17:TAINT_SQL_INJECTION"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_app.py:34:PYTHON_PICKLE_LOADS"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_app.py:45:FLASK_DEBUG"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_idor.py:9:PY_IDOR_OBJECT_FETCH"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_ssrf.py:11:TAINT_SSRF_EXPANDED"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/python/vulnerable_tls.py:9:PY_TLS_CERT_VALIDATION_DISABLED"
+  },
+  {
+   "primaryLocationLineHash": "D:/Data/Code test/R-SecOpsX_P0_AUDIT/tests/vuln-test-corpus/sast/rust/vulnerable.rs:9:RUST_HARDCODED_CREDENTIAL"
+  }
+ ],
+ "result_count": 23,
+ "scan_rows": 34,
+ "target": "D:\\Data\\Code test\\R-SecOpsX_P0_AUDIT\\tests\\vuln-test-corpus\\sast",
+ "workers": 4
+}

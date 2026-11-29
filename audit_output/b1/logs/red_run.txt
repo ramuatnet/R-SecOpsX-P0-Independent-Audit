@@ -1,0 +1,124 @@
+F..FFFF                                                                  [100%]
+================================== FAILURES ===================================
+__________ test_gradle_long_missing_collection_displays_all_entries ___________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-254/test_gradle_long_missing_colle0')
+
+    def test_gradle_long_missing_collection_displays_all_entries(tmp_path):
+        tree = _gradle_tree(8)
+        og = _load_oracle("gradle")
+        tfile = tmp_path / "gradle-dependencies.txt"
+        tfile.write_text(tree, encoding="utf-8")
+        expected, _unres, _cons, _direct = og.expected_edges(str(tfile))
+        assert len(expected) == 8, f"fixture sanity: {sorted(expected)}"
+        proc = _run("gradle", "gradle-dependencies.txt", tree, [], tmp_path)
+        out = proc.stdout
+        assert proc.returncode == 1, out + proc.stderr  # missing != 0 -> FAIL
+        count_line = next(l for l in out.splitlines()
+                          if l.startswith("MISSING (VERIFIED):"))
+        shown = _displayed_tuples(out, "MISSING (VERIFIED):")
+        assert int(count_line.split(":")[1].split()[0]) == 8, count_line
+>       assert shown == sorted(expected), (
+            f"displayed {len(shown)} of 8; full evidence must be displayed: "
+            f"{shown}")
+E       AssertionError: displayed 5 of 8; full evidence must be displayed: [('org.x:parent', '1.0', 'org.x:child-0', '2.0.0'), ('org.x:parent', '1.0', 'org.x:child-1', '2.0.1'), ('org.x:parent', '1.0', 'org.x:child-2', '2.0.2'), ('org.x:parent', '1.0', 'org.x:child-3', '2.0.3'), ('org.x:parent', '1.0', 'org.x:child-4', '2.0.4')]
+E       assert [('org.x:pare...-4', '2.0.4')] == [('org.x:pare...'2.0.5'), ...]
+E         
+E         Right contains 3 more items, first extra item: ('org.x:parent', '1.0', 'org.x:child-5', '2.0.5')
+E         Use -v to get more diff
+
+tests\test_oracle_diagnostics.py:114: AssertionError
+___________ test_maven_long_missing_collection_displays_all_entries ___________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-254/test_maven_long_missing_collec0')
+
+    def test_maven_long_missing_collection_displays_all_entries(tmp_path):
+        tree = _maven_tree(8)
+        og = _load_oracle("maven")
+        tfile = tmp_path / "dependency-tree.txt"
+        tfile.write_text(tree, encoding="utf-8")
+        expected, _root = og.expected_edges(str(tfile))
+        assert len(expected) == 8, f"fixture sanity: {sorted(expected)}"
+        proc = _run("maven", "dependency-tree.txt", tree, [], tmp_path)
+        shown = _displayed_tuples(proc.stdout, "MISSING:")
+>       assert shown == sorted(expected), (
+            f"displayed {len(shown)} of 8: {shown}")
+E       AssertionError: displayed 5 of 8: [('com.example:app', '1.0.0', 'com.example:lib-0', '2.0.0'), ('com.example:app', '1.0.0', 'com.example:lib-1', '2.0.1'), ('com.example:app', '1.0.0', 'com.example:lib-2', '2.0.2'), ('com.example:app', '1.0.0', 'com.example:lib-3', '2.0.3'), ('com.example:app', '1.0.0', 'com.example:lib-4', '2.0.4')]
+E       assert [('com.exampl...-4', '2.0.4')] == [('com.exampl...'2.0.5'), ...]
+E         
+E         Right contains 3 more items, first extra item: ('com.example:app', '1.0.0', 'com.example:lib-5', '2.0.5')
+E         Use -v to get more diff
+
+tests\test_oracle_diagnostics.py:188: AssertionError
+___________ test_cargo_long_missing_collection_displays_all_entries ___________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-254/test_cargo_long_missing_collec0')
+
+    def test_cargo_long_missing_collection_displays_all_entries(tmp_path):
+        lock = _cargo_lock(8)
+        og = _load_oracle("cargo")
+        lfile = tmp_path / "Cargo.lock"
+        lfile.write_text(lock, encoding="utf-8")
+        verified, _amb, _unres = og.expected_lock(str(lfile))
+        assert len(verified) == 8, f"fixture sanity: {sorted(verified)}"
+        proc = _run("cargo", "Cargo.lock", lock, {"edges": []}, tmp_path)
+        shown = _displayed_tuples(proc.stdout, "WRONG/MISSING:")
+>       assert shown == sorted(verified), (
+            f"displayed {len(shown)} of 8: {shown}")
+E       AssertionError: displayed 5 of 8: [('app', '1.0.0', 'lib-0', '2.0.0'), ('app', '1.0.0', 'lib-1', '2.0.1'), ('app', '1.0.0', 'lib-2', '2.0.2'), ('app', '1.0.0', 'lib-3', '2.0.3'), ('app', '1.0.0', 'lib-4', '2.0.4')]
+E       assert [('app', '1.0...-4', '2.0.4')] == [('app', '1.0...'2.0.5'), ...]
+E         
+E         Right contains 3 more items, first extra item: ('app', '1.0.0', 'lib-5', '2.0.5')
+E         Use -v to get more diff
+
+tests\test_oracle_diagnostics.py:204: AssertionError
+____________ test_go_long_missing_collection_displays_all_entries _____________
+
+tmp_path = WindowsPath('C:/Users/janan/AppData/Local/Temp/pytest-of-janan/pytest-254/test_go_long_missing_collectio0')
+
+    def test_go_long_missing_collection_displays_all_entries(tmp_path):
+        graph = _go_graph(8)
+        og = _load_oracle("go")
+        gfile = tmp_path / "go-mod-graph.txt"
+        gfile.write_text(graph, encoding="utf-8")
+        expected, _mal = og.expected_graph(str(gfile))
+        assert len(expected) == 8, f"fixture sanity: {sorted(expected)}"
+        proc = _run("go", "go-mod-graph.txt", graph, {"edges": []}, tmp_path)
+        shown = _displayed_tuples(proc.stdout, "WRONG/MISSING:")
+>       assert shown == sorted(expected), (
+            f"displayed {len(shown)} of 8: {shown}")
+E       AssertionError: displayed 5 of 8: [('app', 'v1.0.0', 'lib-0', 'v2.0.0'), ('app', 'v1.0.0', 'lib-1', 'v2.0.1'), ('app', 'v1.0.0', 'lib-2', 'v2.0.2'), ('app', 'v1.0.0', 'lib-3', 'v2.0.3'), ('app', 'v1.0.0', 'lib-4', 'v2.0.4')]
+E       assert [('app', 'v1....4', 'v2.0.4')] == [('app', 'v1....v2.0.5'), ...]
+E         
+E         Right contains 3 more items, first extra item: ('app', 'v1.0.0', 'lib-5', 'v2.0.5')
+E         Use -v to get more diff
+
+tests\test_oracle_diagnostics.py:220: AssertionError
+_______ test_no_display_truncation_slices_remain_in_oracle_diagnostics ________
+
+    def test_no_display_truncation_slices_remain_in_oracle_diagnostics():
+        found = []
+        for f in sorted(TOOLS.glob("oracle_*.py")):
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if re.search(r"\[:\d+\]", line):
+                    found.append((f.name, line.strip()))
+        found.sort()
+>       assert found == EXPECTED_REMAINING_SLICES, (
+            "numeric slices must be exactly the declared semantic/parsing "
+            "exclusions (census audit_output/b1/logs/site_census.md E1/E2); "
+            f"offenders: {[x for x in found if x not in EXPECTED_REMAINING_SLICES]}")
+E       AssertionError: numeric slices must be exactly the declared semantic/parsing exclusions (census audit_output/b1/logs/site_census.md E1/E2); offenders: [('oracle_cargo.py', 'f"{list(amb_bad.items())[:3]}")'), ('oracle_cargo.py', 'f"{sorted(unres_bad)[:3]}")'), ('oracle_cargo.py', 'print(f"INVENTED: {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_cargo.py', 'print(f"WRONG/MISSING: {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_go.py', 'f"{sorted(miss_malformed)[:3]}")'), ('oracle_go.py', 'print(f"INVENTED: {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_go.py', 'print(f"WRONG/MISSING: {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_gradle.py', 'print(f"MISSING ((c) UNRESOLVED): {len(missing_c)}  {sorted(missing_c)[:5]}")'), ('oracle_gradle.py', 'print(f"MISSING ((n) UNRESOLVED): {len(missing_u)}  {sorted(missing_u)[:5]}")'), ('oracle_gradle.py', 'print(f"MISSING (VERIFIED): {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_gradle.py', 'print(f"WRONG ((c) UNRESOLVED):   {len(wrong_c)}  {sorted(wrong_c)[:5]}")'), ('oracle_gradle.py', 'print(f"WRONG ((n) UNRESOLVED):   {len(wrong_u)}  {sorted(wrong_u)[:5]}")'), ('oracle_gradle.py', 'print(f"WRONG (VERIFIED):   {len(wrong)}  {sorted(wrong)[:5]}")'), ('oracle_maven.py', 'print(f"MISSING: {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_maven.py', 'print(f"WRONG:   {len(wrong)}  {sorted(wrong)[:5]}")'), ('oracle_nodegoat.py', 'invented_samples.append((pid, sorted(got)[:3]))'), ('oracle_nodegoat.py', 'print(f"JOIN stamps unbacked: {len(unstamped)}  {unstamped[:5]}")'), ('oracle_nuget.py', 'print(f"INVENTED: {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_nuget.py', 'print(f"WRONG/MISSING: {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_pnpm.py', 'f"{invented_in_cross[:3]}; missed {len(missed_in_cross)} "'), ('oracle_pnpm.py', 'f"{missed_in_cross[:3]}")'), ('oracle_pnpm.py', 'print(f"INVENTED:  {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_pnpm.py', 'print(f"MISSING:   {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_poetry.py', 'print(f"INVENTED:  {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_poetry.py', 'print(f"MISSING:   {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_rubygems.py', 'print(f"INVENTED:  {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_rubygems.py', 'print(f"MISSING:   {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_uv.py', 'print(f"INVENTED:  {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_uv.py', 'print(f"MISSING:   {len(missing)}  {sorted(missing)[:5]}")'), ('oracle_yarn.py', 'f"{cli_missing[:3]}")'), ('oracle_yarn.py', 'f"{unexplained_universe[:3]}")'), ('oracle_yarn.py', 'print(f"INVENTED:  {len(invented)}  {sorted(invented)[:5]}")'), ('oracle_yarn.py', 'print(f"MISSING:   {len(missing)}  {sorted(missing)[:5]}")')]
+E       assert [('oracle_car...:5]}")'), ...] == [('oracle_pnp....isspace():')]
+E         
+E         At index 0 diff: ('oracle_cargo.py', 'f"{list(amb_bad.items())[:3]}")') != ('oracle_pnpm.py', 'if (r[0], r[1]) in pnpm_parents and r[:3] in')
+E         Left contains 33 more items, first extra item: ('oracle_go.py', 'print(f"INVENTED: {len(invented)}  {sorted(invented)[:5]}")')
+E         Use -v to get more diff
+
+tests\test_oracle_diagnostics.py:244: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_oracle_diagnostics.py::test_gradle_long_missing_collection_displays_all_entries
+FAILED tests/test_oracle_diagnostics.py::test_maven_long_missing_collection_displays_all_entries
+FAILED tests/test_oracle_diagnostics.py::test_cargo_long_missing_collection_displays_all_entries
+FAILED tests/test_oracle_diagnostics.py::test_go_long_missing_collection_displays_all_entries
+FAILED tests/test_oracle_diagnostics.py::test_no_display_truncation_slices_remain_in_oracle_diagnostics
+5 failed, 2 passed in 2.29s
